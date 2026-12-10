@@ -12,7 +12,7 @@
 - [x] 1.8 Copy the Claude hooks from code-tree: `.claude/settings.json` and `.claude/hooks/openspec-summary.sh` (executable); verify the hook prints `openspec list` as a system message when run directly
 - [x] 1.9 Write `README.md` in the shape of the other repos: a short description, a Running section (`brew install just`, `just install`, `just run`) and a layout table; verify the documented commands run as written
 - [x] 1.10 Write `LICENSE` (MIT, for code) and a `CREDITS.md` that links the share-alike licence for `vault/` and lists the six sources with author, licence and link; verify every source named in the proposal appears
-- [ ] 1.11 Verify `just lint test` passes on the skeleton and the pre-push hook succeeds
+- [x] 1.11 Verify `just lint test` passes on the skeleton and the pre-push hook succeeds
 
 ## 2. Conventions
 
