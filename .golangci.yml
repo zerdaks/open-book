@@ -1,0 +1,90 @@
+version: "2"
+linters:
+  default: all
+  disable:
+    - cyclop # function cyclomatic complexity
+    - dupl # duplicated code blocks
+    - dupword # repeated words in comments and strings
+    - err113 # static sentinel errors instead of inline ones
+    - exhaustruct # struct literals must set every field
+    - exhaustruct_v5 # struct literals must set every field
+    - funlen # function length
+    - gochecknoglobals # package-level variables
+    - gocognit # function cognitive complexity
+    - goconst # repeated strings that could be constants
+    - godoclint # doc comments start with the symbol name
+    - gomodguard # module allow/deny list
+    - gomodguard_v2 # module allow/deny list
+    - lll # line length
+    - mnd # magic numbers
+    - nestif # deeply nested if statements
+    - nlreturn # blank line before return
+    - noinlineerr # inline error checks in if statements
+    - paralleltest # tests call t.Parallel
+    - testpackage # tests in a separate _test package
+    - varnamelen # short variable names
+    - wsl # whitespace and blank-line rules
+    - wsl_v5 # whitespace and blank-line rules
+  exclusions:
+    rules:
+      - path: cmd/ # forbidigo rules do not apply in cmd/
+        linters: [forbidigo]
+      - path: _test\.go # or in tests
+        linters: [forbidigo]
+  settings:
+    depguard:
+      rules:
+        base: # standard library only
+          files: ["$all", "!**/internal/vault/*.go", "!**/cmd/**/*.go", "!$test"]
+          allow: [$gostd]
+        vault: # reads note front matter
+          files: ["**/internal/vault/*.go", "!$test"]
+          allow: [$gostd, go.yaml.in/yaml/v3]
+        cmd:
+          files: ["**/cmd/**/*.go", "!$test"]
+          allow: [$gostd, github.com/zerdaks/open-book/internal]
+        test:
+          files: ["$test"]
+          allow: [$gostd, github.com/stretchr/testify, github.com/zerdaks/open-book]
+        subprocess: # applies everywhere, cmd/ and tests too
+          files: ["$all"]
+          deny:
+            - pkg: os/exec
+              desc: run programs from bash, not Go
+    errchkjson:
+      check-error-free-encoding: true # don't ask to check marshals that can't fail
+    exhaustive:
+      default-signifies-exhaustive: true # a default case counts as handling every value
+    forbidigo:
+      analyze-types: true # match log calls by package, whatever the import is named
+      forbid:
+        - pattern: ^(log|slog)\.
+          pkg: ^log(/slog)?$
+          msg: log from cmd/, or return the error
+        - pattern: ^(fmt\.Print(|f|ln)|print|println)$
+          msg: print from cmd/, or write to an io.Writer
+        - pattern: ^time\.Now$
+          msg: read the clock in cmd/ and pass the time in
+        - pattern: ^os\.(Getenv|LookupEnv)$
+          msg: read the environment in cmd/ and pass the value in
+    govet:
+      enable-all: true # go vet's optional checks too, such as shadow
+      disable:
+        - fieldalignment # reorders struct fields to save a few bytes
+    revive:
+      enable-default-rules: true # keep revive's defaults, minus the doc-comment rules
+      rules:
+        - name: exported
+          disabled: true
+        - name: package-comments
+          disabled: true
+    wrapcheck:
+      ignore-package-globs:
+        - github.com/zerdaks/* # our own packages add their own context
+# fail lint on unformatted Go; fix with go fmt
+formatters:
+  enable:
+    - gofmt
+  settings:
+    gofmt:
+      simplify: false # match go fmt, which does not simplify
