@@ -43,7 +43,7 @@ open-book/
 
 - **Vault in a subfolder, not the repository root.** Opening the root in Obsidian would index tooling, specs and `node_modules`. Obsidian's excluded-files setting only hides them from some views. Alternative considered: root as vault with exclusions.
 - **Go module at the root.** The user's choice. Go builds only `.go` files, so it ignores `vault/`; Astro reads only `vault/`. The standard `cmd/` and `internal/` layout keeps tools small and shared code private.
-- **Licences split by folder.** `vault/` carries the share-alike licence its sources require (Theographic, Wikipedia); code is licensed separately. `LICENSE` states both.
+- **Licences split by folder.** `vault/` carries the share-alike licence its sources require (Theographic, Wikipedia); code is under MIT. `LICENSE` holds only the MIT text, so GitHub detects it; `CREDITS.md` links the vault's licence, which CC permits in place of a copy.
 
 ### Tooling
 
@@ -83,7 +83,7 @@ open-book/
 - [Theographic's periods and groups data is incomplete] → Expect gaps in the report, and more manual curation for those types.
 - [Name collisions are discovered late] → When a second Zechariah arrives, the existing note must be renamed with a qualifier. Obsidian updates links on rename, and the agent must do the same for links it writes outside Obsidian; the vault checker catches any it misses.
 - [Agent adds facts from its own knowledge] → The conventions forbid it, every fact carries a source, and review sees each change.
-- [Share-alike licence spreads to the published data] → Accepted; stated in `LICENSE` and on the credits page.
+- [Share-alike licence spreads to the published data] → Accepted; stated in `CREDITS.md` and on the credits page.
 - [Cross-references from OpenBible.info have no kind] → They are shown as unlabelled links ranked by relevance; kinds can be added later by hand.
 - [Wikidata coverage of minor figures is thin] → It is supplementary only, so missing items do not block an import.
 
