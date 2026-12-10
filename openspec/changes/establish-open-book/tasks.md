@@ -3,7 +3,7 @@
 ## 1. Repository setup
 
 - [x] 1.1 Create `vault/` with the folders `bible/`, `people/`, `places/`, `groups/`, `events/` and `periods/` and a minimal `.obsidian/` configuration; verify that opening `vault/` in Obsidian shows only these folders
-- [ ] 1.2 Initialise the Go module `github.com/zerdaks/open-book` at the root, on Go 1.26.4 and with `ignore ./site/node_modules`; add a skeleton `internal/vault` package with one real function (formatting a verse block ID, `^v<number>`) and its test; verify `go build ./...` and `go test ./...` succeed
+- [x] 1.2 Initialise the Go module `github.com/zerdaks/open-book` at the root, on Go 1.26.4 and with `ignore ./site/node_modules`; add a skeleton `internal/vault` package with one real function (formatting a verse block ID, `^v<number>`) and its test; verify `go build ./...` and `go test ./...` succeed
 - [ ] 1.3 Scaffold the Astro site in `site/` with TypeScript, ESLint, Prettier with the Astro plugin, Vitest and `astro check`, a placeholder page and one tested helper; verify the site builds, serves locally, and `npm test`, `npm run lint` and `npm run check` pass in `site/`
 - [ ] 1.4 Add `.gitignore` covering `.DS_Store`, `tmp`, Go build output, `site/node_modules`, `site/dist`, `site/.astro` and Obsidian's per-user workspace files; verify `git status` shows none of them after a build
 - [ ] 1.5 Copy `.golangci.yml` from code-tree, rewriting its import rules for this repo (standard library by default, a YAML library in `internal/vault`, `internal/` from `cmd/`, testify in tests, `os/exec` denied); verify golangci-lint passes on the skeleton
