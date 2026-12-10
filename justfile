@@ -49,3 +49,13 @@ lint:
     @cd site && npm run check
     @cd site && npx prettier --check src eslint.config.js astro.config.mjs vitest.config.ts
     @git ls-files '*.sh' '*.bash' '*hooks/*' | xargs shellcheck
+
+# Run the site locally
+[group('dev')]
+run:
+    @cd site && npm run start
+
+# Build the site into site/dist
+[group('dev')]
+build:
+    @cd site && npm run build
