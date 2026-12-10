@@ -10,6 +10,7 @@ default:
 install: githooks
     @brew install go
     @brew install betterleaks # the pre-push hook's secret scan
+    @brew install shellcheck # run by `just lint`
     @brew install jq # run by .claude/hooks/openspec-summary.sh
     @brew install node # runs the site, its checks and its tests, and provides npm for openspec
     @npm install -g @fission-ai/openspec
@@ -47,3 +48,4 @@ lint:
     @cd site && npm run lint
     @cd site && npm run check
     @cd site && npx prettier --check src eslint.config.js astro.config.mjs vitest.config.ts
+    @git ls-files '*.sh' '*.bash' '*hooks/*' | xargs shellcheck
