@@ -1,0 +1,132 @@
+# Spec Delta
+
+## Purpose
+
+Defines how the Open Book vault is organised and what its notes contain, so that it works fully in Obsidian on its own and can be read reliably by the reading site and the import agent.
+
+## ADDED Requirements
+
+### Requirement: Vault is a self-contained Obsidian folder
+The vault SHALL live in the `vault/` folder of the repository and contain only notes and Obsidian settings, so that opening `vault/` in Obsidian shows no tooling, site or specification files.
+
+#### Scenario: Opening the vault in Obsidian
+- **WHEN** a user opens `vault/` as a vault in Obsidian
+- **THEN** search, the graph view and backlinks include only Bible chapter notes and annotation notes
+
+### Requirement: Folder per note type
+The vault SHALL hold scripture in `bible/<Book>/` and annotation notes in one folder per type: `people/`, `places/`, `groups/`, `events/` and `periods/`. Cross-references SHALL NOT have notes of their own.
+
+#### Scenario: Locating a chapter note
+- **WHEN** Genesis 12 has been imported
+- **THEN** its note is at `vault/bible/Genesis/Genesis 12.md`
+
+#### Scenario: Locating an annotation note
+- **WHEN** Abraham has been imported
+- **THEN** his note is at `vault/people/Abraham.md`
+
+### Requirement: One chapter per note
+Each chapter of scripture SHALL be exactly one note, named `<Book> <chapter>`.
+
+#### Scenario: Chapter note name
+- **WHEN** the agent imports the first chapter of Exodus
+- **THEN** it creates one note named `Exodus 1`
+
+### Requirement: Each verse is an addressable block
+Each verse in a chapter note SHALL be its own line, starting with its verse number and ending with a block ID of the form `^v<number>`, so that any note can link to a single verse with `[[<Book> <chapter>#^v<number>]]`.
+
+#### Scenario: Linking to a verse
+- **WHEN** a note links to `[[Genesis 12#^v1]]`
+- **THEN** Obsidian navigates to verse 1 of Genesis 12
+
+#### Scenario: Block IDs hidden in reading view
+- **WHEN** a chapter note is shown in Obsidian's reading view
+- **THEN** the verse text appears without its block ID
+
+### Requirement: Names are linked in the verse text
+Each mention of a person, place or group in a verse SHALL be an Obsidian link to that entity's note, displaying the name exactly as the translation writes it.
+
+#### Scenario: Name differs from note name
+- **WHEN** Genesis 12:1 mentions "Abram" and his note is `Abraham`
+- **THEN** the verse contains `[[Abraham|Abram]]` and reads "Abram"
+
+#### Scenario: Entity not yet imported
+- **WHEN** a verse mentions an entity whose note does not exist yet
+- **THEN** the link is still written, and Obsidian shows it as unresolved until the note is created
+
+### Requirement: Cross-references at the foot of the chapter note
+Cross-references SHALL be listed in a `## Cross-references` section at the end of the chapter note, grouped by the verse they start from, each pointing at a verse block in another chapter. A cross-reference SHALL be stored only in the chapter it starts from.
+
+#### Scenario: Cross-reference listed once
+- **WHEN** Genesis 12:1 cross-references Hebrews 11:8
+- **THEN** the Genesis 12 note lists `[[Hebrews 11#^v8]]` under verse 1, and the Hebrews 11 note does not list it back
+
+### Requirement: Note names are plain and unique
+Each annotation note SHALL be named by its common name. When two entities share a name, each SHALL be qualified in parentheses by the shortest distinguishing description.
+
+#### Scenario: Unique name
+- **WHEN** only one Abraham exists in the vault
+- **THEN** his note is named `Abraham`
+
+#### Scenario: Shared name
+- **WHEN** two people are named Zechariah
+- **THEN** their notes carry qualifiers, such as `Zechariah (son of Jehoiada)` and `Zechariah (prophet)`
+
+### Requirement: Alternative names are aliases
+Each annotation note SHALL list its other names in the `aliases` property, so that Obsidian's link suggestions and search find the note under any of them.
+
+#### Scenario: Searching by an alternative name
+- **WHEN** the Abraham note lists `Abram` in `aliases`
+- **THEN** searching or linking "Abram" in Obsidian offers the Abraham note
+
+### Requirement: Front matter uses Wikidata's vocabulary
+Annotation note properties SHALL be named after Wikidata properties, using the property's English label in lowercase with spaces replaced by underscores. Every annotation note SHALL state its type in `instance_of`.
+
+#### Scenario: Person note
+- **WHEN** a person note records a father
+- **THEN** the property is `father`, its value is a link to the father's note, and the note has `instance_of: person`
+
+### Requirement: Relationships are stored on one side
+Each relationship SHALL be stored in exactly one note, chosen so the smaller or later entity names the larger or earlier one: a person names `father`, `mother` and `member_of`; a group names `part_of`; a place names `located_in`; an event names `participant`, `location`, `time_period`, `part_of`, `follows` and its verses; a period names `follows`. The inverse (child, sibling, members, an entity's events, `followed_by`) SHALL NOT be stored.
+
+#### Scenario: Parent stored on the child
+- **WHEN** Isaac's note records `father: [[Abraham]]`
+- **THEN** Abraham's note does not list Isaac as a child
+
+#### Scenario: Participant stored on the event
+- **WHEN** an event lists Abraham as a `participant`
+- **THEN** Abraham's note does not list the event
+
+### Requirement: Spouse is recorded on both sides
+Because marriage is symmetric, `spouse` SHALL be recorded in both people's notes, and the two SHALL agree.
+
+#### Scenario: Spouses agree
+- **WHEN** Abraham's note lists `spouse: [[Sarah]]`
+- **THEN** Sarah's note lists `spouse: [[Abraham]]`
+
+### Requirement: Journeys are events made of events
+A journey SHALL be an event note. Each leg SHALL be its own event note with `part_of` linking to the journey and `follows` linking to the previous leg.
+
+#### Scenario: Ordered legs
+- **WHEN** a journey has three legs
+- **THEN** each leg is `part_of` the journey, the second `follows` the first, and the third `follows` the second
+
+### Requirement: Dates use Wikidata's time properties
+Events and periods SHALL record time with `point_in_time` for a single moment, or `start_time` and `end_time` for a span.
+
+#### Scenario: Event with a span
+- **WHEN** an event lasted several years
+- **THEN** its note records `start_time` and `end_time` instead of `point_in_time`
+
+### Requirement: Every annotation note records its sources
+Each annotation note SHALL list the sources its facts came from, and SHALL record a certainty where the sources disagree or an identification is uncertain. Where a matching Wikidata item exists, the note SHALL record its Wikidata ID.
+
+#### Scenario: Uncertain place identification
+- **WHEN** the modern location of a place is disputed
+- **THEN** the place note records its sources and a certainty below "certain"
+
+### Requirement: Vault contains no personal notes
+The vault SHALL contain only imported and curated reference content, so that everything in it can be published.
+
+#### Scenario: Publishing the whole vault
+- **WHEN** the site is built
+- **THEN** no note needs to be filtered out as private

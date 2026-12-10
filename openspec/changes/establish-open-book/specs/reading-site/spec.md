@@ -1,0 +1,102 @@
+# Spec Delta
+
+## Purpose
+
+Defines the published reading site, which presents the vault's chapters with their annotations in context and adds the views Obsidian cannot provide, such as relationships, the genealogy tree and the timeline.
+
+## ADDED Requirements
+
+### Requirement: Site is built from the vault alone
+The site SHALL be generated from the contents of `vault/` at build time, SHALL NOT contact external sources while building or running, and SHALL run both locally and on a public host.
+
+#### Scenario: Local preview
+- **WHEN** the user starts the site locally
+- **THEN** it serves the imported chapters from the repository with no network access needed
+
+### Requirement: One page per chapter
+The site SHALL render each imported chapter as one page, with links to the previous and next imported chapters.
+
+#### Scenario: Navigating chapters
+- **WHEN** a reader finishes Genesis 11 and Genesis 12 is imported
+- **THEN** the Genesis 11 page links to Genesis 12
+
+### Requirement: Linked names are subtle and toggleable
+Linked names in the verse text SHALL be marked subtly enough that the passage reads as plain text, and the reader SHALL be able to switch the marking on and off for each annotation type.
+
+#### Scenario: Hiding place links
+- **WHEN** the reader switches off places
+- **THEN** place names in the text appear as plain text while people and groups stay marked
+
+### Requirement: Margin markers for events, periods and cross-references
+Events, periods and cross-references SHALL appear as markers in the margin beside the verses they concern, and SHALL be covered by the same toggles as linked names.
+
+#### Scenario: Event spanning verses
+- **WHEN** an event lists Genesis 12:1–5 as its verses
+- **THEN** a marker for the event appears in the margin beside those verses
+
+### Requirement: Side panel keeps the reader in the text
+Clicking a linked name or a margin marker SHALL open a side panel beside the passage without hiding the text. Clicking another name or marker SHALL replace the panel's content.
+
+#### Scenario: Opening a person
+- **WHEN** the reader clicks "Abram" in Genesis 12:1
+- **THEN** a side panel shows Abraham's entry while the chapter remains readable
+
+### Requirement: Views can be expanded
+The genealogy tree and the timeline SHALL offer an expand control that shows them full-screen, returning to the side panel when closed.
+
+#### Scenario: Expanding a tree
+- **WHEN** the reader expands Abraham's genealogy tree
+- **THEN** the tree fills the screen, and closing it returns to the passage with the panel open
+
+### Requirement: Relationships are derived
+The site SHALL derive every relationship the vault stores on one side only, including children, siblings, a group's members, events at a place, a person's events and the order of events and periods, and SHALL show them labelled in entries.
+
+#### Scenario: Children of a person
+- **WHEN** Isaac's and Ishmael's notes both name Abraham as father
+- **THEN** Abraham's entry lists Isaac and Ishmael as children
+
+#### Scenario: Siblings
+- **WHEN** two people share a parent
+- **THEN** each person's entry lists the other as a sibling
+
+### Requirement: Genealogy tree
+A person's entry SHALL include a genealogy tree centred on that person, showing ancestors and descendants as far as the imported data reaches, and the reader SHALL be able to expand it up and down.
+
+#### Scenario: Tree grows with imports
+- **WHEN** a later chapter adds Abraham's grandchildren
+- **THEN** his tree shows them after the next build
+
+### Requirement: Timeline
+Event and period entries SHALL include a timeline that places them among other imported events and periods, ordered by date where known and by `follows` otherwise.
+
+#### Scenario: Event without a date
+- **WHEN** an event has no date but follows a dated event
+- **THEN** the timeline places it after that event
+
+### Requirement: Appearances
+Each person, place and group entry SHALL list the verses that mention it, with the verse text, derived from the links in chapter notes.
+
+#### Scenario: Listing mentions
+- **WHEN** three imported verses link to Haran
+- **THEN** the Haran entry lists those three verses with their text
+
+### Requirement: Entry pages
+Each annotation SHALL also have its own page that can be linked to directly, showing the same content as its side panel.
+
+#### Scenario: Sharing an entry
+- **WHEN** a reader opens the address of Abraham's entry page
+- **THEN** the page shows his entry without needing a chapter open
+
+### Requirement: Credits page
+The site SHALL include a credits page listing every source with its author, licence and link, and stating the licence of the published data.
+
+#### Scenario: Viewing credits
+- **WHEN** a reader opens the credits page
+- **THEN** it lists every source named in `CREDITS.md`
+
+### Requirement: Desktop screens are the target
+The site SHALL be designed for desktop screens. Narrower screens SHALL NOT be a requirement.
+
+#### Scenario: Viewing on a desktop browser
+- **WHEN** a reader opens a chapter in a desktop browser
+- **THEN** the text and the side panel are visible side by side
