@@ -9,7 +9,7 @@
 - [x] 1.5 Copy `.golangci.yml` from code-tree, rewriting its import rules for this repo (standard library by default, a YAML library in `internal/vault`, `internal/` from `cmd/`, testify in tests, `os/exec` denied); verify golangci-lint passes on the skeleton
 - [ ] 1.6 Write the `justfile` following code-tree: `default`, `install`, `githooks` and `update` in the setup group, and `test`, `lint`, `run` and `build` in the dev group, with npm commands run in `site/`, Go tests through tparse, golangci-lint v2.15.0 and shellcheck over the hooks; verify every recipe runs
 - [x] 1.7 Add `hooks/pre-push` identical to the other repos (betterleaks scan, then `just lint test`); verify `just githooks` sets `core.hooksPath` to `hooks` and shellcheck passes on the hook
-- [ ] 1.8 Copy the Claude hooks from code-tree: `.claude/settings.json` and `.claude/hooks/openspec-summary.sh` (executable); verify the hook prints `openspec list` as a system message when run directly
+- [x] 1.8 Copy the Claude hooks from code-tree: `.claude/settings.json` and `.claude/hooks/openspec-summary.sh` (executable); verify the hook prints `openspec list` as a system message when run directly
 - [ ] 1.9 Write `README.md` in the shape of the other repos: a short description, a Running section (`brew install just`, `just install`, `just run`) and a layout table; verify the documented commands run as written
 - [ ] 1.10 Write `LICENSE` stating the share-alike licence for `vault/` and a separate licence for code, and a `CREDITS.md` listing the six sources with author, licence and link; verify every source named in the proposal appears
 - [ ] 1.11 Verify `just lint test` passes on the skeleton and the pre-push hook succeeds
