@@ -1,0 +1,18 @@
+.DS_Store
+
+tmp
+
+# Go build output
+/bin/
+*.test
+*.out
+
+# Site
+site/node_modules/
+site/dist/
+site/.astro/
+
+# Obsidian: share only vault-wide settings
+vault/.obsidian/*
+!vault/.obsidian/app.json
+!vault/.obsidian/core-plugins.json
