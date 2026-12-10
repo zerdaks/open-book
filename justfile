@@ -11,10 +11,11 @@ install: githooks
     @brew install go
     @brew install betterleaks # the pre-push hook's secret scan
     @brew install jq # run by .claude/hooks/openspec-summary.sh
-    @brew install node # provides npm for openspec
+    @brew install node # runs the site, its checks and its tests, and provides npm for openspec
     @npm install -g @fission-ai/openspec
     @go install github.com/mfridman/tparse@latest
     @curl -sSfL https://golangci-lint.run/install.sh | sh -s -- -b $(go env GOPATH)/bin v2.15.0
+    @cd site && npm ci
 
 # Install Git hooks
 [group('setup')]
@@ -27,16 +28,22 @@ update:
     @echo "{{RED}}{{BOLD}}Updating dependencies...{{RESET}}"
     @go get -u -t ./... # -t includes test-only dependencies such as testify
     @go mod tidy
+    @cd site && npm update
 
 # Run tests
 [group('dev')]
 test:
-    @echo "{{RED}}{{BOLD}}Running tests...{{RESET}}"
+    @echo "{{RED}}{{BOLD}}Running Go tests...{{RESET}}"
     @go test -count=1 -cover ./... -json | tparse -progress -format plain # -count=1 disables test caching
+    @echo "{{RED}}{{BOLD}}Running TypeScript tests...{{RESET}}"
+    @cd site && npm test -- --coverage
 
-# Lint and check formatting
+# Lint, type-check and check formatting
 [group('dev')]
 lint:
     @echo "{{RED}}{{BOLD}}Linting code...{{RESET}}"
     @# golangci-lint runs go vet among its defaults.
     @golangci-lint run ./...
+    @cd site && npm run lint
+    @cd site && npm run check
+    @cd site && npx prettier --check src eslint.config.js astro.config.mjs vitest.config.ts
