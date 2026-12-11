@@ -192,7 +192,7 @@ spouse:
   - "[[sarah]]"
 sources:
   - Theographic Bible Metadata
-  - STEPBible TIPNR
+  - TIPNR
 wikidata: Q9181
 ---
 ```
