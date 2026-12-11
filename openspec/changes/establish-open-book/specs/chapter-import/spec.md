@@ -28,7 +28,7 @@ Every imported fact SHALL come from a named source: Theographic Bible Metadata, 
 - **THEN** the agent leaves it out and lists it as a gap in its report
 
 ### Requirement: Data is fetched live and stored in the repository
-The agent SHALL fetch what a chapter needs from the sources at import time and write the results into the vault, so that building or viewing the site never contacts a source.
+The import SHALL fetch what a chapter needs from the sources at import time and write the results into the vault, so that building or viewing the site never contacts a source.
 
 #### Scenario: Building after an import
 - **WHEN** the site is built after Genesis 11 was imported

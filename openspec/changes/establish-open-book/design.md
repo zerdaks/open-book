@@ -4,7 +4,7 @@
 
 The repository is new: it holds only `openspec/`. See proposal.md for motivation and the specs for required behaviour. The design was agreed step by step in conversation before this change was written; this document records how those decisions are carried out.
 
-Three parts share one repository: an Obsidian vault edited by people and an agent; Go tools, which the agent runs and which generate the site's pages from the vault; and a static Astro site that renders those pages. Each must work without the others' tooling getting in its way.
+Three parts share one repository: an Obsidian vault edited by people and an agent; the `openbook` Go command, which fetches sources, does the mechanical part of each import, checks the vault and generates the site's pages; and a static Astro site that renders those pages. Each must work without the others' tooling getting in its way.
 
 ## Goals / Non-Goals
 
@@ -16,7 +16,6 @@ Three parts share one repository: an Obsidian vault edited by people and an agen
 **Non-Goals:**
 - Choosing a public host or setting up deployment.
 - A map view, phone layouts, personal notes or reader contributions.
-- Naming every agent tool in advance; tools are added as the pilot chapter shows they are needed.
 
 ## Decisions
 
@@ -24,8 +23,8 @@ Three parts share one repository: an Obsidian vault edited by people and an agen
 
 ```
 open-book/
-├── go.mod            Go module for agent tools and the site generator
-├── cmd/              one folder per tool
+├── go.mod            Go module for the openbook command
+├── cmd/openbook/     the openbook command: fetch, import, check, site
 ├── internal/         shared Go code (reading notes, front matter, links)
 ├── vault/            the Obsidian vault
 ├── site/             the Astro site: layouts, CSS and small scripts
@@ -41,7 +40,7 @@ open-book/
 ```
 
 - **Vault in a subfolder, not the repository root.** Opening the root in Obsidian would index tooling, specs and `node_modules`. Obsidian's excluded-files setting only hides them from some views. Alternative considered: root as vault with exclusions.
-- **Go module at the root.** The user's choice. Go builds only `.go` files, so it ignores `vault/`; Astro reads only the pages the generator writes. The standard `cmd/` and `internal/` layout keeps tools small and shared code private.
+- **Go module at the root.** The user's choice. Go builds only `.go` files, so it ignores `vault/`; Astro reads only the pages the generator writes. The standard `cmd/` and `internal/` layout keeps the command small and shared code private.
 - **Licences split by folder.** `vault/` carries the share-alike licence its sources require (Theographic, Wikipedia); code is under MIT. `LICENSE` holds only the MIT text, so GitHub detects it; `CREDITS.md` links the vault's licence, which CC permits in place of a copy.
 
 ### Tooling
@@ -62,17 +61,17 @@ open-book/
 
 ### Derivation
 
-- **Inverse relationships are computed when the site is generated.** The generator loads every note, using the same parsing in `internal/` as the vault checker, builds an in-memory graph with typed edges from front matter and "mentions" edges from links in verse text, and derives children, siblings, members, appearances and orderings from it. At the vault's size (thousands of notes) this takes well under a second. Alternative considered: storing both directions, as Meta's TAO does for speed and Wikidata does by hand; both need sync machinery that this project does not.
+- **Inverse relationships are computed when the site is generated.** The generator loads every note, using the same parsing in `internal/` as `openbook check`, builds an in-memory graph with typed edges from front matter and "mentions" edges from links in verse text, and derives children, siblings, members, appearances and orderings from it. At the vault's size (thousands of notes) this takes well under a second. Alternative considered: storing both directions, as Meta's TAO does for speed and Wikidata does by hand; both need sync machinery that this project does not.
 - **Obsidian shows what it natively can.** Backlinks show the inverse unlabelled. No embedded queries are added to notes, since the labelled views belong to the site.
 
 ### Site
 
-- **Go generates the pages as plain Markdown; Astro renders them unchanged.** `cmd/sitegen` reads `vault/` and writes one standard Markdown page per chapter and per annotation into `site/src/pages/`, which is generated and ignored by git. It writes no HTML, CSS or JavaScript. Astro renders the pages with its built-in Markdown pages and two layouts, chapter and entry, and no custom loader, Markdown plugin or integration. All logic about the vault lives in Go, where it is tested with `go test`. Alternative considered: an Astro content loader and Markdown plugin in TypeScript, which would put the vault logic in a second language beside the checker's.
+- **Go generates the pages as plain Markdown; Astro renders them unchanged.** `openbook site` reads `vault/` and writes one standard Markdown page per chapter and per annotation into `site/src/pages/`, which is generated and ignored by git. It writes no HTML, CSS or JavaScript. Astro renders the pages with its built-in Markdown pages and two layouts, chapter and entry, and no custom loader, Markdown plugin or integration. All logic about the vault lives in Go, where it is tested with `go test`. Alternative considered: an Astro content loader and Markdown plugin in TypeScript, which would put the vault logic in a second language beside the checker's.
 - **Addresses mirror the vault's folders.** A chapter is at `/bible/<book>/<book>-<chapter>/` and an annotation at `/<folder>/<name>/`, such as `/people/abraham/`. The folder in a link's address gives its annotation type, so CSS can style and hide each type with attribute selectors and links need no extra markup.
 - **What the generator writes.** Wikilinks become Markdown links to those addresses, with the display text kept. Verses become numbered paragraphs without their block IDs. Derived relationships, appearances and sources become headings and lists. Margin markers are links to the event, period or cross-referenced verse placed inside the verse's paragraph, and CSS moves them into the margin. The timeline is an ordered list, already sorted by date and then by `follows`. The genealogy tree is nested lists of ancestors and descendants.
 - **TypeScript is limited to small browser scripts.** Written by hand and served by Astro, they switch the toggles' CSS classes, open the side panel, make the tree's nested lists expandable, open and close the full-screen view with `<dialog>`, and give each verse paragraph its `v<number>` ID so that links to a verse land on it. Together they are expected to stay under 100 lines.
 - **The panel shows the entry page itself.** Opening an entry loads its page and shows its content beside the passage, so the panel and the page can never differ, and no server is needed.
-- **The build runs the generator first.** `just run` and `just build` run `sitegen` before Astro, so the pages always match the vault.
+- **The build runs the generator first.** `just run` and `just build` run `openbook site` before Astro, so the pages always match the vault.
 
 ### Import workflow
 
@@ -80,12 +79,18 @@ open-book/
 - **Review is a git change.** An import leaves its changes uncommitted, or on a branch. The user reviews the diff, edits notes directly to correct them, and commits to accept. Only committed content is part of the vault. Alternative considered: a status property per note, rejected by the user.
 - **The report is kept with the chapter.** The conflict-and-gap report is written to `agent/reports/<book>-<chapter>.md` and committed with the chapter, so the decisions taken remain on record.
 - **Re-runs respect accepted corrections through the report.** A correction made during review is recorded in that chapter's report, and a re-run reads the report and keeps those values. This keeps corrections out of the notes themselves. Alternative considered: a list of locked properties in each note's front matter, which is simpler for the agent but adds bookkeeping to notes.
-- **Tools follow need.** The first likely tool is a vault checker in `cmd/` that verifies the conventions: required properties present, one-sided storage respected, spouses in agreement, note names unique and verse blocks well formed. Others, such as fetching a chapter's data from a source, are added if the pilot shows the agent struggles without them.
+- **Go does everything deterministic; the agent decides only what needs judgement.** Work that gives the same output for the same input is written once in Go and tested, rather than redone by the agent on each import, where it could slip or add facts of its own. The agent's part is what no rule settles: an ambiguous name, a note that may or may not be the same entity, sources that disagree, and the report. Alternative considered: tools added only when the pilot shows the agent struggling, which leaves every import's mechanical work to the agent.
+- **One command, four subcommands, each doing one thing.** `cmd/openbook` builds one program, sharing the code in `internal/`:
+  - `openbook fetch` downloads every source into `tmp/` and records each file's download date and SHA-256 checksum.
+  - `openbook import <chapter>` writes the chapter note (verse text, block IDs, cross-references), links each name whose target is certain, creates or updates the notes of the entities involved, matching existing notes by source ID, and writes the list of what it could not decide for the agent.
+  - `openbook check` checks the vault against the conventions and changes nothing: required properties present, no unknown properties, one-sided storage respected, spouses in agreement, note names unique and verse blocks well formed. It is run on its own, after an import or after notes are edited by hand; no other subcommand runs it.
+  - `openbook site` writes the site's pages (see Site).
+- **TIPNR makes most linking deterministic.** For each person and place it lists every verse that names them, marking repeats within a verse (`Gen.12.4a`, `Gen.12.4b`), so `import` can link most names without judgement. Its name forms follow the ESV; where the BSB spells a name differently, `import` leaves it to the agent. Its file is a documented, tab-separated text: one block per entity, a header line with relations, then one line per name form with its verses.
 
 ## Risks / Trade-offs
 
 - [Theographic's periods and groups data is incomplete] → Expect gaps in the report, and more manual curation for those types.
-- [Name collisions are discovered late] → When a second Zechariah arrives, the existing note must be renamed with a qualifier. Obsidian updates links on rename, and the agent must do the same for links it writes outside Obsidian; the vault checker catches any it misses.
+- [Name collisions are discovered late] → When a second Zechariah arrives, the existing note must be renamed with a qualifier. Obsidian updates links on rename, and `import` and the agent must do the same for links written outside Obsidian; `openbook check` catches any they miss.
 - [Agent adds facts from its own knowledge] → The conventions forbid it, every fact carries a source, and review sees each change.
 - [Share-alike licence spreads to the published data] → Accepted; stated in `CREDITS.md` and on the credits page.
 - [Cross-references from OpenBible.info have no kind] → They are shown as unlabelled links ranked by relevance; kinds can be added later by hand.

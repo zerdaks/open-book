@@ -21,34 +21,38 @@
 - [x] 2.3 Add the import rules: allowed sources, reusing existing notes, unresolved links, the report format at `agent/reports/<book>-<chapter>.md`, recording accepted corrections and re-runs; verify each chapter-import requirement is covered
 - [x] 2.4 Write example notes for one chapter, person, place, group, event (with legs) and period as test fixtures outside `vault/`; verify they follow the conventions by reading them against the property table
 
-## 3. Vault checker
+## 3. The openbook command
 
 - [ ] 3.1 Implement front matter, link and verse-block parsing in `internal/`; verify with unit tests over the example fixtures
-- [ ] 3.2 Implement `cmd/vaultcheck` to report missing required properties, unknown properties, stored inverses, spouses who disagree, duplicate note names and malformed verse blocks; verify with unit tests where each rule has a passing and a failing fixture
-- [ ] 3.3 Document how to run the checker in `agent/conventions.md`; verify the documented command runs as written against the fixtures
+- [ ] 3.2 Implement `openbook check` to report missing required properties, unknown properties, stored inverses, spouses who disagree, duplicate note names and malformed verse blocks; verify with unit tests where each rule has a passing and a failing fixture
+- [ ] 3.3 Document how to run `openbook check` in `agent/conventions.md`; verify the documented command runs as written against the fixtures
+- [ ] 3.4 Implement `openbook fetch` to download every source into `tmp/` and record each file's download date and SHA-256 checksum; verify a second run records the same checksums when the sources are unchanged
+- [ ] 3.5 Implement readers in `internal/` for `bsb.txt`, TIPNR, Theographic Bible Metadata, OpenBible.info cross-references and OpenBible.info geocoding; verify with unit tests over short excerpts of each file kept in `testdata/`
+- [ ] 3.6 Implement `openbook import <chapter>` to write the chapter note, link each name whose target is certain, create or update the involved entity notes matched by source ID, and write the list of open questions for the agent; verify on an excerpt of the sources that the output follows the conventions and that a second run changes nothing
+- [ ] 3.7 Rewrite the import rules in `agent/conventions.md` so that the commands do the mechanical work and the agent handles only the open questions and the report; verify each chapter-import requirement is still covered
 
 ## 4. Reading site
 
-- [ ] 4.1 Build the in-memory graph in `internal/` from the whole vault, reusing the checker's parsing, and derive children, siblings, group members, appearances, events per person and place, and event and period order; verify with unit tests for each derived relationship
-- [ ] 4.2 Implement `cmd/sitegen` to write one plain Markdown page per chapter into `site/src/pages/`, with wikilinks converted to links at the folder-based addresses, verses as numbered paragraphs without block IDs, and previous and next links; replace the placeholder page and ignore `site/src/pages/` in git; verify with Go tests over the example fixtures that the output contains no HTML
+- [ ] 4.1 Build the in-memory graph in `internal/` from the whole vault, reusing the parsing from 3.1, and derive children, siblings, group members, appearances, events per person and place, and event and period order; verify with unit tests for each derived relationship
+- [ ] 4.2 Implement `openbook site` to write one plain Markdown page per chapter into `site/src/pages/`, with wikilinks converted to links at the folder-based addresses, verses as numbered paragraphs without block IDs, and previous and next links; replace the placeholder page and ignore `site/src/pages/` in git; verify with Go tests over the example fixtures that the output contains no HTML
 - [ ] 4.3 Add the chapter layout using only Astro's standard features; verify the fixture chapter renders with block IDs hidden and links working, and that `site/` has no custom loader, Markdown plugin or integration
 - [ ] 4.4 Add subtle link styling by address in CSS and a toggle per annotation type in a small script; verify switching off places leaves people and groups marked
-- [ ] 4.5 Have `sitegen` place event, period and cross-reference links in the verses they concern, and style them into the margin in CSS, covered by the toggles; verify an event spanning verses 1–5 shows its marker there
-- [ ] 4.6 Have `sitegen` write one entry page per annotation, with labelled stored and derived relationships, appearances and sources, and add the entry layout; verify the fixture person page lists derived children and siblings
+- [ ] 4.5 Have `openbook site` place event, period and cross-reference links in the verses they concern, and style them into the margin in CSS, covered by the toggles; verify an event spanning verses 1–5 shows its marker there
+- [ ] 4.6 Have `openbook site` write one entry page per annotation, with labelled stored and derived relationships, appearances and sources, and add the entry layout; verify the fixture person page lists derived children and siblings
 - [ ] 4.7 Add the side panel script that loads an entry page and shows it beside the passage, replacing its content on the next click, and the script that gives each verse its `v<number>` ID; verify the text stays visible with the panel open and a link to a verse lands on it
-- [ ] 4.8 Have `sitegen` write the genealogy tree as nested lists in person entries, and add the script that makes them expandable up and down; verify it shows the fixture family across three generations
-- [ ] 4.9 Have `sitegen` write the timeline in event and period entries as an ordered list, sorted by date and then by `follows`; verify an undated event appears after the dated event it follows
+- [ ] 4.8 Have `openbook site` write the genealogy tree as nested lists in person entries, and add the script that makes them expandable up and down; verify it shows the fixture family across three generations
+- [ ] 4.9 Have `openbook site` write the timeline in event and period entries as an ordered list, sorted by date and then by `follows`; verify an undated event appears after the dated event it follows
 - [ ] 4.10 Add the expand control for the tree and timeline using `<dialog>`; verify closing it returns to the passage with the panel open
-- [ ] 4.11 Have `sitegen` write the credits page from `CREDITS.md`; verify every source appears
-- [ ] 4.12 Make `just run` and `just build` run `sitegen` before Astro; verify the site builds with no network access, by building with networking disabled
+- [ ] 4.11 Have `openbook site` write the credits page from `CREDITS.md`; verify every source appears
+- [ ] 4.12 Make `just run` and `just build` run `openbook site` before Astro; verify the site builds with no network access, by building with networking disabled
 
 ## 5. Pilot chapter
 
-- [ ] 5.1 Import the pilot chapter (Genesis 11 suggested) by following `agent/conventions.md`; verify the chapter note and its annotation notes are created and the report lists conflicts and gaps with their sources
-- [ ] 5.2 Run the vault checker on the result; verify it reports no errors
+- [ ] 5.1 Import the pilot chapter (Genesis 11 suggested) by running `openbook fetch` and `openbook import`, then having the agent handle the open questions by following `agent/conventions.md`; verify the chapter note and its annotation notes are created and the report lists conflicts and gaps with their sources
+- [ ] 5.2 Run `openbook check` on the result; verify it reports no errors
 - [ ] 5.3 Review the import as one change, settle the reported conflicts, record corrections and commit; verify the commit contains the chapter, its notes and its report
 - [ ] 5.4 Re-run the pilot import; verify the accepted corrections remain and no duplicate notes are created
-- [ ] 5.5 Update `agent/conventions.md` and add tools in `cmd/` for anything the pilot showed was missing; verify a re-run follows the updated conventions
+- [ ] 5.5 Update `agent/conventions.md`, and move into `openbook import` anything the agent did in the pilot that turned out to be mechanical; verify a re-run follows the updated conventions
 
 ## 6. Integration
 
