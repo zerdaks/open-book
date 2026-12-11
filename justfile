@@ -59,3 +59,15 @@ run:
 [group('dev')]
 build:
     @cd site && npm run build
+
+# Download every source into tmp/sources
+[group('vault')]
+fetch:
+    @echo "{{RED}}{{BOLD}}Fetching sources...{{RESET}}"
+    @go run ./cmd/openbook fetch
+
+# Check the vault against the conventions
+[group('vault')]
+check:
+    @echo "{{RED}}{{BOLD}}Checking the vault...{{RESET}}"
+    @go run ./cmd/openbook check
