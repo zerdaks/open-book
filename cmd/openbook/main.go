@@ -2,7 +2,12 @@
 //
 // Usage:
 //
+//	openbook fetch [folder]
 //	openbook check [vault]
+//
+// fetch downloads every source file into folder, which defaults to
+// "tmp/sources", and records each file's download day and SHA-256 checksum in
+// its manifest.json.
 //
 // check reports every way the vault breaks the conventions in
 // agent/conventions.md, one problem per line, and changes nothing. vault
@@ -10,15 +15,20 @@
 package main
 
 import (
+	"context"
 	"fmt"
 	"io"
 	"io/fs"
+	"net/http"
 	"os"
+	"time"
 
+	"github.com/zerdaks/open-book/internal/sources"
 	"github.com/zerdaks/open-book/internal/vault"
 )
 
-const usage = "usage: openbook check [vault]"
+const usage = `usage: openbook fetch [folder]
+       openbook check [vault]`
 
 // Exit codes: problems found, or the command could not run.
 const (
@@ -27,63 +37,120 @@ const (
 	exitError    = 2
 )
 
-func main() {
-	os.Exit(run(os.Args[1:], os.Stdout, os.Stderr, os.DirFS))
+// env holds what a subcommand reads and writes outside its arguments, so tests
+// can replace it.
+type env struct {
+	stdout io.Writer
+	stderr io.Writer
+	// open opens a folder as a file system.
+	open func(dir string) fs.FS
+	// client downloads source files.
+	client *http.Client
+	// now returns the current time.
+	now func() time.Time
+	// files lists the source files fetch downloads.
+	files []sources.File
 }
 
-// run runs one subcommand and returns the exit code. open opens a folder as
-// a file system.
-func run(args []string, stdout, stderr io.Writer, open func(dir string) fs.FS) int {
+func main() {
+	os.Exit(run(context.Background(), os.Args[1:], env{
+		stdout: os.Stdout,
+		stderr: os.Stderr,
+		open:   os.DirFS,
+		client: &http.Client{Timeout: 10 * time.Minute},
+		now:    time.Now,
+		files:  sources.Files,
+	}))
+}
+
+// run runs one subcommand and returns the exit code.
+func run(ctx context.Context, args []string, e env) int {
 	if len(args) == 0 {
-		printf(stderr, "%s\n", usage)
+		printf(e.stderr, "%s\n", usage)
 
 		return exitError
 	}
 
-	switch args[0] {
+	command, args := args[0], args[1:]
+
+	if len(args) > 1 {
+		printf(e.stderr, "%s\n", usage)
+
+		return exitError
+	}
+
+	switch command {
+	case "fetch":
+		return fetch(ctx, argOr(args, "tmp/sources"), e)
 	case "check":
-		return check(args[1:], stdout, stderr, open)
+		return check(argOr(args, "vault"), e)
 	default:
-		printf(stderr, "openbook: unknown command %q\n%s\n", args[0], usage)
+		printf(e.stderr, "openbook: unknown command %q\n%s\n", command, usage)
 
 		return exitError
 	}
+}
+
+// argOr returns the only argument, or fallback if there is none.
+func argOr(args []string, fallback string) string {
+	for _, arg := range args {
+		return arg
+	}
+
+	return fallback
+}
+
+// fetch downloads every source file into dir and writes its manifest. It stops
+// at the first failure, leaving the manifest of the last complete fetch.
+func fetch(ctx context.Context, dir string, e env) int {
+	records := make([]sources.Record, 0, len(e.files))
+
+	for _, f := range e.files {
+		record, err := sources.Fetch(ctx, e.client, f, dir, e.now())
+		if err != nil {
+			printf(e.stderr, "openbook: %v\n%s/%s was not updated; run fetch again\n", err, dir, sources.ManifestName)
+
+			return exitError
+		}
+
+		printf(e.stdout, "%s/%s  sha256 %s\n", dir, f.Name, record.SHA256)
+
+		records = append(records, record)
+	}
+
+	if err := sources.WriteManifest(dir, records); err != nil {
+		printf(e.stderr, "openbook: %v\n", err)
+
+		return exitError
+	}
+
+	printf(e.stdout, "%s: %s, recorded in %s\n", dir, count(len(records), "file"), sources.ManifestName)
+
+	return exitOK
 }
 
 // check reads the vault, prints every problem and a summary, and returns
 // exitProblems if there are any.
-func check(args []string, stdout, stderr io.Writer, open func(dir string) fs.FS) int {
-	dir := "vault"
-
-	switch len(args) {
-	case 0:
-	case 1:
-		dir = args[0]
-	default:
-		printf(stderr, "%s\n", usage)
-
-		return exitError
-	}
-
-	notes, err := vault.ReadVault(open(dir))
+func check(dir string, e env) int {
+	notes, err := vault.ReadVault(e.open(dir))
 	if err != nil {
-		printf(stderr, "openbook: %v\n", err)
+		printf(e.stderr, "openbook: %v\n", err)
 
 		return exitError
 	}
 
 	problems := vault.Check(notes)
 	for _, p := range problems {
-		printf(stdout, "%s/%s\n", dir, p)
+		printf(e.stdout, "%s/%s\n", dir, p)
 	}
 
 	if len(problems) == 0 {
-		printf(stdout, "%s: %s, no problems\n", dir, count(len(notes), "note"))
+		printf(e.stdout, "%s: %s, no problems\n", dir, count(len(notes), "note"))
 
 		return exitOK
 	}
 
-	printf(stdout, "%s: %s, %s\n", dir, count(len(notes), "note"), count(len(problems), "problem"))
+	printf(e.stdout, "%s: %s, %s\n", dir, count(len(notes), "note"), count(len(problems), "problem"))
 
 	return exitProblems
 }
