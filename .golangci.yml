@@ -37,9 +37,9 @@ linters:
         base: # standard library only
           files: ["$all", "!**/internal/vault/*.go", "!**/cmd/**/*.go", "!$test"]
           allow: [$gostd]
-        vault: # reads note front matter
+        vault: # reads notes: YAML front matter, Markdown body
           files: ["**/internal/vault/*.go", "!$test"]
-          allow: [$gostd, go.yaml.in/yaml/v3]
+          allow: [$gostd, go.yaml.in/yaml/v3, github.com/yuin/goldmark, go.abhg.dev/goldmark/wikilink, go.abhg.dev/goldmark/hashtag]
         cmd:
           files: ["**/cmd/**/*.go", "!$test"]
           allow: [$gostd, github.com/zerdaks/open-book/internal]
