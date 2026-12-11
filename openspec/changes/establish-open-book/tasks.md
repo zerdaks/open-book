@@ -29,18 +29,18 @@
 
 ## 4. Reading site
 
-- [ ] 4.1 Implement the content loader that reads `../vault` and the Markdown plugin that converts wikilinks and verse links, tagging each link with its annotation type; verify with tests over the example fixtures
-- [ ] 4.2 Build the in-memory graph and derive children, siblings, group members, appearances, events per person and place, and event and period order; verify with unit tests for each derived relationship
-- [ ] 4.3 Render one page per chapter with previous and next links and verse numbers; verify the fixture chapter renders with block IDs hidden and links working
-- [ ] 4.4 Add subtle link styling and a toggle per annotation type; verify switching off places leaves people and groups marked
-- [ ] 4.5 Add margin markers for events, periods and cross-references beside their verses, covered by the toggles; verify an event spanning verses 1–5 shows its marker there
-- [ ] 4.6 Render entry pages for every annotation, with labelled stored and derived relationships, appearances and sources; verify the fixture person page lists derived children and siblings
-- [ ] 4.7 Add the side panel that opens an entry beside the passage and replaces its content on the next click; verify the text stays visible with the panel open
-- [ ] 4.8 Add the genealogy tree, expandable up and down, in person entries; verify it shows the fixture family across three generations
-- [ ] 4.9 Add the timeline in event and period entries, ordered by date and then by `follows`; verify an undated event appears after the dated event it follows
-- [ ] 4.10 Add the expand control for the tree and timeline; verify closing it returns to the passage with the panel open
-- [ ] 4.11 Add the credits page generated from `CREDITS.md`; verify every source appears
-- [ ] 4.12 Verify the site builds with no network access, by building with networking disabled
+- [ ] 4.1 Build the in-memory graph in `internal/` from the whole vault, reusing the checker's parsing, and derive children, siblings, group members, appearances, events per person and place, and event and period order; verify with unit tests for each derived relationship
+- [ ] 4.2 Implement `cmd/sitegen` to write one plain Markdown page per chapter into `site/src/pages/`, with wikilinks converted to links at the folder-based addresses, verses as numbered paragraphs without block IDs, and previous and next links; replace the placeholder page and ignore `site/src/pages/` in git; verify with Go tests over the example fixtures that the output contains no HTML
+- [ ] 4.3 Add the chapter layout using only Astro's standard features; verify the fixture chapter renders with block IDs hidden and links working, and that `site/` has no custom loader, Markdown plugin or integration
+- [ ] 4.4 Add subtle link styling by address in CSS and a toggle per annotation type in a small script; verify switching off places leaves people and groups marked
+- [ ] 4.5 Have `sitegen` place event, period and cross-reference links in the verses they concern, and style them into the margin in CSS, covered by the toggles; verify an event spanning verses 1–5 shows its marker there
+- [ ] 4.6 Have `sitegen` write one entry page per annotation, with labelled stored and derived relationships, appearances and sources, and add the entry layout; verify the fixture person page lists derived children and siblings
+- [ ] 4.7 Add the side panel script that loads an entry page and shows it beside the passage, replacing its content on the next click, and the script that gives each verse its `v<number>` ID; verify the text stays visible with the panel open and a link to a verse lands on it
+- [ ] 4.8 Have `sitegen` write the genealogy tree as nested lists in person entries, and add the script that makes them expandable up and down; verify it shows the fixture family across three generations
+- [ ] 4.9 Have `sitegen` write the timeline in event and period entries as an ordered list, sorted by date and then by `follows`; verify an undated event appears after the dated event it follows
+- [ ] 4.10 Add the expand control for the tree and timeline using `<dialog>`; verify closing it returns to the passage with the panel open
+- [ ] 4.11 Have `sitegen` write the credits page from `CREDITS.md`; verify every source appears
+- [ ] 4.12 Make `just run` and `just build` run `sitegen` before Astro; verify the site builds with no network access, by building with networking disabled
 
 ## 5. Pilot chapter
 

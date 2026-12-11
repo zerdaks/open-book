@@ -4,7 +4,7 @@
 
 The repository is new: it holds only `openspec/`. See proposal.md for motivation and the specs for required behaviour. The design was agreed step by step in conversation before this change was written; this document records how those decisions are carried out.
 
-Three parts share one repository: an Obsidian vault edited by people and an agent, a static Astro site that reads the vault, and Go tools the agent can run. Each must work without the others' tooling getting in its way.
+Three parts share one repository: an Obsidian vault edited by people and an agent; Go tools, which the agent runs and which generate the site's pages from the vault; and a static Astro site that renders those pages. Each must work without the others' tooling getting in its way.
 
 ## Goals / Non-Goals
 
@@ -25,11 +25,11 @@ Three parts share one repository: an Obsidian vault edited by people and an agen
 
 ```
 open-book/
-├── go.mod            Go module for agent tools
+├── go.mod            Go module for agent tools and the site generator
 ├── cmd/              one folder per tool
 ├── internal/         shared Go code (reading notes, front matter, links)
 ├── vault/            the Obsidian vault
-├── site/             the Astro site
+├── site/             the Astro site: layouts, CSS and small scripts
 ├── agent/            conventions.md and import reports
 ├── hooks/            git hooks (pre-push)
 ├── .claude/          Claude Code settings and session hook
@@ -42,7 +42,7 @@ open-book/
 ```
 
 - **Vault in a subfolder, not the repository root.** Opening the root in Obsidian would index tooling, specs and `node_modules`. Obsidian's excluded-files setting only hides them from some views. Alternative considered: root as vault with exclusions.
-- **Go module at the root.** The user's choice. Go builds only `.go` files, so it ignores `vault/`; Astro reads only `vault/`. The standard `cmd/` and `internal/` layout keeps tools small and shared code private.
+- **Go module at the root.** The user's choice. Go builds only `.go` files, so it ignores `vault/`; Astro reads only the pages the generator writes. The standard `cmd/` and `internal/` layout keeps tools small and shared code private.
 - **Licences split by folder.** `vault/` carries the share-alike licence its sources require (Theographic, Wikipedia); code is under MIT. `LICENSE` holds only the MIT text, so GitHub detects it; `CREDITS.md` links the vault's licence, which CC permits in place of a copy.
 
 ### Tooling
@@ -54,21 +54,24 @@ open-book/
 ### Notes and properties
 
 - **File and folder names are slugs, with no spaces.** This applies across the repository, the vault included: `vault/bible/song-of-songs/song-of-songs-2.md`, `vault/people/zechariah-prophet.md`, `agent/reports/genesis-12.md`. Spaces need quoting in the shell and escaping in URLs, and book names bring their own spaces and leading numbers. The readable name is the first entry in `aliases`, which Obsidian's link suggestions use and the site shows; links in text therefore carry display text, such as `[[abraham|Abram]]` and `[[hebrews-11#^v8|Hebrews 11:8]]`. The cost is that Obsidian's file list, tabs and graph show slugs. Alternative considered: readable names with spaces as file names, which read better in Obsidian.
-- **Property names are Wikidata English labels in snake_case** (`instance_of`, `time_period`, `start_time`). Spaces are valid in Obsidian property names but awkward in the site's schema code and in YAML queries. Alternative considered: labels with spaces, or Wikidata IDs such as `P22`, which no one can read.
+- **Property names are Wikidata English labels in snake_case** (`instance_of`, `time_period`, `start_time`). Spaces are valid in Obsidian property names but awkward in the generator's code and in YAML queries. Alternative considered: labels with spaces, or Wikidata IDs such as `P22`, which no one can read.
 - **The conventions document maps each property to its Wikidata ID.** Some Wikidata labels are long or split across several properties (Wikidata separates "located in the administrative territorial entity" from "located in or next to body of water"). We use one short name, such as `located_in`, and record which Wikidata property it corresponds to.
 - **Provenance per note, not per fact.** Front matter is flat, so Wikidata-style qualifiers on individual facts cannot be expressed. Each note carries `sources`, `certainty` where relevant, and `wikidata` for the item ID.
 - **Verse blocks use `^v<number>`.** Block IDs are native to Obsidian and hidden in reading view. Alternative considered: one heading per verse, which gives tidier links but turns a chapter into a stack of headings.
 
 ### Derivation
 
-- **Inverse relationships are computed at site build time.** The site loads every note, builds an in-memory graph with typed edges from front matter and "mentions" edges from links in verse text, and derives children, siblings, members, appearances and orderings from it. At the vault's size (thousands of notes) this takes well under a second. Alternative considered: storing both directions, as Meta's TAO does for speed and Wikidata does by hand; both need sync machinery that this project does not.
+- **Inverse relationships are computed when the site is generated.** The generator loads every note, using the same parsing in `internal/` as the vault checker, builds an in-memory graph with typed edges from front matter and "mentions" edges from links in verse text, and derives children, siblings, members, appearances and orderings from it. At the vault's size (thousands of notes) this takes well under a second. Alternative considered: storing both directions, as Meta's TAO does for speed and Wikidata does by hand; both need sync machinery that this project does not.
 - **Obsidian shows what it natively can.** Backlinks show the inverse unlabelled. No embedded queries are added to notes, since the labelled views belong to the site.
 
 ### Site
 
-- **Astro's content layer reads `../vault`.** A loader parses front matter and Markdown, and a Markdown plugin turns `[[Note|text]]` and `[[Note#^vN]]` into site links with a data attribute for the annotation type, which the toggles use.
-- **Static pages, with small interactive islands.** Chapter and entry pages are static HTML. The side panel, toggles, tree and timeline are client-side islands, and entry content is prerendered so opening the panel needs no server.
-- **Entry pages double as panel content.** Each entry is rendered once and shown either as its own page or inside the panel, so the two can never differ.
+- **Go generates the pages as plain Markdown; Astro renders them unchanged.** `cmd/sitegen` reads `vault/` and writes one standard Markdown page per chapter and per annotation into `site/src/pages/`, which is generated and ignored by git. It writes no HTML, CSS or JavaScript. Astro renders the pages with its built-in Markdown pages and two layouts, chapter and entry, and no custom loader, Markdown plugin or integration. All logic about the vault lives in Go, where it is tested with `go test`. Alternative considered: an Astro content loader and Markdown plugin in TypeScript, which would put the vault logic in a second language beside the checker's.
+- **Addresses mirror the vault's folders.** A chapter is at `/bible/<book>/<book>-<chapter>/` and an annotation at `/<folder>/<name>/`, such as `/people/abraham/`. The folder in a link's address gives its annotation type, so CSS can style and hide each type with attribute selectors and links need no extra markup.
+- **What the generator writes.** Wikilinks become Markdown links to those addresses, with the display text kept. Verses become numbered paragraphs without their block IDs. Derived relationships, appearances and sources become headings and lists. Margin markers are links to the event, period or cross-referenced verse placed inside the verse's paragraph, and CSS moves them into the margin. The timeline is an ordered list, already sorted by date and then by `follows`. The genealogy tree is nested lists of ancestors and descendants.
+- **TypeScript is limited to small browser scripts.** Written by hand and served by Astro, they switch the toggles' CSS classes, open the side panel, make the tree's nested lists expandable, open and close the full-screen view with `<dialog>`, and give each verse paragraph its `v<number>` ID so that links to a verse land on it. Together they are expected to stay under 100 lines.
+- **The panel shows the entry page itself.** Opening an entry loads its page and shows its content beside the passage, so the panel and the page can never differ, and no server is needed.
+- **The build runs the generator first.** `just run` and `just build` run `sitegen` before Astro, so the pages always match the vault.
 
 ### Import workflow
 
@@ -95,5 +98,4 @@ Not applicable: there is no existing content or deployment.
 ## Open Questions
 
 - **Translation.** Deferred by the user. It decides what text the chapter notes contain, but not the vault structure, the agent workflow or the site.
-- **Tree and timeline rendering.** Hand-drawn SVG or a small library; decided while building, since either satisfies the specs.
 - **Pilot chapter.** Genesis 11 is suggested, for its dense genealogy and the start of a journey.

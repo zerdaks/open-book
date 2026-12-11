@@ -6,7 +6,7 @@ Reading the Bible well means knowing who is speaking, who they are related to, w
 
 ## What Changes
 
-- A repository laid out as an Obsidian vault (`vault/`), a reading site (`site/`, Astro), agent tools (Go module at the root, `cmd/` and `internal/`), agent conventions (`agent/`) and attribution (`CREDITS.md`, `LICENSE`).
+- A repository laid out as an Obsidian vault (`vault/`), a reading site (`site/`, Astro), Go tools for the agent and the site generator (Go module at the root, `cmd/` and `internal/`), agent conventions (`agent/`) and attribution (`CREDITS.md`, `LICENSE`).
 - A vault model: one note per chapter, with each verse as an addressable block and names linked in the text; one note per person, place, group, event and period; cross-references listed at the foot of each chapter note.
 - Front matter based on Wikidata's property vocabulary, with each relationship stored on one side only and everything else derived.
 - A chapter-by-chapter import workflow run by an agent: it fetches what one chapter needs from open sources, writes it into the vault with attribution, and reports conflicts and gaps for human review.
@@ -26,7 +26,7 @@ None. This is the first change in the repository.
 ## Impact
 
 - New repository content only; nothing existing is affected.
-- New dependencies: Astro (Node.js) for the site and Go for agent tools. Obsidian is used to open the vault but is not a build dependency.
+- New dependencies: Astro (Node.js) to render the site, and Go for agent tools and the site generator. Obsidian is used to open the vault but is not a build dependency.
 - External data: Theographic Bible Metadata, OpenBible.info geocoding and cross-references, STEPBible TIPNR (primary); Wikipedia and Wikidata (supplementary). All are Creative Commons with attribution, and share-alike terms from Theographic and Wikipedia apply to the published data.
 - Blocked decision: the translation used for verse text is not yet chosen. Everything except importing verse text can proceed without it.
 - Hosting: the site is publicly hosted and also runs locally. Choosing a host is outside this change.
