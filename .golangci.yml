@@ -31,6 +31,8 @@ linters:
         linters: [forbidigo]
       - path: _test\.go # or in tests
         linters: [forbidigo]
+      - path: internal/sources/ # JSON keys are the sources' own, not ours to name
+        linters: [tagliatelle]
   settings:
     depguard:
       rules:

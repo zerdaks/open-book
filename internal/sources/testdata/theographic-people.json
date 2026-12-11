@@ -1,0 +1,67 @@
+[
+  {
+    "id": "reccdFYIq50NyxNej",
+    "createdTime": "2018-03-19T00:26:39.000Z",
+    "fields": {
+      "personLookup": "abraham_58",
+      "personID": 58,
+      "displayTitle": "Abraham",
+      "alsoCalled": "Abram",
+      "slug": "abraham_58",
+      "name": "Abraham",
+      "isProperName": true,
+      "gender": "Male",
+      "birthYear": "-1995",
+      "deathYear": "-1820",
+      "birthPlace": [
+        "recgQtoCtBjbsPwAw"
+      ],
+      "memberOf": [
+        "rechHR2dYztVvgNWa"
+      ],
+      "dictionaryLink": "https://www.biblestudytools.com/dictionaries/eastons-bible-dictionary/abraham.html",
+      "dictionaryText": "…",
+      "events": "Abraham is called to Canaan, Abraham goes to Egypt, Abraham and Lot Separate",
+      "verseCount": 277,
+      "verses": [
+        "rec4ayUcZnUN9fhUl",
+        "recuJqyP43vbWJbzj",
+        "recAkP0TQxz9e25bl"
+      ],
+      "father": [
+        "recXBYSWubfkpqNQm"
+      ],
+      "children": [
+        "recvV3hxT3VINGuwx",
+        "recYnS78qsArMZfh5",
+        "recuAalSpGhVahIhx"
+      ],
+      "siblings": [
+        "recAZ1svRqs8DDACR",
+        "reco9eltuMG5wxarS"
+      ],
+      "eastons": [
+        "reccw8Hfkcr6mcO45"
+      ],
+      "minYear": -2055,
+      "maxYear": 64,
+      "alphaGroup": "A",
+      "partners": [
+        "recL1zd3NT68owBAG",
+        "recr0xWgepJBPsiGH",
+        "rechda7WMDuW1jBTq"
+      ],
+      "Easton's Count": 1,
+      "dictText": "…",
+      "modified": "2026-10-23T04:45:24.000Z",
+      "timeline": [
+        "recfnatCOLEHFYeLB",
+        "recXveJRjCtPNMLqs",
+        "recJYhotncnfEqGcN"
+      ],
+      "definitions": [
+        "rectwfON9uJ741Qfe"
+      ]
+    }
+  }
+]

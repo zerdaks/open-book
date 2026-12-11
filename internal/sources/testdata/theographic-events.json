@@ -1,0 +1,33 @@
+[
+  {
+    "id": "recOIPcFaPCjMpQ6w",
+    "createdTime": "2020-08-20T14:38:18.000Z",
+    "fields": {
+      "title": "Creation of all things",
+      "eventID": 1,
+      "startDate": "-4003",
+      "duration": "7D",
+      "verses": [
+        "rec7mkRLwey2ntUG9",
+        "rec7DRaTJV5ANnvEj",
+        "recxtLDOVbJSsI8iR"
+      ],
+      "participants": [
+        "reccZB8SVU5bEMcgo",
+        "recgkFqZovgbr3pAi",
+        "reco82mzy0XTzaOgv"
+      ],
+      "verseSort": "01001001",
+      "modified": "2026-10-22T05:37:00.000Z",
+      "sortKey": -4002.98998999,
+      "people (from verses)": [
+        "reccZB8SVU5bEMcgo",
+        "reccZB8SVU5bEMcgo",
+        "reco82mzy0XTzaOgv"
+      ],
+      "definitions": [
+        "recrLNpkdVM24oNnq"
+      ]
+    }
+  }
+]

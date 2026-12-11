@@ -1,0 +1,210 @@
+package sources
+
+import (
+	"io/fs"
+	"os"
+	"strings"
+	"testing"
+
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+)
+
+// openTestdata opens one of the source excerpts in testdata.
+func openTestdata(t *testing.T, name string) fs.File {
+	t.Helper()
+
+	f, err := os.DirFS("testdata").Open(name)
+	require.NoError(t, err)
+	t.Cleanup(func() { _ = f.Close() })
+
+	return f
+}
+
+func TestParseOSIS(t *testing.T) {
+	ref, err := ParseOSIS("1Sam.17.4")
+	require.NoError(t, err)
+	assert.Equal(t, Ref{Book: "1Sam", Chapter: 17, Verse: 4}, ref)
+	assert.Equal(t, "1Sam.17.4", ref.String())
+
+	for _, bad := range []string{"Gen.12", "Genesis.12.4", "Gen.x.4", "Gen.12.0", "Gen.12.4.1"} {
+		_, err := ParseOSIS(bad)
+		assert.ErrorIs(t, err, errRef, bad)
+	}
+}
+
+// every book has a code in each source, and no two books share one.
+func TestBooks(t *testing.T) {
+	assert.Len(t, Books, 66)
+	assert.Len(t, byOSIS, 66)
+	assert.Len(t, byBSB, 66)
+	assert.Len(t, byTIPNR, 68, "66 codes and two alternatives")
+}
+
+// ReadBSB skips the header and reads every verse, whatever the book's name.
+func TestReadBSB(t *testing.T) {
+	verses, err := ReadBSB(openTestdata(t, "bsb.txt"))
+	require.NoError(t, err)
+
+	require.Len(t, verses, 5)
+	assert.Equal(t, Ref{Book: "Gen", Chapter: 12, Verse: 1}, verses[0].Ref)
+	assert.True(t, strings.HasPrefix(verses[0].Text, "Then the LORD said to Abram, “Leave your country,"))
+	assert.Equal(t, "1Sam.1.1", verses[3].Ref.String())
+	assert.Equal(t, "Ps.3.1", verses[4].Ref.String())
+}
+
+// a bad reference after the header is an error, not skipped.
+func TestReadBSB_BadVerse(t *testing.T) {
+	_, err := ReadBSB(strings.NewReader("Genesis 1:1\tIn the beginning\nGenesis one\tGod\n"))
+
+	assert.ErrorContains(t, err, "bsb.txt line 2")
+}
+
+func TestReadTIPNR(t *testing.T) {
+	entities, err := ReadTIPNR(openTestdata(t, "tipnr.txt"))
+	require.NoError(t, err)
+	require.Len(t, entities, 2)
+
+	abraham := entities[0]
+	assert.Equal(t, "Abraham@Gen.11.26-1Pe", abraham.ID)
+	assert.Equal(t, "person", abraham.Kind)
+	assert.Equal(t, "Man living at the time of the Patriarchs", abraham.Description)
+	assert.Equal(t, "Son of Terah", abraham.Briefest)
+	assert.Equal(t, []Relation{{ID: "Terah@Gen.11.24-Luk"}}, abraham.Fathers)
+	assert.Empty(t, abraham.Mothers)
+	assert.Equal(t, []Relation{
+		{ID: "Sarah@Gen.11.29-1Pe"}, {ID: "Hagar@Gen.16.1-Gal"}, {ID: "Keturah@Gen.25.1-1Ch"},
+	}, abraham.Partners)
+	assert.Contains(t, abraham.Offspring, Relation{ID: "Isaac@Gen.17.19-Jas"})
+	assert.Empty(t, abraham.Unread)
+
+	require.Len(t, abraham.Forms, 3)
+
+	abram := abraham.Forms[1]
+	assert.Equal(t, "Named", abram.Significance)
+	assert.Equal(t, "Abram", abram.Name)
+	assert.Contains(t, abram.Mentions, Mention{Ref: Ref{Book: "Gen", Chapter: 12, Verse: 4}, Occurrence: 1})
+	assert.Contains(t, abram.Mentions, Mention{Ref: Ref{Book: "Gen", Chapter: 12, Verse: 4}, Occurrence: 2})
+	assert.Equal(t, "Greek", abraham.Forms[2].Significance)
+	assert.Equal(t, Ref{Book: "Matt", Chapter: 1, Verse: 1}, abraham.Forms[2].Mentions[0].Ref)
+
+	haran := entities[1]
+	assert.Equal(t, "Haran@Gen.11.31-Act", haran.ID)
+	assert.Equal(t, "place", haran.Kind)
+	assert.Empty(t, haran.Fathers)
+	require.Len(t, haran.Forms, 2)
+	assert.Equal(t, "Haran", haran.Forms[0].Name, "the ESV's form, of \"Haran =ESV,KJV; Harran =NIV\"")
+	assert.Contains(t, haran.Forms[0].Mentions, Mention{Ref: Ref{Book: "Gen", Chapter: 12, Verse: 5}})
+}
+
+// relations keep TIPNR's marks, and references the BSB has no verse for are
+// kept aside.
+func TestReadTIPNR_MarksAndUnread(t *testing.T) {
+	record := "$========== PERSON(s)\n" +
+		"Zerah@Gen.38.30-Mat=H2226\tSon of Judah\tMahol@1Ki.4.31(a) + Tamar@Gen.38.6-Mat(?)\n" +
+		"– Named\tZerah@Gen.38.30-Mat\tH2226\tZerah =ESV\tGen.38.30; Psa.3.0; LXX.Est.3.1\n"
+
+	entities, err := ReadTIPNR(strings.NewReader(record))
+	require.NoError(t, err)
+	require.Len(t, entities, 1)
+
+	assert.Equal(t, []Relation{{ID: "Mahol@1Ki.4.31", Marks: "a"}}, entities[0].Fathers)
+	assert.Equal(t, []Relation{{ID: "Tamar@Gen.38.6-Mat", Marks: "?"}}, entities[0].Mothers)
+	assert.Equal(t, []Mention{{Ref: Ref{Book: "Gen", Chapter: 38, Verse: 30}}}, entities[0].Forms[0].Mentions)
+	assert.Equal(t, []string{"Psa.3.0", "LXX.Est.3.1"}, entities[0].Unread)
+}
+
+func TestReadTheographic(t *testing.T) {
+	people, err := ReadTheographicPeople(openTestdata(t, "theographic-people.json"))
+	require.NoError(t, err)
+	require.Len(t, people, 1)
+	assert.Equal(t, "abraham_58", people[0].Lookup)
+	assert.Equal(t, "Abraham", people[0].Name)
+	assert.Equal(t, "Male", people[0].Gender)
+	assert.NotEmpty(t, people[0].ID)
+	assert.NotEmpty(t, people[0].Father)
+	assert.NotEmpty(t, people[0].Partners)
+
+	places, err := ReadTheographicPlaces(openTestdata(t, "theographic-places.json"))
+	require.NoError(t, err)
+	require.Len(t, places, 1)
+	assert.Equal(t, "haran_527", places[0].Lookup)
+	assert.Equal(t, "Haran", places[0].ESVName)
+	assert.NotEmpty(t, places[0].Latitude)
+
+	events, err := ReadTheographicEvents(openTestdata(t, "theographic-events.json"))
+	require.NoError(t, err)
+	require.Len(t, events, 1)
+	assert.Equal(t, "Creation of all things", events[0].Title)
+	assert.Equal(t, "-4003", events[0].StartDate)
+	assert.Len(t, events[0].Verses, 3)
+
+	groups, err := ReadTheographicGroups(openTestdata(t, "theographic-people-groups.json"))
+	require.NoError(t, err)
+	require.Len(t, groups, 1)
+	assert.Equal(t, "Tribe of Levi", groups[0].Name)
+	assert.Len(t, groups[0].Members, 3)
+
+	verses, err := ReadTheographicVerses(openTestdata(t, "theographic-verses.json"))
+	require.NoError(t, err)
+	require.Len(t, verses, 1)
+	assert.Equal(t, "Gen.12.4", verses[0].OSIS)
+	assert.Len(t, verses[0].People, 3)
+	assert.Len(t, verses[0].Places, 1)
+	assert.Contains(t, verses[0].People, people[0].ID, "Abraham is in Genesis 12:4")
+	assert.Contains(t, verses[0].Places, places[0].ID, "Haran is in Genesis 12:4")
+}
+
+func TestReadTheographic_NotJSON(t *testing.T) {
+	_, err := ReadTheographicPeople(strings.NewReader("<html>"))
+
+	assert.ErrorContains(t, err, "theographic people")
+}
+
+func TestReadCrossReferencesZip(t *testing.T) {
+	refs, err := ReadCrossReferencesZip("testdata/cross-references.zip")
+	require.NoError(t, err)
+
+	gen121 := Ref{Book: "Gen", Chapter: 12, Verse: 1}
+	assert.Equal(t, []CrossReference{
+		{From: gen121, To: Ref{"Gen", 15, 7}, ToEnd: Ref{"Gen", 15, 7}, Votes: 14},
+		{From: gen121, To: Ref{"Ps", 45, 10}, ToEnd: Ref{"Ps", 45, 11}, Votes: 8},
+		{From: Ref{"Gen", 1, 1}, To: Ref{"Exod", 31, 18}, ToEnd: Ref{"Exod", 31, 18}, Votes: -41},
+	}, refs)
+}
+
+func TestReadCrossReferences_Errors(t *testing.T) {
+	_, err := ReadCrossReferencesZip("testdata/bsb.txt")
+	require.Error(t, err)
+
+	_, err = ReadCrossReferences(strings.NewReader("header\nGen.1.1\tGen.1.2\tmany\n"))
+	assert.ErrorContains(t, err, "line 2")
+}
+
+func TestReadGeocoding(t *testing.T) {
+	ancient, err := ReadAncientPlaces(openTestdata(t, "geocoding-ancient.jsonl"))
+	require.NoError(t, err)
+	require.Len(t, ancient, 1)
+
+	haran := ancient[0]
+	assert.Equal(t, "Haran", haran.Name)
+	assert.Equal(t, []string{"settlement"}, haran.Types)
+	assert.Equal(t, []string{"Gen.11.31", "Gen.11.32"}, haran.Verses)
+	require.NotEmpty(t, haran.Identifications)
+	assert.Equal(t, Identification{
+		ID: "mc9a69d", Source: "modern", Score: 922, LonLat: "39.032778,36.864444",
+	}, haran.Identifications[0])
+
+	modern, err := ReadModernPlaces(openTestdata(t, "geocoding-modern.jsonl"))
+	require.NoError(t, err)
+	require.Len(t, modern, 1)
+	assert.Equal(t, "mc9a69d", modern[0].ID)
+	assert.Equal(t, "Harran", modern[0].Name)
+	assert.NotEmpty(t, modern[0].LonLat)
+}
+
+func TestReadGeocoding_BadLine(t *testing.T) {
+	_, err := ReadModernPlaces(strings.NewReader("{\"id\": \"m1\"}\n\nnot json\n"))
+
+	assert.ErrorContains(t, err, "modern.jsonl line 3")
+}

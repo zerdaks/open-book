@@ -1,0 +1,54 @@
+[
+  {
+    "id": "recyuzIRhPm1IFEu0",
+    "createdTime": "2017-09-19T23:40:41.000Z",
+    "fields": {
+      "placeLookup": "haran_527",
+      "displayTitle": "Haran",
+      "featureType": "City",
+      "latitude": "36.863594",
+      "longitude": "39.03075",
+      "verseCount": 10,
+      "placeID": 527,
+      "peopleDied": [
+        "recXBYSWubfkpqNQm"
+      ],
+      "hasBeenHere": "terah_2841, abraham_58, lot_1830, haran_1407, sarah_2473, canaan_914",
+      "verses": [
+        "rec6WN4WoQ5d67omJ",
+        "rec4248MQbeZWPPQk",
+        "rec3oAKrVjGVCbYh2"
+      ],
+      "recogitoUri": "http://sws.geonames.org/312531",
+      "recogitoStatus": "VERIFIED",
+      "recogitoLabel": "Harran",
+      "recogitoUID": "d2ade7b7-76b7-47f8-b46a-6f8dc787fbbe",
+      "eastons": [
+        "recIw5RJ9r0CmWZna"
+      ],
+      "modified": "2026-11-14T17:57:51.000Z",
+      "kjvName": "Haran",
+      "esvName": "Haran",
+      "openBibleLat": "36.86386408",
+      "openBibleLong": "39.03219672",
+      "recogitoLat": "36.86",
+      "recogitoLon": "39.03139",
+      "alphaGroup": "H",
+      "slug": "haran_527",
+      "dictText": "…",
+      "eventsHere": [
+        "recYgh6yAIxRItDC9",
+        "rechJv1ksZ00ye38i"
+      ],
+      "definitions": [
+        "reccWuUpeXGQdk04A"
+      ],
+      "pleiadesUri": "https://pleiades.stoa.org/places/658427",
+      "pleiadesLat": "36.863594",
+      "pleiadesLon": "39.03075",
+      "openBibleUri": "https://www.openbible.info/geo/ancient/a6d9af3",
+      "sourceLat": "36.863594",
+      "sourceLon": "39.03075"
+    }
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "rec3oAKrVjGVCbYh2",
+    "createdTime": "2018-05-13T17:36:24.000Z",
+    "fields": {
+      "osisRef": "Gen.12.4",
+      "book": [
+        "recIFusdNl6d8dj3L"
+      ],
+      "chapter": [
+        "recc4ApecuLWrZMuh"
+      ],
+      "verseNum": "4",
+      "verseText": "So Abram departed, as the LORD had spoken unto him; and Lot went with him: and Abram was seventy and five years old when he departed out of Haran.",
+      "mdText": "So [Abram](/person/abraham_58) departed, as the [LORD](/person/god_1324) had spoken unto him; and [Lot](/person/lot_1830) went with him: and [Abram](/person/abraham_58) _was_ seventy and five years old when he departed out of [Haran.](/place/haran_527)",
+      "people": [
+        "reccdFYIq50NyxNej",
+        "recH5aFqTzpwfDSRi",
+        "reccZB8SVU5bEMcgo"
+      ],
+      "peopleCount": 3,
+      "places": [
+        "recyuzIRhPm1IFEu0"
+      ],
+      "placesCount": 1,
+      "richText": "So [Abram](/person/abraham_58) departed, as the [LORD](/person/god_1324) had spoken unto him; and [Lot](/person/lot_1830) went with him: and [Abram](/person/abraham_58) _was_ seventy and five years old when he departed out of [Haran](/place/haran_527).\n",
+      "verseID": "01012004",
+      "modified": "2026-11-17T23:54:39.000Z",
+      "event": [
+        "rechJv1ksZ00ye38i"
+      ],
+      "definitions": [
+        "recpuym2IEYu49nXm",
+        "reccWuUpeXGQdk04A"
+      ]
+    }
+  }
+]
