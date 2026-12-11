@@ -13,6 +13,24 @@ The import SHALL take a single chapter as input and produce that chapter's note 
 - **WHEN** the user asks the agent to import Genesis 11
 - **THEN** the agent creates or updates the Genesis 11 note and the notes for the people, places, groups, events and periods it involves
 
+### Requirement: The agent works from a brief of the sources
+Before writing a chapter, the agent SHALL gather what the sources say about it into a brief with `openbook import`, and SHALL make its decisions from that brief. Gathering SHALL look up the chapter's records in each source without choosing between them, so the brief is the same on every run.
+
+#### Scenario: Gathering Genesis 12
+- **WHEN** the agent runs `openbook import genesis-12`
+- **THEN** the brief lists each verse of Genesis 12 with the names the sources record in it, each source's identification of them and the verse's cross-references, and the vault is unchanged
+
+### Requirement: Notes are written from the sources and the agent's decisions
+The agent SHALL record its decisions for a chapter in that chapter's decisions file and SHALL NOT write vault content itself. `openbook write` SHALL write the chapter's notes from the brief and the decisions, taking every value from the sources through fixed formatting rules. The agent's only prose SHALL be the report.
+
+#### Scenario: Writing Genesis 12
+- **WHEN** the agent has recorded its decisions for Genesis 12 and runs `openbook write genesis-12`
+- **THEN** the chapter note's verse text is the BSB's word for word, each link's display text is the verse's own word, and every note value comes from a source
+
+#### Scenario: Nothing written by hand
+- **WHEN** `openbook write genesis-12` is run again after an import
+- **THEN** the vault is unchanged
+
 ### Requirement: Import follows the written conventions
 The agent SHALL follow the conventions document in `agent/`, which states the vault model and the import rules, so that every chapter comes out in the same shape.
 
@@ -27,8 +45,8 @@ Every imported fact SHALL come from a named source: Theographic Bible Metadata, 
 - **WHEN** no source states a fact the chapter would need
 - **THEN** the agent leaves it out and lists it as a gap in its report
 
-### Requirement: Data is fetched live and stored in the repository
-The import SHALL fetch what a chapter needs from the sources at import time and write the results into the vault, so that building or viewing the site never contacts a source.
+### Requirement: Data is read at import time and stored in the repository
+The import SHALL read what a chapter needs from the downloaded sources at import time and write the results into the vault, so that building or viewing the site never contacts a source.
 
 #### Scenario: Building after an import
 - **WHEN** the site is built after Genesis 11 was imported
@@ -67,7 +85,7 @@ All changes from importing one chapter SHALL be presented together as a single c
 
 #### Scenario: Reviewing an import
 - **WHEN** the agent finishes importing a chapter
-- **THEN** the user sees every created and changed note for that chapter in one change, alongside the conflict-and-gap report
+- **THEN** the user sees every created and changed note for that chapter in one change, alongside its decisions file and the conflict-and-gap report
 
 ### Requirement: Sources are attributed
 Every source used SHALL be credited in `CREDITS.md` with its name, author, licence and link, and the published data SHALL carry the share-alike licence its sources require.

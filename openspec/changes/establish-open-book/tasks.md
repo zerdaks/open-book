@@ -28,8 +28,9 @@
 - [x] 3.3 Document how to run `openbook check` in `agent/conventions.md`; verify the documented command runs as written against the fixtures
 - [x] 3.4 Implement `openbook fetch` to download every source into `tmp/` and record each file's download date and SHA-256 checksum; verify a second run records the same checksums when the sources are unchanged
 - [x] 3.5 Implement readers in `internal/` for `bsb.txt`, TIPNR, Theographic Bible Metadata, OpenBible.info cross-references and OpenBible.info geocoding; verify with unit tests over short excerpts of each file kept in `testdata/`
-- [ ] 3.6 Implement `openbook import <chapter>` to write the chapter note, link each name whose target is certain, create or update the involved entity notes matched by source ID, and write the list of open questions for the agent; verify on an excerpt of the sources that the output follows the conventions and that a second run changes nothing
-- [ ] 3.7 Slim `agent/conventions.md` to what needs judgement (ambiguous names and qualifiers, divine names, conflicts and gaps, the report, review and re-runs), the property table, and short pointers to `openbook check` and `openbook import` for everything they enforce or do; verify each vault-model and chapter-import requirement is still covered by the document or the commands
+- [ ] 3.6 Implement `openbook import <chapter>` to gather what the sources say about one chapter into `tmp/briefs/<book>-<chapter>.md`: each verse's text, names with their identification in each source, and cross-references, then each entity's facts and candidate locations; verify on the source excerpts that the brief holds every record for the chapter and nothing else, that a chapter no source mentions gives a brief of verses only, and that a second run gives the same brief
+- [ ] 3.7 Implement `openbook write <chapter>` to write the chapter note and its annotation notes from the brief and the decisions file `agent/decisions/<book>-<chapter>.yaml`, finding existing notes by source ID, keeping note bodies, and listing anything in the brief no decision covers; verify on the source excerpts that the verse text matches the BSB word for word, that the output passes `openbook check`, and that a second run changes nothing
+- [ ] 3.8 Slim `agent/conventions.md` to what needs judgement (ambiguous names and qualifiers, divine names, conflicts and gaps, the report, review and re-runs), the property table, the decisions file's format, and short pointers to `openbook import`, `openbook write` and `openbook check` for everything they gather, write or enforce; verify each vault-model and chapter-import requirement is still covered by the document or the commands
 
 ## 4. Reading site
 
@@ -48,11 +49,11 @@
 
 ## 5. Pilot chapter
 
-- [ ] 5.1 Import the pilot chapter (Genesis 11 suggested) by running `openbook fetch` and `openbook import`, then having the agent handle the open questions by following `agent/conventions.md`; verify the chapter note and its annotation notes are created and the report lists conflicts and gaps with their sources
+- [ ] 5.1 Import the pilot chapter (Genesis 11 suggested) by running `openbook fetch` and `openbook import`, then having the agent record its decisions from the brief by following `agent/conventions.md` and run `openbook write`; verify the chapter note and its annotation notes are created and the report lists conflicts and gaps with their sources
 - [ ] 5.2 Run `openbook check` on the result; verify it reports no errors
-- [ ] 5.3 Review the import as one change, settle the reported conflicts, record corrections and commit; verify the commit contains the chapter, its notes and its report
+- [ ] 5.3 Review the import as one change, settle the reported conflicts by correcting decisions and running `openbook write` again, and commit; verify the commit contains the chapter, its notes, its decisions file and its report
 - [ ] 5.4 Re-run the pilot import; verify the accepted corrections remain and no duplicate notes are created
-- [ ] 5.5 Update `agent/conventions.md`, and move into `openbook import` anything the agent did in the pilot that turned out to be mechanical; verify a re-run follows the updated conventions
+- [ ] 5.5 Update `agent/conventions.md` with what the pilot showed, and add to `openbook check` any mistake the agent made that a rule can catch; verify a re-run follows the updated conventions
 
 ## 6. Integration
 
