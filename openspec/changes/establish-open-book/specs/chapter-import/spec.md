@@ -21,7 +21,7 @@ The agent SHALL follow the conventions document in `agent/`, which states the va
 - **THEN** their notes follow the same structure, property names and naming rules
 
 ### Requirement: Facts come only from the sources
-Every imported fact SHALL come from a named source: Theographic Bible Metadata, OpenBible.info geocoding, OpenBible.info cross-references or STEPBible TIPNR as primary sources, or Wikipedia and Wikidata as supplementary ones. The agent SHALL NOT add facts from its own knowledge.
+Every imported fact SHALL come from a named source: Theographic Bible Metadata, OpenBible.info geocoding, OpenBible.info cross-references or STEPBible TIPNR as primary sources, or Wikipedia and Wikidata as supplementary ones. Verse text SHALL come from the Berean Standard Bible. The agent SHALL NOT add facts or text from its own knowledge.
 
 #### Scenario: Fact missing from all sources
 - **WHEN** no source states a fact the chapter would need

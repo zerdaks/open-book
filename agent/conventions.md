@@ -127,8 +127,8 @@ share one ID.
 Any note can then link to a single verse with `[[<book>-<chapter>#^v<number>]]`, and
 Obsidian's reading view shows the verse without its block ID.
 
-Verse text is the chosen translation's, word for word. The translation is not yet
-chosen, so no verse text is committed until it is.
+Verse text is the Berean Standard Bible's, word for word, punctuation included. A verse
+the translation splits mid-sentence stays split.
 
 ### Cross-references
 
@@ -300,6 +300,7 @@ a fact from its own knowledge, even one it is sure of.
 
 | Source                          | Kind          | Used for                                                                                          |
 | ------------------------------- | ------------- | ------------------------------------------------------------------------------------------------- |
+| Berean Standard Bible           | text          | the verse text of the chapter note                                                                |
 | Theographic Bible Metadata      | primary       | people, places, groups, events and periods; their relationships and dates; the verses naming them |
 | OpenBible.info Bible Geocoding  | primary       | where a place is today, its `coordinate_location` and how certain that is                         |
 | OpenBible.info Cross References | primary       | cross-references, and their order by relevance                                                    |
@@ -312,8 +313,8 @@ a fact from its own knowledge, even one it is sure of.
   conflict for the report.
 - Using a source not in this table is a change to these conventions and to
   `CREDITS.md`, which the user decides. The agent does not do it during an import.
-- Verse text comes from the chosen translation. Until the translation is chosen, no
-  verse text is committed.
+- Verse text comes only from the Berean Standard Bible, never from memory or another
+  translation.
 
 ### Fetching
 
@@ -321,6 +322,12 @@ The agent fetches what the chapter needs from the sources at import time: their
 published files and APIs, at the links in `CREDITS.md`. Downloaded files go in `tmp/`,
 which git ignores, and are not committed. Everything the site needs is written into the
 vault, so building or viewing the site never contacts a source.
+
+The verse text comes from <https://bereanbible.com/bsb.txt>, the translators' own file:
+the whole Bible, one verse per line, with the reference and the text separated by a tab
+(`Genesis 12:1<tab>Then the LORD said to Abram, …`). The file has no version number, so
+each report records the date it was downloaded and its SHA-256 checksum, and a change in
+the checksum shows the text was revised.
 
 ### Reusing existing notes
 
@@ -356,7 +363,8 @@ holding `None.` when empty.
 # Genesis 12
 
 Imported 2026-12-11 from Theographic Bible Metadata, OpenBible.info Bible Geocoding,
-OpenBible.info Cross References and TIPNR.
+OpenBible.info Cross References and TIPNR. Verse text from the Berean Standard Bible,
+`bsb.txt` downloaded 2026-12-11, SHA-256 `2ac3af1d…`.
 
 ## Conflicts
 

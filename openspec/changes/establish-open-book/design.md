@@ -14,7 +14,6 @@ Three parts share one repository: an Obsidian vault edited by people and an agen
 - The import of one chapter is repeatable, attributable and reviewable as one change.
 
 **Non-Goals:**
-- Choosing the translation (deferred by the user; see Open Questions).
 - Choosing a public host or setting up deployment.
 - A map view, phone layouts, personal notes or reader contributions.
 - Naming every agent tool in advance; tools are added as the pilot chapter shows they are needed.
@@ -57,6 +56,7 @@ open-book/
 - **Property names are Wikidata English labels in snake_case** (`instance_of`, `time_period`, `start_time`). Spaces are valid in Obsidian property names but awkward in the generator's code and in YAML queries. Alternative considered: labels with spaces, or Wikidata IDs such as `P22`, which no one can read.
 - **The conventions document maps each property to its Wikidata ID.** Some Wikidata labels are long or split across several properties (Wikidata separates "located in the administrative territorial entity" from "located in or next to body of water"). We use one short name, such as `located_in`, and record which Wikidata property it corresponds to.
 - **Provenance per note, not per fact.** Front matter is flat, so Wikidata-style qualifiers on individual facts cannot be expressed. Each note carries `sources`, `certainty` where relevant, and the entity's ID in each source that has one (`theographic_id`, `tipnr_id`, `wikidata`), which imports use to find the note again.
+- **Verse text is the Berean Standard Bible.** The user's choice. It is modern and fairly literal, close in style to the ESV the user reads, and in the public domain, so the vault can publish whole chapters under CC BY-SA. The ESV and the RSVCE, which the user also reads, are under copyright and allow only limited quotation. The text comes from the translators' own `bsb.txt` at bereanbible.com, recording its download date and checksum because the file is not versioned. Alternatives considered: the World English Bible and the KJV, also public domain but further from the ESV; eBible.org's USFM files, which carry poetry and headings the notes do not use.
 - **Verse blocks use `^v<number>`.** Block IDs are native to Obsidian and hidden in reading view. Alternative considered: one heading per verse, which gives tidier links but turns a chapter into a stack of headings.
 
 ### Derivation
@@ -83,7 +83,6 @@ open-book/
 
 ## Risks / Trade-offs
 
-- [Translation not chosen] → Everything except verse text can be built and tested. The pilot's verse text waits on the decision; a public-domain text can stand in locally without being committed.
 - [Theographic's periods and groups data is incomplete] → Expect gaps in the report, and more manual curation for those types.
 - [Name collisions are discovered late] → When a second Zechariah arrives, the existing note must be renamed with a qualifier. Obsidian updates links on rename, and the agent must do the same for links it writes outside Obsidian; the vault checker catches any it misses.
 - [Agent adds facts from its own knowledge] → The conventions forbid it, every fact carries a source, and review sees each change.
@@ -97,5 +96,4 @@ Not applicable: there is no existing content or deployment.
 
 ## Open Questions
 
-- **Translation.** Deferred by the user. It decides what text the chapter notes contain, but not the vault structure, the agent workflow or the site.
 - **Pilot chapter.** Genesis 11 is suggested, for its dense genealogy and the start of a journey.

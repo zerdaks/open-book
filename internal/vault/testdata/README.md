@@ -9,7 +9,7 @@ source IDs start with `test-`.
 
 Verse text is the Berean Standard Bible, which is in the public domain, taken from
 <https://bereanbible.com/bsb.txt> on 2026-12-11 (SHA-256 `2ac3af1de52d4e68261cba91d85c320b7eadc6560e830d99e591767b8ff5ca96`).
-It stands in for the vault's translation, which is not yet chosen.
+It is the vault's translation.
 
 It covers:
 

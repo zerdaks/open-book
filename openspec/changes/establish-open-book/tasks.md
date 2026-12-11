@@ -44,8 +44,6 @@
 
 ## 5. Pilot chapter
 
-Blocked until the translation is chosen.
-
 - [ ] 5.1 Import the pilot chapter (Genesis 11 suggested) by following `agent/conventions.md`; verify the chapter note and its annotation notes are created and the report lists conflicts and gaps with their sources
 - [ ] 5.2 Run the vault checker on the result; verify it reports no errors
 - [ ] 5.3 Review the import as one change, settle the reported conflicts, record corrections and commit; verify the commit contains the chapter, its notes and its report
@@ -59,5 +57,4 @@ Blocked until the translation is chosen.
 
 ## Workflow follow-up
 
-- Choose the translation, which unblocks group 5.
 - Archive the change after the pilot has been reviewed and accepted.

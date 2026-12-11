@@ -28,5 +28,5 @@ None. This is the first change in the repository.
 - New repository content only; nothing existing is affected.
 - New dependencies: Astro (Node.js) to render the site, and Go for agent tools and the site generator. Obsidian is used to open the vault but is not a build dependency.
 - External data: Theographic Bible Metadata, OpenBible.info geocoding and cross-references, STEPBible TIPNR (primary); Wikipedia and Wikidata (supplementary). All are Creative Commons with attribution, and share-alike terms from Theographic and Wikipedia apply to the published data.
-- Blocked decision: the translation used for verse text is not yet chosen. Everything except importing verse text can proceed without it.
+- Verse text: the Berean Standard Bible, which is in the public domain, so the vault can publish whole chapters under its licence.
 - Hosting: the site is publicly hosted and also runs locally. Choosing a host is outside this change.
