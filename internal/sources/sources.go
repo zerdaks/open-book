@@ -66,6 +66,10 @@ type Record struct {
 // each download.
 const ManifestName = "manifest.json"
 
+// fileMode lets anyone read the files, like any download: they are
+// published data, and os.CreateTemp would otherwise leave them private.
+const fileMode = 0o644
+
 var errStatus = errors.New("unexpected HTTP status")
 
 // Fetch downloads f into dir, replacing any earlier copy only once the
@@ -105,6 +109,12 @@ func Fetch(ctx context.Context, client *http.Client, f File, dir string, now tim
 		return Record{}, fmt.Errorf("%s: %w", f.Name, err)
 	}
 
+	if err = tmp.Chmod(fileMode); err != nil {
+		_ = tmp.Close()
+
+		return Record{}, fmt.Errorf("%s: %w", f.Name, err)
+	}
+
 	if err = tmp.Close(); err != nil {
 		return Record{}, fmt.Errorf("%s: %w", f.Name, err)
 	}
@@ -124,7 +134,14 @@ func Fetch(ctx context.Context, client *http.Client, f File, dir string, now tim
 func WriteManifest(dir string, records []Record) error {
 	data, _ := json.MarshalIndent(records, "", "  ") // records hold only strings
 
-	if err := os.WriteFile(filepath.Join(dir, ManifestName), append(data, '\n'), 0o600); err != nil {
+	path := filepath.Join(dir, ManifestName)
+
+	if err := os.WriteFile(path, append(data, '\n'), fileMode); err != nil {
+		return fmt.Errorf("manifest: %w", err)
+	}
+
+	// WriteFile keeps the mode of a file that already exists.
+	if err := os.Chmod(path, fileMode); err != nil {
 		return fmt.Errorf("manifest: %w", err)
 	}
 

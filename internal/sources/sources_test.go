@@ -52,6 +52,17 @@ func TestFetch(t *testing.T) {
 	contents, err := fs.ReadFile(os.DirFS(dir), "bsb.txt")
 	require.NoError(t, err)
 	assert.Equal(t, "Genesis 1:1\tIn the beginning\n", string(contents))
+
+	assertReadableByAll(t, dir, "bsb.txt")
+}
+
+// assertReadableByAll checks the file can be read by anyone, like any download.
+func assertReadableByAll(t *testing.T, dir, name string) {
+	t.Helper()
+
+	info, err := fs.Stat(os.DirFS(dir), name)
+	require.NoError(t, err)
+	assert.Equal(t, fs.FileMode(0o644), info.Mode().Perm())
 }
 
 // downloading an unchanged file again records the same checksum and leaves no
@@ -99,6 +110,7 @@ func TestWriteManifest(t *testing.T) {
 		SHA256:     "abc",
 	}}
 
+	require.NoError(t, os.WriteFile(filepath.Join(dir, ManifestName), nil, 0o600)) // an earlier, private manifest
 	require.NoError(t, WriteManifest(dir, records))
 
 	data, err := fs.ReadFile(os.DirFS(dir), ManifestName)
@@ -107,6 +119,8 @@ func TestWriteManifest(t *testing.T) {
 	var got []Record
 	require.NoError(t, json.Unmarshal(data, &got))
 	assert.Equal(t, records, got)
+
+	assertReadableByAll(t, dir, ManifestName)
 }
 
 // every source file has a unique name and an https address.
