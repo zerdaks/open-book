@@ -50,15 +50,21 @@ lint:
     @cd site && npx prettier --check src eslint.config.js astro.config.mjs vitest.config.ts
     @git ls-files '*.sh' '*.bash' '*hooks/*' | xargs shellcheck
 
-# Run the site locally
+# Write the site's pages from the vault, then run the site locally
 [group('dev')]
-run:
-    @cd site && npm run start
+run: pages
+    @cd site && ASTRO_TELEMETRY_DISABLED=1 npm run start
 
-# Build the site into site/dist
+# Write the site's pages from the vault, then build the site into site/dist
 [group('dev')]
-build:
-    @cd site && npm run build
+build: pages
+    @cd site && ASTRO_TELEMETRY_DISABLED=1 npm run build
+
+# Write the site's pages from the vault into site/src/pages
+[group('vault')]
+pages:
+    @echo "{{RED}}{{BOLD}}Writing the site's pages...{{RESET}}"
+    @go run ./cmd/openbook site
 
 # Download every source into tmp/sources
 [group('vault')]
