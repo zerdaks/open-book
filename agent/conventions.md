@@ -294,6 +294,52 @@ A note records the entity's ID in each source that has it: `theographic_id`,
 `tipnr_id` and `wikidata`, written exactly as the source writes it. These IDs are how
 an import finds the note again (see [Reusing existing notes](#reusing-existing-notes)).
 
+## Checking the vault
+
+`openbook check` checks every note against these conventions. Run it from the
+repository root:
+
+```bash
+go run ./cmd/openbook check
+```
+
+It reads `vault/` unless given another folder, such as the test fixtures:
+
+```bash
+go run ./cmd/openbook check internal/vault/testdata/vault
+```
+
+It prints one line per problem, then a summary, and changes nothing:
+
+```text
+vault/people/abraham.md: spouse "sarah" does not list "abraham" as spouse
+vault/people/lot.md: missing required property "sources"
+vault: 214 notes, 2 problems
+```
+
+It prints problems sorted by note, and exits with 0 when there are no problems, 1 when
+there are, and 2 when it cannot read the vault, such as a note without front matter.
+Through `go run`, any failure makes `go run` itself exit with 1, after printing the
+command's own code as `exit status 2`.
+
+It reports:
+
+- names that are not slugs, notes outside the six folders, and notes sharing a name
+- missing required properties, unknown properties, properties stored in the wrong
+  type of note, stored inverses, and an `instance_of` that does not match the folder
+- spouses who do not list each other
+- verse paragraphs that are not numbered from 1, or do not end with their own block
+  ID
+- links to a verse that an imported chapter does not have
+- embeds, Markdown links, links to headings, links in text without display text, and
+  tags
+
+Unresolved links are not problems: a link to a note or chapter not yet imported is
+allowed.
+
+Run it after every import and after editing notes by hand, and fix every problem it
+reports before the change is reviewed.
+
 ## Importing a chapter
 
 The agent imports one chapter at a time. Given a chapter, such as Genesis 12, it
@@ -414,8 +460,9 @@ the value accepted and why. This list is what later imports must respect.
 
 ### Review
 
-An import is reviewed as one change. The agent leaves everything it created and changed
-for the chapter uncommitted, on its own branch if the user asks, and commits nothing
+An import is reviewed as one change. Before review, the agent runs `openbook check` and
+fixes every problem it reports. It leaves everything it created and changed for the
+chapter uncommitted, on its own branch if the user asks, and commits nothing
 itself. The user reviews the diff with the report beside it, edits notes directly to
 correct them, writes each decision, and records every correction in the report. The
 user's commit accepts the chapter; only committed content is part of the vault.
