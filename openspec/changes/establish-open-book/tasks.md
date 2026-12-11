@@ -24,7 +24,7 @@
 ## 3. The openbook command
 
 - [x] 3.1 Implement front matter, link and verse-block parsing in `internal/`, recognising every link and tag form Obsidian can write (wikilinks, embeds, heading links, Markdown links, tags); verify with unit tests over the example fixtures
-- [ ] 3.2 Implement `openbook check` to report missing required properties, unknown properties, stored inverses, spouses who disagree, duplicate note names, malformed verse blocks, links to verses that do not exist in an imported chapter, and link or tag forms the conventions do not use; verify with unit tests where each rule has a passing and a failing fixture
+- [x] 3.2 Implement `openbook check` to report missing required properties, unknown properties, stored inverses, spouses who disagree, duplicate note names, malformed verse blocks, links to verses that do not exist in an imported chapter, and link or tag forms the conventions do not use; verify with unit tests where each rule has a passing and a failing fixture
 - [ ] 3.3 Document how to run `openbook check` in `agent/conventions.md`; verify the documented command runs as written against the fixtures
 - [ ] 3.4 Implement `openbook fetch` to download every source into `tmp/` and record each file's download date and SHA-256 checksum; verify a second run records the same checksums when the sources are unchanged
 - [ ] 3.5 Implement readers in `internal/` for `bsb.txt`, TIPNR, Theographic Bible Metadata, OpenBible.info cross-references and OpenBible.info geocoding; verify with unit tests over short excerpts of each file kept in `testdata/`
