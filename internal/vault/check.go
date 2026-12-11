@@ -1,0 +1,336 @@
+package vault
+
+import (
+	"fmt"
+	"regexp"
+	"slices"
+	"sort"
+	"strings"
+)
+
+// Problem is one way a note breaks the conventions in agent/conventions.md.
+type Problem struct {
+	// Path is the note's path within the vault.
+	Path string
+	// Message says what is wrong.
+	Message string
+}
+
+func (p Problem) String() string {
+	return p.Path + ": " + p.Message
+}
+
+// Note types, as named by instance_of and the folders that hold them.
+const (
+	chapter = "chapter"
+	person  = "person"
+	place   = "place"
+	group   = "group"
+	event   = "event"
+	period  = "period"
+)
+
+// noteTypes maps each top-level folder of the vault to the type of note it
+// holds.
+var noteTypes = map[string]string{
+	"bible":   chapter,
+	"people":  person,
+	"places":  place,
+	"groups":  group,
+	"events":  event,
+	"periods": period,
+}
+
+var annotationTypes = []string{person, place, group, event, period}
+
+// property is one row of the conventions' property table.
+type property struct {
+	// types lists the note types that may store the property.
+	types []string
+	// required is true if every note of those types must have it.
+	required bool
+}
+
+// properties is the conventions' property table.
+var properties = map[string]property{
+	"aliases":             {types: append([]string{chapter}, annotationTypes...), required: true},
+	"instance_of":         {types: annotationTypes, required: true},
+	"father":              {types: []string{person}},
+	"mother":              {types: []string{person}},
+	"spouse":              {types: []string{person}},
+	"member_of":           {types: []string{person}},
+	"part_of":             {types: []string{group, event}},
+	"located_in":          {types: []string{place}},
+	"coordinate_location": {types: []string{place}},
+	"participant":         {types: []string{event}},
+	"location":            {types: []string{event}},
+	"time_period":         {types: []string{event}},
+	"follows":             {types: []string{event, period}},
+	"verses":              {types: []string{event}},
+	"point_in_time":       {types: []string{event, period}},
+	"start_time":          {types: []string{event, period}},
+	"end_time":            {types: []string{event, period}},
+	"sources":             {types: annotationTypes, required: true},
+	"certainty":           {types: annotationTypes},
+	"wikidata":            {types: annotationTypes},
+	"theographic_id":      {types: annotationTypes},
+	"tipnr_id":            {types: []string{person, place}},
+}
+
+// inverses maps a relationship that is derived, never stored, to the
+// property whose inverse it is.
+var inverses = map[string]string{
+	"child":          "father and mother",
+	"children":       "father and mother",
+	"sibling":        "father and mother",
+	"siblings":       "father and mother",
+	"member":         "member_of",
+	"members":        "member_of",
+	"has_part":       "part_of",
+	"has_parts":      "part_of",
+	"contains":       "located_in",
+	"participant_in": "participant",
+	"events":         "participant and location",
+	"followed_by":    "follows",
+}
+
+var slug = regexp.MustCompile(`^[a-z0-9]+(-[a-z0-9]+)*$`)
+
+// Check reports every way the notes break the conventions, sorted by path.
+// It changes nothing.
+func Check(notes []Note) []Problem {
+	var problems []Problem
+
+	report := func(n Note, format string, args ...any) {
+		problems = append(problems, Problem{Path: n.Path, Message: fmt.Sprintf(format, args...)})
+	}
+
+	byName := map[string]Note{}
+	for _, n := range notes {
+		byName[n.Name] = n
+	}
+
+	checkDuplicateNames(notes, report)
+
+	for _, n := range notes {
+		checkName(n, report)
+
+		noteType, ok := noteTypes[strings.Split(n.Path, "/")[0]]
+		if !ok {
+			report(n, "is outside the vault's folders (%s)", strings.Join(folderNames(), ", "))
+
+			continue
+		}
+
+		checkProperties(n, noteType, report)
+		checkLinkForms(n, report)
+		checkVerseLinks(n, byName, report)
+
+		if noteType == chapter {
+			checkVerses(n, report)
+		}
+
+		if noteType == person {
+			checkSpouses(n, byName, report)
+		}
+	}
+
+	sort.SliceStable(problems, func(i, j int) bool { return problems[i].Path < problems[j].Path })
+
+	return problems
+}
+
+type reporter func(n Note, format string, args ...any)
+
+// checkDuplicateNames reports notes that share a name, since Obsidian
+// resolves a link by name alone.
+func checkDuplicateNames(notes []Note, report reporter) {
+	paths := map[string][]string{}
+	for _, n := range notes {
+		paths[n.Name] = append(paths[n.Name], n.Path)
+	}
+
+	for _, n := range notes {
+		if others := paths[n.Name]; len(others) > 1 {
+			report(n, "name %q is shared by %s", n.Name, strings.Join(others, ", "))
+		}
+	}
+}
+
+// checkName reports a file or folder name that is not a slug.
+func checkName(n Note, report reporter) {
+	for part := range strings.SplitSeq(strings.TrimSuffix(n.Path, ".md"), "/") {
+		if !slug.MatchString(part) {
+			report(n, "%q is not a slug: use lowercase letters, digits and single hyphens", part)
+		}
+	}
+}
+
+// checkProperties reports required properties that are missing, properties
+// that are unknown or stored in the wrong type of note, and inverses.
+func checkProperties(n Note, noteType string, report reporter) {
+	names := make([]string, 0, len(n.Properties))
+	for name := range n.Properties {
+		names = append(names, name)
+	}
+
+	sort.Strings(names)
+
+	for _, name := range names {
+		if of, ok := inverses[name]; ok {
+			report(n, "%q is the inverse of %s: it is derived, never stored", name, of)
+
+			continue
+		}
+
+		p, ok := properties[name]
+		if !ok {
+			report(n, "unknown property %q", name)
+
+			continue
+		}
+
+		if !slices.Contains(p.types, noteType) {
+			report(n, "property %q is not stored in a %s note", name, noteType)
+		}
+	}
+
+	required := make([]string, 0, len(properties))
+	for name, p := range properties {
+		if p.required && slices.Contains(p.types, noteType) {
+			required = append(required, name)
+		}
+	}
+
+	sort.Strings(required)
+
+	for _, name := range required {
+		if isEmpty(n.Properties[name]) {
+			report(n, "missing required property %q", name)
+		}
+	}
+
+	if noteType != chapter {
+		if got, ok := n.Properties["instance_of"].(string); ok && got != noteType {
+			report(n, "instance_of is %q, but the note is in the folder for %s notes", got, noteType)
+		}
+	}
+}
+
+// isEmpty reports whether a property value is absent or holds nothing.
+func isEmpty(value any) bool {
+	switch v := value.(type) {
+	case nil:
+		return true
+	case string:
+		return v == ""
+	case []any:
+		return len(v) == 0
+	default:
+		return false
+	}
+}
+
+// checkLinkForms reports link and tag forms the conventions do not use, and
+// links in text that carry no display text.
+func checkLinkForms(n Note, report reporter) {
+	for _, link := range n.Links {
+		switch {
+		case link.Form == Embed:
+			report(n, "embed of %q: the conventions use links, not embeds", link.Target)
+		case link.Form == MarkdownLink:
+			report(n, "Markdown link to %q: the conventions use wikilinks", link.Target)
+		case link.Heading != "":
+			report(n, "link to heading %q of %q: link to a note or a verse", link.Heading, link.Target)
+		case link.In != InProperty && link.Text == "":
+			report(n, "link to %q has no display text", link.Target)
+		}
+	}
+
+	for _, tag := range n.Tags {
+		report(n, "tag #%s: the conventions do not use tags", tag)
+	}
+}
+
+// checkVerseLinks reports links to a verse that an imported chapter does not
+// have. Links to chapters not yet imported are allowed.
+func checkVerseLinks(n Note, byName map[string]Note, report reporter) {
+	for _, link := range n.Links {
+		if link.Block == "" {
+			continue
+		}
+
+		target, ok := byName[link.Target]
+		if !ok {
+			continue
+		}
+
+		if !slices.ContainsFunc(target.Verses, func(v Verse) bool { return v.BlockID == link.Block }) {
+			report(n, "link to %q: %s has no block ^%s", link.Target+"#^"+link.Block, target.Path, link.Block)
+		}
+	}
+}
+
+// checkVerses reports verse paragraphs that do not start with the next verse
+// number or do not end with that verse's block ID.
+func checkVerses(n Note, report reporter) {
+	if len(n.Verses) == 0 {
+		report(n, "chapter has no verses")
+	}
+
+	for i, v := range n.Verses {
+		want := i + 1
+
+		switch {
+		case v.Number == 0:
+			report(n, "verse paragraph %d does not start with a verse number", want)
+		case v.Number != want:
+			report(n, "verse paragraph %d starts with %d, not %d", want, v.Number, want)
+		}
+
+		if wantID := strings.TrimPrefix(VerseBlockID(want), "^"); v.BlockID != wantID {
+			report(n, "verse %d ends with block ID %q, not %q", want, blockIDText(v.BlockID), "^"+wantID)
+		}
+	}
+}
+
+func blockIDText(id string) string {
+	if id == "" {
+		return "(none)"
+	}
+
+	return "^" + id
+}
+
+// checkSpouses reports a spouse whose note does not list this person back.
+// A spouse whose note does not exist yet is not checked.
+func checkSpouses(n Note, byName map[string]Note, report reporter) {
+	for _, link := range n.Links {
+		if link.Property != "spouse" {
+			continue
+		}
+
+		spouse, ok := byName[link.Target]
+		if !ok {
+			continue
+		}
+
+		listsBack := slices.ContainsFunc(spouse.Links, func(l Link) bool {
+			return l.Property == "spouse" && l.Target == n.Name
+		})
+		if !listsBack {
+			report(n, "spouse %q does not list %q as spouse", link.Target, n.Name)
+		}
+	}
+}
+
+func folderNames() []string {
+	names := make([]string, 0, len(noteTypes))
+	for folder := range noteTypes {
+		names = append(names, folder+"/")
+	}
+
+	sort.Strings(names)
+
+	return names
+}

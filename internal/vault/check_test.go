@@ -1,0 +1,196 @@
+package vault
+
+import (
+	"os"
+	"testing"
+	"testing/fstest"
+
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+)
+
+// the fixture vault follows the conventions, so every rule passes on it.
+func TestCheck_FixtureVaultPasses(t *testing.T) {
+	notes, err := ReadVault(os.DirFS("testdata/vault"))
+	require.NoError(t, err)
+
+	assert.Empty(t, Check(notes))
+}
+
+// noteFile returns a note with the given front matter lines and body.
+func noteFile(frontMatter, body string) string {
+	return "---\n" + frontMatter + "---\n" + body
+}
+
+// personNote returns a valid person note named name, plus extra front matter.
+func personNote(name, extra string) string {
+	return noteFile("aliases:\n  - "+name+"\ninstance_of: person\nsources:\n  - TIPNR\n"+extra, "")
+}
+
+// chapterNote returns a valid Genesis 1 chapter note with the given body.
+func chapterNote(body string) string {
+	return noteFile("aliases:\n  - Genesis 1\n", body)
+}
+
+// check reads a small vault and returns its problems as "path: message".
+func check(t *testing.T, files map[string]string) []string {
+	t.Helper()
+
+	fsys := fstest.MapFS{}
+	for name, contents := range files {
+		fsys[name] = &fstest.MapFile{Data: []byte(contents)}
+	}
+
+	notes, err := ReadVault(fsys)
+	require.NoError(t, err)
+
+	found := Check(notes)
+	problems := make([]string, 0, len(found))
+
+	for _, p := range found {
+		problems = append(problems, p.String())
+	}
+
+	return problems
+}
+
+// a note missing a required property is reported, once per property.
+func TestCheck_MissingRequiredProperties(t *testing.T) {
+	assert.Empty(t, check(t, map[string]string{"people/lot.md": personNote("Lot", "")}))
+
+	assert.Equal(t, []string{
+		`people/lot.md: missing required property "aliases"`,
+		`people/lot.md: missing required property "instance_of"`,
+		`people/lot.md: missing required property "sources"`,
+	}, check(t, map[string]string{"people/lot.md": noteFile("sources: []\n", "")}))
+
+	assert.Equal(t, []string{
+		`bible/genesis/genesis-1.md: missing required property "aliases"`,
+	}, check(t, map[string]string{"bible/genesis/genesis-1.md": noteFile("", "1 In the beginning ^v1\n")}))
+}
+
+// instance_of must match the folder the note is in.
+func TestCheck_InstanceOfMatchesFolder(t *testing.T) {
+	assert.Equal(t, []string{
+		`places/lot.md: instance_of is "person", but the note is in the folder for place notes`,
+	}, check(t, map[string]string{"places/lot.md": personNote("Lot", "")}))
+}
+
+// a property not in the table, or stored in the wrong type of note, is reported.
+func TestCheck_UnknownProperties(t *testing.T) {
+	assert.Empty(t, check(t, map[string]string{"people/lot.md": personNote("Lot", "tipnr_id: test-lot\n")}))
+
+	assert.Equal(t, []string{
+		`people/lot.md: property "located_in" is not stored in a person note`,
+		`people/lot.md: unknown property "nickname"`,
+	}, check(t, map[string]string{"people/lot.md": personNote("Lot", "nickname: Lottie\nlocated_in: \"[[sodom]]\"\n")}))
+
+	assert.Equal(t, []string{
+		`bible/genesis/genesis-1.md: property "sources" is not stored in a chapter note`,
+	}, check(t, map[string]string{"bible/genesis/genesis-1.md": noteFile("aliases:\n  - Genesis 1\nsources:\n  - TIPNR\n", "1 In the beginning ^v1\n")}))
+}
+
+// an inverse relationship stored in a note is reported.
+func TestCheck_StoredInverses(t *testing.T) {
+	assert.Equal(t, []string{
+		`people/terah.md: "children" is the inverse of father and mother: it is derived, never stored`,
+	}, check(t, map[string]string{"people/terah.md": personNote("Terah", "children:\n  - \"[[abraham]]\"\n")}))
+}
+
+// spouses must list each other; a spouse not yet imported is not checked.
+func TestCheck_Spouses(t *testing.T) {
+	assert.Empty(t, check(t, map[string]string{
+		"people/abraham.md": personNote("Abraham", "spouse:\n  - \"[[sarah]]\"\n"),
+		"people/sarah.md":   personNote("Sarah", "spouse:\n  - \"[[abraham]]\"\n"),
+		"people/isaac.md":   personNote("Isaac", "spouse:\n  - \"[[rebekah]]\"\n"),
+	}))
+
+	assert.Equal(t, []string{
+		`people/abraham.md: spouse "sarah" does not list "abraham" as spouse`,
+	}, check(t, map[string]string{
+		"people/abraham.md": personNote("Abraham", "spouse:\n  - \"[[sarah]]\"\n"),
+		"people/sarah.md":   personNote("Sarah", ""),
+	}))
+}
+
+// two notes with one name are both reported, even in different folders.
+func TestCheck_DuplicateNames(t *testing.T) {
+	assert.Empty(t, check(t, map[string]string{"people/haran.md": personNote("Haran", "")}))
+
+	problems := check(t, map[string]string{
+		"people/haran.md": personNote("Haran", ""),
+		"places/haran.md": noteFile("aliases:\n  - Haran\ninstance_of: place\nsources:\n  - TIPNR\n", ""),
+	})
+	assert.Equal(t, []string{
+		`people/haran.md: name "haran" is shared by people/haran.md, places/haran.md`,
+		`places/haran.md: name "haran" is shared by people/haran.md, places/haran.md`,
+	}, problems)
+}
+
+// file and folder names must be slugs, in one of the vault's folders.
+func TestCheck_NamesAndFolders(t *testing.T) {
+	assert.Equal(t, []string{
+		`bible/Genesis/Genesis 1.md: "Genesis" is not a slug: use lowercase letters, digits and single hyphens`,
+		`bible/Genesis/Genesis 1.md: "Genesis 1" is not a slug: use lowercase letters, digits and single hyphens`,
+		`notes/lot.md: is outside the vault's folders (bible/, events/, groups/, people/, periods/, places/)`,
+	}, check(t, map[string]string{
+		"bible/Genesis/Genesis 1.md": chapterNote("1 In the beginning ^v1\n"),
+		"notes/lot.md":               personNote("Lot", ""),
+	}))
+}
+
+// verses must be numbered from 1 and end with their own block ID.
+func TestCheck_MalformedVerses(t *testing.T) {
+	assert.Empty(t, check(t, map[string]string{
+		"bible/genesis/genesis-1.md": chapterNote("1 In the beginning ^v1\n\n2 And the earth ^v2\n"),
+	}))
+
+	assert.Equal(t, []string{
+		`bible/genesis/genesis-1.md: verse paragraph 1 does not start with a verse number`,
+		`bible/genesis/genesis-1.md: verse 2 ends with block ID "^v3", not "^v2"`,
+		`bible/genesis/genesis-1.md: verse paragraph 3 starts with 4, not 3`,
+		`bible/genesis/genesis-1.md: verse 3 ends with block ID "(none)", not "^v3"`,
+	}, check(t, map[string]string{
+		"bible/genesis/genesis-1.md": chapterNote("In the beginning ^v1\n\n2 And the earth ^v3\n\n4 And God said\n"),
+	}))
+
+	assert.Equal(t, []string{
+		`bible/genesis/genesis-1.md: chapter has no verses`,
+	}, check(t, map[string]string{"bible/genesis/genesis-1.md": chapterNote("")}))
+}
+
+// a link to a verse must name a verse the chapter has, if it is imported.
+func TestCheck_LinksToMissingVerses(t *testing.T) {
+	genesis1 := chapterNote("1 In the beginning ^v1\n")
+
+	assert.Empty(t, check(t, map[string]string{
+		"bible/genesis/genesis-1.md": genesis1,
+		"people/adam.md":             personNote("Adam", "") + "See [[genesis-1#^v1|Genesis 1:1]] and [[genesis-2#^v7|Genesis 2:7]].\n",
+	}))
+
+	assert.Equal(t, []string{
+		`people/adam.md: link to "genesis-1#^v9": bible/genesis/genesis-1.md has no block ^v9`,
+	}, check(t, map[string]string{
+		"bible/genesis/genesis-1.md": genesis1,
+		"people/adam.md":             personNote("Adam", "") + "See [[genesis-1#^v9|Genesis 1:9]].\n",
+	}))
+}
+
+// link and tag forms the conventions do not use are reported, as are links in
+// text without display text.
+func TestCheck_LinkAndTagForms(t *testing.T) {
+	assert.Empty(t, check(t, map[string]string{
+		"people/lot.md": personNote("Lot", "father: \"[[haran]]\"\n") + "Nephew of [[abraham|Abraham]].\n",
+	}))
+
+	assert.Equal(t, []string{
+		`people/lot.md: embed of "map.png": the conventions use links, not embeds`,
+		`people/lot.md: Markdown link to "https://example.com": the conventions use wikilinks`,
+		`people/lot.md: link to heading "Notes" of "abraham": link to a note or a verse`,
+		`people/lot.md: link to "abraham" has no display text`,
+		`people/lot.md: tag #family: the conventions do not use tags`,
+	}, check(t, map[string]string{
+		"people/lot.md": personNote("Lot", "") +
+			"![[map.png]] [site](https://example.com) [[abraham#Notes|notes]] [[abraham]] #family\n",
+	}))
+}

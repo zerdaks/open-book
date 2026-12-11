@@ -28,7 +28,8 @@ Go code follows the common [project layout](https://github.com/golang-standards/
 | -------------------- | ----------------------------------------- |
 | `vault/`             | the Obsidian vault: open it in Obsidian   |
 | `site/`              | the Astro reading site                    |
-| `internal/`          | Go code shared by the agent's tools       |
+| `cmd/openbook/`      | the `openbook` command                    |
+| `internal/`          | Go code shared by the `openbook` command  |
 | `agent/`             | import conventions and chapter reports    |
 | `hooks/`, `.claude/` | the git pre-push hook and Claude settings |
 | `openspec/`          | specs and changes                         |
