@@ -5,6 +5,7 @@
 //	openbook fetch [folder]
 //	openbook import <chapter>
 //	openbook check [vault]
+//	openbook site [vault]
 //
 // fetch downloads every source file into folder, which defaults to
 // "tmp/sources", and records each file's download day and SHA-256 checksum in
@@ -17,6 +18,10 @@
 // check reports every way the vault breaks the conventions in
 // agent/conventions.md, one problem per line, and changes nothing. vault
 // defaults to "vault". It exits 1 if it finds problems.
+//
+// site writes the reading site's pages from vault, which defaults to "vault",
+// and from CREDITS.md, into site/src/pages as plain Markdown. It first removes
+// whatever that folder holds, since every page in it is generated.
 package main
 
 import (
@@ -26,22 +31,31 @@ import (
 	"io/fs"
 	"net/http"
 	"os"
+	"path"
 	"path/filepath"
 	"time"
 
 	"github.com/zerdaks/open-book/internal/brief"
+	"github.com/zerdaks/open-book/internal/site"
 	"github.com/zerdaks/open-book/internal/sources"
 	"github.com/zerdaks/open-book/internal/vault"
 )
 
 const usage = `usage: openbook fetch [folder]
        openbook import <chapter>
-       openbook check [vault]`
+       openbook check [vault]
+       openbook site [vault]`
 
 // Folders import reads the sources from and writes briefs to.
 const (
 	sourcesDir = "tmp/sources"
 	briefsDir  = "tmp/briefs"
+)
+
+// Files site reads and writes.
+const (
+	creditsFile = "CREDITS.md"
+	pagesDir    = "site/src/pages"
 )
 
 // Exit codes: problems found, or the command could not run.
@@ -66,6 +80,8 @@ type env struct {
 	files []sources.File
 	// sourcesDir and briefsDir are the folders import reads and writes.
 	sourcesDir, briefsDir string
+	// creditsFile and pagesDir are the file and folder site reads and writes.
+	creditsFile, pagesDir string
 }
 
 func main() {
@@ -79,6 +95,9 @@ func main() {
 
 		sourcesDir: sourcesDir,
 		briefsDir:  briefsDir,
+
+		creditsFile: creditsFile,
+		pagesDir:    pagesDir,
 	}))
 }
 
@@ -111,6 +130,8 @@ func run(ctx context.Context, args []string, e env) int {
 		return importChapter(args[0], e)
 	case "check":
 		return check(argOr(args, "vault"), e)
+	case "site":
+		return writeSite(argOr(args, "vault"), e)
 	default:
 		printf(e.stderr, "openbook: unknown command %q\n%s\n", command, usage)
 
@@ -246,6 +267,71 @@ func check(dir string, e env) int {
 	printf(e.stdout, "%s: %s, %s\n", dir, count(len(notes), "note"), count(len(problems), "problem"))
 
 	return exitProblems
+}
+
+// writeSite replaces the site's pages with those generated from the vault and
+// the credits.
+func writeSite(dir string, e env) int {
+	notes, err := vault.ReadVault(e.open(dir))
+	if err != nil {
+		printf(e.stderr, "openbook: %v\n", err)
+
+		return exitError
+	}
+
+	credits, err := os.ReadFile(e.creditsFile)
+	if err != nil {
+		printf(e.stderr, "openbook: %v\n", err)
+
+		return exitError
+	}
+
+	pages, err := site.Pages(notes, string(credits))
+	if err != nil {
+		printf(e.stderr, "openbook: %v\n", err)
+
+		return exitError
+	}
+
+	if err := writePages(e.pagesDir, pages); err != nil {
+		printf(e.stderr, "openbook: %v\n", err)
+
+		return exitError
+	}
+
+	printf(e.stdout, "%s: %s from %s\n", e.pagesDir, count(len(pages), "page"), count(len(notes), "note"))
+
+	return exitOK
+}
+
+// writePages empties dir and writes the pages into it. No page can be written
+// outside dir.
+func writePages(dir string, pages []site.Page) error {
+	if err := os.RemoveAll(dir); err != nil {
+		return err //nolint:wrapcheck // the error names the folder
+	}
+
+	if err := os.MkdirAll(dir, 0o750); err != nil {
+		return err //nolint:wrapcheck // the error names the folder
+	}
+
+	root, err := os.OpenRoot(dir)
+	if err != nil {
+		return err //nolint:wrapcheck // the error names the folder
+	}
+	defer func() { _ = root.Close() }()
+
+	for _, p := range pages {
+		if err := root.MkdirAll(path.Dir(p.Path), 0o750); err != nil {
+			return err //nolint:wrapcheck // the error names the folder
+		}
+
+		if err := root.WriteFile(p.Path, []byte(p.Contents), 0o600); err != nil {
+			return err //nolint:wrapcheck // the error names the file
+		}
+	}
+
+	return nil
 }
 
 // count returns n and the noun, plural unless n is 1, such as "12 notes".

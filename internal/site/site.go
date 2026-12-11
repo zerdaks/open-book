@@ -1,0 +1,435 @@
+// Package site writes the reading site's pages from the vault, as plain
+// Markdown for Astro to render with its layouts.
+package site
+
+import (
+	"encoding/json"
+	"fmt"
+	"regexp"
+	"sort"
+	"strconv"
+	"strings"
+
+	"github.com/zerdaks/open-book/internal/brief"
+	"github.com/zerdaks/open-book/internal/sources"
+	"github.com/zerdaks/open-book/internal/vault"
+)
+
+// Page is one page of the site.
+type Page struct {
+	// Path is the page's path under site/src/pages, such as
+	// "bible/genesis/genesis-12.md".
+	Path string
+	// Contents is the page's Markdown, front matter included.
+	Contents string
+}
+
+// Layouts the pages use, in site/src/layouts.
+const (
+	chapterLayout = "Chapter.astro"
+	pageLayout    = "Page.astro"
+)
+
+// Pages returns every page of the site: one per chapter, the index and the
+// credits page, written from credits, the contents of CREDITS.md.
+func Pages(notes []vault.Note, credits string) ([]Page, error) {
+	s := newSite(notes)
+
+	chapters, err := s.chapters()
+	if err != nil {
+		return nil, err
+	}
+
+	pages := make([]Page, 0, len(chapters)+2)
+
+	for i, c := range chapters {
+		var previous, next *vault.Note
+		if i > 0 {
+			previous = &chapters[i-1]
+		}
+
+		if i < len(chapters)-1 {
+			next = &chapters[i+1]
+		}
+
+		pages = append(pages, s.chapterPage(c, previous, next))
+	}
+
+	pages = append(pages, indexPage(chapters), creditsPage(credits))
+
+	return pages, nil
+}
+
+// site holds the vault's notes, looked up by name.
+type site struct {
+	notes  []vault.Note
+	byName map[string]vault.Note
+}
+
+func newSite(notes []vault.Note) site {
+	byName := make(map[string]vault.Note, len(notes))
+	for _, n := range notes {
+		byName[n.Name] = n
+	}
+
+	return site{notes: notes, byName: byName}
+}
+
+// chapters returns the chapter notes in canonical order.
+func (s site) chapters() ([]vault.Note, error) {
+	type ordered struct {
+		note    vault.Note
+		book    int
+		chapter int
+	}
+
+	books := make(map[string]int, len(sources.Books))
+	for i, b := range sources.Books {
+		books[b.OSIS] = i
+	}
+
+	var list []ordered
+
+	for _, n := range s.notes {
+		if !n.IsChapter() {
+			continue
+		}
+
+		book, chapter, err := brief.ParseChapter(n.Name)
+		if err != nil {
+			return nil, fmt.Errorf("%s: %w", n.Path, err)
+		}
+
+		list = append(list, ordered{note: n, book: books[book.OSIS], chapter: chapter})
+	}
+
+	sort.Slice(list, func(i, j int) bool {
+		if list[i].book != list[j].book {
+			return list[i].book < list[j].book
+		}
+
+		return list[i].chapter < list[j].chapter
+	})
+
+	chapters := make([]vault.Note, len(list))
+	for i, o := range list {
+		chapters[i] = o.note
+	}
+
+	return chapters, nil
+}
+
+// address returns the site address of a note, which mirrors its path in the
+// vault, such as "/people/abraham/".
+func address(n vault.Note) string {
+	return "/" + strings.TrimSuffix(n.Path, ".md") + "/"
+}
+
+// title returns a note's readable name: the first of its aliases, or its name.
+func title(n vault.Note) string {
+	if aliases, ok := n.Properties["aliases"].([]any); ok && len(aliases) > 0 {
+		if s, ok := aliases[0].(string); ok && s != "" {
+			return s
+		}
+	}
+
+	return n.Name
+}
+
+// pageLink is a link to another page, as front matter holds it.
+type pageLink struct {
+	Title string `json:"title"`
+	Href  string `json:"href"`
+}
+
+// frontMatter writes a page's front matter. Each value is written as JSON,
+// which YAML reads as is.
+func frontMatter(pagePath, layout string, fields ...field) string {
+	var b strings.Builder
+
+	b.WriteString("---\n")
+
+	depth := strings.Count(pagePath, "/")
+	writeField(&b, field{"layout", strings.Repeat("../", depth+1) + "layouts/" + layout})
+
+	for _, f := range fields {
+		writeField(&b, f)
+	}
+
+	b.WriteString("---\n")
+
+	return b.String()
+}
+
+// field is one front matter property.
+type field struct {
+	name  string
+	value any
+}
+
+func writeField(b *strings.Builder, f field) {
+	value, err := json.Marshal(f.value)
+	if err != nil {
+		// Only strings and pageLinks are written, which always marshal.
+		panic(err)
+	}
+
+	fmt.Fprintf(b, "%s: %s\n", f.name, value)
+}
+
+// chapterPage writes one chapter: its verses as paragraphs starting with their
+// number, names linked, and the chapter's events, periods and
+// cross-references as markers inside the verses they concern.
+func (s site) chapterPage(c vault.Note, previous, next *vault.Note) Page {
+	pagePath := c.Path
+	fields := []field{{"title", title(c)}}
+
+	if previous != nil {
+		fields = append(fields, field{"previous", pageLink{title(*previous), address(*previous)}})
+	}
+
+	if next != nil {
+		fields = append(fields, field{"next", pageLink{title(*next), address(*next)}})
+	}
+
+	markers := s.markers(c)
+
+	var b strings.Builder
+
+	b.WriteString(frontMatter(pagePath, chapterLayout, fields...))
+
+	for _, v := range c.Verses {
+		b.WriteString("\n")
+
+		if v.Number > 0 {
+			fmt.Fprintf(&b, "**%d** ", v.Number)
+		}
+
+		for _, m := range markers[v.Number] {
+			b.WriteString(m + " ")
+		}
+
+		b.WriteString(s.verseText(v.Text) + "\n")
+	}
+
+	return Page{Path: pagePath, Contents: b.String()}
+}
+
+// wikilink matches the links the conventions use in verse text, such as
+// [[abraham|Abram]] or [[genesis-12#^v1|Genesis 12:1]].
+var wikilink = regexp.MustCompile(`\[\[([^\[\]|#]+)(?:#([^\[\]|]*))?(?:\|([^\[\]]*))?\]\]`)
+
+// verseText converts a verse's text to Markdown: each link to a note in the
+// vault becomes a link to its page, with its display text, and a link to a
+// note not yet in the vault becomes its display text.
+func (s site) verseText(text string) string {
+	var b strings.Builder
+
+	last := 0
+
+	for _, m := range wikilink.FindAllStringSubmatchIndex(text, -1) {
+		b.WriteString(escape(text[last:m[0]]))
+
+		target := text[m[2]:m[3]]
+		fragment := ""
+
+		if m[4] >= 0 {
+			fragment = text[m[4]:m[5]]
+		}
+
+		display := target
+		if m[6] >= 0 {
+			display = text[m[6]:m[7]]
+		}
+
+		b.WriteString(s.link(target, fragment, display))
+
+		last = m[1]
+	}
+
+	b.WriteString(escape(text[last:]))
+
+	return b.String()
+}
+
+// link writes a link to a note, and to a verse in it if fragment is a verse
+// block ID such as "^v8". A note not in the vault has no page, so its link is
+// written as its display text.
+func (s site) link(target, fragment, display string) string {
+	n, ok := s.byName[target]
+	if !ok {
+		return escape(display)
+	}
+
+	href := address(n)
+	if block, isBlock := strings.CutPrefix(fragment, "^"); isBlock && block != "" {
+		href += "#" + block
+	}
+
+	return "[" + escape(display) + "](" + href + ")"
+}
+
+// markdownSpecial lists the characters escaped in text so that Markdown
+// reads them as text, never as formatting or HTML.
+const markdownSpecial = "\\`*_[]<>&~"
+
+// escape returns text with Markdown's special characters escaped.
+func escape(text string) string {
+	var b strings.Builder
+
+	for _, r := range text {
+		if strings.ContainsRune(markdownSpecial, r) {
+			b.WriteByte('\\')
+		}
+
+		b.WriteRune(r)
+	}
+
+	return b.String()
+}
+
+// verseRange matches the end of a verse reference's display text, such as
+// ":1" or ":1–5".
+var verseRange = regexp.MustCompile(`:(\d+)(?:[–-](\d+))?$`)
+
+// span reads the verses a verse link covers in its own chapter: its first
+// verse from its block ID, and its last from its display text, such as
+// "Genesis 12:1–5". A display text that names no range covers one verse.
+func span(l vault.Link) (int, int, bool) {
+	first, err := strconv.Atoi(strings.TrimPrefix(l.Block, "v"))
+	if err != nil || first < 1 {
+		return 0, 0, false
+	}
+
+	last := first
+
+	if m := verseRange.FindStringSubmatch(l.Text); m != nil && m[2] != "" {
+		if end, err := strconv.Atoi(m[2]); err == nil && end > first {
+			last = end
+		}
+	}
+
+	return first, last, true
+}
+
+// markers returns, by verse number, the margin markers of one chapter:
+// periods, then events, then cross-references. An event's marker is in the
+// first verse of each passage it covers in the chapter, and names the range;
+// a period's is in the first verse any of its events covers.
+func (s site) markers(c vault.Note) map[int][]string {
+	periods := map[int][]string{}
+	events := map[int][]string{}
+	crossRefs := map[int][]string{}
+	periodAt := map[string]int{}
+
+	for _, n := range s.notes {
+		for _, l := range n.Links {
+			if l.In != vault.InProperty || l.Property != "verses" || l.Target != c.Name {
+				continue
+			}
+
+			first, last, ok := span(l)
+			if !ok {
+				continue
+			}
+
+			text := title(n)
+			if last > first {
+				text += fmt.Sprintf(" (%d–%d)", first, last)
+			}
+
+			events[first] = append(events[first], "["+escape(text)+"]("+address(n)+")")
+
+			for _, p := range n.Links {
+				if p.In != vault.InProperty || p.Property != "time_period" {
+					continue
+				}
+
+				if at, seen := periodAt[p.Target]; !seen || first < at {
+					periodAt[p.Target] = first
+				}
+			}
+		}
+	}
+
+	names := make([]string, 0, len(periodAt))
+	for name := range periodAt {
+		names = append(names, name)
+	}
+
+	sort.Strings(names)
+
+	for _, name := range names {
+		if p, ok := s.byName[name]; ok {
+			periods[periodAt[name]] = append(periods[periodAt[name]], "["+escape(title(p))+"]("+address(p)+")")
+		}
+	}
+
+	for _, l := range c.Links {
+		if l.In != vault.InCrossReferences || l.Form != vault.Wikilink {
+			continue
+		}
+
+		display := l.Text
+		if display == "" {
+			display = l.Target
+		}
+
+		if _, ok := s.byName[l.Target]; ok {
+			crossRefs[l.Verse] = append(crossRefs[l.Verse], s.link(l.Target, "^"+l.Block, display))
+		} else {
+			// A chapter not yet in the vault has no page, so the reference
+			// is shown unlinked, emphasised so the layout can place it.
+			crossRefs[l.Verse] = append(crossRefs[l.Verse], "*"+escape(display)+"*")
+		}
+	}
+
+	all := map[int][]string{}
+
+	for _, group := range []map[int][]string{periods, events, crossRefs} {
+		for verse, list := range group {
+			all[verse] = append(all[verse], list...)
+		}
+	}
+
+	return all
+}
+
+// indexPage lists the imported chapters.
+func indexPage(chapters []vault.Note) Page {
+	const pagePath = "index.md"
+
+	var b strings.Builder
+
+	b.WriteString(frontMatter(pagePath, pageLayout, field{"title", "Open Book"}))
+	b.WriteString("\n")
+
+	if len(chapters) == 0 {
+		b.WriteString("No chapters have been imported yet.\n")
+	}
+
+	for _, c := range chapters {
+		fmt.Fprintf(&b, "- [%s](%s)\n", escape(title(c)), address(c))
+	}
+
+	return Page{Path: pagePath, Contents: b.String()}
+}
+
+// creditsPage writes CREDITS.md as the credits page, its first heading
+// becoming the page's title.
+func creditsPage(credits string) Page {
+	const pagePath = "credits.md"
+
+	pageTitle := "Credits"
+	body := strings.ReplaceAll(credits, "\r\n", "\n")
+
+	if first, rest, ok := strings.Cut(body, "\n"); ok && strings.HasPrefix(first, "# ") {
+		pageTitle = strings.TrimPrefix(first, "# ")
+		body = rest
+	}
+
+	return Page{
+		Path:     pagePath,
+		Contents: frontMatter(pagePath, pageLayout, field{"title", pageTitle}) + "\n" + strings.TrimLeft(body, "\n"),
+	}
+}

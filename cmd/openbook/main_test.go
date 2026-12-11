@@ -180,3 +180,39 @@ func TestRun_Usage(t *testing.T) {
 		assert.Contains(t, stderr.String(), usage, args)
 	}
 }
+
+// site replaces the pages folder with the pages generated from the vault.
+func TestSite(t *testing.T) {
+	e, stdout, stderr := testEnv(t)
+	e.creditsFile = "../../CREDITS.md"
+	e.pagesDir = filepath.Join(t.TempDir(), "pages")
+
+	stale := filepath.Join(e.pagesDir, "people", "old.md")
+	require.NoError(t, os.MkdirAll(filepath.Dir(stale), 0o750))
+	require.NoError(t, os.WriteFile(stale, []byte("old"), 0o600))
+
+	code := run(t.Context(), []string{"site", "../../internal/vault/testdata/vault"}, e)
+
+	assert.Equal(t, exitOK, code)
+	assert.Empty(t, stderr.String())
+	assert.Equal(t, e.pagesDir+": 3 pages from 12 notes\n", stdout.String())
+	assert.NoFileExists(t, stale)
+
+	for _, page := range []string{"index.md", "credits.md", "bible/genesis/genesis-12.md"} {
+		assert.FileExists(t, filepath.Join(e.pagesDir, page))
+	}
+}
+
+// site stops with an error when it cannot read the credits.
+func TestSite_NoCredits(t *testing.T) {
+	e, stdout, stderr := testEnv(t)
+	e.creditsFile = filepath.Join(t.TempDir(), "CREDITS.md")
+	e.pagesDir = filepath.Join(t.TempDir(), "pages")
+
+	code := run(t.Context(), []string{"site", "../../internal/vault/testdata/vault"}, e)
+
+	assert.Equal(t, exitError, code)
+	assert.Empty(t, stdout.String())
+	assert.Contains(t, stderr.String(), "CREDITS.md")
+	assert.NoDirExists(t, e.pagesDir)
+}

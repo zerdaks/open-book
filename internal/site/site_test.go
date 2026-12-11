@@ -1,0 +1,190 @@
+package site
+
+import (
+	"os"
+	"regexp"
+	"strings"
+	"testing"
+
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+
+	"github.com/zerdaks/open-book/internal/vault"
+)
+
+// fixturePages returns the pages generated from the fixture vault.
+func fixturePages(t *testing.T) map[string]string {
+	t.Helper()
+
+	notes, err := vault.ReadVault(os.DirFS("../vault/testdata/vault"))
+	require.NoError(t, err)
+
+	return pagesOf(t, notes)
+}
+
+// pagesOf generates the pages of notes and returns them by path.
+func pagesOf(t *testing.T, notes []vault.Note) map[string]string {
+	t.Helper()
+
+	pages, err := Pages(notes, "# Credits\n\nThe sources.\n")
+	require.NoError(t, err)
+
+	byPath := make(map[string]string, len(pages))
+	for _, p := range pages {
+		byPath[p.Path] = p.Contents
+	}
+
+	return byPath
+}
+
+// note parses a note written in a test.
+func note(t *testing.T, notePath, contents string) vault.Note {
+	t.Helper()
+
+	n, err := vault.ParseNote(notePath, []byte(contents))
+	require.NoError(t, err)
+
+	return n
+}
+
+// html matches the start of an HTML tag, comment or declaration.
+var html = regexp.MustCompile(`<[A-Za-z/!?]`)
+
+// the fixture chapter becomes one plain Markdown page at the address of its
+// note, with its verses numbered, its block IDs gone and its names linked.
+func TestPages_Chapter(t *testing.T) {
+	pages := fixturePages(t)
+
+	assert.Equal(t, `---
+layout: "../../../layouts/Chapter.astro"
+title: "Genesis 12"
+---
+
+**1** [Patriarchal age](/periods/patriarchal-age/) [Abraham's journey to Canaan (1–5)](/events/abrahams-journey-to-canaan/) *Acts 7:2–3* *Hebrews 11:8* Then the LORD said to [Abram](/people/abraham/), “Leave your country, your kindred, and your father’s household, and go to the land I will show you.
+
+**2** I will make you into a great nation, and I will bless you; I will make your name great, so that you will be a blessing.
+
+**3** *Galatians 3:8* I will bless those who bless you and curse those who curse you; and all the families of the earth will be blessed through you.”
+
+**4** [Journey from Haran to Canaan (4–5)](/events/journey-from-haran-to-canaan/) So [Abram](/people/abraham/) departed, as the LORD had directed him, and Lot went with him. [Abram](/people/abraham/) was seventy-five years old when he left [Haran](/places/haran-city/).
+
+**5** And [Abram](/people/abraham/) took his wife [Sarai](/people/sarah/), his nephew Lot, and all the possessions and people they had acquired in [Haran](/places/haran-city/), and set out for the land of Canaan. When they came to the land of Canaan,
+`, pages["bible/genesis/genesis-12.md"])
+}
+
+// no page contains HTML or a block ID.
+func TestPages_NoHTML(t *testing.T) {
+	for p, contents := range fixturePages(t) {
+		assert.NotRegexp(t, html, contents, p)
+		assert.NotContains(t, contents, "^v", p)
+	}
+}
+
+// chapters link to the previous and next imported chapters in canonical
+// order, across books.
+func TestPages_PreviousAndNext(t *testing.T) {
+	chapter := "---\naliases:\n  - %s\n---\n\n1 Text. ^v1\n"
+	pages := pagesOf(t, []vault.Note{
+		note(t, "bible/exodus/exodus-1.md", strings.Replace(chapter, "%s", "Exodus 1", 1)),
+		note(t, "bible/genesis/genesis-12.md", strings.Replace(chapter, "%s", "Genesis 12", 1)),
+		note(t, "bible/genesis/genesis-2.md", strings.Replace(chapter, "%s", "Genesis 2", 1)),
+	})
+
+	assert.Contains(t, pages["bible/genesis/genesis-2.md"],
+		"title: \"Genesis 2\"\nnext: {\"title\":\"Genesis 12\",\"href\":\"/bible/genesis/genesis-12/\"}\n---")
+	assert.Contains(t, pages["bible/genesis/genesis-12.md"],
+		"previous: {\"title\":\"Genesis 2\",\"href\":\"/bible/genesis/genesis-2/\"}\n"+
+			"next: {\"title\":\"Exodus 1\",\"href\":\"/bible/exodus/exodus-1/\"}\n")
+	assert.Contains(t, pages["bible/exodus/exodus-1.md"],
+		"previous: {\"title\":\"Genesis 12\",\"href\":\"/bible/genesis/genesis-12/\"}\n---")
+	assert.NotContains(t, pages["bible/exodus/exodus-1.md"], "next:")
+
+	assert.Contains(t, pages["index.md"], `- [Genesis 2](/bible/genesis/genesis-2/)
+- [Genesis 12](/bible/genesis/genesis-12/)
+- [Exodus 1](/bible/exodus/exodus-1/)
+`)
+}
+
+// a cross-reference to an imported chapter links to its verse.
+func TestPages_CrossReferenceToImportedChapter(t *testing.T) {
+	pages := pagesOf(t, []vault.Note{
+		note(t, "bible/genesis/genesis-12.md", `---
+aliases:
+  - Genesis 12
+---
+
+1 Text. ^v1
+
+## Cross-references
+
+- Verse 1: [[hebrews-11#^v8|Hebrews 11:8]], [[acts-7#^v2|Acts 7:2–3]]
+`),
+		note(t, "bible/hebrews/hebrews-11.md", "---\naliases:\n  - Hebrews 11\n---\n\n8 Text. ^v8\n"),
+	})
+
+	assert.Contains(t, pages["bible/genesis/genesis-12.md"],
+		"**1** [Hebrews 11:8](/bible/hebrews/hebrews-11/#v8) *Acts 7:2–3* Text.\n")
+	assert.NotContains(t, pages["bible/genesis/genesis-12.md"], "Cross-references")
+}
+
+// text that Markdown would read as formatting or HTML is escaped.
+func TestPages_Escapes(t *testing.T) {
+	pages := pagesOf(t, []vault.Note{
+		note(t, "bible/genesis/genesis-1.md", `---
+aliases:
+  - Genesis 1
+---
+
+1 A <b>bold</b> *claim* & [[abraham|Abram_]]. ^v1
+`),
+	})
+
+	assert.Contains(t, pages["bible/genesis/genesis-1.md"],
+		`**1** A \<b\>bold\</b\> \*claim\* \& Abram\_.`)
+}
+
+// a chapter note whose name is not a chapter stops the site.
+func TestPages_BadChapterName(t *testing.T) {
+	_, err := Pages([]vault.Note{note(t, "bible/genesis/intro.md", "---\n---\n")}, "")
+
+	require.Error(t, err)
+	assert.Contains(t, err.Error(), "bible/genesis/intro.md")
+}
+
+// the index says when there are no chapters yet.
+func TestPages_EmptyIndex(t *testing.T) {
+	pages := pagesOf(t, nil)
+
+	assert.Equal(t, "---\nlayout: \"../layouts/Page.astro\"\ntitle: \"Open Book\"\n---\n\nNo chapters have been imported yet.\n",
+		pages["index.md"])
+}
+
+// the credits page lists every source in CREDITS.md, under its heading as
+// title.
+func TestPages_Credits(t *testing.T) {
+	credits, err := os.ReadFile("../../CREDITS.md")
+	require.NoError(t, err)
+
+	pages, err := Pages(nil, string(credits))
+	require.NoError(t, err)
+
+	var page string
+
+	for _, p := range pages {
+		if p.Path == "credits.md" {
+			page = p.Contents
+		}
+	}
+
+	assert.True(t, strings.HasPrefix(page, "---\nlayout: \"../layouts/Page.astro\"\ntitle: \"Credits\"\n---\n\n"))
+	assert.NotContains(t, page, "# Credits")
+	assert.Contains(t, page, "CC BY-SA 4.0")
+
+	row := regexp.MustCompile(`(?m)^\| \[([^\]]+)\]`)
+	rows := row.FindAllStringSubmatch(string(credits), -1)
+	require.Len(t, rows, 7)
+
+	for _, r := range rows {
+		assert.Contains(t, page, r[0], r[1])
+	}
+}
