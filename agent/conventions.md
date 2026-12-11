@@ -202,24 +202,52 @@ wikidata: Q9181
 Properties are named after Wikidata properties: the English label, lowercase, with
 spaces replaced by underscores, such as `instance_of`, `time_period` and `start_time`.
 Where Wikidata's label is long or split across several properties, we use one short
-name, such as `located_in`. Every annotation note states its type in `instance_of`: one
-of `person`, `place`, `group`, `event` or `period`.
+name and record which Wikidata properties it stands for: `located_in` covers both of
+Wikidata's "located in" properties, and `verses` is shorter than its label.
+
+A note uses only the properties below. Every note has `aliases`, and every annotation
+note has `instance_of` and `sources`; the rest are recorded when a source states them.
+A property is stored only in the note types listed under "Stored in".
+
+| Property              | Stored in             | Value                                           | Wikidata                                                                                                                                                                                 | Derived, never stored                 |
+| --------------------- | --------------------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| `aliases`             | every note            | names, readable name first                      | none: Obsidian's own property                                                                                                                                                            |                                       |
+| `instance_of`         | annotation notes      | `person`, `place`, `group`, `event` or `period` | [P31](https://www.wikidata.org/wiki/Property:P31) instance of                                                                                                                            |                                       |
+| `father`              | person                | a person                                        | [P22](https://www.wikidata.org/wiki/Property:P22) father                                                                                                                                 | children, siblings                    |
+| `mother`              | person                | a person                                        | [P25](https://www.wikidata.org/wiki/Property:P25) mother                                                                                                                                 | children, siblings                    |
+| `spouse`              | person, on both sides | people                                          | [P26](https://www.wikidata.org/wiki/Property:P26) spouse                                                                                                                                 | none: stored on both sides            |
+| `member_of`           | person                | groups                                          | [P463](https://www.wikidata.org/wiki/Property:P463) member of                                                                                                                            | a group's members                     |
+| `part_of`             | group, event          | a group, or an event                            | [P361](https://www.wikidata.org/wiki/Property:P361) part of                                                                                                                              | a group's subgroups, a journey's legs |
+| `located_in`          | place                 | a place                                         | [P131](https://www.wikidata.org/wiki/Property:P131) located in the administrative territorial entity; [P706](https://www.wikidata.org/wiki/Property:P706) located in/on physical feature | the places within a place             |
+| `coordinate_location` | place                 | latitude and longitude                          | [P625](https://www.wikidata.org/wiki/Property:P625) coordinate location                                                                                                                  |                                       |
+| `participant`         | event                 | people and groups                               | [P710](https://www.wikidata.org/wiki/Property:P710) participant                                                                                                                          | a person's or group's events          |
+| `location`            | event                 | places                                          | [P276](https://www.wikidata.org/wiki/Property:P276) location                                                                                                                             | the events at a place                 |
+| `time_period`         | event                 | a period                                        | [P2348](https://www.wikidata.org/wiki/Property:P2348) time period                                                                                                                        | a period's events                     |
+| `follows`             | event, period         | an event, or a period                           | [P155](https://www.wikidata.org/wiki/Property:P155) follows                                                                                                                              | `followed_by`                         |
+| `verses`              | event                 | verse links                                     | [P958](https://www.wikidata.org/wiki/Property:P958) section, verse, paragraph, or clause                                                                                                 | a chapter's events                    |
+| `point_in_time`       | event, period         | a year                                          | [P585](https://www.wikidata.org/wiki/Property:P585) point in time                                                                                                                        |                                       |
+| `start_time`          | event, period         | a year                                          | [P580](https://www.wikidata.org/wiki/Property:P580) start time                                                                                                                           |                                       |
+| `end_time`            | event, period         | a year                                          | [P582](https://www.wikidata.org/wiki/Property:P582) end time                                                                                                                             |                                       |
+| `sources`             | annotation notes      | source names                                    | [P248](https://www.wikidata.org/wiki/Property:P248) stated in                                                                                                                            |                                       |
+| `certainty`           | annotation notes      | `probable` or `possible`                        | [P1480](https://www.wikidata.org/wiki/Property:P1480) sourcing circumstances                                                                                                             |                                       |
+| `wikidata`            | annotation notes      | an item ID, such as `Q9181`                     | none: the item itself                                                                                                                                                                    |                                       |
+
+A value that is a note is a quoted link, and a property that can have several values
+(people, groups, places, `verses`, `sources`) is always a list, even with one entry.
+
+- `coordinate_location` is a list of two decimal numbers, latitude then longitude:
+  `[31.7767, 35.2345]`.
+- `verses` lists the passages an event covers, one link per run of consecutive verses,
+  in the same form as a cross-reference: `"[[genesis-12#^v1|Genesis 12:1–5]]"`.
+- `member_of` is used for tribes and nations too. Wikidata would use
+  [P172](https://www.wikidata.org/wiki/Property:P172) ethnic group for those, but one
+  property keeps a person's groups in one place.
 
 ### Storing each relationship once
 
 Each relationship is stored in exactly one note: the smaller or later entity names the
-larger or earlier one.
-
-| Note type | Stores                                                                     |
-| --------- | -------------------------------------------------------------------------- |
-| person    | `father`, `mother`, `member_of`                                            |
-| group     | `part_of`                                                                  |
-| place     | `located_in`                                                               |
-| event     | `participant`, `location`, `time_period`, `part_of`, `follows`, its verses |
-| period    | `follows`                                                                  |
-
-The inverse is never stored: no children, siblings, members, an entity's events or
-`followed_by`. Obsidian's backlinks show them unlabelled, and the site derives them.
+larger or earlier one. The table's last column lists the inverses: they are never
+stored, Obsidian's backlinks show them unlabelled, and the site derives them.
 
 The exception is `spouse`. Marriage is symmetric, so `spouse` is recorded in both
 people's notes, and the two must agree: if Abraham's note lists `spouse: [[sarah]]`,
@@ -234,7 +262,8 @@ linking to the journey and `follows` linking to the previous leg. The first leg 
 ### Dates
 
 Events and periods record time with `point_in_time` for a single moment, or
-`start_time` and `end_time` for a span, never both.
+`start_time` and `end_time` for a span, never both. A date is a year as a whole
+number, with years BC negative: 2091 BC is `-2091`. There is no year 0, so 1 BC is `-1`.
 
 ### Sources
 
