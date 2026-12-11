@@ -6,6 +6,8 @@ instance_of: person
 father: "[[terah]]"
 spouse:
   - "[[sarah]]"
+sibling:
+  - "[[haran-son-of-terah]]"
 member_of:
   - "[[hebrews]]"
 sources:

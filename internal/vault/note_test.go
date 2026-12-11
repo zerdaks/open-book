@@ -34,6 +34,7 @@ func TestParseNote_Person(t *testing.T) {
 	assert.Equal(t, []Link{
 		{Target: "terah", In: InProperty, Property: "father"},
 		{Target: "hebrews", In: InProperty, Property: "member_of"},
+		{Target: "haran-son-of-terah", In: InProperty, Property: "sibling"},
 		{Target: "sarah", In: InProperty, Property: "spouse"},
 	}, note.Links)
 }

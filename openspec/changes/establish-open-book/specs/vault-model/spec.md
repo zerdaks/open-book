@@ -113,7 +113,7 @@ Annotation note properties SHALL be named after Wikidata properties, using the p
 - **THEN** the property is `father`, its value is a link to the father's note, and the note has `instance_of: person`
 
 ### Requirement: Relationships are stored on one side
-Each relationship SHALL be stored in exactly one note, chosen so the smaller or later entity names the larger or earlier one: a person names `father`, `mother` and `member_of`; a group names `part_of`; a place names `located_in`; an event names `participant`, `location`, `time_period`, `part_of`, `follows` and its verses; a period names `follows`. The inverse (child, sibling, members, an entity's events, `followed_by`) SHALL NOT be stored.
+Each relationship SHALL be stored in exactly one note, chosen so the smaller or later entity names the larger or earlier one, as the property table in the conventions assigns: a person names its parents, groups and places of birth and death, and an event names its participants and places. The inverse, such as a person's children, a group's members or a place's events, SHALL NOT be stored.
 
 #### Scenario: Parent stored on the child
 - **WHEN** Isaac's note records `father: [[abraham]]`
@@ -123,12 +123,16 @@ Each relationship SHALL be stored in exactly one note, chosen so the smaller or 
 - **WHEN** an event lists Abraham as a `participant`
 - **THEN** Abraham's note does not list the event
 
-### Requirement: Spouse is recorded on both sides
-Because marriage is symmetric, `spouse` SHALL be recorded in both people's notes, and the two SHALL agree.
+### Requirement: Spouses and siblings are recorded on both sides
+Because marriage and siblinghood are symmetric, `spouse` and `sibling` SHALL each be recorded in both people's notes, and the two SHALL agree. Every sibling the sources name SHALL be recorded, whether or not the vault knows their parents.
 
 #### Scenario: Spouses agree
 - **WHEN** Abraham's note lists `spouse: [[sarah]]`
 - **THEN** Sarah's note lists `spouse: [[abraham]]`
+
+#### Scenario: Siblings whose parents are unknown
+- **WHEN** the sources name Chelub and Shuhah as brothers but not their father
+- **THEN** each one's note lists the other as `sibling`
 
 ### Requirement: Journeys are events made of events
 A journey SHALL be an event note. Each leg SHALL be its own event note with `part_of` linking to the journey and `follows` linking to the previous leg.
@@ -138,7 +142,7 @@ A journey SHALL be an event note. Each leg SHALL be its own event note with `par
 - **THEN** each leg is `part_of` the journey, the second `follows` the first, and the third `follows` the second
 
 ### Requirement: Dates use Wikidata's time properties
-Events and periods SHALL record time with `point_in_time` for a single moment, or `start_time` and `end_time` for a span.
+Events and periods SHALL record time with `point_in_time` for a single moment, or `start_time` and `end_time` for a span. A person SHALL record when they were born and died with `date_of_birth` and `date_of_death`, and where with `place_of_birth` and `place_of_death`.
 
 #### Scenario: Event with a span
 - **WHEN** an event lasted several years

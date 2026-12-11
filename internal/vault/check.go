@@ -58,6 +58,11 @@ var properties = map[string]property{
 	"father":              {types: []string{person}},
 	"mother":              {types: []string{person}},
 	"spouse":              {types: []string{person}},
+	"sibling":             {types: []string{person}},
+	"date_of_birth":       {types: []string{person}},
+	"date_of_death":       {types: []string{person}},
+	"place_of_birth":      {types: []string{person}},
+	"place_of_death":      {types: []string{person}},
 	"member_of":           {types: []string{person}},
 	"part_of":             {types: []string{group, event}},
 	"located_in":          {types: []string{place}},
@@ -82,8 +87,6 @@ var properties = map[string]property{
 var inverses = map[string]string{
 	"child":          "father and mother",
 	"children":       "father and mother",
-	"sibling":        "father and mother",
-	"siblings":       "father and mother",
 	"member":         "member_of",
 	"members":        "member_of",
 	"has_part":       "part_of",
@@ -131,7 +134,8 @@ func Check(notes []Note) []Problem {
 		}
 
 		if noteType == person {
-			checkSpouses(n, byName, report)
+			checkBothSides(n, "spouse", byName, report)
+			checkBothSides(n, "sibling", byName, report)
 		}
 	}
 
@@ -302,24 +306,25 @@ func blockIDText(id string) string {
 	return "^" + id
 }
 
-// checkSpouses reports a spouse whose note does not list this person back.
-// A spouse whose note does not exist yet is not checked.
-func checkSpouses(n Note, byName map[string]Note, report reporter) {
+// checkBothSides reports a person named in property, such as a spouse or a
+// sibling, whose note does not list this person back. A person whose note
+// does not exist yet is not checked.
+func checkBothSides(n Note, property string, byName map[string]Note, report reporter) {
 	for _, link := range n.Links {
-		if link.Property != "spouse" {
+		if link.Property != property {
 			continue
 		}
 
-		spouse, ok := byName[link.Target]
+		other, ok := byName[link.Target]
 		if !ok {
 			continue
 		}
 
-		listsBack := slices.ContainsFunc(spouse.Links, func(l Link) bool {
-			return l.Property == "spouse" && l.Target == n.Name
+		listsBack := slices.ContainsFunc(other.Links, func(l Link) bool {
+			return l.Property == property && l.Target == n.Name
 		})
 		if !listsBack {
-			report(n, "spouse %q does not list %q as spouse", link.Target, n.Name)
+			report(n, "%s %q does not list %q as %s", property, link.Target, n.Name, property)
 		}
 	}
 }

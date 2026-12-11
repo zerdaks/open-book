@@ -15,8 +15,8 @@ It covers:
 
 - a chapter with name links, a link to a qualified note, unresolved links and
   cross-references to unimported chapters
-- three generations (Terah, Abraham, Isaac) and two siblings (Abraham, Haran)
-- spouses recorded on both sides (Abraham, Sarah)
+- three generations (Terah, Abraham, Isaac)
+- spouses and siblings recorded on both sides (Abraham and Sarah; Abraham and Haran)
 - a person and a place that share a name (`haran-son-of-terah`, `haran-city`)
 - a group with `part_of`, and a person who is `member_of` it
 - a journey with two ordered legs, the first dated and the second not

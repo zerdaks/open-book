@@ -113,6 +113,21 @@ func TestCheck_Spouses(t *testing.T) {
 	}))
 }
 
+// siblings must list each other, as spouses do.
+func TestCheck_Siblings(t *testing.T) {
+	assert.Empty(t, check(t, map[string]string{
+		"people/chelub.md": personNote("Chelub", "sibling:\n  - \"[[shuhah]]\"\n"),
+		"people/shuhah.md": personNote("Shuhah", "sibling:\n  - \"[[chelub]]\"\n"),
+	}))
+
+	assert.Equal(t, []string{
+		`people/chelub.md: sibling "shuhah" does not list "chelub" as sibling`,
+	}, check(t, map[string]string{
+		"people/chelub.md": personNote("Chelub", "sibling:\n  - \"[[shuhah]]\"\n"),
+		"people/shuhah.md": personNote("Shuhah", ""),
+	}))
+}
+
 // two notes with one name are both reported, even in different folders.
 func TestCheck_DuplicateNames(t *testing.T) {
 	assert.Empty(t, check(t, map[string]string{"people/haran.md": personNote("Haran", "")}))

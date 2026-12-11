@@ -228,9 +228,14 @@ A property is stored only in the note types listed under "Stored in".
 | --------------------- | --------------------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
 | `aliases`             | every note            | names, readable name first                      | none: Obsidian's own property                                                                                                                                                            |                                       |
 | `instance_of`         | annotation notes      | `person`, `place`, `group`, `event` or `period` | [P31](https://www.wikidata.org/wiki/Property:P31) instance of                                                                                                                            |                                       |
-| `father`              | person                | a person                                        | [P22](https://www.wikidata.org/wiki/Property:P22) father                                                                                                                                 | children, siblings                    |
-| `mother`              | person                | a person                                        | [P25](https://www.wikidata.org/wiki/Property:P25) mother                                                                                                                                 | children, siblings                    |
+| `father`              | person                | a person                                        | [P22](https://www.wikidata.org/wiki/Property:P22) father                                                                                                                                 | children                              |
+| `mother`              | person                | a person                                        | [P25](https://www.wikidata.org/wiki/Property:P25) mother                                                                                                                                 | children                              |
 | `spouse`              | person, on both sides | people                                          | [P26](https://www.wikidata.org/wiki/Property:P26) spouse                                                                                                                                 | none: stored on both sides            |
+| `sibling`             | person, on both sides | people                                          | [P3373](https://www.wikidata.org/wiki/Property:P3373) sibling                                                                                                                            | none: stored on both sides            |
+| `date_of_birth`       | person                | a year                                          | [P569](https://www.wikidata.org/wiki/Property:P569) date of birth                                                                                                                        |                                       |
+| `date_of_death`       | person                | a year                                          | [P570](https://www.wikidata.org/wiki/Property:P570) date of death                                                                                                                        |                                       |
+| `place_of_birth`      | person                | a place                                         | [P19](https://www.wikidata.org/wiki/Property:P19) place of birth                                                                                                                         | people born there                     |
+| `place_of_death`      | person                | a place                                         | [P20](https://www.wikidata.org/wiki/Property:P20) place of death                                                                                                                         | people who died there                 |
 | `member_of`           | person                | groups                                          | [P463](https://www.wikidata.org/wiki/Property:P463) member of                                                                                                                            | a group's members                     |
 | `part_of`             | group, event          | a group, or an event                            | [P361](https://www.wikidata.org/wiki/Property:P361) part of                                                                                                                              | a group's subgroups, a journey's legs |
 | `located_in`          | place                 | a place                                         | [P131](https://www.wikidata.org/wiki/Property:P131) located in the administrative territorial entity; [P706](https://www.wikidata.org/wiki/Property:P706) located in/on physical feature | the places within a place             |
@@ -266,9 +271,10 @@ Each relationship is stored in exactly one note: the smaller or later entity nam
 larger or earlier one. The table's last column lists the inverses: they are never
 stored, Obsidian's backlinks show them unlabelled, and the site derives them.
 
-The exception is `spouse`. Marriage is symmetric, so `spouse` is recorded in both
-people's notes, and the two must agree: if Abraham's note lists `spouse: [[sarah]]`,
-Sarah's lists `spouse: [[abraham]]`.
+The exceptions are `spouse` and `sibling`. Both are symmetric, so each is recorded in
+both people's notes, and the two must agree: if Abraham's note lists
+`spouse: [[sarah]]`, Sarah's lists `spouse: [[abraham]]`. Every sibling the sources name
+is recorded this way, whether or not their parents are known.
 
 ### Journeys
 
@@ -279,8 +285,9 @@ linking to the journey and `follows` linking to the previous leg. The first leg 
 ### Dates
 
 Events and periods record time with `point_in_time` for a single moment, or
-`start_time` and `end_time` for a span, never both. A date is a year as a whole
-number, with years BC negative: 2091 BC is `-2091`. There is no year 0, so 1 BC is `-1`.
+`start_time` and `end_time` for a span, never both. A person records `date_of_birth`
+and `date_of_death`. A date is a year as a whole number, with years BC negative:
+2091 BC is `-2091`. There is no year 0, so 1 BC is `-1`.
 
 ### Sources
 
@@ -327,7 +334,7 @@ It reports:
 - names that are not slugs, notes outside the six folders, and notes sharing a name
 - missing required properties, unknown properties, properties stored in the wrong
   type of note, stored inverses, and an `instance_of` that does not match the folder
-- spouses who do not list each other
+- spouses or siblings who do not list each other
 - verse paragraphs that are not numbered from 1, or do not end with their own block
   ID
 - links to a verse that an imported chapter does not have
@@ -352,7 +359,7 @@ produces:
 
 An entity is involved if a verse of the chapter mentions it, or it is an event or
 period that covers one of the chapter's verses. Other notes change only when the import
-requires it: a rename to add a qualifier, or the other half of a `spouse`.
+requires it: a rename to add a qualifier, or the other half of a `spouse` or `sibling`.
 
 ### Sources
 

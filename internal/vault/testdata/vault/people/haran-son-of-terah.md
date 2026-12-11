@@ -4,6 +4,8 @@ aliases:
   - Haran
 instance_of: person
 father: "[[terah]]"
+sibling:
+  - "[[abraham]]"
 sources:
   - Theographic Bible Metadata
   - TIPNR

@@ -49,15 +49,12 @@ The genealogy tree and the timeline SHALL offer an expand control that shows the
 - **THEN** the tree fills the screen, and closing it returns to the passage with the panel open
 
 ### Requirement: Relationships are derived
-The site SHALL derive every relationship the vault stores on one side only, including children, siblings, a group's members, events at a place, a person's events and the order of events and periods, and SHALL show them labelled in entries.
+The site SHALL derive every relationship the vault stores on one side only, including children, a group's members, events at a place, a person's events and the order of events and periods, and SHALL show them labelled in entries.
 
 #### Scenario: Children of a person
 - **WHEN** Isaac's and Ishmael's notes both name Abraham as father
 - **THEN** Abraham's entry lists Isaac and Ishmael as children
 
-#### Scenario: Siblings
-- **WHEN** two people share a parent
-- **THEN** each person's entry lists the other as a sibling
 
 ### Requirement: Genealogy tree
 A person's entry SHALL include a genealogy tree centred on that person, showing ancestors and descendants as far as the imported data reaches, and the reader SHALL be able to expand it up and down.
