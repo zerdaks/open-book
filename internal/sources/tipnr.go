@@ -18,13 +18,17 @@ type TIPNREntity struct {
 	// Description is TIPNR's short description, such as "Man living at the
 	// time of the Patriarchs".
 	Description string
-	// Fathers and Mothers hold the parents; Partners, Siblings and Offspring
-	// the other relations. Only people have them.
+	// Fathers and Mothers hold the parents, of a person or of a place that
+	// is also a person; Partners, Siblings and Offspring hold a person's
+	// other relations.
 	Fathers, Mothers, Siblings, Partners, Offspring []Relation
 	// Forms lists each form of the name, with every verse that uses it.
 	Forms []TIPNRForm
 	// Briefest is TIPNR's briefest description, such as "Son of Terah".
 	Briefest string
+	// Tribe is a person's tribe or nation, through the father, such as
+	// "Tribe of Levi" or "Early Patriarch".
+	Tribe string
 	// Unread lists references TIPNR wrote that could not be read, such as a
 	// reference to an unknown book.
 	Unread []string
@@ -125,8 +129,10 @@ func sectionKind(separator string) string {
 // unique name and Strong number, description, parents (male + female),
 // siblings, partners, offspring, and more.
 func tipnrHeader(fields []string, kind string) *TIPNREntity {
+	// field returns one field, or "" for a missing one or TIPNR's ">", which
+	// marks an empty cell.
 	field := func(i int) string {
-		if i < len(fields) {
+		if i < len(fields) && strings.TrimSpace(fields[i]) != ">" {
 			return strings.TrimSpace(fields[i])
 		}
 
@@ -140,9 +146,15 @@ func tipnrHeader(fields []string, kind string) *TIPNREntity {
 		fathers, mothers, _ := strings.Cut(field(2), "+")
 		e.Fathers = relations(fathers)
 		e.Mothers = relations(mothers)
+	}
+
+	// A place that is also a person has only parents; its other fields are
+	// a place's, such as links to maps.
+	if kind == "person" {
 		e.Siblings = relations(field(3))
 		e.Partners = relations(field(4))
 		e.Offspring = relations(field(5))
+		e.Tribe = field(6)
 	}
 
 	return e

@@ -3,6 +3,7 @@ package sources
 import (
 	"archive/zip"
 	"bufio"
+	"bytes"
 	"errors"
 	"fmt"
 	"io"
@@ -28,29 +29,20 @@ const crossReferencesFile = "cross_references.txt"
 var errNoCrossReferences = errors.New("no " + crossReferencesFile + " in archive")
 
 // ReadCrossReferencesZip reads the cross_references.txt inside
-// cross-references.zip, as published.
-func ReadCrossReferencesZip(path string) ([]CrossReference, error) {
-	archive, err := zip.OpenReader(path)
+// cross-references.zip, as published, given the archive's contents.
+func ReadCrossReferencesZip(data []byte) ([]CrossReference, error) {
+	archive, err := zip.NewReader(bytes.NewReader(data), int64(len(data)))
 	if err != nil {
-		return nil, fmt.Errorf("%s: %w", path, err)
-	}
-	defer func() { _ = archive.Close() }() // only read from, so nothing to report
-
-	for _, f := range archive.File {
-		if f.Name != crossReferencesFile {
-			continue
-		}
-
-		r, err := f.Open()
-		if err != nil {
-			return nil, fmt.Errorf("%s: %w", path, err)
-		}
-		defer func() { _ = r.Close() }()
-
-		return ReadCrossReferences(r)
+		return nil, fmt.Errorf("cross-references.zip: %w", err)
 	}
 
-	return nil, fmt.Errorf("%s: %w", path, errNoCrossReferences)
+	r, err := archive.Open(crossReferencesFile)
+	if err != nil {
+		return nil, fmt.Errorf("cross-references.zip: %w", errNoCrossReferences)
+	}
+	defer func() { _ = r.Close() }() // only read from, so nothing to report
+
+	return ReadCrossReferences(r)
 }
 
 // ReadCrossReferences reads cross_references.txt: a header line, then one

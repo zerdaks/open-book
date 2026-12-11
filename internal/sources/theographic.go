@@ -16,14 +16,24 @@ type TheographicPerson struct {
 	Lookup       string `json:"personLookup"`
 	Name         string `json:"name"`
 	DisplayTitle string `json:"displayTitle"`
-	Gender       string `json:"gender"`
-	BirthYear    string `json:"birthYear"`
-	DeathYear    string `json:"deathYear"`
-	Father       IDs    `json:"father"`
-	Mother       IDs    `json:"mother"`
-	Partners     IDs    `json:"partners"`
-	MemberOf     IDs    `json:"memberOf"`
-	Verses       IDs    `json:"verses"`
+	// AlsoCalled lists other names, separated by commas, such as "Ner,Jehiel".
+	AlsoCalled string `json:"alsoCalled"`
+	Surname    string `json:"surname"`
+	Gender     string `json:"gender"`
+	BirthYear  string `json:"birthYear"`
+	DeathYear  string `json:"deathYear"`
+	BirthPlace IDs    `json:"birthPlace"`
+	DeathPlace IDs    `json:"deathPlace"`
+	Father     IDs    `json:"father"`
+	Mother     IDs    `json:"mother"`
+	Partners   IDs    `json:"partners"`
+	Siblings   IDs    `json:"siblings"`
+	// HalfSiblingsSameFather and HalfSiblingsSameMother list half-siblings,
+	// sharing only the father or only the mother.
+	HalfSiblingsSameFather IDs `json:"halfSiblingsSameFather"`
+	HalfSiblingsSameMother IDs `json:"halfSiblingsSameMother"`
+	MemberOf               IDs `json:"memberOf"`
+	Verses                 IDs `json:"verses"`
 }
 
 // TheographicPlace is one record of places.json.
@@ -33,7 +43,13 @@ type TheographicPlace struct {
 	DisplayTitle string `json:"displayTitle"`
 	ESVName      string `json:"esvName"`
 	KJVName      string `json:"kjvName"`
-	FeatureType  string `json:"featureType"`
+	// Aliases lists other names, such as "Field of Blood", and OtherNames the
+	// records of other places that are the same place under another name.
+	Aliases     string `json:"aliases"`
+	OtherNames  IDs    `json:"otherNames"`
+	FeatureType string `json:"featureType"`
+	// PartOf lists the places it lies in.
+	PartOf       IDs    `json:"partOf"`
 	Latitude     string `json:"latitude"`
 	Longitude    string `json:"longitude"`
 	OpenBibleURI string `json:"openBibleUri"`
@@ -60,6 +76,8 @@ type TheographicGroup struct {
 	ID      string `json:"-"`
 	Name    string `json:"groupName"`
 	Members IDs    `json:"members"`
+	// PartOf lists the groups it belongs to, such as a clan's tribe.
+	PartOf IDs `json:"partOf"`
 }
 
 // TheographicVerse is one record of verses.json, with the people, places and

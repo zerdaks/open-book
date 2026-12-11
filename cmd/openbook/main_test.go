@@ -7,6 +7,8 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"path/filepath"
+	"strings"
 	"testing"
 	"testing/fstest"
 	"time"
@@ -126,9 +128,50 @@ func TestFetch_Failure(t *testing.T) {
 	assert.ErrorIs(t, err, fs.ErrNotExist)
 }
 
+// import writes the chapter's brief from the downloaded sources and says what
+// it found.
+func TestImport(t *testing.T) {
+	e, stdout, stderr := testEnv(t)
+	e.sourcesDir = "../../internal/sources/testdata"
+	e.briefsDir = filepath.Join(t.TempDir(), "briefs")
+
+	code := run(t.Context(), []string{"import", "genesis-12"}, e)
+
+	require.Equal(t, exitOK, code, stderr.String())
+	assert.Equal(t, e.briefsDir+"/genesis-12.md: 5 verses, 6 names, 3 Theographic records\n",
+		stdout.String())
+
+	data, err := fs.ReadFile(os.DirFS(e.briefsDir), "genesis-12.md")
+	require.NoError(t, err)
+	assert.True(t, strings.HasPrefix(string(data), "# Genesis 12\n"))
+}
+
+// import says to fetch when the sources are missing, and rejects a chapter it
+// cannot read.
+func TestImport_Errors(t *testing.T) {
+	for args, want := range map[string]string{
+		"genesis-12": "run openbook fetch",
+		"genesis":    "not a chapter",
+		"genesis-13": "no verses",
+	} {
+		e, _, stderr := testEnv(t)
+		e.sourcesDir = "../../internal/sources/testdata"
+		e.briefsDir = t.TempDir()
+
+		if args == "genesis-12" {
+			e.sourcesDir = t.TempDir()
+		}
+
+		code := run(t.Context(), []string{"import", args}, e)
+
+		assert.Equal(t, exitError, code, args)
+		assert.Contains(t, stderr.String(), want, args)
+	}
+}
+
 // missing or unknown commands, and extra arguments, print the usage.
 func TestRun_Usage(t *testing.T) {
-	for _, args := range [][]string{{}, {"publish"}, {"check", "a", "b"}, {"fetch", "a", "b"}} {
+	for _, args := range [][]string{{}, {"publish"}, {"check", "a", "b"}, {"fetch", "a", "b"}, {"import"}, {"import", "a", "b"}} {
 		e, _, stderr := testEnv(t)
 
 		code := run(t.Context(), args, e)

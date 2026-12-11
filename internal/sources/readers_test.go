@@ -46,11 +46,11 @@ func TestReadBSB(t *testing.T) {
 	verses, err := ReadBSB(openTestdata(t, "bsb.txt"))
 	require.NoError(t, err)
 
-	require.Len(t, verses, 5)
+	require.Len(t, verses, 7)
 	assert.Equal(t, Ref{Book: "Gen", Chapter: 12, Verse: 1}, verses[0].Ref)
 	assert.True(t, strings.HasPrefix(verses[0].Text, "Then the LORD said to Abram, “Leave your country,"))
-	assert.Equal(t, "1Sam.1.1", verses[3].Ref.String())
-	assert.Equal(t, "Ps.3.1", verses[4].Ref.String())
+	assert.Equal(t, "1Sam.1.1", verses[5].Ref.String())
+	assert.Equal(t, "Ps.3.1", verses[6].Ref.String())
 }
 
 // a bad reference after the header is an error, not skipped.
@@ -70,6 +70,10 @@ func TestReadTIPNR(t *testing.T) {
 	assert.Equal(t, "person", abraham.Kind)
 	assert.Equal(t, "Man living at the time of the Patriarchs", abraham.Description)
 	assert.Equal(t, "Son of Terah", abraham.Briefest)
+	assert.Equal(t, "Early Patriarch", abraham.Tribe)
+	assert.Equal(t, []Relation{
+		{ID: "Nahor@Gen.11.26-"}, {ID: "Haran@Gen.11.26-"}, {ID: "Sarah@Gen.11.29-1Pe"},
+	}, abraham.Siblings)
 	assert.Equal(t, []Relation{{ID: "Terah@Gen.11.24-Luk"}}, abraham.Fathers)
 	assert.Empty(t, abraham.Mothers)
 	assert.Equal(t, []Relation{
@@ -97,11 +101,12 @@ func TestReadTIPNR(t *testing.T) {
 	assert.Contains(t, haran.Forms[0].Mentions, Mention{Ref: Ref{Book: "Gen", Chapter: 12, Verse: 5}})
 }
 
-// relations keep TIPNR's marks, and references the BSB has no verse for are
+// relations keep TIPNR's marks, a psalm title's verse 0 is read as verse 1,
+// where the BSB prints the title, and references the BSB has no verse for are
 // kept aside.
 func TestReadTIPNR_MarksAndUnread(t *testing.T) {
 	record := "$========== PERSON(s)\n" +
-		"Zerah@Gen.38.30-Mat=H2226\tSon of Judah\tMahol@1Ki.4.31(a) + Tamar@Gen.38.6-Mat(?)\n" +
+		"Zerah@Gen.38.30-Mat=H2226\tSon of Judah\tMahol@1Ki.4.31(a) + Tamar@Gen.38.6-Mat(?)\t\t\t\t>\n" +
 		"– Named\tZerah@Gen.38.30-Mat\tH2226\tZerah =ESV\tGen.38.30; Psa.3.0; LXX.Est.3.1\n"
 
 	entities, err := ReadTIPNR(strings.NewReader(record))
@@ -110,8 +115,29 @@ func TestReadTIPNR_MarksAndUnread(t *testing.T) {
 
 	assert.Equal(t, []Relation{{ID: "Mahol@1Ki.4.31", Marks: "a"}}, entities[0].Fathers)
 	assert.Equal(t, []Relation{{ID: "Tamar@Gen.38.6-Mat", Marks: "?"}}, entities[0].Mothers)
-	assert.Equal(t, []Mention{{Ref: Ref{Book: "Gen", Chapter: 38, Verse: 30}}}, entities[0].Forms[0].Mentions)
-	assert.Equal(t, []string{"Psa.3.0", "LXX.Est.3.1"}, entities[0].Unread)
+	assert.Equal(t, []Mention{
+		{Ref: Ref{Book: "Gen", Chapter: 38, Verse: 30}},
+		{Ref: Ref{Book: "Ps", Chapter: 3, Verse: 1}},
+	}, entities[0].Forms[0].Mentions)
+	assert.Equal(t, []string{"LXX.Est.3.1"}, entities[0].Unread)
+	assert.Empty(t, entities[0].Tribe, "TIPNR's > marks an empty cell")
+}
+
+// a place that is also a person has parents, but its other fields are a
+// place's, not relations.
+func TestReadTIPNR_PlaceAndPerson(t *testing.T) {
+	record := "$========== PLACE+PERSON\n" +
+		"Eshtemoa@Jos.15.50-1Ch=H0851\tEshtemoa\tIshbah@1Ch.4.17 + \t\t" +
+		"https://www.google.com/maps/@31.37,35.07,14z\thttps://palopenmaps.org/view/9999/@31.37,35.07\n"
+
+	entities, err := ReadTIPNR(strings.NewReader(record))
+	require.NoError(t, err)
+	require.Len(t, entities, 1)
+
+	assert.Equal(t, "place+person", entities[0].Kind)
+	assert.Equal(t, []Relation{{ID: "Ishbah@1Ch.4.17"}}, entities[0].Fathers)
+	assert.Empty(t, entities[0].Partners)
+	assert.Empty(t, entities[0].Offspring)
 }
 
 func TestReadTheographic(t *testing.T) {
@@ -124,6 +150,9 @@ func TestReadTheographic(t *testing.T) {
 	assert.NotEmpty(t, people[0].ID)
 	assert.NotEmpty(t, people[0].Father)
 	assert.NotEmpty(t, people[0].Partners)
+	assert.Equal(t, "Abram", people[0].AlsoCalled)
+	assert.Len(t, people[0].BirthPlace, 1)
+	assert.Len(t, people[0].Siblings, 2)
 
 	places, err := ReadTheographicPlaces(openTestdata(t, "theographic-places.json"))
 	require.NoError(t, err)
@@ -135,8 +164,8 @@ func TestReadTheographic(t *testing.T) {
 	events, err := ReadTheographicEvents(openTestdata(t, "theographic-events.json"))
 	require.NoError(t, err)
 	require.Len(t, events, 1)
-	assert.Equal(t, "Creation of all things", events[0].Title)
-	assert.Equal(t, "-4003", events[0].StartDate)
+	assert.Equal(t, "Abraham enters Canaan", events[0].Title)
+	assert.Equal(t, "-1920", events[0].StartDate)
 	assert.Len(t, events[0].Verses, 3)
 
 	groups, err := ReadTheographicGroups(openTestdata(t, "theographic-people-groups.json"))
@@ -155,6 +184,36 @@ func TestReadTheographic(t *testing.T) {
 	assert.Contains(t, verses[0].Places, places[0].ID, "Haran is in Genesis 12:4")
 }
 
+// the fields that fill the vault's properties are read: other names,
+// birth and death, siblings and half-siblings, and what a place or group is
+// part of.
+func TestReadTheographic_PropertyFields(t *testing.T) {
+	people, err := ReadTheographicPeople(strings.NewReader(`[{"id": "recA", "fields": {
+		"name": "Jesus", "alsoCalled": "Christ", "surname": "Justus", "deathPlace": ["recP"],
+		"halfSiblingsSameFather": ["recB"], "halfSiblingsSameMother": ["recC"]}}]`))
+	require.NoError(t, err)
+	require.Len(t, people, 1)
+	assert.Equal(t, "Christ", people[0].AlsoCalled)
+	assert.Equal(t, "Justus", people[0].Surname)
+	assert.Equal(t, IDs{"recP"}, people[0].DeathPlace)
+	assert.Equal(t, IDs{"recB"}, people[0].HalfSiblingsSameFather)
+	assert.Equal(t, IDs{"recC"}, people[0].HalfSiblingsSameMother)
+
+	places, err := ReadTheographicPlaces(strings.NewReader(`[{"id": "recP", "fields": {
+		"displayTitle": "Akeldama", "aliases": "Field of Blood", "otherNames": ["recQ"], "partOf": ["recJ"]}}]`))
+	require.NoError(t, err)
+	require.Len(t, places, 1)
+	assert.Equal(t, "Field of Blood", places[0].Aliases)
+	assert.Equal(t, IDs{"recQ"}, places[0].OtherNames)
+	assert.Equal(t, IDs{"recJ"}, places[0].PartOf)
+
+	groups, err := ReadTheographicGroups(strings.NewReader(`[{"id": "recG", "fields": {
+		"groupName": "Kohathites", "partOf": ["recL"]}}]`))
+	require.NoError(t, err)
+	require.Len(t, groups, 1)
+	assert.Equal(t, IDs{"recL"}, groups[0].PartOf)
+}
+
 func TestReadTheographic_NotJSON(t *testing.T) {
 	_, err := ReadTheographicPeople(strings.NewReader("<html>"))
 
@@ -162,7 +221,10 @@ func TestReadTheographic_NotJSON(t *testing.T) {
 }
 
 func TestReadCrossReferencesZip(t *testing.T) {
-	refs, err := ReadCrossReferencesZip("testdata/cross-references.zip")
+	data, err := fs.ReadFile(os.DirFS("testdata"), "cross-references.zip")
+	require.NoError(t, err)
+
+	refs, err := ReadCrossReferencesZip(data)
 	require.NoError(t, err)
 
 	gen121 := Ref{Book: "Gen", Chapter: 12, Verse: 1}
@@ -174,7 +236,7 @@ func TestReadCrossReferencesZip(t *testing.T) {
 }
 
 func TestReadCrossReferences_Errors(t *testing.T) {
-	_, err := ReadCrossReferencesZip("testdata/bsb.txt")
+	_, err := ReadCrossReferencesZip([]byte("not a zip"))
 	require.Error(t, err)
 
 	_, err = ReadCrossReferences(strings.NewReader("header\nGen.1.1\tGen.1.2\tmany\n"))
@@ -189,7 +251,7 @@ func TestReadGeocoding(t *testing.T) {
 	haran := ancient[0]
 	assert.Equal(t, "Haran", haran.Name)
 	assert.Equal(t, []string{"settlement"}, haran.Types)
-	assert.Equal(t, []string{"Gen.11.31", "Gen.11.32"}, haran.Verses)
+	assert.Equal(t, []string{"Gen.11.31", "Gen.11.32", "Gen.12.4", "Gen.12.5"}, haran.Verses)
 	require.NotEmpty(t, haran.Identifications)
 	assert.Equal(t, Identification{
 		ID: "mc9a69d", Source: "modern", Score: 922, LonLat: "39.032778,36.864444",
@@ -207,4 +269,25 @@ func TestReadGeocoding_BadLine(t *testing.T) {
 	_, err := ReadModernPlaces(strings.NewReader("{\"id\": \"m1\"}\n\nnot json\n"))
 
 	assert.ErrorContains(t, err, "modern.jsonl line 3")
+}
+
+// Load reads every source file, and says to fetch them when one is missing.
+func TestLoad(t *testing.T) {
+	lib, err := Load(os.DirFS("testdata"))
+	require.NoError(t, err)
+
+	assert.Len(t, lib.Verses, 7)
+	assert.Len(t, lib.TIPNR, 2)
+	assert.Len(t, lib.TheographicPeople, 1)
+	assert.Len(t, lib.TheographicGroups, 1)
+	assert.Len(t, lib.TheographicPlaces, 1)
+	assert.Len(t, lib.TheographicEvents, 1)
+	assert.Len(t, lib.TheographicVerses, 1)
+	assert.Len(t, lib.CrossReferences, 3)
+	assert.Len(t, lib.AncientPlaces, 1)
+	assert.Len(t, lib.ModernPlaces, 1)
+
+	_, err = Load(os.DirFS(t.TempDir()))
+	require.ErrorContains(t, err, "bsb.txt")
+	assert.ErrorContains(t, err, "run openbook fetch")
 }

@@ -66,6 +66,12 @@ fetch:
     @echo "{{RED}}{{BOLD}}Fetching sources...{{RESET}}"
     @go run ./cmd/openbook fetch
 
+# Gather what the sources say about one chapter, such as genesis-12, into tmp/briefs
+[group('vault')]
+import chapter:
+    @echo "{{RED}}{{BOLD}}Gathering {{chapter}}...{{RESET}}"
+    @go run ./cmd/openbook import {{chapter}}
+
 # Check the vault against the conventions
 [group('vault')]
 check:

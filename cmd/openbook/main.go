@@ -3,11 +3,16 @@
 // Usage:
 //
 //	openbook fetch [folder]
+//	openbook import <chapter>
 //	openbook check [vault]
 //
 // fetch downloads every source file into folder, which defaults to
 // "tmp/sources", and records each file's download day and SHA-256 checksum in
 // its manifest.json.
+//
+// import gathers what the downloaded sources say about one chapter, such as
+// "genesis-12", into a brief at tmp/briefs/<chapter>.md, for the agent to
+// decide from. It changes nothing in the vault.
 //
 // check reports every way the vault breaks the conventions in
 // agent/conventions.md, one problem per line, and changes nothing. vault
@@ -21,14 +26,23 @@ import (
 	"io/fs"
 	"net/http"
 	"os"
+	"path/filepath"
 	"time"
 
+	"github.com/zerdaks/open-book/internal/brief"
 	"github.com/zerdaks/open-book/internal/sources"
 	"github.com/zerdaks/open-book/internal/vault"
 )
 
 const usage = `usage: openbook fetch [folder]
+       openbook import <chapter>
        openbook check [vault]`
+
+// Folders import reads the sources from and writes briefs to.
+const (
+	sourcesDir = "tmp/sources"
+	briefsDir  = "tmp/briefs"
+)
 
 // Exit codes: problems found, or the command could not run.
 const (
@@ -50,6 +64,8 @@ type env struct {
 	now func() time.Time
 	// files lists the source files fetch downloads.
 	files []sources.File
+	// sourcesDir and briefsDir are the folders import reads and writes.
+	sourcesDir, briefsDir string
 }
 
 func main() {
@@ -60,6 +76,9 @@ func main() {
 		client: &http.Client{Timeout: 10 * time.Minute},
 		now:    time.Now,
 		files:  sources.Files,
+
+		sourcesDir: sourcesDir,
+		briefsDir:  briefsDir,
 	}))
 }
 
@@ -81,7 +100,15 @@ func run(ctx context.Context, args []string, e env) int {
 
 	switch command {
 	case "fetch":
-		return fetch(ctx, argOr(args, "tmp/sources"), e)
+		return fetch(ctx, argOr(args, sourcesDir), e)
+	case "import":
+		if len(args) != 1 {
+			printf(e.stderr, "%s\n", usage)
+
+			return exitError
+		}
+
+		return importChapter(args[0], e)
 	case "check":
 		return check(argOr(args, "vault"), e)
 	default:
@@ -127,6 +154,72 @@ func fetch(ctx context.Context, dir string, e env) int {
 	printf(e.stdout, "%s: %s, recorded in %s\n", dir, count(len(records), "file"), sources.ManifestName)
 
 	return exitOK
+}
+
+// importChapter writes the brief for one chapter.
+func importChapter(slug string, e env) int {
+	book, chapter, err := brief.ParseChapter(slug)
+	if err != nil {
+		printf(e.stderr, "openbook: %v\n", err)
+
+		return exitError
+	}
+
+	lib, err := sources.Load(e.open(e.sourcesDir))
+	if err != nil {
+		printf(e.stderr, "openbook: %s: %v\n", e.sourcesDir, err)
+
+		return exitError
+	}
+
+	b, err := brief.Gather(lib, book, chapter)
+	if err != nil {
+		printf(e.stderr, "openbook: %v\n", err)
+
+		return exitError
+	}
+
+	path := filepath.Join(e.briefsDir, b.Slug+".md")
+
+	if err = writeIn(e.briefsDir, b.Slug+".md", b.Markdown()); err != nil {
+		printf(e.stderr, "openbook: %v\n", err)
+
+		return exitError
+	}
+
+	records := len(b.TheographicPeople) + len(b.TheographicGroups) + len(b.TheographicPlaces) +
+		len(b.TheographicEvents)
+
+	printf(e.stdout, "%s: %s, %s, %s\n", path, count(len(b.Verses), "verse"), count(names(b), "name"),
+		count(records, "Theographic record"))
+
+	return exitOK
+}
+
+// writeIn writes a file in dir, creating dir if needed. The file cannot be
+// written outside dir.
+func writeIn(dir, name, contents string) error {
+	if err := os.MkdirAll(dir, 0o750); err != nil {
+		return err //nolint:wrapcheck // the error names the folder
+	}
+
+	root, err := os.OpenRoot(dir)
+	if err != nil {
+		return err //nolint:wrapcheck // the error names the folder
+	}
+	defer func() { _ = root.Close() }()
+
+	return root.WriteFile(name, []byte(contents), 0o600) //nolint:wrapcheck // the error names the file
+}
+
+// names counts the uses of names TIPNR records in the brief's verses.
+func names(b brief.Brief) int {
+	n := 0
+	for _, v := range b.Verses {
+		n += len(v.Names)
+	}
+
+	return n
 }
 
 // check reads the vault, prints every problem and a summary, and returns

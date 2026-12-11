@@ -140,6 +140,13 @@ func parseTIPNR(s string) (Ref, int, error) {
 		verse = verse[:n-1]
 	}
 
+	// TIPNR numbers a psalm's title as verse 0. The Berean Standard Bible
+	// prints the title at the start of verse 1, so a name in the title is
+	// in verse 1. Every other verse is numbered alike.
+	if verse == "0" {
+		verse = "1"
+	}
+
 	ref, err := refFrom(book.OSIS, parts[1], verse, s)
 
 	return ref, occurrence, err

@@ -1,32 +1,50 @@
 [
   {
-    "id": "recOIPcFaPCjMpQ6w",
-    "createdTime": "2020-08-20T14:38:18.000Z",
+    "id": "rechJv1ksZ00ye38i",
+    "createdTime": "2020-08-27T01:23:18.000Z",
     "fields": {
-      "title": "Creation of all things",
-      "eventID": 1,
-      "startDate": "-4003",
-      "duration": "7D",
+      "title": "Abraham enters Canaan",
+      "eventID": 71,
+      "startDate": "-1920",
+      "duration": "1D",
+      "predecessor": [
+        "recXveJRjCtPNMLqs"
+      ],
+      "lag": "75Y",
+      "lagType": "FS",
+      "partOf": [
+        "recc78JIsfuTy7cNu"
+      ],
       "verses": [
-        "rec7mkRLwey2ntUG9",
-        "rec7DRaTJV5ANnvEj",
-        "recxtLDOVbJSsI8iR"
+        "recVgar4gTGR2K8Qh",
+        "recSaKMEcqIIbKjhk",
+        "recR3xG3sc4IibfJv"
       ],
       "participants": [
-        "reccZB8SVU5bEMcgo",
-        "recgkFqZovgbr3pAi",
-        "reco82mzy0XTzaOgv"
+        "reccdFYIq50NyxNej",
+        "recH5aFqTzpwfDSRi",
+        "rechda7WMDuW1jBTq"
       ],
-      "verseSort": "01001001",
-      "modified": "2026-10-22T05:37:00.000Z",
-      "sortKey": -4002.98998999,
+      "locations": [
+        "recRxBBePxyyV6TFO",
+        "recyuzIRhPm1IFEu0",
+        "recUySlrBva4ffoVs"
+      ],
+      "verseSort": "01012001",
+      "modified": "2026-10-23T04:45:24.000Z",
+      "sortKey": -1919.98987999,
       "people (from verses)": [
+        "reccdFYIq50NyxNej",
         "reccZB8SVU5bEMcgo",
-        "reccZB8SVU5bEMcgo",
-        "reco82mzy0XTzaOgv"
+        "reccdFYIq50NyxNej"
+      ],
+      "places (from verses)": [
+        "recyuzIRhPm1IFEu0",
+        "recyuzIRhPm1IFEu0",
+        "recRxBBePxyyV6TFO"
       ],
       "definitions": [
-        "recrLNpkdVM24oNnq"
+        "recpuym2IEYu49nXm"
       ]
     }
   }
