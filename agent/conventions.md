@@ -159,6 +159,21 @@ every link carries display text, even when it matches the readable name:
 
 Link names only: pronouns and descriptions such as "his wife" are not linked.
 
+#### God, Jesus and divine titles
+
+These rules hold in every book, whichever chapters have been imported:
+
+- **God and the Holy Spirit are not linked**, and have no note: "the LORD", "God",
+  "the Lord God", "the Spirit of God", "the Holy Spirit" and every other name or title
+  for them stay plain text.
+- **Jesus is a person** and is linked like one, by name only: "Jesus", "Jesus Christ" and
+  "Christ" link to `jesus`, such as `[[jesus|Christ]]`.
+- **Titles that can refer to God or to Jesus are never linked**: "the Lord", "the Son",
+  "the Lamb", "the Word" and the like. Deciding whom a title means is interpretation,
+  which no source states.
+
+For example, "the Lord Jesus Christ" becomes `the Lord [[jesus|Jesus Christ]]`.
+
 ### In front matter
 
 A property whose value is another note holds a wikilink to it, quoted, because YAML

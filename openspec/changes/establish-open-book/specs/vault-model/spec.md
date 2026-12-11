@@ -54,7 +54,15 @@ Each verse in a chapter note SHALL be its own line, starting with its verse numb
 - **THEN** the verse text appears without its block ID
 
 ### Requirement: Names are linked in the verse text
-Each mention of a person, place or group in a verse SHALL be an Obsidian link to that entity's note, displaying the name exactly as the translation writes it.
+Each mention of a person, place or group in a verse SHALL be an Obsidian link to that entity's note, displaying the name exactly as the translation writes it. Names and titles of God and the Holy Spirit, and titles that can refer to God or to Jesus, SHALL NOT be linked. Jesus SHALL be linked as a person, by name.
+
+#### Scenario: Divine name left unlinked
+- **WHEN** Genesis 12:1 reads "Then the LORD said to Abram"
+- **THEN** "the LORD" is plain text and "Abram" is a link
+
+#### Scenario: Jesus linked by name only
+- **WHEN** a verse reads "the Lord Jesus Christ"
+- **THEN** it contains `the Lord [[jesus|Jesus Christ]]`
 
 #### Scenario: Name differs from note name
 - **WHEN** Genesis 12:1 mentions "Abram" and his note is `abraham`
