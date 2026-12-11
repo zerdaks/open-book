@@ -231,6 +231,8 @@ A property is stored only in the note types listed under "Stored in".
 | `sources`             | annotation notes      | source names                                    | [P248](https://www.wikidata.org/wiki/Property:P248) stated in                                                                                                                            |                                       |
 | `certainty`           | annotation notes      | `probable` or `possible`                        | [P1480](https://www.wikidata.org/wiki/Property:P1480) sourcing circumstances                                                                                                             |                                       |
 | `wikidata`            | annotation notes      | an item ID, such as `Q9181`                     | none: the item itself                                                                                                                                                                    |                                       |
+| `theographic_id`      | annotation notes      | the entity's ID in Theographic Bible Metadata   | none: a source's own ID                                                                                                                                                                  |                                       |
+| `tipnr_id`            | person, place         | the entity's unique name in TIPNR               | none: a source's own ID                                                                                                                                                                  |                                       |
 
 A value that is a note is a quoted link, and a property that can have several values
 (people, groups, places, `verses`, `sources`) is always a list, even with one entry.
@@ -268,7 +270,11 @@ number, with years BC negative: 2091 BC is `-2091`. There is no year 0, so 1 BC 
 ### Sources
 
 Every annotation note lists the sources its facts came from in `sources`, by the names
-used in `CREDITS.md`. Where the sources disagree, or an identification is uncertain,
-such as a disputed modern location, the note records a `certainty` of `probable` or
-`possible`; it is left out when the identification is certain. Where a matching
-Wikidata item exists, the note records its ID in `wikidata`.
+used in `CREDITS.md`. Where an identification is uncertain, such as a disputed modern
+location, or the user settled a disagreement between sources, the note records a
+`certainty` of `probable` or `possible`; it is left out when the identification is
+certain.
+
+A note records the entity's ID in each source that has it: `theographic_id`,
+`tipnr_id` and `wikidata`, written exactly as the source writes it. These IDs are how
+an import finds the note again (see [Reusing existing notes](#reusing-existing-notes)).
