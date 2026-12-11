@@ -278,3 +278,138 @@ certain.
 A note records the entity's ID in each source that has it: `theographic_id`,
 `tipnr_id` and `wikidata`, written exactly as the source writes it. These IDs are how
 an import finds the note again (see [Reusing existing notes](#reusing-existing-notes)).
+
+## Importing a chapter
+
+The agent imports one chapter at a time. Given a chapter, such as Genesis 12, it
+produces:
+
+- the chapter note, with its verses, links and cross-references
+- a note for every person, place, group, event and period the chapter involves, created
+  or updated
+- the chapter's report, at `agent/reports/<book>-<chapter>.md`
+
+An entity is involved if a verse of the chapter mentions it, or it is an event or
+period that covers one of the chapter's verses. Other notes change only when the import
+requires it: a rename to add a qualifier, or the other half of a `spouse`.
+
+### Sources
+
+Every fact comes from one of these sources, and from nowhere else. The agent never adds
+a fact from its own knowledge, even one it is sure of.
+
+| Source                          | Kind          | Used for                                                                                          |
+| ------------------------------- | ------------- | ------------------------------------------------------------------------------------------------- |
+| Theographic Bible Metadata      | primary       | people, places, groups, events and periods; their relationships and dates; the verses naming them |
+| OpenBible.info Bible Geocoding  | primary       | where a place is today, its `coordinate_location` and how certain that is                         |
+| OpenBible.info Cross References | primary       | cross-references, and their order by relevance                                                    |
+| TIPNR                           | primary       | telling apart people and places that share a name; family relations; other names                  |
+| Wikipedia                       | supplementary | checking an identification the primary sources leave unclear                                      |
+| Wikidata                        | supplementary | the `wikidata` ID; checking an identification                                                     |
+
+- A note's `sources` uses these names, exactly as `CREDITS.md` writes them.
+- A supplementary source never overrides a primary one. If they disagree, that is a
+  conflict for the report.
+- Using a source not in this table is a change to these conventions and to
+  `CREDITS.md`, which the user decides. The agent does not do it during an import.
+- Verse text comes from the chosen translation. Until the translation is chosen, no
+  verse text is committed.
+
+### Fetching
+
+The agent fetches what the chapter needs from the sources at import time: their
+published files and APIs, at the links in `CREDITS.md`. Downloaded files go in `tmp/`,
+which git ignores, and are not committed. Everything the site needs is written into the
+vault, so building or viewing the site never contacts a source.
+
+### Reusing existing notes
+
+Before creating an annotation note, the agent looks for an existing note for the same
+entity, in this order:
+
+1. by source ID: a note whose `theographic_id`, `tipnr_id` or `wikidata` matches
+2. by name: a note whose name or `aliases` include the entity's name
+
+If a note matches by ID, the agent updates it: it adds facts and sources the note lacks
+and brings it up to the current conventions. It never creates a second note for the
+same entity.
+
+If a note matches by name only and its IDs show a different entity, the two share a
+name: the agent qualifies both (see [Qualifiers](#qualifiers)). If the agent cannot tell
+whether a note is the same entity, it does not guess: it reports a conflict and leaves
+the entity unlinked until the user decides.
+
+### Links to content not yet imported
+
+The agent writes a link even if its target does not exist yet, and never creates a
+placeholder note for it. A cross-reference to an unimported chapter, or a `father` who
+appears in no imported chapter, stays an unresolved link until that chapter is
+imported.
+
+### The report
+
+Every import writes a report to `agent/reports/<book>-<chapter>.md`. It is committed
+with the chapter, so the decisions taken remain on record. It has three sections, each
+holding `None.` when empty.
+
+```markdown
+# Genesis 12
+
+Imported 2026-12-11 from Theographic Bible Metadata, OpenBible.info Bible Geocoding,
+OpenBible.info Cross References and TIPNR.
+
+## Conflicts
+
+### Where is Ai?
+
+- Verse: Genesis 12:8
+- OpenBible.info Bible Geocoding: …
+- Wikipedia: …
+- Decision: _undecided_
+
+## Gaps
+
+- `haran`, `coordinate_location`: no source identifies the site. Checked: OpenBible.info
+  Bible Geocoding, Wikidata.
+
+## Corrections
+
+- `bethel`, `located_in`: imported `[[canaan]]`, corrected to `[[ephraim]]`. Reason: …
+```
+
+**Conflicts.** One entry for every disagreement between sources: the question, the
+verses it concerns, and what each source says, with its value. The agent does not
+choose between them: it leaves the disputed fact out of the notes and sets the decision
+to `_undecided_`. The user writes the decision during review.
+
+**Gaps.** One entry for every fact the chapter would need that no source states: the
+note, the property, and the sources checked. The agent leaves the fact out.
+
+**Corrections.** One entry for every value the user set during review, whether by
+correcting a note or by deciding a conflict: the note, the property, the value imported,
+the value accepted and why. This list is what later imports must respect.
+
+### Review
+
+An import is reviewed as one change. The agent leaves everything it created and changed
+for the chapter uncommitted, on its own branch if the user asks, and commits nothing
+itself. The user reviews the diff with the report beside it, edits notes directly to
+correct them, writes each decision, and records every correction in the report. The
+user's commit accepts the chapter; only committed content is part of the vault.
+
+### Re-running a chapter
+
+A chapter can be imported again, to bring it up to date with the current conventions
+and sources. A re-run:
+
+- reads the chapter's report first, and keeps every value under Corrections and every
+  decision under Conflicts
+- also keeps the corrections recorded in other chapters' reports for any note it
+  changes, found by searching `agent/reports/` for the note's name
+- finds existing notes by their source IDs, so it creates no duplicates
+- rewrites the report: decided conflicts and all corrections stay as they are, new
+  conflicts are added as undecided, and gaps are listed afresh
+- is reviewed as one change, like a first import
+
+The same applies to any import that changes a note another chapter created: a
+correction made in any review holds until the user changes it.
