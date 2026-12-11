@@ -1,0 +1,15 @@
+---
+aliases:
+  - Haran (city)
+  - Haran
+instance_of: place
+located_in: "[[paddan-aram]]"
+coordinate_location: [36.8667, 39.0333]
+sources:
+  - Theographic Bible Metadata
+  - OpenBible.info Bible Geocoding
+  - TIPNR
+certainty: probable
+theographic_id: test-haran-place
+tipnr_id: test-haran-place
+---

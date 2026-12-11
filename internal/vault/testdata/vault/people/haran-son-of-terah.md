@@ -1,0 +1,12 @@
+---
+aliases:
+  - Haran (son of Terah)
+  - Haran
+instance_of: person
+father: "[[terah]]"
+sources:
+  - Theographic Bible Metadata
+  - TIPNR
+theographic_id: test-haran-person
+tipnr_id: test-haran-person
+---
