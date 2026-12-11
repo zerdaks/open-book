@@ -21,7 +21,7 @@ Before writing a chapter, the agent SHALL gather what the sources say about it i
 - **THEN** the brief lists each verse of Genesis 12 with the names the sources record in it, each source's identification of them and the verse's cross-references, and the vault is unchanged
 
 ### Requirement: Notes are written from the sources and the agent's decisions
-The agent SHALL record its decisions for a chapter in that chapter's decisions file and SHALL NOT write vault content itself. `openbook write` SHALL write the chapter's notes from the brief and the decisions, taking every value from the sources through fixed formatting rules. The agent's only prose SHALL be the report.
+The agent SHALL record its decisions for a chapter in that chapter's decisions file and SHALL NOT write vault content itself. `openbook write` SHALL write the chapter's notes from the sources and the decisions, taking every value from the sources through fixed formatting rules. The agent's only prose SHALL be the report.
 
 #### Scenario: Writing Genesis 12
 - **WHEN** the agent has recorded its decisions for Genesis 12 and runs `openbook write genesis-12`
