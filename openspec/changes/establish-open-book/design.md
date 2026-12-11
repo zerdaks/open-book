@@ -9,11 +9,13 @@ Three parts share one repository: an Obsidian vault edited by people and an agen
 ## Goals / Non-Goals
 
 **Goals:**
+
 - The vault works fully in Obsidian on its own, using links, backlinks, properties and aliases.
 - The site extends the vault with what Obsidian cannot show, without the vault having to mirror it.
 - The import of one chapter is repeatable, attributable and reviewable as one change.
 
 **Non-Goals:**
+
 - Choosing a public host or setting up deployment.
 - A map view, phone layouts, personal notes or reader contributions.
 
@@ -86,6 +88,7 @@ open-book/
   - `openbook import <chapter>` writes the chapter note (verse text, block IDs, cross-references), links each name whose target is certain, creates or updates the notes of the entities involved, matching existing notes by source ID, and writes the list of what it could not decide for the agent.
   - `openbook check` checks the vault against the conventions and changes nothing: required properties present, no unknown properties, one-sided storage respected, spouses in agreement, note names unique and verse blocks well formed. It is run on its own, after an import or after notes are edited by hand; no other subcommand runs it.
   - `openbook site` writes the site's pages (see Site).
+- **Sources come only from their publishers.** `fetch` downloads each source from its publisher's own address, never through a third party that repackages it, so what the vault cites is what the publisher released. Each publishes only whole files, so `fetch` downloads them whole, once, and `import` reads a chapter's part from the copies. Alternative considered: the Free Use Bible API at bible.helloao.org, which serves the BSB, the cross-references and Theographic one chapter at a time but is a third party, and does not serve TIPNR or the geocoding data.
 - **TIPNR makes most linking deterministic.** For each person and place it lists every verse that names them, marking repeats within a verse (`Gen.12.4a`, `Gen.12.4b`), so `import` can link most names without judgement. Its name forms follow the ESV; where the BSB spells a name differently, `import` leaves it to the agent. Its file is a documented, tab-separated text: one block per entity, a header line with relations, then one line per name form with its verses.
 
 ## Risks / Trade-offs
