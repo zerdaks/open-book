@@ -17,7 +17,7 @@
 ## 2. Conventions
 
 - [x] 2.1 Write `agent/conventions.md` covering folders, file and note naming as slugs, qualifiers, readable names and aliases, verse blocks, in-text links and the cross-reference section; verify each vault-model requirement is covered
-- [ ] 2.2 Add the property table: every property, the note types that store it, its Wikidata ID and one-sided storage rule, checked against wikidata.org; verify each ID resolves to the intended property
+- [x] 2.2 Add the property table: every property, the note types that store it, its Wikidata ID and one-sided storage rule, checked against wikidata.org; verify each ID resolves to the intended property
 - [ ] 2.3 Add the import rules: allowed sources, reusing existing notes, unresolved links, the report format at `agent/reports/<book>-<chapter>.md`, recording accepted corrections and re-runs; verify each chapter-import requirement is covered
 - [ ] 2.4 Write example notes for one chapter, person, place, group, event (with legs) and period as test fixtures outside `vault/`; verify they follow the conventions by reading them against the property table
 
