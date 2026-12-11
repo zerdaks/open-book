@@ -29,7 +29,7 @@
 - [ ] 3.4 Implement `openbook fetch` to download every source into `tmp/` and record each file's download date and SHA-256 checksum; verify a second run records the same checksums when the sources are unchanged
 - [ ] 3.5 Implement readers in `internal/` for `bsb.txt`, TIPNR, Theographic Bible Metadata, OpenBible.info cross-references and OpenBible.info geocoding; verify with unit tests over short excerpts of each file kept in `testdata/`
 - [ ] 3.6 Implement `openbook import <chapter>` to write the chapter note, link each name whose target is certain, create or update the involved entity notes matched by source ID, and write the list of open questions for the agent; verify on an excerpt of the sources that the output follows the conventions and that a second run changes nothing
-- [ ] 3.7 Rewrite the import rules in `agent/conventions.md` so that the commands do the mechanical work and the agent handles only the open questions and the report; verify each chapter-import requirement is still covered
+- [ ] 3.7 Slim `agent/conventions.md` to what needs judgement (ambiguous names and qualifiers, divine names, conflicts and gaps, the report, review and re-runs), the property table, and short pointers to `openbook check` and `openbook import` for everything they enforce or do; verify each vault-model and chapter-import requirement is still covered by the document or the commands
 
 ## 4. Reading site
 
