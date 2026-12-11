@@ -1,0 +1,258 @@
+/* A light, minimal reading page. One typeface, Inter, with contrast from size
+   and weight; white and near-black with greys for everything secondary; and a
+   single accent, the full stop after the site's name. Colours follow the
+   system's light or dark setting. */
+
+:root {
+  --paper: #ffffff;
+  --ink: #111111;
+  --body: #3a3a3a;
+  --muted: #9a9a9a;
+  --faint: #e6e6e6;
+  --accent: #e0602d;
+  --margin-width: 13rem;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #121212;
+    --ink: #f2f2f2;
+    --body: #c4c4c4;
+    --muted: #7a7a7a;
+    --faint: #2c2c2c;
+    --accent: #ee7a4a;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--body);
+  font-family: "Inter Variable", system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 350;
+  line-height: 1.8;
+}
+
+/* The text column is centred, and the margin markers hang in the space to
+   its right. */
+header,
+main,
+footer {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* On a screen too narrow for that, the column moves left to make room. */
+@media (max-width: 75rem) {
+  header,
+  main,
+  footer {
+    padding-right: calc(var(--margin-width) + 3rem);
+  }
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+header {
+  padding-top: 2.2rem;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+header a::after {
+  content: ".";
+  color: var(--accent);
+}
+
+h1 {
+  margin: 4rem 0 1.2rem;
+  font-size: 2.4rem;
+  font-weight: 300;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+/* Small letter-spaced labels. */
+footer,
+.chapter a[href^="/events/"]::before,
+.chapter a[href^="/periods/"]::before {
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+footer {
+  padding-top: 3rem;
+  padding-bottom: 2rem;
+  font-size: 0.72rem;
+}
+
+footer a:hover,
+.pager a:hover {
+  color: var(--ink);
+}
+
+table {
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.4rem 1rem 0.4rem 0;
+  border-bottom: 1px solid var(--faint);
+  vertical-align: top;
+}
+
+th {
+  font-weight: 500;
+  color: var(--muted);
+}
+
+main a:not(.chapter a) {
+  text-decoration: underline 1px var(--faint);
+  text-underline-offset: 0.25em;
+}
+
+/* Toggles */
+
+.toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-bottom: 3rem;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.toggles label {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.toggles input {
+  margin: 0;
+  accent-color: var(--body);
+}
+
+/* Verses */
+
+.chapter p {
+  margin: 0 0 0.9rem;
+}
+
+/* The verse number. */
+.chapter p > strong:first-child {
+  font-size: 0.7em;
+  font-weight: 500;
+  color: var(--muted);
+  margin-right: 0.2em;
+  vertical-align: 0.3em;
+}
+
+/* Names: in the darkest ink with a faint underline, a different stroke for
+   each type. */
+.chapter a[href^="/people/"],
+.chapter a[href^="/places/"],
+.chapter a[href^="/groups/"] {
+  color: var(--ink);
+  text-decoration: underline 1px var(--faint);
+  text-underline-offset: 0.25em;
+}
+
+.chapter a[href^="/places/"] {
+  text-decoration-style: dotted;
+  text-decoration-color: var(--muted);
+}
+
+.chapter a[href^="/groups/"] {
+  text-decoration-style: dashed;
+  text-decoration-color: var(--muted);
+}
+
+/* Margin markers: events, periods and cross-references, written inside the
+   verse they concern and moved into the margin beside it. A cross-reference
+   to a chapter not yet on the site is unlinked emphasis. */
+.chapter a[href^="/events/"],
+.chapter a[href^="/periods/"],
+.chapter a[href^="/bible/"],
+.chapter p em {
+  float: right;
+  clear: right;
+  width: var(--margin-width);
+  margin-right: calc(-1 * var(--margin-width) - 2rem);
+  padding-top: 0.25rem;
+  font-size: 0.74rem;
+  font-style: normal;
+  line-height: 1.45;
+  color: var(--body);
+}
+
+.chapter a[href^="/bible/"],
+.chapter p em {
+  color: var(--muted);
+}
+
+.chapter a[href^="/events/"]::before,
+.chapter a[href^="/periods/"]::before {
+  display: block;
+  margin-bottom: 0.15rem;
+}
+
+.chapter a[href^="/events/"]::before {
+  content: "Event";
+}
+
+.chapter a[href^="/periods/"]::before {
+  content: "Period";
+}
+
+.chapter a[href^="/events/"]:hover,
+.chapter a[href^="/periods/"]:hover,
+.chapter a[href^="/bible/"]:hover {
+  color: var(--ink);
+}
+
+/* Switched-off names read as plain text; switched-off markers disappear. */
+.hide-people .chapter a[href^="/people/"],
+.hide-places .chapter a[href^="/places/"],
+.hide-groups .chapter a[href^="/groups/"] {
+  color: inherit;
+  text-decoration: none;
+  pointer-events: none;
+}
+
+.hide-events .chapter a[href^="/events/"],
+.hide-periods .chapter a[href^="/periods/"],
+.hide-cross-references .chapter a[href^="/bible/"],
+.hide-cross-references .chapter p em {
+  display: none;
+}
+
+/* Previous and next chapters */
+
+.pager {
+  display: flex;
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--faint);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.pager .next {
+  margin-left: auto;
+}

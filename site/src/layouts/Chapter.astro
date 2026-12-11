@@ -1,0 +1,44 @@
+---
+// The layout of a chapter page: its toggles, its verses and links to the
+// previous and next chapters.
+import Base from "./Base.astro";
+import { annotationTypes } from "../lib/toggles";
+
+interface PageLink {
+  title: string;
+  href: string;
+}
+
+interface Props {
+  frontmatter: { title: string; previous?: PageLink; next?: PageLink };
+}
+
+const { frontmatter } = Astro.props;
+const { previous, next } = frontmatter;
+---
+
+<Base title={frontmatter.title}>
+  <form class="toggles" aria-label="Annotations">
+    {annotationTypes.map(({ key, label }) => (
+      <label>
+        <input type="checkbox" name={key} checked />
+        {label}
+      </label>
+    ))}
+  </form>
+  <article class="chapter">
+    <slot />
+  </article>
+  <nav class="pager">
+    {previous && <a href={previous.href}>← {previous.title}</a>}
+    {next && (
+      <a class="next" href={next.href}>
+        {next.title} →
+      </a>
+    )}
+  </nav>
+</Base>
+
+<script>
+  import "../scripts/toggles";
+</script>

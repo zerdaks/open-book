@@ -1,0 +1,14 @@
+---
+// The layout of the index and credits pages.
+import Base from "./Base.astro";
+
+interface Props {
+  frontmatter: { title: string };
+}
+
+const { frontmatter } = Astro.props;
+---
+
+<Base title={frontmatter.title}>
+  <slot />
+</Base>
