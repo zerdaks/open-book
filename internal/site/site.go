@@ -18,7 +18,7 @@ import (
 // Page is one page of the site.
 type Page struct {
 	// Path is the page's path under site/src/pages, such as
-	// "bible/genesis/genesis-12.md".
+	// "bible/genesis/12.md".
 	Path string
 	// Contents is the page's Markdown, front matter included.
 	Contents string
@@ -124,10 +124,23 @@ func (s site) chapters() ([]vault.Note, error) {
 	return chapters, nil
 }
 
-// address returns the site address of a note, which mirrors its path in the
-// vault, such as "/people/abraham/".
+// pagePath returns the path of a note's page, which mirrors its path in the
+// vault, such as "people/abraham.md". A chapter's leaves out the book its note's
+// name repeats: "bible/genesis/12.md" for the note genesis-12.
+func pagePath(n vault.Note) string {
+	if n.IsChapter() {
+		if book, chapter, err := brief.ParseChapter(n.Name); err == nil {
+			return fmt.Sprintf("bible/%s/%d.md", book.Slug(), chapter)
+		}
+	}
+
+	return n.Path
+}
+
+// address returns the site address of a note's page, such as
+// "/people/abraham/" or "/bible/genesis/12/".
 func address(n vault.Note) string {
-	return "/" + strings.TrimSuffix(n.Path, ".md") + "/"
+	return "/" + strings.TrimSuffix(pagePath(n), ".md") + "/"
 }
 
 // title returns a note's readable name: the first of its aliases, or its name.
@@ -149,12 +162,12 @@ type pageLink struct {
 
 // frontMatter writes a page's front matter. Each value is written as JSON,
 // which YAML reads as is.
-func frontMatter(pagePath, layout string, fields ...field) string {
+func frontMatter(file, layout string, fields ...field) string {
 	var b strings.Builder
 
 	b.WriteString("---\n")
 
-	depth := strings.Count(pagePath, "/")
+	depth := strings.Count(file, "/")
 	writeField(&b, field{"layout", strings.Repeat("../", depth+1) + "layouts/" + layout})
 
 	for _, f := range fields {
@@ -186,7 +199,7 @@ func writeField(b *strings.Builder, f field) {
 // number, names linked, each after the list that is its margin note: the
 // periods, events and cross-references that concern it.
 func (s site) chapterPage(c vault.Note, previous, next *vault.Note) Page {
-	pagePath := c.Path
+	chapterPath := pagePath(c)
 	fields := []field{{"title", title(c)}, {"description", chapterDescription(c)}}
 
 	if previous != nil {
@@ -201,7 +214,7 @@ func (s site) chapterPage(c vault.Note, previous, next *vault.Note) Page {
 
 	var b strings.Builder
 
-	b.WriteString(frontMatter(pagePath, chapterLayout, fields...))
+	b.WriteString(frontMatter(chapterPath, chapterLayout, fields...))
 
 	for _, v := range c.Verses {
 		if note := notes[v.Number].list(); note != "" {
@@ -217,7 +230,7 @@ func (s site) chapterPage(c vault.Note, previous, next *vault.Note) Page {
 		b.WriteString(s.verseText(v.Text) + "\n")
 	}
 
-	return Page{Path: pagePath, Contents: b.String()}
+	return Page{Path: chapterPath, Contents: b.String()}
 }
 
 // wikilink matches the links the conventions use in verse text, such as
@@ -477,11 +490,11 @@ func marker(text string, n vault.Note, kind string) string {
 // indexPage lists the imported chapters, which are in canonical order: each
 // book's name as a heading, then its chapters' numbers.
 func indexPage(chapters []vault.Note) (Page, error) {
-	const pagePath = "index.md"
+	const indexPath = "index.md"
 
 	var b strings.Builder
 
-	b.WriteString(frontMatter(pagePath, pageLayout,
+	b.WriteString(frontMatter(indexPath, pageLayout,
 		field{"title", "Chapters"},
 		field{"headTitle", "Open Book: the Bible with its people, places and events"},
 		field{"description", "Read the Bible with its people, places, groups, events, periods and " +
@@ -509,13 +522,13 @@ func indexPage(chapters []vault.Note) (Page, error) {
 		fmt.Fprintf(&b, "- [%d](%s)\n", chapter, address(c))
 	}
 
-	return Page{Path: pagePath, Contents: b.String()}, nil
+	return Page{Path: indexPath, Contents: b.String()}, nil
 }
 
 // creditsPage writes CREDITS.md as the credits page, its first heading
 // becoming the page's title.
 func creditsPage(credits string) Page {
-	const pagePath = "credits.md"
+	const creditsPath = "credits.md"
 
 	pageTitle := "Credits"
 	body := strings.ReplaceAll(credits, "\r\n", "\n")
@@ -525,10 +538,10 @@ func creditsPage(credits string) Page {
 		body = rest
 	}
 
-	front := frontMatter(pagePath, pageLayout,
+	front := frontMatter(creditsPath, pageLayout,
 		field{"title", pageTitle},
 		field{"description", "The sources Open Book is built from, with their authors, licences and links."},
 	)
 
-	return Page{Path: pagePath, Contents: front + "\n" + strings.TrimLeft(body, "\n")}
+	return Page{Path: creditsPath, Contents: front + "\n" + strings.TrimLeft(body, "\n")}
 }

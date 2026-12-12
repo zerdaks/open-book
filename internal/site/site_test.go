@@ -50,8 +50,8 @@ func note(t *testing.T, notePath, contents string) vault.Note {
 // html matches the start of an HTML tag, comment or declaration.
 var html = regexp.MustCompile(`<[A-Za-z/!?]`)
 
-// the fixture chapter becomes one plain Markdown page at the address of its
-// note, with its verses numbered, its block IDs gone and its names linked.
+// the fixture chapter becomes one plain Markdown page at its book and
+// number, with its verses numbered, its block IDs gone and its names linked.
 func TestPages_Chapter(t *testing.T) {
 	pages := fixturePages(t)
 
@@ -81,7 +81,7 @@ description: "Genesis 12: Then the LORD said to Abram, “Leave your country, yo
 **4** So [Abram](/people/abraham/) departed, as the LORD had directed him, and Lot went with him. [Abram](/people/abraham/) was seventy-five years old when he left [Haran](/places/haran-city/).
 
 **5** And [Abram](/people/abraham/) took his wife [Sarai](/people/sarah/), his nephew Lot, and all the possessions and people they had acquired in [Haran](/places/haran-city/), and set out for the land of Canaan. When they came to the land of Canaan,
-`, pages["bible/genesis/genesis-12.md"])
+`, pages["bible/genesis/12.md"])
 }
 
 // no page contains HTML or a block ID.
@@ -102,14 +102,14 @@ func TestPages_PreviousAndNext(t *testing.T) {
 		note(t, "bible/genesis/genesis-2.md", strings.Replace(chapter, "%s", "Genesis 2", 1)),
 	})
 
-	assert.Contains(t, pages["bible/genesis/genesis-2.md"],
-		"title: \"Genesis 2\"\ndescription: \"Genesis 2: Text.\"\nnext: {\"title\":\"Genesis 12\",\"href\":\"/bible/genesis/genesis-12/\"}\n---")
-	assert.Contains(t, pages["bible/genesis/genesis-12.md"],
-		"previous: {\"title\":\"Genesis 2\",\"href\":\"/bible/genesis/genesis-2/\"}\n"+
-			"next: {\"title\":\"Exodus 1\",\"href\":\"/bible/exodus/exodus-1/\"}\n")
-	assert.Contains(t, pages["bible/exodus/exodus-1.md"],
-		"previous: {\"title\":\"Genesis 12\",\"href\":\"/bible/genesis/genesis-12/\"}\n---")
-	assert.NotContains(t, pages["bible/exodus/exodus-1.md"], "next:")
+	assert.Contains(t, pages["bible/genesis/2.md"],
+		"title: \"Genesis 2\"\ndescription: \"Genesis 2: Text.\"\nnext: {\"title\":\"Genesis 12\",\"href\":\"/bible/genesis/12/\"}\n---")
+	assert.Contains(t, pages["bible/genesis/12.md"],
+		"previous: {\"title\":\"Genesis 2\",\"href\":\"/bible/genesis/2/\"}\n"+
+			"next: {\"title\":\"Exodus 1\",\"href\":\"/bible/exodus/1/\"}\n")
+	assert.Contains(t, pages["bible/exodus/1.md"],
+		"previous: {\"title\":\"Genesis 12\",\"href\":\"/bible/genesis/12/\"}\n---")
+	assert.NotContains(t, pages["bible/exodus/1.md"], "next:")
 
 	assert.Equal(t, `---
 layout: "../layouts/Page.astro"
@@ -120,12 +120,12 @@ description: "Read the Bible with its people, places, groups, events, periods an
 
 ## Genesis
 
-- [2](/bible/genesis/genesis-2/)
-- [12](/bible/genesis/genesis-12/)
+- [2](/bible/genesis/2/)
+- [12](/bible/genesis/12/)
 
 ## Exodus
 
-- [1](/bible/exodus/exodus-1/)
+- [1](/bible/exodus/1/)
 `, pages["index.md"])
 }
 
@@ -147,9 +147,9 @@ aliases:
 		note(t, "bible/hebrews/hebrews-11.md", "---\naliases:\n  - Hebrews 11\n---\n\n8 Text. ^v8\n"),
 	})
 
-	assert.Contains(t, pages["bible/genesis/genesis-12.md"],
-		"\n- [Hebrews 11:8](/bible/hebrews/hebrews-11/#v8) (24)\n- *Acts 7:2–3* (-2)\n\n**1** Text.\n")
-	assert.NotContains(t, pages["bible/genesis/genesis-12.md"], "Cross-references")
+	assert.Contains(t, pages["bible/genesis/12.md"],
+		"\n- [Hebrews 11:8](/bible/hebrews/11/#v8) (24)\n- *Acts 7:2–3* (-2)\n\n**1** Text.\n")
+	assert.NotContains(t, pages["bible/genesis/12.md"], "Cross-references")
 }
 
 // a verse with more than three cross-references shows the first three, then
@@ -169,7 +169,7 @@ aliases:
 `),
 	})
 
-	assert.Contains(t, pages["bible/genesis/genesis-12.md"], `
+	assert.Contains(t, pages["bible/genesis/12.md"], `
 - *Acts 7:2*
 - *Acts 7:3*
 - *Acts 7:4*
@@ -195,8 +195,18 @@ aliases:
 `),
 	})
 
-	assert.Contains(t, pages["bible/genesis/genesis-1.md"],
+	assert.Contains(t, pages["bible/genesis/1.md"],
 		`**1** A \<b\>bold\</b\> \*claim\* \& Abram\_.`)
+}
+
+// a chapter of a book whose name has hyphens is at the book and its number.
+func TestPages_HyphenatedBook(t *testing.T) {
+	pages := pagesOf(t, []vault.Note{
+		note(t, "bible/1-samuel/1-samuel-17.md", "---\naliases:\n  - 1 Samuel 17\n---\n\n1 Text. ^v1\n"),
+	})
+
+	assert.Contains(t, pages, "bible/1-samuel/17.md")
+	assert.Contains(t, pages["index.md"], "- [17](/bible/1-samuel/17/)")
 }
 
 // a chapter note whose name is not a chapter stops the site.
