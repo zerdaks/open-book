@@ -15,5 +15,5 @@ aliases:
 
 ## Cross-references
 
-- Verse 1: [[acts-7#^v2|Acts 7:2–3]], [[hebrews-11#^v8|Hebrews 11:8]]
-- Verse 3: [[galatians-3#^v8|Galatians 3:8]]
+- Verse 1: [[acts-7#^v2|Acts 7:2–3]] (31), [[hebrews-11#^v8|Hebrews 11:8]] (24)
+- Verse 3: [[galatians-3#^v8|Galatians 3:8]] (-2)

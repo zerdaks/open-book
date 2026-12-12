@@ -237,7 +237,7 @@ theographic_id: rechJv1ksZ00ye38i
 	assert.Contains(t, note, "\n\n4 So [[abraham|Abram]] departed, as the LORD had directed him, and [[lot|Lot]] went "+
 		"with him. [[abraham|Abram]] was seventy-five years old when he left [[haran-city|Haran]]. ^v4\n\n")
 	assert.True(t, strings.HasSuffix(note, " ^v5\n\n## Cross-references\n\n"+
-		"- Verse 1: [[genesis-15#^v7|Genesis 15:7]], [[psalm-45#^v10|Psalm 45:10–11]]\n"))
+		"- Verse 1: [[genesis-15#^v7|Genesis 15:7]] (14), [[psalm-45#^v10|Psalm 45:10–11]] (8)\n"))
 }
 
 var linkMarkup = regexp.MustCompile(`\[\[[^|\]]*\|([^\]]*)\]\]`)

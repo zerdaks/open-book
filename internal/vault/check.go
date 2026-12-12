@@ -131,6 +131,7 @@ func Check(notes []Note) []Problem {
 
 		if noteType == chapter {
 			checkVerses(n, report)
+			checkScores(n, report)
 		}
 
 		if noteType == person {
@@ -294,6 +295,15 @@ func checkVerses(n Note, report reporter) {
 
 		if wantID := strings.TrimPrefix(VerseBlockID(want), "^"); v.BlockID != wantID {
 			report(n, "verse %d ends with block ID %q, not %q", want, blockIDText(v.BlockID), "^"+wantID)
+		}
+	}
+}
+
+// checkScores reports cross-references without their score.
+func checkScores(n Note, report reporter) {
+	for _, link := range n.Links {
+		if link.In == InCrossReferences && link.Score == "" {
+			report(n, "cross-reference to %q has no score after it, such as (24)", link.Target+"#^"+link.Block)
 		}
 	}
 }

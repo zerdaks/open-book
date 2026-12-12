@@ -93,6 +93,9 @@ type Link struct {
 	// Property names the front matter property holding the link, when In is
 	// InProperty.
 	Property string
+	// Score is the number written in brackets after a cross-reference, such as
+	// "24" or "-2", or "" if there is none.
+	Score string
 	// Verse is the verse the link belongs to, when In is InVerse or
 	// InCrossReferences; 0 otherwise.
 	Verse int
@@ -121,6 +124,8 @@ var (
 	verseNumber       = regexp.MustCompile(`^(\d+) `)
 	trailingBlockID   = regexp.MustCompile(` \^([A-Za-z0-9-]+)$`)
 	crossReferenceRow = regexp.MustCompile(`^Verse (\d+):`)
+	// linkScore is what follows a cross-reference: its score.
+	linkScore = regexp.MustCompile(`^ \((-?\d+)\)`)
 )
 
 // errNoFrontMatter is returned for a note that does not start with front
@@ -335,7 +340,7 @@ func (r *reader) read(doc ast.Node) {
 }
 
 // readCrossReferences reads a cross-reference list, one item per verse, such
-// as "- Verse 1: [[acts-7#^v2|Acts 7:2–3]]".
+// as "- Verse 1: [[acts-7#^v2|Acts 7:2–3]] (14)".
 func (r *reader) readCrossReferences(list ast.Node) {
 	for item := list.FirstChild(); item != nil; item = item.NextSibling() {
 		verse := 0
@@ -410,6 +415,12 @@ func (r *reader) wikilink(node *wikilink.Node, in Section, verse int) Link {
 	// Without a "|", the parser uses the whole link as its text.
 	if label := r.inlineText(node); label != whole {
 		link.Text = label
+	}
+
+	if after, ok := node.NextSibling().(*ast.Text); ok && in == InCrossReferences {
+		if m := linkScore.FindSubmatch(after.Segment.Value(r.source)); m != nil {
+			link.Score = string(m[1])
+		}
 	}
 
 	return link

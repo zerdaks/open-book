@@ -380,6 +380,10 @@ func (s site) markers(c vault.Note) map[int][]string {
 			display = l.Target
 		}
 
+		if l.Score != "" {
+			display += " (" + l.Score + ")"
+		}
+
 		if _, ok := s.byName[l.Target]; ok {
 			crossRefs[l.Verse] = append(crossRefs[l.Verse], s.link(l.Target, "^"+l.Block, display))
 		} else {

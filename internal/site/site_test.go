@@ -61,11 +61,11 @@ title: "Genesis 12"
 description: "Genesis 12: Then the LORD said to Abram, “Leave your country, your kindred, and your father’s household, and go to the land I will show you. I will make…"
 ---
 
-**1** [Patriarchal age](/periods/patriarchal-age/) [Abraham's journey to Canaan (1–5)](/events/abrahams-journey-to-canaan/) *Acts 7:2–3* *Hebrews 11:8* Then the LORD said to [Abram](/people/abraham/), “Leave your country, your kindred, and your father’s household, and go to the land I will show you.
+**1** [Patriarchal age](/periods/patriarchal-age/) [Abraham's journey to Canaan (1–5)](/events/abrahams-journey-to-canaan/) *Acts 7:2–3 (31)* *Hebrews 11:8 (24)* Then the LORD said to [Abram](/people/abraham/), “Leave your country, your kindred, and your father’s household, and go to the land I will show you.
 
 **2** I will make you into a great nation, and I will bless you; I will make your name great, so that you will be a blessing.
 
-**3** *Galatians 3:8* I will bless those who bless you and curse those who curse you; and all the families of the earth will be blessed through you.”
+**3** *Galatians 3:8 (-2)* I will bless those who bless you and curse those who curse you; and all the families of the earth will be blessed through you.”
 
 **4** [Journey from Haran to Canaan (4–5)](/events/journey-from-haran-to-canaan/) So [Abram](/people/abraham/) departed, as the LORD had directed him, and Lot went with him. [Abram](/people/abraham/) was seventy-five years old when he left [Haran](/places/haran-city/).
 
@@ -118,7 +118,8 @@ description: "Read the Bible with its people, places, groups, events, periods an
 `, pages["index.md"])
 }
 
-// a cross-reference to an imported chapter links to its verse.
+// a cross-reference to an imported chapter links to its verse,
+// and every cross-reference shows its score.
 func TestPages_CrossReferenceToImportedChapter(t *testing.T) {
 	pages := pagesOf(t, []vault.Note{
 		note(t, "bible/genesis/genesis-12.md", `---
@@ -130,13 +131,13 @@ aliases:
 
 ## Cross-references
 
-- Verse 1: [[hebrews-11#^v8|Hebrews 11:8]], [[acts-7#^v2|Acts 7:2–3]]
+- Verse 1: [[hebrews-11#^v8|Hebrews 11:8]] (24), [[acts-7#^v2|Acts 7:2–3]] (-2)
 `),
 		note(t, "bible/hebrews/hebrews-11.md", "---\naliases:\n  - Hebrews 11\n---\n\n8 Text. ^v8\n"),
 	})
 
 	assert.Contains(t, pages["bible/genesis/genesis-12.md"],
-		"**1** [Hebrews 11:8](/bible/hebrews/hebrews-11/#v8) *Acts 7:2–3* Text.\n")
+		"**1** [Hebrews 11:8 (24)](/bible/hebrews/hebrews-11/#v8) *Acts 7:2–3 (-2)* Text.\n")
 	assert.NotContains(t, pages["bible/genesis/genesis-12.md"], "Cross-references")
 }
 

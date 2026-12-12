@@ -38,7 +38,7 @@ documentation, in `cmd/openbook/main.go`, describes each subcommand.
 | Berean Standard Bible           | text          | the verse text of the chapter note                                                                |
 | Theographic Bible Metadata      | primary       | people, places, groups, events and periods; their relationships and dates; the verses naming them |
 | OpenBible.info Bible Geocoding  | primary       | where a place is today, its `coordinate_location` and how certain that is                         |
-| OpenBible.info Cross References | primary       | cross-references, and their order by relevance                                                    |
+| OpenBible.info Cross References | primary       | cross-references, and their scores                                                                |
 | TIPNR                           | primary       | telling apart people and places that share a name; family relations; other names                  |
 | Wikipedia                       | supplementary | checking an identification the primary sources leave unclear                                      |
 | Wikidata                        | supplementary | the `wikidata` ID; checking an identification                                                     |
@@ -278,7 +278,9 @@ type.
   notes, drafts or scratch files. A chapter is at `vault/bible/<book>/<book>-<chapter>.md`,
   and an annotation in the folder for its type: `people/`, `places/`, `groups/`, `events/`
   or `periods/`. Cross-references have no notes: each chapter lists those that start from
-  it.
+  it, highest score first, with the score in brackets: `[[hebrews-11#^v8|Hebrews 11:8]] (24)`.
+  The score is OpenBible.info's, from its visitors' votes. None is left out for its score,
+  even a negative one.
 - The text after an annotation note's front matter is for the user's own curated prose.
   `openbook write` keeps it, and it is the only part of a note edited by hand. Its links
   are wikilinks with display text, such as `[[abraham|Abraham]]`.

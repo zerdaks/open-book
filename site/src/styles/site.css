@@ -369,6 +369,19 @@ main > ul a[href^="/bible/"]:hover {
   display: none;
 }
 
+/* What the scores mean, on a chapter that has cross-references. */
+
+.score-note {
+  margin: 2.5rem 0 0;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.chapter:not(:has(p em, a[href^="/bible/"])) + .score-note,
+.hide-cross-references .score-note {
+  display: none;
+}
+
 /* Previous and next chapters */
 
 .pager {

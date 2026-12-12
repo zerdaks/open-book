@@ -76,8 +76,15 @@ Each mention of a person, place or group in a verse SHALL be an Obsidian link to
 Cross-references SHALL be listed in a `## Cross-references` section at the end of the chapter note, grouped by the verse they start from, each pointing at a verse block in another chapter and displaying the verse's readable reference. A cross-reference SHALL be stored only in the chapter it starts from.
 
 #### Scenario: Cross-reference listed once
-- **WHEN** Genesis 12:1 cross-references Hebrews 11:8
-- **THEN** the Genesis 12 note lists `[[hebrews-11#^v8|Hebrews 11:8]]` under verse 1, and the Hebrews 11 note does not list it back
+- **WHEN** Genesis 12:1 cross-references Hebrews 11:8 with a score of 24
+- **THEN** the Genesis 12 note lists `[[hebrews-11#^v8|Hebrews 11:8]] (24)` under verse 1, and the Hebrews 11 note does not list it back
+
+### Requirement: Cross-references carry their score
+Each cross-reference SHALL be followed by its score in brackets, as OpenBible.info publishes it, and a verse's cross-references SHALL be listed from the highest score to the lowest. None SHALL be left out for its score, so that readers can judge for themselves.
+
+#### Scenario: Cross-reference readers voted down
+- **WHEN** a cross-reference has a score of -2
+- **THEN** it is listed after those with higher scores, followed by `(-2)`
 
 ### Requirement: Note names are plain and unique
 Each annotation note SHALL be named by the slug of its common name. When two entities share a name, each SHALL be qualified by appending the slug of the shortest distinguishing description.

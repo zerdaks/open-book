@@ -34,6 +34,13 @@ Events, periods and cross-references SHALL appear as markers in the margin besid
 - **WHEN** an event lists Genesis 12:1–5 as its verses
 - **THEN** a marker for the event appears in the margin beside those verses
 
+### Requirement: Cross-references show their score
+Each cross-reference's marker SHALL show its score, including a negative one, and a chapter page that has cross-references SHALL say briefly what the score means.
+
+#### Scenario: Judging a cross-reference
+- **WHEN** Genesis 12:1 cross-references Hebrews 11:8 with a score of 24
+- **THEN** its marker reads "Hebrews 11:8 (24)", and the page explains that the number is its relevance score from OpenBible.info's visitors' votes
+
 ### Requirement: Side panel keeps the reader in the text
 Clicking a linked name or a margin marker SHALL open a side panel beside the passage without hiding the text. Clicking another name or marker SHALL replace the panel's content.
 

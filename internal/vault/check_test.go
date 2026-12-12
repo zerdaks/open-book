@@ -209,3 +209,14 @@ func TestCheck_LinkAndTagForms(t *testing.T) {
 			"![[map.png]] [site](https://example.com) [[abraham#Notes|notes]] [[abraham]] #family\n",
 	}))
 }
+
+// a cross-reference must be followed by its score, which can be negative.
+func TestCheck_Scores(t *testing.T) {
+	body := "1 In the beginning ^v1\n\n## Cross-references\n\n- Verse 1: [[john-1#^v1|John 1:1]] (24), [[job-38#^v4|Job 38:4]]"
+
+	assert.Empty(t, check(t, map[string]string{"bible/genesis/genesis-1.md": chapterNote(body + " (-2)\n")}))
+
+	assert.Equal(t, []string{
+		`bible/genesis/genesis-1.md: cross-reference to "job-38#^v4" has no score after it, such as (24)`,
+	}, check(t, map[string]string{"bible/genesis/genesis-1.md": chapterNote(body + "\n")}))
+}

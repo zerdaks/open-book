@@ -95,7 +95,7 @@ func TestParseNote_ChapterVerseLinks(t *testing.T) {
 	}, verse4)
 }
 
-// cross-references carry the verse they start from.
+// cross-references carry the verse they start from and their score.
 func TestParseNote_CrossReferences(t *testing.T) {
 	note := readFixture(t, "bible/genesis/genesis-12.md")
 
@@ -108,9 +108,9 @@ func TestParseNote_CrossReferences(t *testing.T) {
 	}
 
 	assert.Equal(t, []Link{
-		{Target: "acts-7", Block: "v2", Text: "Acts 7:2–3", In: InCrossReferences, Verse: 1},
-		{Target: "hebrews-11", Block: "v8", Text: "Hebrews 11:8", In: InCrossReferences, Verse: 1},
-		{Target: "galatians-3", Block: "v8", Text: "Galatians 3:8", In: InCrossReferences, Verse: 3},
+		{Target: "acts-7", Block: "v2", Text: "Acts 7:2–3", In: InCrossReferences, Score: "31", Verse: 1},
+		{Target: "hebrews-11", Block: "v8", Text: "Hebrews 11:8", In: InCrossReferences, Score: "24", Verse: 1},
+		{Target: "galatians-3", Block: "v8", Text: "Galatians 3:8", In: InCrossReferences, Score: "-2", Verse: 3},
 	}, crossReferences)
 }
 

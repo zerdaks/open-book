@@ -35,6 +35,10 @@ const { previous, next } = frontmatter;
   <article class="chapter">
     <slot />
   </article>
+  <p class="score-note">
+    The number after a cross-reference is its score on OpenBible.info, where
+    visitors vote links up or down. Higher is more relevant.
+  </p>
   <nav class="pager">
     {previous && <a href={previous.href}>← {previous.title}</a>}
     {next && (

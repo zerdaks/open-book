@@ -258,6 +258,8 @@ func (w *writer) chapterNote() (File, error) {
 	return File{Path: fmt.Sprintf("bible/%s/%s.md", book.Slug(), w.brief.Slug), Contents: contents}, err
 }
 
+// crossReferences lists the chapter's cross-references by verse, each with its
+// score, in the brief's order: the highest score first.
 func (w *writer) crossReferences() string {
 	var b strings.Builder
 
@@ -267,7 +269,7 @@ func (w *writer) crossReferences() string {
 		for _, c := range v.CrossReferences {
 			// The conventions list only verses of other chapters.
 			if c.To.Book != c.From.Book || c.To.Chapter != c.From.Chapter {
-				links = append(links, verseLink(c.To, c.ToEnd))
+				links = append(links, fmt.Sprintf("%s (%d)", verseLink(c.To, c.ToEnd), c.Votes))
 			}
 		}
 
