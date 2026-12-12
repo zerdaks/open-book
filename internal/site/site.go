@@ -55,7 +55,12 @@ func Pages(notes []vault.Note, credits string) ([]Page, error) {
 		pages = append(pages, s.chapterPage(c, previous, next))
 	}
 
-	pages = append(pages, indexPage(chapters), creditsPage(credits))
+	index, err := indexPage(chapters)
+	if err != nil {
+		return nil, err
+	}
+
+	pages = append(pages, index, creditsPage(credits))
 
 	return pages, nil
 }
@@ -395,24 +400,37 @@ func (s site) markers(c vault.Note) map[int][]string {
 	return all
 }
 
-// indexPage lists the imported chapters.
-func indexPage(chapters []vault.Note) Page {
+// indexPage lists the imported chapters, which are in canonical order: each
+// book's name as a heading, then its chapters' numbers.
+func indexPage(chapters []vault.Note) (Page, error) {
 	const pagePath = "index.md"
 
 	var b strings.Builder
 
-	b.WriteString(frontMatter(pagePath, pageLayout, field{"title", "Open Book"}))
-	b.WriteString("\n")
+	b.WriteString(frontMatter(pagePath, pageLayout, field{"title", "Chapters"}))
 
 	if len(chapters) == 0 {
-		b.WriteString("No chapters have been imported yet.\n")
+		b.WriteString("\nNo chapters have been imported yet.\n")
 	}
+
+	var current string
 
 	for _, c := range chapters {
-		fmt.Fprintf(&b, "- [%s](%s)\n", escape(title(c)), address(c))
+		book, chapter, err := brief.ParseChapter(c.Name)
+		if err != nil {
+			return Page{}, fmt.Errorf("%s: %w", c.Path, err)
+		}
+
+		if book.OSIS != current {
+			fmt.Fprintf(&b, "\n## %s\n\n", book.Name())
+
+			current = book.OSIS
+		}
+
+		fmt.Fprintf(&b, "- [%d](%s)\n", chapter, address(c))
 	}
 
-	return Page{Path: pagePath, Contents: b.String()}
+	return Page{Path: pagePath, Contents: b.String()}, nil
 }
 
 // creditsPage writes CREDITS.md as the credits page, its first heading

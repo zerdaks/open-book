@@ -109,6 +109,49 @@ main a:not(.chapter a) {
   text-underline-offset: 0.25em;
 }
 
+/* The index: a row per book, its name on the left and its chapters as pills. */
+
+h2:has(+ ul a[href^="/bible/"]) {
+  float: left;
+  clear: left;
+  width: 10rem;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+main > ul:has(a[href^="/bible/"]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 1.2rem 10rem;
+  padding: 0;
+  list-style: none;
+}
+
+main > ul a[href^="/bible/"] {
+  display: block;
+  min-width: 1.2rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--muted) var(--tint), transparent);
+  font-size: 0.75rem;
+  text-align: center;
+  text-decoration: none;
+  color: var(--body);
+}
+
+main > ul a[href^="/bible/"]:hover {
+  background: color-mix(
+    in srgb,
+    var(--muted) calc(2 * var(--tint)),
+    transparent
+  );
+}
+
 /* Annotation colours: the toggle, the names and the callouts of each type. */
 
 .toggles label:has([name="people"]),

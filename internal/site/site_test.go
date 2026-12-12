@@ -99,10 +99,20 @@ func TestPages_PreviousAndNext(t *testing.T) {
 		"previous: {\"title\":\"Genesis 12\",\"href\":\"/bible/genesis/genesis-12/\"}\n---")
 	assert.NotContains(t, pages["bible/exodus/exodus-1.md"], "next:")
 
-	assert.Contains(t, pages["index.md"], `- [Genesis 2](/bible/genesis/genesis-2/)
-- [Genesis 12](/bible/genesis/genesis-12/)
-- [Exodus 1](/bible/exodus/exodus-1/)
-`)
+	assert.Equal(t, `---
+layout: "../layouts/Page.astro"
+title: "Chapters"
+---
+
+## Genesis
+
+- [2](/bible/genesis/genesis-2/)
+- [12](/bible/genesis/genesis-12/)
+
+## Exodus
+
+- [1](/bible/exodus/exodus-1/)
+`, pages["index.md"])
 }
 
 // a cross-reference to an imported chapter links to its verse.
@@ -155,7 +165,7 @@ func TestPages_BadChapterName(t *testing.T) {
 func TestPages_EmptyIndex(t *testing.T) {
 	pages := pagesOf(t, nil)
 
-	assert.Equal(t, "---\nlayout: \"../layouts/Page.astro\"\ntitle: \"Open Book\"\n---\n\nNo chapters have been imported yet.\n",
+	assert.Equal(t, "---\nlayout: \"../layouts/Page.astro\"\ntitle: \"Chapters\"\n---\n\nNo chapters have been imported yet.\n",
 		pages["index.md"])
 }
 
