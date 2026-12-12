@@ -41,6 +41,13 @@ Each cross-reference's marker SHALL show its score, including a negative one, an
 - **WHEN** Genesis 12:1 cross-references Hebrews 11:8 with a score of 24
 - **THEN** its marker reads "Hebrews 11:8 (24)", and the page explains that the number is its relevance score from OpenBible.info's visitors' votes
 
+### Requirement: Dates are shown as traditional chronology
+Wherever the site shows a date from the vault, in an entry or a timeline, it SHALL label it as traditional chronology.
+
+#### Scenario: Entry with dates
+- **WHEN** a reader opens Abraham's entry
+- **THEN** his dates of birth and death are labelled "traditional chronology"
+
 ### Requirement: Side panel keeps the reader in the text
 Clicking a linked name or a margin marker SHALL open a side panel beside the passage without hiding the text. Clicking another name or marker SHALL replace the panel's content.
 

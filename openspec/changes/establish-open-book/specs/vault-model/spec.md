@@ -155,6 +155,17 @@ Events and periods SHALL record time with `point_in_time` for a single moment, o
 - **WHEN** an event lasted several years
 - **THEN** its note records `start_time` and `end_time` instead of `point_in_time`
 
+### Requirement: Dates are labelled as traditional chronology
+Every note that records a date SHALL also record `chronology: traditional`, because the dates come from Theographic Bible Metadata, which follows a traditional chronology that puts creation in 4004 BC, and many of them are disputed. A note without a date SHALL NOT record it.
+
+#### Scenario: Person with a date of birth
+- **WHEN** Abraham's note records `date_of_birth`
+- **THEN** it also records `chronology: traditional`
+
+#### Scenario: Dated note without the label
+- **WHEN** an event's note records `point_in_time` without `chronology`
+- **THEN** `openbook check` reports it
+
 ### Requirement: Every annotation note records its sources
 Each annotation note SHALL list the sources its facts came from, and SHALL record a certainty where the sources disagree or an identification is uncertain. Where a matching Wikidata item exists, the note SHALL record its Wikidata ID.
 

@@ -75,11 +75,20 @@ var properties = map[string]property{
 	"point_in_time":       {types: []string{event, period}},
 	"start_time":          {types: []string{event, period}},
 	"end_time":            {types: []string{event, period}},
+	"chronology":          {types: []string{person, event, period}},
 	"sources":             {types: annotationTypes, required: true},
 	"certainty":           {types: annotationTypes},
 	"wikidata":            {types: annotationTypes},
 	"theographic_id":      {types: annotationTypes},
 	"tipnr_id":            {types: []string{person, place}},
+}
+
+// dateProperties lists the properties that hold a date.
+var dateProperties = []string{"date_of_birth", "date_of_death", "point_in_time", "start_time", "end_time"}
+
+// IsDate reports whether a property holds a date.
+func IsDate(property string) bool {
+	return slices.Contains(dateProperties, property)
 }
 
 // inverses maps a relationship that is derived, never stored, to the
@@ -126,6 +135,7 @@ func Check(notes []Note) []Problem {
 		}
 
 		checkProperties(n, noteType, report)
+		checkChronology(n, report)
 		checkLinkForms(n, report)
 		checkVerseLinks(n, byName, report)
 
@@ -219,6 +229,24 @@ func checkProperties(n Note, noteType string, report reporter) {
 		if got, ok := n.Properties["instance_of"].(string); ok && got != noteType {
 			report(n, "instance_of is %q, but the note is in the folder for %s notes", got, noteType)
 		}
+	}
+}
+
+// checkChronology reports dates without the label that says which chronology
+// they follow, and the label without a date.
+func checkChronology(n Note, report reporter) {
+	dated := false
+	for name := range n.Properties {
+		dated = dated || IsDate(name)
+	}
+
+	label, labelled := n.Properties["chronology"]
+
+	switch {
+	case dated && label != "traditional":
+		report(n, `has a date, so "chronology" must be "traditional"`)
+	case labelled && !dated:
+		report(n, `has "chronology" but no date`)
 	}
 }
 

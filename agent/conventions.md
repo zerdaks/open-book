@@ -320,6 +320,7 @@ has `instance_of` and `sources`; the rest are recorded when a source states them
 | `point_in_time`       | event, period         | a year                                          | [P585](https://www.wikidata.org/wiki/Property:P585) point in time                                                                                                                        |                                       |
 | `start_time`          | event, period         | a year                                          | [P580](https://www.wikidata.org/wiki/Property:P580) start time                                                                                                                           |                                       |
 | `end_time`            | event, period         | a year                                          | [P582](https://www.wikidata.org/wiki/Property:P582) end time                                                                                                                             |                                       |
+| `chronology`          | person, event, period | `traditional`                                   | [P459](https://www.wikidata.org/wiki/Property:P459) determination method or standard                                                                                                     |                                       |
 | `sources`             | annotation notes      | source names                                    | [P248](https://www.wikidata.org/wiki/Property:P248) stated in                                                                                                                            |                                       |
 | `certainty`           | annotation notes      | `probable` or `possible`                        | [P1480](https://www.wikidata.org/wiki/Property:P1480) sourcing circumstances                                                                                                             |                                       |
 | `wikidata`            | annotation notes      | an item ID, such as `Q9181`                     | none: the item itself                                                                                                                                                                    |                                       |
@@ -333,6 +334,8 @@ has `instance_of` and `sources`; the rest are recorded when a source states them
 - A date is a year as a whole number, with years BC negative and no year 0: 2091 BC is
   `-2091`. An event or a period has a `point_in_time`, or a `start_time` and `end_time`,
   never both.
+- Every note with a date has `chronology: traditional`, and no other note has it: the dates
+  are Theographic's, which follow a traditional chronology that is widely disputed.
 - `member_of` is used for tribes and nations too. Wikidata would use
   [P172](https://www.wikidata.org/wiki/Property:P172) ethnic group for those, but one
   property keeps a person's groups in one place.

@@ -44,6 +44,7 @@ func (w *writer) annotation(e *entity, body string) (string, error) {
 		}
 	}
 
+	f.chronology()
 	f.provenance()
 
 	return note(f.properties, body)
@@ -355,6 +356,14 @@ func (f *facts) resolve(property string, claims []claim, kinds []noteType) ([]*e
 	}
 
 	return kept, complete
+}
+
+// chronology labels the note's dates, if it has any: they all come from
+// Theographic, which follows a traditional chronology.
+func (f *facts) chronology() {
+	if slices.ContainsFunc(f.properties, func(p property) bool { return vault.IsDate(p.name) }) {
+		f.add("chronology", text("traditional"))
+	}
 }
 
 // provenance writes the sources the note's facts came from, its certainty,

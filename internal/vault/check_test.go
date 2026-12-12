@@ -210,6 +210,23 @@ func TestCheck_LinkAndTagForms(t *testing.T) {
 	}))
 }
 
+// a date must be labelled with its chronology, and only a date.
+func TestCheck_Chronology(t *testing.T) {
+	assert.Empty(t, check(t, map[string]string{
+		"people/lot.md": personNote("Lot", "date_of_birth: -1990\nchronology: traditional\n"),
+	}))
+
+	for _, extra := range []string{"date_of_death: -1890\n", "date_of_birth: -1990\nchronology: modern\n"} {
+		assert.Equal(t, []string{
+			`people/lot.md: has a date, so "chronology" must be "traditional"`,
+		}, check(t, map[string]string{"people/lot.md": personNote("Lot", extra)}))
+	}
+
+	assert.Equal(t, []string{
+		`people/lot.md: has "chronology" but no date`,
+	}, check(t, map[string]string{"people/lot.md": personNote("Lot", "chronology: traditional\n")}))
+}
+
 // a cross-reference must be followed by its score, which can be negative.
 func TestCheck_Scores(t *testing.T) {
 	body := "1 In the beginning ^v1\n\n## Cross-references\n\n- Verse 1: [[john-1#^v1|John 1:1]] (24), [[job-38#^v4|Job 38:4]]"

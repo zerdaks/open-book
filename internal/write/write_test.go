@@ -185,6 +185,7 @@ sibling:
   - "[[sarah]]"
 date_of_birth: -1996
 date_of_death: -1821
+chronology: traditional
 sources:
   - Theographic Bible Metadata
   - TIPNR
@@ -224,6 +225,7 @@ location:
 verses:
   - "[[genesis-12#^v1|Genesis 12:1–3]]"
 point_in_time: -1921
+chronology: traditional
 sources:
   - Theographic Bible Metadata
 theographic_id: rechJv1ksZ00ye38i
