@@ -18,7 +18,8 @@ const { previous, next } = frontmatter;
 ---
 
 <Base title={frontmatter.title}>
-  <form class="toggles" aria-label="Annotations">
+  <form class="toggles" aria-label="Show annotations">
+    <span aria-hidden="true">Show</span>
     {annotationTypes.map(({ key, label }) => (
       <label>
         <input type="checkbox" name={key} checked />

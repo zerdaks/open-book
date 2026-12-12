@@ -1,28 +1,25 @@
-/* A light, minimal reading page. One typeface, Inter, with contrast from size
-   and weight; white and near-black with greys for everything secondary; and a
-   single accent, the full stop after the site's name. Colours follow the
-   system's light or dark setting. */
+/* A light, quiet reading page. Inter, set thin and in soft greys, is for
+   reading; Newsreader, a serif, is for titles and, in italics, for verse numbers;
+   with depth from tinted callouts in the manner of Obsidian's. Each
+   annotation type has one muted colour, shared by its toggle, its names and
+   its callouts. Colours follow the system's light or dark setting. */
 
 :root {
-  --paper: #ffffff;
-  --ink: #111111;
-  --body: #3a3a3a;
-  --muted: #9a9a9a;
-  --faint: #e6e6e6;
-  --accent: #e0602d;
-  --margin-width: 13rem;
   color-scheme: light dark;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #121212;
-    --ink: #f2f2f2;
-    --body: #c4c4c4;
-    --muted: #7a7a7a;
-    --faint: #2c2c2c;
-    --accent: #ee7a4a;
-  }
+  --paper: light-dark(#fcfbf9, #1c1b1a);
+  --ink: light-dark(#45433f, #d3d0ca);
+  --body: light-dark(#5f5d59, #aaa7a1);
+  --muted: light-dark(#74716b, #8a8781);
+  --faint: light-dark(#e9e7e3, #33312f);
+  --people: light-dark(#7a6aa8, #a99bd0);
+  --places: light-dark(#4a8068, #85b59f);
+  --groups: light-dark(#96703a, #c6a673);
+  --events: light-dark(#4c78a8, #8aafd6);
+  --periods: light-dark(#a0607c, #cf97b0);
+  --cross-references: light-dark(#706d67, #a09d96);
+  --serif: "Newsreader Variable", Georgia, serif;
+  --tint: 10%;
+  --margin-width: 13rem;
 }
 
 body {
@@ -31,7 +28,7 @@ body {
   color: var(--body);
   font-family: "Inter Variable", system-ui, sans-serif;
   font-size: 0.875rem;
-  font-weight: 350;
+  font-weight: 320;
   line-height: 1.8;
 }
 
@@ -61,41 +58,27 @@ a {
 
 header {
   padding-top: 2.2rem;
-  font-size: 1rem;
-  font-weight: 500;
-  letter-spacing: -0.01em;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 400;
   color: var(--ink);
-}
-
-header a::after {
-  content: ".";
-  color: var(--accent);
 }
 
 h1 {
   margin: 4rem 0 1.2rem;
-  font-size: 2.4rem;
+  font-family: var(--serif);
+  font-size: 2.9rem;
   font-weight: 300;
-  letter-spacing: -0.035em;
-  line-height: 1.05;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
   color: var(--ink);
-}
-
-/* Small letter-spaced labels. */
-footer,
-.chapter a[href^="/events/"]::before,
-.chapter a[href^="/periods/"]::before {
-  font-size: 0.6rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--muted);
 }
 
 footer {
   padding-top: 3rem;
   padding-bottom: 2rem;
   font-size: 0.72rem;
+  color: var(--muted);
 }
 
 footer a:hover,
@@ -126,26 +109,86 @@ main a:not(.chapter a) {
   text-underline-offset: 0.25em;
 }
 
-/* Toggles */
+/* Annotation colours: the toggle, the names and the callouts of each type. */
+
+.toggles label:has([name="people"]),
+.chapter a[href^="/people/"] {
+  --type: var(--people);
+}
+
+.toggles label:has([name="places"]),
+.chapter a[href^="/places/"] {
+  --type: var(--places);
+}
+
+.toggles label:has([name="groups"]),
+.chapter a[href^="/groups/"] {
+  --type: var(--groups);
+}
+
+.toggles label:has([name="events"]),
+.chapter a[href^="/events/"] {
+  --type: var(--events);
+}
+
+.toggles label:has([name="periods"]),
+.chapter a[href^="/periods/"] {
+  --type: var(--periods);
+}
+
+.toggles label:has([name="cross-references"]),
+.chapter a[href^="/bible/"],
+.chapter p em {
+  --type: var(--cross-references);
+}
+
+/* Toggles: a tinted pill when on, an outline when off. */
 
 .toggles {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1rem;
+  align-items: center;
+  gap: 0.35rem;
   margin-bottom: 3rem;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
+}
+
+.toggles span {
+  margin-right: 0.3rem;
   color: var(--muted);
 }
 
 .toggles label {
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
+  padding: 0.1rem 0.65rem;
+  border: 1px solid var(--faint);
+  border-radius: 1rem;
+  color: var(--muted);
+  cursor: pointer;
 }
 
+.toggles label:hover {
+  border-color: var(--type);
+}
+
+.toggles label:has(:checked):not(:hover) {
+  border-color: transparent;
+}
+
+.toggles label:has(:checked) {
+  background: color-mix(in srgb, var(--type) var(--tint), transparent);
+  color: var(--type);
+}
+
+.toggles label:has(:focus-visible) {
+  outline: 2px solid var(--type);
+  outline-offset: 2px;
+}
+
+/* Hidden from sight only, so that the keyboard and screen readers keep it. */
 .toggles input {
-  margin: 0;
-  accent-color: var(--body);
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* Verses */
@@ -156,34 +199,32 @@ main a:not(.chapter a) {
 
 /* The verse number. */
 .chapter p > strong:first-child {
-  font-size: 0.7em;
-  font-weight: 500;
+  font-family: var(--serif);
+  font-size: 0.85em;
+  font-style: italic;
+  font-weight: 400;
   color: var(--muted);
   margin-right: 0.2em;
   vertical-align: 0.3em;
 }
 
-/* Names: in the darkest ink with a faint underline, a different stroke for
-   each type. */
+/* Names: slightly darker than the text, underlined in their type's colour. */
 .chapter a[href^="/people/"],
 .chapter a[href^="/places/"],
 .chapter a[href^="/groups/"] {
   color: var(--ink);
-  text-decoration: underline 1px var(--faint);
+  text-decoration: underline 1px
+    color-mix(in srgb, var(--type) 45%, transparent);
   text-underline-offset: 0.25em;
 }
 
-.chapter a[href^="/places/"] {
-  text-decoration-style: dotted;
-  text-decoration-color: var(--muted);
+.chapter a[href^="/people/"]:hover,
+.chapter a[href^="/places/"]:hover,
+.chapter a[href^="/groups/"]:hover {
+  color: var(--type);
 }
 
-.chapter a[href^="/groups/"] {
-  text-decoration-style: dashed;
-  text-decoration-color: var(--muted);
-}
-
-/* Margin markers: events, periods and cross-references, written inside the
+/* Margin callouts: events, periods and cross-references, written inside the
    verse they concern and moved into the margin beside it. A cross-reference
    to a chapter not yet on the site is unlinked emphasis. */
 .chapter a[href^="/events/"],
@@ -192,24 +233,27 @@ main a:not(.chapter a) {
 .chapter p em {
   float: right;
   clear: right;
+  box-sizing: border-box;
   width: var(--margin-width);
   margin-right: calc(-1 * var(--margin-width) - 2rem);
-  padding-top: 0.25rem;
+  margin-bottom: 0.4rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.4rem;
+  background: color-mix(in srgb, var(--type) var(--tint), transparent);
   font-size: 0.74rem;
   font-style: normal;
-  line-height: 1.45;
+  line-height: 1.5;
+  text-wrap: balance;
   color: var(--body);
 }
 
-.chapter a[href^="/bible/"],
-.chapter p em {
-  color: var(--muted);
-}
-
+/* The title of an event's or a period's callout. */
 .chapter a[href^="/events/"]::before,
 .chapter a[href^="/periods/"]::before {
   display: block;
-  margin-bottom: 0.15rem;
+  margin-bottom: 0.1rem;
+  font-weight: 450;
+  color: var(--type);
 }
 
 .chapter a[href^="/events/"]::before {
@@ -223,7 +267,11 @@ main a:not(.chapter a) {
 .chapter a[href^="/events/"]:hover,
 .chapter a[href^="/periods/"]:hover,
 .chapter a[href^="/bible/"]:hover {
-  color: var(--ink);
+  background: color-mix(
+    in srgb,
+    var(--type) calc(2 * var(--tint)),
+    transparent
+  );
 }
 
 /* Switched-off names read as plain text; switched-off markers disappear. */
