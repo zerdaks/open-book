@@ -1,0 +1,20 @@
+---
+// The layout of an entry page: one person, place, group, event or period.
+import Base from "./Base.astro";
+
+interface Props {
+  frontmatter: { title: string; description: string };
+}
+
+const { frontmatter } = Astro.props;
+---
+
+<Base title={frontmatter.title} description={frontmatter.description}>
+  <article class="entry">
+    <slot />
+  </article>
+</Base>
+
+<script>
+  import "../scripts/tree";
+</script>

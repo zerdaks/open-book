@@ -352,7 +352,8 @@ main > ul a[href^="/bible/"]:hover {
 
 /* The count of cross-references not shown, and the full list it opens over
    the page, so that nothing moves. */
-.chapter > ul button {
+.chapter > ul button,
+.entry button {
   margin-left: 0.3rem;
   padding: 0 0.45rem;
   border: 0;
@@ -365,12 +366,14 @@ main > ul a[href^="/bible/"]:hover {
 }
 
 .chapter > ul button:hover,
-.chapter > ul button[aria-expanded="true"] {
+.chapter > ul button[aria-expanded="true"],
+.entry button:hover {
   background: color-mix(in srgb, var(--muted) 35%, transparent);
   color: var(--ink);
 }
 
-.chapter > ul button:focus-visible {
+.chapter > ul button:focus-visible,
+.entry button:focus-visible {
   outline: 2px solid var(--muted);
   outline-offset: 2px;
 }
@@ -450,6 +453,52 @@ main > ul a[href^="/bible/"]:hover {
 .chapter:not(:has(> ul em, > ul a[href^="/bible/"])) + .score-note,
 .hide-cross-references .score-note {
   display: none;
+}
+
+/* A person's family tree: the ancestors in one line, ending with the person,
+   then their descendants. */
+
+#family-tree + ol {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 0 0.3rem;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+}
+
+#family-tree + ol > li {
+  white-space: nowrap;
+}
+
+#family-tree + ol > li[hidden] {
+  display: none;
+}
+
+#family-tree + ol > li + li::before {
+  content: "›";
+  margin: 0 0.45rem;
+}
+
+#family-tree + ol a {
+  color: var(--body);
+}
+
+#family-tree + ol strong {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+#family-tree + ol button {
+  margin-left: 0;
+}
+
+#family-tree + ol + ul,
+#family-tree + ol + ul ul {
+  margin: 0 0 0 0.35rem;
+  padding: 0 0 0 1rem;
+  border-left: 1px solid var(--faint);
+  list-style: none;
 }
 
 /* Previous and next chapters */
