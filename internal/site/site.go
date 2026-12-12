@@ -183,8 +183,8 @@ func writeField(b *strings.Builder, f field) {
 }
 
 // chapterPage writes one chapter: its verses as paragraphs starting with their
-// number, names linked, and the chapter's events, periods and
-// cross-references as markers inside the verses they concern.
+// number, names linked, each after the list that is its margin note: the
+// periods, events and cross-references that concern it.
 func (s site) chapterPage(c vault.Note, previous, next *vault.Note) Page {
 	pagePath := c.Path
 	fields := []field{{"title", title(c)}, {"description", chapterDescription(c)}}
@@ -197,21 +197,21 @@ func (s site) chapterPage(c vault.Note, previous, next *vault.Note) Page {
 		fields = append(fields, field{"next", pageLink{title(*next), address(*next)}})
 	}
 
-	markers := s.markers(c)
+	notes := s.marginNotes(c)
 
 	var b strings.Builder
 
 	b.WriteString(frontMatter(pagePath, chapterLayout, fields...))
 
 	for _, v := range c.Verses {
+		if note := notes[v.Number].list(); note != "" {
+			b.WriteString("\n" + note)
+		}
+
 		b.WriteString("\n")
 
 		if v.Number > 0 {
 			fmt.Fprintf(&b, "**%d** ", v.Number)
-		}
-
-		for _, m := range markers[v.Number] {
-			b.WriteString(m + " ")
 		}
 
 		b.WriteString(s.verseText(v.Text) + "\n")
@@ -317,14 +317,77 @@ func span(l vault.Link) (int, int, bool) {
 	return first, last, true
 }
 
-// markers returns, by verse number, the margin markers of one chapter:
-// periods, then events, then cross-references. An event's marker is in the
-// first verse of each passage it covers in the chapter, and names the range;
-// a period's is in the first verse any of its events covers.
-func (s site) markers(c vault.Note) map[int][]string {
-	periods := map[int][]string{}
+// marginNote is what stands in the margin beside one verse.
+type marginNote struct {
+	// markers links the verse's periods, then its events.
+	markers []string
+	// refs holds its cross-references, highest score first.
+	refs []crossReference
+}
+
+// crossReference is one cross-reference, as Markdown, and its score.
+type crossReference struct {
+	text, score string
+}
+
+// withScore returns the cross-reference followed by its score.
+func (c crossReference) withScore(format string) string {
+	if c.score == "" {
+		return c.text
+	}
+
+	return c.text + fmt.Sprintf(format, c.score)
+}
+
+// Cross-references a margin note shows before its full list is opened: fewer
+// where periods or events already take the room beside a short verse.
+const (
+	shownAlone       = 3
+	shownWithMarkers = 1
+)
+
+// list writes the note as a Markdown list. When it does not show every
+// cross-reference, its last item counts the others, such as "+12", and holds
+// the full list with their scores.
+func (n marginNote) list() string {
+	var b strings.Builder
+
+	for _, m := range n.markers {
+		b.WriteString("- " + m + "\n")
+	}
+
+	shown := shownAlone
+	if len(n.markers) > 0 {
+		shown = shownWithMarkers
+	}
+
+	if len(n.refs) <= shown {
+		for _, r := range n.refs {
+			b.WriteString("- " + r.withScore(" (%s)") + "\n")
+		}
+
+		return b.String()
+	}
+
+	for _, r := range n.refs[:shown] {
+		b.WriteString("- " + r.text + "\n")
+	}
+
+	fmt.Fprintf(&b, "- +%d\n", len(n.refs)-shown)
+
+	for _, r := range n.refs {
+		b.WriteString("  - " + r.withScore(" %s") + "\n")
+	}
+
+	return b.String()
+}
+
+// marginNotes returns a chapter's margin notes by verse number. An event is in
+// the note of the first verse of each passage it covers in the chapter, and
+// names the range; a period is in that of the first verse any of its events
+// covers.
+func (s site) marginNotes(c vault.Note) map[int]marginNote {
 	events := map[int][]string{}
-	crossRefs := map[int][]string{}
 	periodAt := map[string]int{}
 
 	for _, n := range s.notes {
@@ -343,7 +406,7 @@ func (s site) markers(c vault.Note) map[int][]string {
 				text += fmt.Sprintf(" (%d–%d)", first, last)
 			}
 
-			events[first] = append(events[first], "["+escape(text)+"]("+address(n)+")")
+			events[first] = append(events[first], marker(text, n, "Event"))
 
 			for _, p := range n.Links {
 				if p.In != vault.InProperty || p.Property != "time_period" {
@@ -364,10 +427,20 @@ func (s site) markers(c vault.Note) map[int][]string {
 
 	sort.Strings(names)
 
+	notes := map[int]marginNote{}
+
 	for _, name := range names {
 		if p, ok := s.byName[name]; ok {
-			periods[periodAt[name]] = append(periods[periodAt[name]], "["+escape(title(p))+"]("+address(p)+")")
+			note := notes[periodAt[name]]
+			note.markers = append(note.markers, marker(title(p), p, "Period"))
+			notes[periodAt[name]] = note
 		}
+	}
+
+	for verse, list := range events {
+		note := notes[verse]
+		note.markers = append(note.markers, list...)
+		notes[verse] = note
 	}
 
 	for _, l := range c.Links {
@@ -380,28 +453,25 @@ func (s site) markers(c vault.Note) map[int][]string {
 			display = l.Target
 		}
 
-		if l.Score != "" {
-			display += " (" + l.Score + ")"
-		}
-
+		// A chapter not yet in the vault has no page, so the reference is
+		// shown unlinked, emphasised so the layout can tell it apart.
+		text := "*" + escape(display) + "*"
 		if _, ok := s.byName[l.Target]; ok {
-			crossRefs[l.Verse] = append(crossRefs[l.Verse], s.link(l.Target, "^"+l.Block, display))
-		} else {
-			// A chapter not yet in the vault has no page, so the reference
-			// is shown unlinked, emphasised so the layout can place it.
-			crossRefs[l.Verse] = append(crossRefs[l.Verse], "*"+escape(display)+"*")
+			text = s.link(l.Target, "^"+l.Block, display)
 		}
+
+		note := notes[l.Verse]
+		note.refs = append(note.refs, crossReference{text: text, score: l.Score})
+		notes[l.Verse] = note
 	}
 
-	all := map[int][]string{}
+	return notes
+}
 
-	for _, group := range []map[int][]string{periods, events, crossRefs} {
-		for verse, list := range group {
-			all[verse] = append(all[verse], list...)
-		}
-	}
-
-	return all
+// marker links to an event's or a period's page. The kind is its tooltip, since
+// otherwise only its colour tells the two apart.
+func marker(text string, n vault.Note, kind string) string {
+	return fmt.Sprintf("[%s](%s %q)", escape(text), address(n), kind)
 }
 
 // indexPage lists the imported chapters, which are in canonical order: each

@@ -1,8 +1,8 @@
 /* A light, quiet reading page. Inter, set thin and in soft greys, is for
    reading; Newsreader, a serif, is for titles and, in italics, for verse numbers;
-   with depth from tinted callouts in the manner of Obsidian's. Each
+   with a chapter's text large and its margin notes small and muted beside it. Each
    annotation type has one muted colour, shared by its toggle, its names and
-   its callouts. Colours follow the system's light or dark setting
+   its margin links. Colours follow the system's light or dark setting
    unless the reader chooses one in the footer. */
 
 :root {
@@ -187,7 +187,7 @@ main > ul a[href^="/bible/"]:hover {
   );
 }
 
-/* Annotation colours: the toggle, the names and the callouts of each type. */
+/* Annotation colours: the toggle, the names and the margin links of each type. */
 
 .toggles label:has([name="people"]),
 .chapter a[href^="/people/"] {
@@ -215,8 +215,7 @@ main > ul a[href^="/bible/"]:hover {
 }
 
 .toggles label:has([name="cross-references"]),
-.chapter a[href^="/bible/"],
-.chapter p em {
+.chapter a[href^="/bible/"] {
   --type: var(--cross-references);
 }
 
@@ -274,6 +273,7 @@ main > ul a[href^="/bible/"]:hover {
 
 .chapter p {
   margin: 0 0 0.9rem;
+  color: var(--ink);
 }
 
 /* The verse number. */
@@ -287,7 +287,7 @@ main > ul a[href^="/bible/"]:hover {
   vertical-align: 0.3em;
 }
 
-/* Names: slightly darker than the text, underlined in their type's colour. */
+/* Names: underlined in their type's colour. */
 .chapter a[href^="/people/"],
 .chapter a[href^="/places/"],
 .chapter a[href^="/groups/"] {
@@ -303,54 +303,103 @@ main > ul a[href^="/bible/"]:hover {
   color: var(--type);
 }
 
-/* Margin callouts: events, periods and cross-references, written inside the
-   verse they concern and moved into the margin beside it. A cross-reference
-   to a chapter not yet on the site is unlinked emphasis. */
-.chapter a[href^="/events/"],
-.chapter a[href^="/periods/"],
-.chapter a[href^="/bible/"],
-.chapter p em {
+/* Margin notes: the list before a verse, with its periods, events and
+   cross-references, moved into the margin beside it. */
+.chapter > ul {
   float: right;
   clear: right;
+  position: relative;
   box-sizing: border-box;
   width: var(--margin-width);
-  margin-right: calc(-1 * var(--margin-width) - 2rem);
-  margin-bottom: 0.4rem;
-  padding: 0.5rem 0.75rem;
-  border-radius: 0.4rem;
-  background: color-mix(in srgb, var(--type) var(--tint), transparent);
-  font-size: 0.74rem;
-  font-style: normal;
-  line-height: 1.5;
-  text-wrap: balance;
-  color: var(--body);
+  margin: 0.25rem calc(-1 * var(--margin-width) - 2rem) 0.35rem 0;
+  padding: 0 0 0 0.75rem;
+  border-left: 1px solid var(--faint);
+  list-style: none;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--muted);
 }
 
-/* The title of an event's or a period's callout. */
-.chapter a[href^="/events/"]::before,
-.chapter a[href^="/periods/"]::before {
-  display: block;
-  margin-bottom: 0.1rem;
-  font-weight: 450;
+.chapter > ul > li {
+  display: inline;
+}
+
+.chapter > ul > li + li:not(:has(> ul))::before {
+  content: " · ";
+}
+
+.chapter > ul a[href^="/events/"],
+.chapter > ul a[href^="/periods/"] {
   color: var(--type);
 }
 
-.chapter a[href^="/events/"]::before {
-  content: "Event";
+/* A cross-reference to a chapter not yet on the site, which has no link. */
+.chapter > ul em {
+  font-style: normal;
+  opacity: 0.75;
 }
 
-.chapter a[href^="/periods/"]::before {
-  content: "Period";
+.chapter > ul a[href^="/bible/"],
+.chapter > ul em {
+  white-space: nowrap;
 }
 
-.chapter a[href^="/events/"]:hover,
-.chapter a[href^="/periods/"]:hover,
-.chapter a[href^="/bible/"]:hover {
-  background: color-mix(
-    in srgb,
-    var(--type) calc(2 * var(--tint)),
-    transparent
-  );
+.chapter > ul a:hover {
+  text-decoration: underline 1px;
+  text-underline-offset: 0.25em;
+}
+
+/* The count of cross-references not shown, and the full list it opens over
+   the page, so that nothing moves. */
+.chapter > ul button {
+  margin-left: 0.3rem;
+  padding: 0 0.45rem;
+  border: 0;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--muted) 18%, transparent);
+  font: inherit;
+  font-size: 0.72rem;
+  color: var(--body);
+  cursor: pointer;
+}
+
+.chapter > ul button:hover,
+.chapter > ul button[aria-expanded="true"] {
+  background: color-mix(in srgb, var(--muted) 35%, transparent);
+  color: var(--ink);
+}
+
+.chapter > ul button:focus-visible {
+  outline: 2px solid var(--muted);
+  outline-offset: 2px;
+}
+
+.chapter > ul ul {
+  display: none;
+  position: absolute;
+  z-index: 1;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: 70vh;
+  overflow-y: auto;
+  margin: 0.3rem 0 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--faint);
+  border-radius: 0.4rem;
+  background: var(--paper);
+  list-style: none;
+  line-height: 1.7;
+}
+
+.chapter > ul button[aria-expanded="true"] + ul {
+  display: block;
+}
+
+.chapter > ul ul li {
+  display: flex;
+  justify-content: space-between;
 }
 
 /* Switched-off names read as plain text; switched-off markers disappear. */
@@ -362,11 +411,32 @@ main > ul a[href^="/bible/"]:hover {
   pointer-events: none;
 }
 
-.hide-events .chapter a[href^="/events/"],
-.hide-periods .chapter a[href^="/periods/"],
-.hide-cross-references .chapter a[href^="/bible/"],
-.hide-cross-references .chapter p em {
+.hide-events .chapter > ul > li:has(> a[href^="/events/"]),
+.hide-periods .chapter > ul > li:has(> a[href^="/periods/"]),
+.hide-cross-references
+  .chapter
+  > ul
+  > li:not(:has(> a[href^="/events/"], > a[href^="/periods/"])) {
   display: none;
+}
+
+/* The first item left showing needs no separator. */
+.hide-periods
+  .chapter
+  > ul
+  > li:has(> a[href^="/periods/"])
+  + li:not(:has(> a[href^="/periods/"]))::before,
+.hide-events
+  .chapter
+  > ul:not(:has(> li > a[href^="/periods/"]))
+  > li:has(> a[href^="/events/"])
+  + li:not(:has(> a[href^="/events/"]))::before,
+.hide-events.hide-periods
+  .chapter
+  > ul
+  > li:has(> a[href^="/events/"])
+  + li:not(:has(> a[href^="/events/"]))::before {
+  content: none !important;
 }
 
 /* What the scores mean, on a chapter that has cross-references. */
@@ -377,7 +447,7 @@ main > ul a[href^="/bible/"]:hover {
   color: var(--muted);
 }
 
-.chapter:not(:has(p em, a[href^="/bible/"])) + .score-note,
+.chapter:not(:has(> ul em, > ul a[href^="/bible/"])) + .score-note,
 .hide-cross-references .score-note {
   display: none;
 }

@@ -34,12 +34,23 @@ Events, periods and cross-references SHALL appear as markers in the margin besid
 - **WHEN** an event lists Genesis 12:1–5 as its verses
 - **THEN** a marker for the event appears in the margin beside those verses
 
+### Requirement: Margin notes stay beside their verse
+A verse's markers SHALL form one compact note, visibly distinct from the verse text. When a verse has more cross-references than fit, the note SHALL show those with the highest scores and the number of others, and SHALL open the full list on request, over the page so that nothing moves.
+
+#### Scenario: Verse with many cross-references
+- **WHEN** Genesis 12:2 has 26 cross-references and no event or period
+- **THEN** its note shows the three with the highest scores and "+23", which opens a list of all 26
+
+#### Scenario: Closing the full list
+- **WHEN** the reader presses Esc or clicks outside the open list
+- **THEN** the list closes
+
 ### Requirement: Cross-references show their score
-Each cross-reference's marker SHALL show its score, including a negative one, and a chapter page that has cross-references SHALL say briefly what the score means.
+The site SHALL show each cross-reference's score, including a negative one: in the verse's full list or, when the note already shows them all, after the reference. A chapter page that has cross-references SHALL say briefly what the score means.
 
 #### Scenario: Judging a cross-reference
 - **WHEN** Genesis 12:1 cross-references Hebrews 11:8 with a score of 24
-- **THEN** its marker reads "Hebrews 11:8 (24)", and the page explains that the number is its relevance score from OpenBible.info's visitors' votes
+- **THEN** the score 24 stands beside it in the verse's full list, and the page explains that the number is its relevance score from OpenBible.info's visitors' votes
 
 ### Requirement: Dates are shown as traditional chronology
 Wherever the site shows a date from the vault, in an entry or a timeline, it SHALL label it as traditional chronology.

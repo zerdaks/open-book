@@ -61,13 +61,24 @@ title: "Genesis 12"
 description: "Genesis 12: Then the LORD said to Abram, “Leave your country, your kindred, and your father’s household, and go to the land I will show you. I will make…"
 ---
 
-**1** [Patriarchal age](/periods/patriarchal-age/) [Abraham's journey to Canaan (1–5)](/events/abrahams-journey-to-canaan/) *Acts 7:2–3 (31)* *Hebrews 11:8 (24)* Then the LORD said to [Abram](/people/abraham/), “Leave your country, your kindred, and your father’s household, and go to the land I will show you.
+- [Patriarchal age](/periods/patriarchal-age/ "Period")
+- [Abraham's journey to Canaan (1–5)](/events/abrahams-journey-to-canaan/ "Event")
+- *Acts 7:2–3*
+- +1
+  - *Acts 7:2–3* 31
+  - *Hebrews 11:8* 24
+
+**1** Then the LORD said to [Abram](/people/abraham/), “Leave your country, your kindred, and your father’s household, and go to the land I will show you.
 
 **2** I will make you into a great nation, and I will bless you; I will make your name great, so that you will be a blessing.
 
-**3** *Galatians 3:8 (-2)* I will bless those who bless you and curse those who curse you; and all the families of the earth will be blessed through you.”
+- *Galatians 3:8* (-2)
 
-**4** [Journey from Haran to Canaan (4–5)](/events/journey-from-haran-to-canaan/) So [Abram](/people/abraham/) departed, as the LORD had directed him, and Lot went with him. [Abram](/people/abraham/) was seventy-five years old when he left [Haran](/places/haran-city/).
+**3** I will bless those who bless you and curse those who curse you; and all the families of the earth will be blessed through you.”
+
+- [Journey from Haran to Canaan (4–5)](/events/journey-from-haran-to-canaan/ "Event")
+
+**4** So [Abram](/people/abraham/) departed, as the LORD had directed him, and Lot went with him. [Abram](/people/abraham/) was seventy-five years old when he left [Haran](/places/haran-city/).
 
 **5** And [Abram](/people/abraham/) took his wife [Sarai](/people/sarah/), his nephew Lot, and all the possessions and people they had acquired in [Haran](/places/haran-city/), and set out for the land of Canaan. When they came to the land of Canaan,
 `, pages["bible/genesis/genesis-12.md"])
@@ -137,8 +148,39 @@ aliases:
 	})
 
 	assert.Contains(t, pages["bible/genesis/genesis-12.md"],
-		"**1** [Hebrews 11:8 (24)](/bible/hebrews/hebrews-11/#v8) *Acts 7:2–3 (-2)* Text.\n")
+		"\n- [Hebrews 11:8](/bible/hebrews/hebrews-11/#v8) (24)\n- *Acts 7:2–3* (-2)\n\n**1** Text.\n")
 	assert.NotContains(t, pages["bible/genesis/genesis-12.md"], "Cross-references")
+}
+
+// a verse with more than three cross-references shows the first three, then
+// counts the rest and lists them all with their scores.
+func TestPages_ManyCrossReferences(t *testing.T) {
+	pages := pagesOf(t, []vault.Note{
+		note(t, "bible/genesis/genesis-12.md", `---
+aliases:
+  - Genesis 12
+---
+
+1 Text. ^v1
+
+## Cross-references
+
+- Verse 1: [[acts-7#^v2|Acts 7:2]] (9), [[acts-7#^v3|Acts 7:3]] (8), [[acts-7#^v4|Acts 7:4]] (7), [[acts-7#^v5|Acts 7:5]] (-1)
+`),
+	})
+
+	assert.Contains(t, pages["bible/genesis/genesis-12.md"], `
+- *Acts 7:2*
+- *Acts 7:3*
+- *Acts 7:4*
+- +1
+  - *Acts 7:2* 9
+  - *Acts 7:3* 8
+  - *Acts 7:4* 7
+  - *Acts 7:5* -1
+
+**1** Text.
+`)
 }
 
 // text that Markdown would read as formatting or HTML is escaped.
