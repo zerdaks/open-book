@@ -1,0 +1,493 @@
+package write
+
+import (
+	"fmt"
+	"regexp"
+	"slices"
+	"strings"
+
+	"go.yaml.in/yaml/v3"
+
+	"github.com/zerdaks/open-book/internal/sources"
+	"github.com/zerdaks/open-book/internal/vault"
+)
+
+// annotation writes one entity's note from its whole record in each source.
+func (w *writer) annotation(e *entity, body string) (string, error) {
+	names, err := w.names(e)
+	if err != nil {
+		return "", err
+	}
+
+	f := facts{writer: w, entity: e, settled: map[string]bool{}}
+	f.add("aliases", list(names, text))
+	f.add("instance_of", text(string(e.kind)))
+
+	switch e.kind {
+	case person:
+		f.person()
+	case place:
+		f.place()
+	case group:
+		f.one("part_of", theographicClaims(w.records.groups[e.Theographic].PartOf), group)
+	case event, period:
+		f.event()
+	}
+
+	if f.err != nil {
+		return "", f.err
+	}
+
+	for _, name := range sortedKeys(e.Choose) {
+		if !f.settled[name] {
+			return "", f.fail("chooses %s, which is not a choice for a %s", name, e.kind)
+		}
+	}
+
+	f.provenance()
+
+	return note(f.properties, body)
+}
+
+// facts collects the properties of one entity's note, in the order of the
+// conventions' property table.
+type facts struct {
+	*writer
+
+	entity     *entity
+	properties []property
+	// located is true once a coordinate_location was written.
+	located bool
+	// settled holds the properties the entity's choices can settle.
+	settled map[string]bool
+	err     error
+}
+
+func (f *facts) add(name string, value *yaml.Node) {
+	f.properties = append(f.properties, property{name, value})
+}
+
+func (f *facts) fail(format string, args ...any) error {
+	return fmt.Errorf("%w: %s: %q %s", errDecision, f.entity.chapter, f.entity.name, fmt.Sprintf(format, args...))
+}
+
+func (f *facts) undecidedf(property, format string, args ...any) {
+	f.leavef("%s: %s: %s", f.entity.name, property, fmt.Sprintf(format, args...))
+}
+
+func (f *facts) person() {
+	p, t := f.records.people[f.entity.Theographic], f.records.tipnr[f.entity.TIPNR]
+
+	f.one("father", append(theographicClaims(p.Father), tipnrClaims(t.Fathers)...), person)
+	f.one("mother", append(theographicClaims(p.Mother), tipnrClaims(t.Mothers)...), person)
+	f.many("spouse", f.records.spouses(f.entity), person)
+	f.many("sibling", f.records.siblings(f.entity), person)
+	f.year("date_of_birth", p.BirthYear)
+	f.year("date_of_death", p.DeathYear)
+	f.one("place_of_birth", theographicClaims(p.BirthPlace), place)
+	f.one("place_of_death", theographicClaims(p.DeathPlace), place)
+
+	groups := theographicClaims(p.MemberOf)
+	if tribe, certain := tribeOf(t); tribe != "" {
+		groups = append(groups, claim{source: tipnrSource, id: tribe, certain: certain})
+	}
+
+	f.many("member_of", groups, group)
+}
+
+func (f *facts) place() {
+	f.one("located_in", theographicClaims(f.records.places[f.entity.Theographic].PartOf), place)
+
+	if f.omitted("coordinate_location") || f.entity.OpenBible == "" {
+		return
+	}
+
+	site, ok := f.site()
+	if !ok {
+		return
+	}
+
+	if value, ok := coordinates(site.LonLat); ok {
+		f.add("coordinate_location", value)
+		f.located = true
+	}
+}
+
+// site returns the candidate site the decisions name, or the only one there is.
+func (f *facts) site() (sources.Identification, bool) {
+	var sites []sources.Identification
+
+	for _, i := range f.records.ancient[f.entity.OpenBible].Identifications {
+		// A site can be proposed more than once, the most likely first.
+		if !slices.ContainsFunc(sites, func(s sources.Identification) bool { return s.ID == i.ID }) {
+			sites = append(sites, i)
+		}
+	}
+
+	if f.entity.Site != "" {
+		for _, s := range sites {
+			if s.ID == f.entity.Site {
+				return s, true
+			}
+		}
+
+		f.err = f.fail("has the site %s, which %s does not propose for %s", f.entity.Site, geocodingSource,
+			f.entity.OpenBible)
+
+		return sources.Identification{}, false
+	}
+
+	if len(sites) == 1 {
+		return sites[0], true
+	}
+
+	if len(sites) > 1 {
+		f.undecidedf("coordinate_location", "%s proposes %d sites: name one as site, or choose []", geocodingSource, len(sites))
+	}
+
+	return sources.Identification{}, false
+}
+
+func (f *facts) event() {
+	e := f.records.events[f.entity.Theographic]
+
+	if f.entity.kind == event {
+		people := theographicClaims(e.Participants, e.Groups)
+
+		// An event is part of a larger event, or lies in a period.
+		f.one("part_of", theographicClaims(e.PartOf), event)
+		f.many("participant", people, person, group)
+		f.many("location", theographicClaims(e.Locations), place)
+		f.one("time_period", theographicClaims(e.PartOf), period)
+	}
+
+	f.one("follows", theographicClaims(e.Predecessor), f.entity.kind)
+
+	if f.entity.kind == event {
+		f.verses(e)
+	}
+
+	f.times(e)
+}
+
+func (f *facts) verses(e sources.TheographicEvent) {
+	var refs []sources.Ref
+
+	for _, id := range e.Verses {
+		ref, err := sources.ParseOSIS(f.records.verses[id])
+		if err != nil {
+			f.undecidedf("verses", "%s has no verse %s, so it is left out", theographicSource, id)
+
+			continue
+		}
+
+		refs = append(refs, ref)
+	}
+
+	if len(refs) > 0 {
+		f.add("verses", list(passages(refs), quoted))
+	}
+}
+
+// times writes an event's year, or its first and last if it lasted a year or
+// more.
+func (f *facts) times(e sources.TheographicEvent) {
+	if f.omitted("point_in_time") || f.omitted("start_time") || e.StartDate == "" {
+		f.settled["end_time"] = true
+
+		return
+	}
+
+	start, ok := parseYear(e.StartDate)
+	if !ok {
+		f.undecidedf("start_time", "cannot read the date %q", e.StartDate)
+
+		return
+	}
+
+	years, ok := wholeYears(e.Duration)
+	if !ok {
+		f.undecidedf("end_time", "cannot read the duration %q", e.Duration)
+
+		return
+	}
+
+	if years == 0 {
+		f.add("point_in_time", number(historical(start)))
+
+		return
+	}
+
+	f.add("start_time", number(historical(start)))
+	f.add("end_time", number(historical(start+years)))
+}
+
+func (f *facts) year(property, date string) {
+	if f.omitted(property) || date == "" {
+		return
+	}
+
+	year, ok := parseYear(date)
+	if !ok {
+		f.undecidedf(property, "cannot read the date %q", date)
+
+		return
+	}
+
+	f.add(property, number(historical(year)))
+}
+
+// omitted reports whether the decisions leave out a property that has only
+// one source, which is the only choice such a property has.
+func (f *facts) omitted(property string) bool {
+	f.settled[property] = true
+
+	choice, chosen := f.entity.Choose[property]
+	if len(choice) > 0 {
+		f.err = f.fail("chooses a value for %s: it can only be left out, with []", property)
+	}
+
+	return chosen
+}
+
+// one writes a property that holds one entity, if the sources agree on it.
+func (f *facts) one(property string, claims []claim, kinds ...noteType) {
+	entities, complete := f.resolve(property, claims, kinds)
+
+	switch {
+	case len(entities) > 1 && f.entity.Choose[property] != nil:
+		f.err = f.fail("chooses %d values for %s, which holds one", len(entities), property)
+	case len(entities) > 1:
+		names := make([]string, 0, len(entities))
+		for _, e := range entities {
+			names = append(names, e.name)
+		}
+
+		f.undecidedf(property, "the sources give %s: choose one", strings.Join(names, " and "))
+	case len(entities) == 1 && complete:
+		f.add(property, quoted(noteLink(entities[0])))
+	}
+}
+
+// many writes a property that can hold several entities.
+func (f *facts) many(property string, claims []claim, kinds ...noteType) {
+	entities, _ := f.resolve(property, claims, kinds)
+
+	links := make([]string, 0, len(entities))
+	for _, e := range entities {
+		links = append(links, noteLink(e))
+	}
+
+	if len(links) > 0 {
+		f.add(property, list(links, quoted))
+	}
+}
+
+func noteLink(e *entity) string {
+	return "[[" + e.slug + "]]"
+}
+
+// resolve returns the entities the claims name, in the sources' order, or
+// those the decisions choose among them. It leaves out, and reports, a claim
+// on an entity no decision names and one its source is uncertain of; the
+// result is false if it left out any.
+func (f *facts) resolve(property string, claims []claim, kinds []noteType) ([]*entity, bool) {
+	f.settled[property] = true
+
+	mutual := property == "spouse" || property == "sibling"
+	choice, chosen := f.entity.Choose[property]
+	certain := map[*entity]bool{}
+	named := make([]claim, 0, len(claims))
+	complete := true
+
+	var entities []*entity
+
+	for _, c := range claims {
+		target := f.decisions.find(c.id, kinds...)
+
+		switch {
+		case target == f.entity || f.decisions.everywhere[c.id]:
+		case target != nil:
+			entities = appendNew(entities, target)
+			certain[target] = certain[target] || c.certain
+		case f.decisions.find(c.id, event, period) != nil:
+			// The event is part of, or follows, one of the other type, which
+			// another property holds, or none does.
+		default:
+			named = appendNew(named, c)
+		}
+	}
+
+	if chosen {
+		for _, name := range choice {
+			if !slices.ContainsFunc(entities, func(e *entity) bool { return e.name == name }) {
+				f.err = f.fail("chooses %q for %s, which no source gives", name, property)
+			}
+		}
+
+		entities = slices.DeleteFunc(entities, func(e *entity) bool { return !slices.Contains(choice, e.name) })
+	} else {
+		for _, c := range named {
+			f.undecidedf(property, "%s gives %s, which no decision names", c.source, f.records.label(c.id))
+
+			complete = false
+		}
+	}
+
+	kept := entities[:0]
+
+	for _, target := range entities {
+		theirs, theyChose := target.Choose[property]
+		theyChose = theyChose && mutual
+		listed := slices.Contains(theirs, f.entity.name)
+
+		switch {
+		case theyChose && !listed && chosen:
+			f.err = f.fail("chooses %q for %s, but %q does not choose it back", target.name, property, target.name)
+		case theyChose && !listed:
+		case !certain[target] && !chosen && !theyChose:
+			f.undecidedf(property, "%s is uncertain of %s: choose it, or choose without it", tipnrSource, target.name)
+
+			complete = false
+		default:
+			kept = append(kept, target)
+		}
+	}
+
+	return kept, complete
+}
+
+// provenance writes the sources the note's facts came from, its certainty,
+// and its IDs.
+func (f *facts) provenance() {
+	e := f.entity
+
+	var from []string
+
+	if e.Theographic != "" {
+		from = append(from, theographicSource)
+	}
+
+	if f.located {
+		from = append(from, geocodingSource)
+	}
+
+	if e.TIPNR != "" {
+		from = append(from, tipnrSource)
+	}
+
+	if e.Wikidata != "" {
+		from = append(from, wikidataSource)
+	}
+
+	f.add("sources", list(from, text))
+
+	if e.Certainty != "" {
+		f.add("certainty", text(e.Certainty))
+	}
+
+	if e.Wikidata != "" {
+		f.add("wikidata", text(e.Wikidata))
+	}
+
+	if e.Theographic != "" {
+		f.add("theographic_id", text(e.Theographic))
+	}
+
+	// The property table keeps tipnr_id to people and places.
+	if e.TIPNR != "" && (e.kind == person || e.kind == place) {
+		f.add("tipnr_id", text(e.TIPNR))
+	}
+}
+
+// properName matches what can be an alias. The sources also list words that
+// are not names, such as "south" for the Negeb, and names with notes of their
+// own, such as "Bethel (of Palestine)".
+var properName = regexp.MustCompile(`^\p{Lu}[\p{L}'’ -]*$`)
+
+// names returns a note's aliases: its readable name, its name without the
+// qualifier, then its other names in the sources. The readable name must be
+// one the sources use, whatever its qualifier.
+func (w *writer) names(e *entity) ([]string, error) {
+	found := w.sourceNames(e)
+	bare, _, _ := strings.Cut(e.name, " (")
+
+	if !slices.ContainsFunc(found, func(name string) bool {
+		unqualified, _, _ := strings.Cut(name, " (")
+
+		return vault.Slug(unqualified) == vault.Slug(bare)
+	}) {
+		return nil, fmt.Errorf("%w: %s: no source calls %q that: they have %s", errDecision, e.chapter, e.name,
+			strings.Join(appendNew(nil, found...), ", "))
+	}
+
+	aliases := appendNew([]string{e.name}, bare)
+
+	for _, name := range found {
+		if properName.MatchString(name) {
+			aliases = appendNew(aliases, name)
+		}
+	}
+
+	return aliases, nil
+}
+
+// sourceNames lists every name the sources use for an entity, repeats
+// included: the Berean Standard Bible's words come last.
+func (w *writer) sourceNames(e *entity) []string {
+	var names []string
+
+	add := func(lists ...string) {
+		for _, s := range lists {
+			for name := range strings.SplitSeq(s, ",") {
+				if name = strings.TrimSpace(name); name != "" {
+					names = append(names, name)
+				}
+			}
+		}
+	}
+
+	switch e.kind {
+	case person:
+		p := w.records.people[e.Theographic]
+		add(p.Name, p.DisplayTitle, p.AlsoCalled)
+	case place:
+		p := w.records.places[e.Theographic]
+		add(p.DisplayTitle, p.ESVName, p.KJVName, p.Aliases)
+
+		for _, id := range p.OtherNames {
+			add(w.records.places[id].ESVName)
+		}
+
+		add(w.ancientName(e))
+	case group:
+		add(w.records.groups[e.Theographic].Name)
+	case event, period:
+		// A title is one name, commas included.
+		names = append(names, w.records.events[e.Theographic].Title)
+	}
+
+	if t, ok := w.records.tipnr[e.TIPNR]; ok {
+		if e.kind != group {
+			name, _, _ := strings.Cut(t.ID, "@")
+			add(strings.ReplaceAll(name, "_", " "))
+		}
+
+		for _, form := range t.Forms {
+			// TIPNR lists a people under its place or ancestor.
+			if (form.Significance == "Group") == (e.kind == group) {
+				add(form.Name)
+			}
+		}
+	} else if e.TIPNR != "" {
+		add(e.TIPNR) // a tribe
+	}
+
+	return append(names, e.texts...)
+}
+
+// ancientName returns OpenBible.info's name for a place, without the number
+// that tells apart places sharing it, such as "Ai" for "Ai 1".
+func (w *writer) ancientName(e *entity) string {
+	return strings.TrimRight(w.records.ancient[e.OpenBible].Name, " 0123456789")
+}

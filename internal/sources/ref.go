@@ -18,6 +18,29 @@ type Book struct {
 	BSB string
 }
 
+// Name returns the book's readable name in the vault: the Berean Standard
+// Bible's, except that the conventions call the Song of Solomon the Song of
+// Songs.
+func (b Book) Name() string {
+	if b.OSIS == "Song" {
+		return "Song of Songs"
+	}
+
+	return b.BSB
+}
+
+// Slug returns the slug of the book's readable name, such as "1-samuel".
+func (b Book) Slug() string {
+	return strings.ReplaceAll(strings.ToLower(b.Name()), " ", "-")
+}
+
+// BookOf returns the book with an OSIS code, such as "Gen".
+func BookOf(osis string) (Book, bool) {
+	b, ok := byOSIS[osis]
+
+	return b, ok
+}
+
 // Books lists the 66 books in canonical order.
 var Books = []Book{
 	{"Gen", "Gen", "Genesis"}, {"Exod", "Exo", "Exodus"}, {"Lev", "Lev", "Leviticus"},

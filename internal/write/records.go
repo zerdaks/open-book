@@ -1,0 +1,223 @@
+package write
+
+import (
+	"fmt"
+	"strings"
+
+	"github.com/zerdaks/open-book/internal/sources"
+)
+
+// The sources' names, as CREDITS.md writes them.
+const (
+	theographicSource = "Theographic Bible Metadata"
+	geocodingSource   = "OpenBible.info Bible Geocoding"
+	tipnrSource       = "TIPNR"
+	wikidataSource    = "Wikidata"
+)
+
+// records looks up the sources' records by ID.
+type records struct {
+	lib *sources.Library
+
+	people  map[string]sources.TheographicPerson
+	groups  map[string]sources.TheographicGroup
+	places  map[string]sources.TheographicPlace
+	events  map[string]sources.TheographicEvent
+	verses  map[string]string // each Theographic verse's reference
+	tipnr   map[string]sources.TIPNREntity
+	ancient map[string]sources.AncientPlace
+	tribes  map[string]bool
+}
+
+func newRecords(lib *sources.Library) records {
+	r := records{
+		lib:     lib,
+		people:  index(lib.TheographicPeople, func(p sources.TheographicPerson) string { return p.ID }),
+		groups:  index(lib.TheographicGroups, func(g sources.TheographicGroup) string { return g.ID }),
+		places:  index(lib.TheographicPlaces, func(p sources.TheographicPlace) string { return p.ID }),
+		events:  index(lib.TheographicEvents, func(e sources.TheographicEvent) string { return e.ID }),
+		tipnr:   index(lib.TIPNR, func(e sources.TIPNREntity) string { return e.ID }),
+		ancient: index(lib.AncientPlaces, func(p sources.AncientPlace) string { return p.ID }),
+		verses:  make(map[string]string, len(lib.TheographicVerses)),
+		tribes:  map[string]bool{},
+	}
+
+	for _, v := range lib.TheographicVerses {
+		r.verses[v.ID] = v.OSIS
+	}
+
+	for _, e := range lib.TIPNR {
+		if tribe, _ := tribeOf(e); tribe != "" {
+			r.tribes[tribe] = true
+		}
+	}
+
+	return r
+}
+
+func index[T any](list []T, id func(T) string) map[string]T {
+	m := make(map[string]T, len(list))
+	for _, item := range list {
+		m[id(item)] = item
+	}
+
+	return m
+}
+
+// check returns an error if an entity has an ID its sources do not.
+func (r records) check(e *entity) error {
+	fail := func(source, id string) error {
+		return fmt.Errorf("%w: %s: %q: %s has no %s %s", errDecision, e.chapter, e.name, source, e.kind, id)
+	}
+
+	if e.Theographic != "" {
+		var ok bool
+
+		switch e.kind {
+		case person:
+			_, ok = r.people[e.Theographic]
+		case place:
+			_, ok = r.places[e.Theographic]
+		case group:
+			_, ok = r.groups[e.Theographic]
+		case event, period:
+			_, ok = r.events[e.Theographic]
+		}
+
+		if !ok {
+			return fail(theographicSource, e.Theographic)
+		}
+	}
+
+	if e.TIPNR != "" {
+		record, ok := r.tipnr[e.TIPNR]
+
+		switch e.kind {
+		case person, place:
+			// "place+person" records are both.
+			ok = ok && strings.Contains(record.Kind, string(e.kind))
+		case group:
+			ok = ok || r.tribes[e.TIPNR]
+		default:
+		}
+
+		if !ok {
+			return fail(tipnrSource, e.TIPNR)
+		}
+	}
+
+	if _, ok := r.ancient[e.OpenBible]; e.OpenBible != "" && !ok {
+		return fail(geocodingSource, e.OpenBible)
+	}
+
+	return nil
+}
+
+// label names a source's ID in a message, such as "terah_2841 (recXBYSWubfkpqNQm)".
+func (r records) label(id string) string {
+	name := ""
+
+	if p, ok := r.people[id]; ok {
+		name = p.Lookup
+	} else if p, ok := r.places[id]; ok {
+		name = p.Lookup
+	} else if e, ok := r.events[id]; ok {
+		name = e.Title
+	} else if g, ok := r.groups[id]; ok {
+		name = g.Name
+	} else if a, ok := r.ancient[id]; ok {
+		name = a.Name
+	}
+
+	if name == "" {
+		return id
+	}
+
+	return fmt.Sprintf("%s (%s)", name, id)
+}
+
+// tribeOf returns the tribe or nation TIPNR gives a person, without its marks,
+// and whether TIPNR is certain of it.
+func tribeOf(e sources.TIPNREntity) (string, bool) {
+	tribe := strings.TrimSpace(strings.TrimPrefix(e.Tribe, ">"))
+	plain, _, uncertain := strings.Cut(tribe, "(?)")
+
+	return strings.TrimSpace(plain), !uncertain
+}
+
+// claim is one source saying that a property holds another entity.
+type claim struct {
+	source, id string
+	// certain is false if the source marks the claim as uncertain.
+	certain bool
+}
+
+func theographicClaims(ids ...[]string) []claim {
+	var claims []claim
+
+	for _, list := range ids {
+		for _, id := range list {
+			claims = append(claims, claim{source: theographicSource, id: id, certain: true})
+		}
+	}
+
+	return claims
+}
+
+// tipnrClaims reads TIPNR's relations, except those it marks as an ancestor,
+// a founder, or a group's descent: they are not the relation itself.
+func tipnrClaims(relations []sources.Relation) []claim {
+	var claims []claim
+
+	for _, r := range relations {
+		if !strings.ContainsAny(r.Marks, "adf") {
+			claims = append(claims, claim{source: tipnrSource, id: r.ID, certain: !strings.Contains(r.Marks, "?")})
+		}
+	}
+
+	return claims
+}
+
+// spouses and siblings read a relation that holds both ways, so they also
+// read it from the other person's record.
+
+func (r records) spouses(e *entity) []claim {
+	return r.mutual(e,
+		func(p sources.TheographicPerson) [][]string { return [][]string{p.Partners} },
+		func(t sources.TIPNREntity) []sources.Relation { return t.Partners })
+}
+
+func (r records) siblings(e *entity) []claim {
+	return r.mutual(e,
+		func(p sources.TheographicPerson) [][]string {
+			return [][]string{p.Siblings, p.HalfSiblingsSameFather, p.HalfSiblingsSameMother}
+		},
+		func(t sources.TIPNREntity) []sources.Relation { return t.Siblings })
+}
+
+func (r records) mutual(e *entity, theographic func(sources.TheographicPerson) [][]string,
+	tipnr func(sources.TIPNREntity) []sources.Relation,
+) []claim {
+	claims := theographicClaims(theographic(r.people[e.Theographic])...)
+	claims = append(claims, tipnrClaims(tipnr(r.tipnr[e.TIPNR]))...)
+
+	for _, p := range r.lib.TheographicPeople {
+		for _, c := range theographicClaims(theographic(p)...) {
+			if c.id == e.Theographic {
+				c.id = p.ID
+				claims = append(claims, c)
+			}
+		}
+	}
+
+	for _, t := range r.lib.TIPNR {
+		for _, c := range tipnrClaims(tipnr(t)) {
+			if c.id == e.TIPNR {
+				c.id = t.ID
+				claims = append(claims, c)
+			}
+		}
+	}
+
+	return claims
+}

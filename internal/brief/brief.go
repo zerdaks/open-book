@@ -83,7 +83,7 @@ func ParseChapter(slug string) (sources.Book, int, error) {
 	}
 
 	for _, b := range sources.Books {
-		if bookSlug(b) == slug[:i] {
+		if b.Slug() == slug[:i] {
 			return b, chapter, nil
 		}
 	}
@@ -91,29 +91,13 @@ func ParseChapter(slug string) (sources.Book, int, error) {
 	return sources.Book{}, 0, fmt.Errorf("%w: unknown book in %q", errChapter, slug)
 }
 
-// bookName returns the book's readable name in the vault: the Berean Standard
-// Bible's, except that the conventions call the Song of Solomon the Song of
-// Songs.
-func bookName(b sources.Book) string {
-	if b.OSIS == "Song" {
-		return "Song of Songs"
-	}
-
-	return b.BSB
-}
-
-// bookSlug returns the slug of the book's readable name, such as "1-samuel".
-func bookSlug(b sources.Book) string {
-	return strings.ReplaceAll(strings.ToLower(bookName(b)), " ", "-")
-}
-
 var errNoVerses = errors.New("no verses in the Berean Standard Bible")
 
 // Gather collects what lib says about one chapter of book.
 func Gather(lib *sources.Library, book sources.Book, chapter int) (Brief, error) {
 	b := Brief{
-		Name:   fmt.Sprintf("%s %d", bookName(book), chapter),
-		Slug:   fmt.Sprintf("%s-%d", bookSlug(book), chapter),
+		Name:   fmt.Sprintf("%s %d", book.Name(), chapter),
+		Slug:   fmt.Sprintf("%s-%d", book.Slug(), chapter),
 		labels: map[string]string{},
 	}
 

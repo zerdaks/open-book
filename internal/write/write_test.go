@@ -1,0 +1,550 @@
+package write
+
+import (
+	"os"
+	"regexp"
+	"strings"
+	"testing"
+	"testing/fstest"
+
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+
+	"github.com/zerdaks/open-book/internal/brief"
+	"github.com/zerdaks/open-book/internal/sources"
+	"github.com/zerdaks/open-book/internal/vault"
+)
+
+// library loads the source excerpts, whose only records are Abraham's, Haran
+// the city's and Abraham's entry into Canaan, and adds short records for the
+// people and verses those refer to.
+func library(t *testing.T) *sources.Library {
+	t.Helper()
+
+	lib, err := sources.Load(os.DirFS("../sources/testdata"))
+	require.NoError(t, err)
+
+	lib.TheographicPeople = append(
+		lib.TheographicPeople,
+		sources.TheographicPerson{ID: "recXBYSWubfkpqNQm", Lookup: "terah_2841", Name: "Terah"},
+		sources.TheographicPerson{ID: "rechda7WMDuW1jBTq", Lookup: "sarah_2473", Name: "Sarah", AlsoCalled: "Sarai"},
+		sources.TheographicPerson{ID: "recH5aFqTzpwfDSRi", Lookup: "lot_1830", Name: "Lot"},
+	)
+	lib.TIPNR = append(
+		lib.TIPNR,
+		sources.TIPNREntity{ID: "Terah@Gen.11.24-Luk", Kind: "person"},
+		sources.TIPNREntity{ID: "Sarah@Gen.11.29-1Pe", Kind: "person"},
+	)
+	lib.TheographicVerses = append(
+		lib.TheographicVerses,
+		sources.TheographicVerse{ID: "recVgar4gTGR2K8Qh", OSIS: "Gen.12.1"},
+		sources.TheographicVerse{ID: "recSaKMEcqIIbKjhk", OSIS: "Gen.12.2"},
+		sources.TheographicVerse{ID: "recR3xG3sc4IibfJv", OSIS: "Gen.12.3"},
+	)
+
+	return lib
+}
+
+// genesis12 decides everything the sources say about Genesis 12:1–5.
+const genesis12 = `
+people:
+  Abraham:
+    theographic: reccdFYIq50NyxNej
+    tipnr: Abraham@Gen.11.26-1Pe
+    wikidata: Q9181
+  Sarah: {theographic: rechda7WMDuW1jBTq, tipnr: Sarah@Gen.11.29-1Pe}
+  Terah: {theographic: recXBYSWubfkpqNQm, tipnr: Terah@Gen.11.24-Luk}
+  Lot: {theographic: recH5aFqTzpwfDSRi}
+places:
+  Haran (city):
+    theographic: recyuzIRhPm1IFEu0
+    tipnr: Haran@Gen.11.31-Act
+    openbible: a6d9af3
+    certainty: probable
+events:
+  Abraham enters Canaan: {theographic: rechJv1ksZ00ye38i}
+verses:
+  1:
+    - Abram: Abraham
+  4:
+    - Abram: Abraham
+    - Lot: Lot
+    - Abram: Abraham
+    - Haran: Haran (city)
+  5:
+    - Abram: Abraham
+    - Sarai: Sarah
+    - Lot: Lot
+    - Haran: Haran (city)
+skip:
+  reccZB8SVU5bEMcgo: everywhere # God
+  Early Patriarch: everywhere
+  # Named in no chapter imported here.
+  recL1zd3NT68owBAG: everywhere
+  recr0xWgepJBPsiGH: everywhere
+  Hagar@Gen.16.1-Gal: everywhere
+  Keturah@Gen.25.1-1Ch: everywhere
+  recAZ1svRqs8DDACR: everywhere
+  reco9eltuMG5wxarS: everywhere
+  Nahor@Gen.11.26-: everywhere
+  Haran@Gen.11.26-: everywhere
+  recgQtoCtBjbsPwAw: everywhere
+  rechHR2dYztVvgNWa: everywhere
+  recRxBBePxyyV6TFO: everywhere
+  recUySlrBva4ffoVs: everywhere
+  recXveJRjCtPNMLqs: everywhere
+  recc78JIsfuTy7cNu: everywhere
+`
+
+func decide(t *testing.T, files map[string]string) (*Decisions, error) {
+	t.Helper()
+
+	fsys := fstest.MapFS{}
+	for name, contents := range files {
+		fsys[name+".yaml"] = &fstest.MapFile{Data: []byte(contents)}
+	}
+
+	return ReadDecisions(fsys)
+}
+
+// chapter writes a chapter over a vault, given as paths and contents.
+func chapter(t *testing.T, lib *sources.Library, slug string, files, vaultFiles map[string]string) (Result, error) {
+	t.Helper()
+
+	decisions, err := decide(t, files)
+	if err != nil {
+		return Result{}, err
+	}
+
+	book, number, err := brief.ParseChapter(slug)
+	require.NoError(t, err)
+
+	b, err := brief.Gather(lib, book, number)
+	require.NoError(t, err)
+
+	return Chapter(lib, b, decisions, read(t, vaultFiles))
+}
+
+func read(t *testing.T, vaultFiles map[string]string) []vault.Note {
+	t.Helper()
+
+	fsys := fstest.MapFS{}
+	for path, contents := range vaultFiles {
+		fsys[path] = &fstest.MapFile{Data: []byte(contents)}
+	}
+
+	notes, err := vault.ReadVault(fsys)
+	require.NoError(t, err)
+
+	return notes
+}
+
+func contents(r Result) map[string]string {
+	files := map[string]string{}
+	for _, f := range r.Files {
+		files[f.Path] = f.Contents
+	}
+
+	return files
+}
+
+func writeGenesis12(t *testing.T, decisions string, vaultFiles map[string]string) Result {
+	t.Helper()
+
+	r, err := chapter(t, library(t), "genesis-12", map[string]string{"genesis-12": decisions}, vaultFiles)
+	require.NoError(t, err)
+
+	return r
+}
+
+// with returns genesis12 with one part replaced.
+func with(t *testing.T, old, replacement string) string {
+	t.Helper()
+	require.Contains(t, genesis12, old)
+
+	return strings.Replace(genesis12, old, replacement, 1)
+}
+
+func TestChapter(t *testing.T) {
+	r := writeGenesis12(t, genesis12, nil)
+	files := contents(r)
+
+	assert.Empty(t, r.Undecided)
+	assert.Empty(t, r.Removed)
+	assert.Empty(t, vault.Check(read(t, files)))
+
+	assert.Equal(t, `---
+aliases:
+  - Abraham
+  - Abram
+instance_of: person
+father: "[[terah]]"
+spouse:
+  - "[[sarah]]"
+sibling:
+  - "[[sarah]]"
+date_of_birth: -1996
+date_of_death: -1821
+sources:
+  - Theographic Bible Metadata
+  - TIPNR
+  - Wikidata
+wikidata: Q9181
+theographic_id: reccdFYIq50NyxNej
+tipnr_id: Abraham@Gen.11.26-1Pe
+---
+`, files["people/abraham.md"])
+
+	assert.Equal(t, `---
+aliases:
+  - Haran (city)
+  - Haran
+instance_of: place
+coordinate_location: [36.864444, 39.032778]
+sources:
+  - Theographic Bible Metadata
+  - OpenBible.info Bible Geocoding
+  - TIPNR
+certainty: probable
+theographic_id: recyuzIRhPm1IFEu0
+tipnr_id: Haran@Gen.11.31-Act
+---
+`, files["places/haran-city.md"])
+
+	assert.Equal(t, `---
+aliases:
+  - Abraham enters Canaan
+instance_of: event
+participant:
+  - "[[abraham]]"
+  - "[[lot]]"
+  - "[[sarah]]"
+location:
+  - "[[haran-city]]"
+verses:
+  - "[[genesis-12#^v1|Genesis 12:1–3]]"
+point_in_time: -1921
+sources:
+  - Theographic Bible Metadata
+theographic_id: rechJv1ksZ00ye38i
+---
+`, files["events/abraham-enters-canaan.md"])
+
+	assert.NotContains(t, files, "people/terah.md", "a verse does not name him, so only links do")
+
+	note := files["bible/genesis/genesis-12.md"]
+	assert.True(t, strings.HasPrefix(note, "---\naliases:\n  - Genesis 12\n---\n\n1 Then the LORD said to [[abraham|Abram]], “Leave"))
+	assert.Contains(t, note, "\n\n4 So [[abraham|Abram]] departed, as the LORD had directed him, and [[lot|Lot]] went "+
+		"with him. [[abraham|Abram]] was seventy-five years old when he left [[haran-city|Haran]]. ^v4\n\n")
+	assert.True(t, strings.HasSuffix(note, " ^v5\n\n## Cross-references\n\n"+
+		"- Verse 1: [[genesis-15#^v7|Genesis 15:7]], [[psalm-45#^v10|Psalm 45:10–11]]\n"))
+}
+
+var linkMarkup = regexp.MustCompile(`\[\[[^|\]]*\|([^\]]*)\]\]`)
+
+// the verse text is the Berean Standard Bible's, word for word.
+func TestChapter_VerseText(t *testing.T) {
+	lib := library(t)
+	notes := read(t, contents(writeGenesis12(t, genesis12, nil)))
+
+	for _, n := range notes {
+		if !n.IsChapter() {
+			continue
+		}
+
+		require.Len(t, n.Verses, 5)
+
+		for i, v := range n.Verses {
+			assert.Equal(t, lib.Verses[i].Text, linkMarkup.ReplaceAllString(v.Text, "$1"))
+		}
+	}
+}
+
+// a second run changes nothing, and a note keeps the body written by hand.
+func TestChapter_SecondRun(t *testing.T) {
+	files := contents(writeGenesis12(t, genesis12, nil))
+	files["people/abraham.md"] += "\nProse with a [[sarah|link]].\n"
+
+	r := writeGenesis12(t, genesis12, files)
+
+	assert.Equal(t, files, contents(r))
+	assert.Empty(t, r.Removed)
+}
+
+// what no decision covers is listed, and left out of the notes.
+func TestChapter_Undecided(t *testing.T) {
+	r := writeGenesis12(t, `
+people:
+  Abraham: {theographic: reccdFYIq50NyxNej, tipnr: Abraham@Gen.11.26-1Pe}
+  Terah: {theographic: recXBYSWubfkpqNQm}
+verses:
+  4: [Abram: Abraham]
+skip:
+  recH5aFqTzpwfDSRi: [4]
+`, nil)
+
+	for _, want := range []string{
+		`verse 1: TIPNR records "Abram", Abraham@Gen.11.26-1Pe`,
+		`verse 4: another "Abram" is not decided: link it, or give it ~`,
+		`verse 4: TIPNR records "Haran", Haran@Gen.11.31-Act`,
+		"verse 4: Theographic Bible Metadata records haran_527 (recyuzIRhPm1IFEu0)",
+		"verse 4: OpenBible.info Bible Geocoding records Haran (a6d9af3)",
+		"verse 4: Theographic Bible Metadata records the event Abraham enters Canaan (rechJv1ksZ00ye38i)",
+		"Abraham: father: TIPNR gives Terah@Gen.11.24-Luk, which no decision names",
+		"Abraham: spouse: TIPNR gives Sarah@Gen.11.29-1Pe, which no decision names",
+		"Abraham: member_of: TIPNR gives Early Patriarch, which no decision names",
+	} {
+		assert.Contains(t, r.Undecided, want)
+	}
+
+	for _, u := range r.Undecided {
+		assert.NotContains(t, u, "verse 4: Theographic Bible Metadata records lot_1830")
+	}
+
+	abraham := contents(r)["people/abraham.md"]
+	assert.NotContains(t, abraham, "father", "TIPNR's father is not decided, so the sources may disagree")
+	assert.NotContains(t, abraham, "spouse")
+}
+
+// a word given ~ stays plain text, and the next use of it can be linked.
+func TestChapter_PlainWord(t *testing.T) {
+	r := writeGenesis12(t, with(t, "  4:\n    - Abram: Abraham\n", "  4:\n    - Abram: ~\n"), nil)
+
+	assert.Empty(t, r.Undecided)
+	assert.Contains(t, contents(r)["bible/genesis/genesis-12.md"], "4 So Abram departed")
+	assert.Contains(t, contents(r)["bible/genesis/genesis-12.md"], "[[abraham|Abram]] was seventy-five")
+}
+
+// sources that disagree are listed until the decisions choose.
+func TestChapter_Conflict(t *testing.T) {
+	lib := library(t)
+	lib.TIPNR = append(lib.TIPNR, sources.TIPNREntity{ID: "Nahor@Gen.11.22-Luk", Kind: "person"})
+
+	for i := range lib.TIPNR {
+		if lib.TIPNR[i].ID == "Abraham@Gen.11.26-1Pe" {
+			lib.TIPNR[i].Fathers = []sources.Relation{{ID: "Nahor@Gen.11.22-Luk"}}
+		}
+	}
+
+	decisions := with(t, "people:\n", "people:\n  Nahor: {tipnr: Nahor@Gen.11.22-Luk}\n")
+
+	r, err := chapter(t, lib, "genesis-12", map[string]string{"genesis-12": decisions}, nil)
+	require.NoError(t, err)
+	assert.Equal(t, []string{"Abraham: father: the sources give Terah and Nahor: choose one"}, r.Undecided)
+	assert.NotContains(t, contents(r)["people/abraham.md"], "father")
+
+	for choice, want := range map[string]string{"[Nahor]": `father: "[[nahor]]"`, "[]": ""} {
+		chosen := strings.Replace(decisions, "    wikidata: Q9181\n", "    wikidata: Q9181\n    choose: {father: "+choice+"}\n", 1)
+
+		r, err = chapter(t, lib, "genesis-12", map[string]string{"genesis-12": chosen}, nil)
+		require.NoError(t, err)
+		assert.Empty(t, r.Undecided)
+
+		if want == "" {
+			assert.NotContains(t, contents(r)["people/abraham.md"], "father")
+		} else {
+			assert.Contains(t, contents(r)["people/abraham.md"], want)
+		}
+	}
+}
+
+// a choice about a spouse or sibling holds in both people's notes.
+func TestChapter_ChoiceHoldsOnBothSides(t *testing.T) {
+	r := writeGenesis12(t, with(t, "    wikidata: Q9181\n", "    wikidata: Q9181\n    choose: {sibling: []}\n"), nil)
+
+	assert.Empty(t, r.Undecided)
+	assert.NotContains(t, contents(r)["people/abraham.md"], "sibling")
+	assert.NotContains(t, contents(r)["people/sarah.md"], "sibling")
+	assert.Contains(t, contents(r)["people/sarah.md"], "spouse")
+}
+
+// a relation TIPNR marks as uncertain waits for a choice; one it marks as an
+// ancestor is not a father.
+func TestChapter_MarkedRelations(t *testing.T) {
+	for marks, want := range map[string][]string{
+		"?": {"Sarah: father: TIPNR is uncertain of Terah: choose it, or choose without it"},
+		"a": nil,
+	} {
+		lib := library(t)
+
+		for i := range lib.TIPNR {
+			if lib.TIPNR[i].ID == "Sarah@Gen.11.29-1Pe" {
+				lib.TIPNR[i].Fathers = []sources.Relation{{ID: "Terah@Gen.11.24-Luk", Marks: marks}}
+			}
+		}
+
+		r, err := chapter(t, lib, "genesis-12", map[string]string{"genesis-12": genesis12}, nil)
+		require.NoError(t, err)
+		assert.Equal(t, want, r.Undecided)
+		assert.NotContains(t, contents(r)["people/sarah.md"], "father")
+	}
+}
+
+// several candidate sites wait for a decision.
+func TestChapter_Sites(t *testing.T) {
+	lib := library(t)
+	lib.AncientPlaces[0].Identifications = append(lib.AncientPlaces[0].Identifications,
+		sources.Identification{ID: "m000001", LonLat: "1.50,2.25"})
+
+	r, err := chapter(t, lib, "genesis-12", map[string]string{"genesis-12": genesis12}, nil)
+	require.NoError(t, err)
+	assert.Equal(t, []string{"Haran (city): coordinate_location: OpenBible.info Bible Geocoding proposes 2 sites: " +
+		"name one as site, or choose []"}, r.Undecided)
+	assert.NotContains(t, contents(r)["places/haran-city.md"], "OpenBible", "no fact comes from it")
+
+	chosen := with(t, "    openbible: a6d9af3\n", "    openbible: a6d9af3\n    site: m000001\n")
+	r, err = chapter(t, lib, "genesis-12", map[string]string{"genesis-12": chosen}, nil)
+	require.NoError(t, err)
+	assert.Empty(t, r.Undecided)
+	assert.Contains(t, contents(r)["places/haran-city.md"], "coordinate_location: [2.25, 1.50]\n")
+}
+
+// an existing note is found by its source ID, whatever its name, and moves to
+// the decided name with its body; notes that link to it follow.
+func TestChapter_Rename(t *testing.T) {
+	files := contents(writeGenesis12(t, genesis12, nil))
+	files["people/abram.md"] = files["people/abraham.md"] + "\nBody.\n"
+	delete(files, "people/abraham.md")
+
+	files["bible/genesis/genesis-13.md"] = "---\naliases:\n  - Genesis 13\n---\n\n1 So [[abram|Abram]] went up ^v1\n"
+
+	r := writeGenesis12(t, genesis12, files)
+
+	assert.Equal(t, []string{"people/abram.md"}, r.Removed)
+	assert.True(t, strings.HasSuffix(contents(r)["people/abraham.md"], "---\n\nBody.\n"))
+	assert.Equal(t, []string{"genesis-13: links to abram, which is now abraham: run openbook write genesis-13"}, r.Undecided)
+}
+
+// another chapter's decisions apply too, and bring existing notes of people's
+// spouses and siblings up to date, so both sides agree.
+func TestChapter_OtherChapters(t *testing.T) {
+	sarah := "---\naliases:\n  - Sarah\ninstance_of: person\nsources:\n  - TIPNR\ntipnr_id: Sarah@Gen.11.29-1Pe\n---\n"
+	people := "  Sarah: {theographic: rechda7WMDuW1jBTq, tipnr: Sarah@Gen.11.29-1Pe}\n"
+	decisions := strings.Replace(with(t, people, ""), "    - Sarai: Sarah\n", "", 1)
+
+	r, err := chapter(t, library(t), "genesis-12",
+		map[string]string{"genesis-12": decisions, "genesis-11": "people:\n" + people},
+		map[string]string{"people/sarah.md": sarah})
+	require.NoError(t, err)
+
+	assert.Contains(t, contents(r)["people/sarah.md"], "spouse:\n  - \"[[abraham]]\"\n")
+	assert.Empty(t, vault.Check(read(t, contents(r))))
+}
+
+// an event in a period has a time_period; one in a larger event is part_of it.
+// Both are written with the chapter, since they cover its verses too.
+func TestChapter_LargerEventAndPeriod(t *testing.T) {
+	lib := library(t)
+	lib.TheographicEvents = append(lib.TheographicEvents, sources.TheographicEvent{
+		ID: "recc78JIsfuTy7cNu", Title: "Sojourn in Canaan and Egypt", StartDate: "-1920", Duration: "430Y",
+	})
+
+	for section, want := range map[string]string{
+		"events":  `part_of: "[[sojourn-in-canaan-and-egypt]]"`,
+		"periods": `time_period: "[[sojourn-in-canaan-and-egypt]]"`,
+	} {
+		sojourn := "  Sojourn in Canaan and Egypt: {theographic: recc78JIsfuTy7cNu}\n"
+		decisions := strings.Replace(genesis12, "  recc78JIsfuTy7cNu: everywhere\n", "", 1)
+
+		if section == "events" {
+			decisions = strings.Replace(decisions, "events:\n", "events:\n"+sojourn, 1)
+		} else {
+			decisions += "periods:\n" + sojourn
+		}
+
+		r, err := chapter(t, lib, "genesis-12", map[string]string{"genesis-12": decisions}, nil)
+		require.NoError(t, err)
+		assert.Empty(t, r.Undecided)
+		assert.Contains(t, contents(r)["events/abraham-enters-canaan.md"], want)
+
+		larger := contents(r)[section+"/sojourn-in-canaan-and-egypt.md"]
+		assert.Contains(t, larger, "start_time: -1921\nend_time: -1491\n")
+		assert.Empty(t, vault.Check(read(t, contents(r))))
+	}
+}
+
+// a people TIPNR lists under its land has a note of its own, with the same ID.
+func TestChapter_GroupListedUnderPlace(t *testing.T) {
+	lib := library(t)
+
+	for i := range lib.TIPNR {
+		if lib.TIPNR[i].ID == "Haran@Gen.11.31-Act" {
+			lib.TIPNR[i].Forms = append(lib.TIPNR[i].Forms, sources.TIPNRForm{Significance: "Group", Name: "Haranite"})
+		}
+	}
+
+	decisions := genesis12 + "groups:\n  Haranite: {tipnr: Haran@Gen.11.31-Act}\n"
+	decisions = strings.Replace(decisions, "    - Lot: Lot\n    - Haran: Haran (city)\n", "    - Haran: Haranite\n", 1)
+
+	r, err := chapter(t, lib, "genesis-12", map[string]string{"genesis-12": decisions}, nil)
+	require.NoError(t, err)
+
+	group := contents(r)["groups/haranite.md"]
+	assert.Contains(t, group, "instance_of: group\nsources:\n  - TIPNR\n---\n")
+	assert.NotContains(t, contents(r)["places/haran-city.md"], "Haranite")
+}
+
+// a chapter that names nobody needs only an empty decisions file.
+func TestChapter_EmptyDecisions(t *testing.T) {
+	r, err := chapter(t, library(t), "1-samuel-1", map[string]string{"1-samuel-1": ""}, nil)
+	require.NoError(t, err)
+	require.Len(t, r.Files, 1)
+	assert.Equal(t, "bible/1-samuel/1-samuel-1.md", r.Files[0].Path)
+	assert.NotContains(t, r.Files[0].Contents, "Cross-references")
+}
+
+// a decision that cannot be followed stops the chapter.
+func TestChapter_Errors(t *testing.T) {
+	for _, test := range []struct{ old, replacement, want string }{
+		{"- Lot: Lot", "- Lott: Lot", `verse 4 has no "Lott" after`},
+		{"- Lot: Lot", "- Lo: Lot", `verse 4 has no "Lo" after`},
+		{"- Lot: Lot", "- Lot: Lott", `"Lot" links to "Lott", which no decision names`},
+		{"  5:\n", "  6:\n", "has no verse 6"},
+		{"  Lot: {theographic: recH5aFqTzpwfDSRi}", "  Lot: {theographic: recNone}", "has no person recNone"},
+		{"  Lot: {theographic: recH5aFqTzpwfDSRi}", "  Lot: {wikidata: Q1}", "no theographic or tipnr ID"},
+		{"  Lot: {theographic: recH5aFqTzpwfDSRi}", "  Lot: {theographic: reccdFYIq50NyxNej}", "are the same entity"},
+		{"  Lot: {theographic: recH5aFqTzpwfDSRi}", "  Lot: {site: m1, theographic: recH5aFqTzpwfDSRi}", "only a place"},
+		{"  Lot: {theographic: recH5aFqTzpwfDSRi}", "  Lot: {id: recH5aFqTzpwfDSRi}", "field id not found"},
+		{"openbible: a6d9af3", "openbible: a6d9af3\n    site: m1", "has the site m1, which"},
+		{"openbible: a6d9af3", "openbible: none", "has no place none"},
+		{"certainty: probable", "certainty: sure", "use probable or possible"},
+		{"wikidata: Q9181", "wikidata: Abraham", "not an item ID"},
+		{"wikidata: Q9181", "choose: {father: [Lot]}", `chooses "Lot" for father, which no source gives`},
+		{"wikidata: Q9181", "choose: {date_of_birth: [Lot]}", "can only be left out"},
+		{"wikidata: Q9181", "choose: {location: []}", "not a choice for a person"},
+		{"reccZB8SVU5bEMcgo: everywhere", "reccZB8SVU5bEMcgo: always", `skip takes "everywhere"`},
+		{"reccZB8SVU5bEMcgo: everywhere", "recH5aFqTzpwfDSRi: everywhere", "also skipped everywhere"},
+	} {
+		_, err := chapter(t, library(t), "genesis-12",
+			map[string]string{"genesis-12": with(t, test.old, test.replacement)}, nil)
+		require.ErrorContains(t, err, test.want, test.replacement)
+	}
+
+	// The readable name must be one the sources use.
+	renamed := strings.ReplaceAll(genesis12, ": Lot\n", ": Lothar\n")
+	renamed = strings.Replace(renamed, "  Lot: {", "  Lothar: {", 1)
+	renamed = strings.ReplaceAll(renamed, "- Lot: Lothar\n", "- his nephew: Lothar\n")
+	_, err := decide(t, map[string]string{"genesis-12": renamed})
+	require.NoError(t, err)
+
+	lothar := strings.Replace(renamed, "    - his nephew: Lothar\n", "", 1)
+	_, err = chapter(t, library(t), "genesis-12", map[string]string{"genesis-12": lothar}, nil)
+	assert.ErrorContains(t, err, `no source calls "Lothar" that: they have Lot`)
+}
+
+// one entity is decided once, and no two notes share a name.
+func TestReadDecisions_Errors(t *testing.T) {
+	lot := "people:\n  Lot: {theographic: recH5aFqTzpwfDSRi}\n"
+
+	_, err := decide(t, map[string]string{"genesis-11": lot, "genesis-12": lot})
+	require.ErrorContains(t, err, `"Lot" is already decided in genesis-11`)
+
+	_, err = decide(t, map[string]string{"genesis-11": lot, "genesis-12": "places:\n  lot: {theographic: rec1}\n"})
+	require.ErrorContains(t, err, `share the note name "lot"`)
+
+	_, err = decide(t, map[string]string{"abraham": lot})
+	require.ErrorContains(t, err, "not a chapter")
+
+	_, err = chapter(t, library(t), "genesis-12", map[string]string{"genesis-11": lot}, nil)
+	require.ErrorContains(t, err, "genesis-12 has no decisions file")
+}

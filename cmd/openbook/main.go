@@ -4,6 +4,7 @@
 //
 //	openbook fetch [folder]
 //	openbook import <chapter>
+//	openbook write <chapter>
 //	openbook check [vault]
 //	openbook site [vault]
 //
@@ -14,6 +15,13 @@
 // import gathers what the downloaded sources say about one chapter, such as
 // "genesis-12", into a brief at tmp/briefs/<chapter>.md, for the agent to
 // decide from. It changes nothing in the vault.
+//
+// write writes one chapter's note, and the notes of the people, places, groups,
+// events and periods it involves, into the vault. It works from the downloaded
+// sources and the decisions in agent/decisions, and keeps the body of a note
+// that exists. It lists whatever the sources say that no decision covers, which
+// the notes leave out, and then exits 1. If a decision cannot be followed, it
+// writes nothing and exits 2.
 //
 // check reports every way the vault breaks the conventions in
 // agent/conventions.md, one problem per line, and changes nothing. vault
@@ -39,17 +47,22 @@ import (
 	"github.com/zerdaks/open-book/internal/site"
 	"github.com/zerdaks/open-book/internal/sources"
 	"github.com/zerdaks/open-book/internal/vault"
+	"github.com/zerdaks/open-book/internal/write"
 )
 
 const usage = `usage: openbook fetch [folder]
        openbook import <chapter>
+       openbook write <chapter>
        openbook check [vault]
        openbook site [vault]`
 
-// Folders import reads the sources from and writes briefs to.
+// Folders import and write read the sources and decisions from, and write
+// briefs and notes to.
 const (
-	sourcesDir = "tmp/sources"
-	briefsDir  = "tmp/briefs"
+	sourcesDir   = "tmp/sources"
+	briefsDir    = "tmp/briefs"
+	decisionsDir = "agent/decisions"
+	vaultDir     = "vault"
 )
 
 // Files site reads and writes.
@@ -58,7 +71,7 @@ const (
 	pagesDir    = "site/src/pages"
 )
 
-// Exit codes: problems found, or the command could not run.
+// Exit codes: problems found or decisions missing, or the command could not run.
 const (
 	exitOK       = 0
 	exitProblems = 1
@@ -80,6 +93,9 @@ type env struct {
 	files []sources.File
 	// sourcesDir and briefsDir are the folders import reads and writes.
 	sourcesDir, briefsDir string
+	// decisionsDir and vaultDir are the folders write reads the decisions from
+	// and writes notes to.
+	decisionsDir, vaultDir string
 	// creditsFile and pagesDir are the file and folder site reads and writes.
 	creditsFile, pagesDir string
 }
@@ -95,6 +111,9 @@ func main() {
 
 		sourcesDir: sourcesDir,
 		briefsDir:  briefsDir,
+
+		decisionsDir: decisionsDir,
+		vaultDir:     vaultDir,
 
 		creditsFile: creditsFile,
 		pagesDir:    pagesDir,
@@ -120,18 +139,22 @@ func run(ctx context.Context, args []string, e env) int {
 	switch command {
 	case "fetch":
 		return fetch(ctx, argOr(args, sourcesDir), e)
-	case "import":
+	case "import", "write":
 		if len(args) != 1 {
 			printf(e.stderr, "%s\n", usage)
 
 			return exitError
 		}
 
+		if command == "write" {
+			return writeChapter(args[0], e)
+		}
+
 		return importChapter(args[0], e)
 	case "check":
-		return check(argOr(args, "vault"), e)
+		return check(argOr(args, vaultDir), e)
 	case "site":
-		return writeSite(argOr(args, "vault"), e)
+		return writeSite(argOr(args, vaultDir), e)
 	default:
 		printf(e.stderr, "openbook: unknown command %q\n%s\n", command, usage)
 
@@ -177,23 +200,26 @@ func fetch(ctx context.Context, dir string, e env) int {
 	return exitOK
 }
 
-// importChapter writes the brief for one chapter.
-func importChapter(slug string, e env) int {
+// gather reads the sources and collects what they say about one chapter.
+func gather(slug string, e env) (*sources.Library, brief.Brief, error) {
 	book, chapter, err := brief.ParseChapter(slug)
 	if err != nil {
-		printf(e.stderr, "openbook: %v\n", err)
-
-		return exitError
+		return nil, brief.Brief{}, err
 	}
 
 	lib, err := sources.Load(e.open(e.sourcesDir))
 	if err != nil {
-		printf(e.stderr, "openbook: %s: %v\n", e.sourcesDir, err)
-
-		return exitError
+		return nil, brief.Brief{}, fmt.Errorf("%s: %w", e.sourcesDir, err)
 	}
 
 	b, err := brief.Gather(lib, book, chapter)
+
+	return lib, b, err
+}
+
+// importChapter writes the brief for one chapter.
+func importChapter(slug string, e env) int {
+	_, b, err := gather(slug, e)
 	if err != nil {
 		printf(e.stderr, "openbook: %v\n", err)
 
@@ -215,6 +241,93 @@ func importChapter(slug string, e env) int {
 		count(records, "Theographic record"))
 
 	return exitOK
+}
+
+// writeChapter writes one chapter's notes into the vault, and lists what no
+// decision covers.
+func writeChapter(slug string, e env) int {
+	result, err := chapterNotes(slug, e)
+	if err != nil {
+		printf(e.stderr, "openbook: %v\n", err)
+
+		return exitError
+	}
+
+	written, err := updateNotes(e, result)
+	if err != nil {
+		printf(e.stderr, "openbook: %v\n", err)
+
+		return exitError
+	}
+
+	for _, u := range result.Undecided {
+		printf(e.stdout, "%s: %s\n", slug, u)
+	}
+
+	printf(e.stdout, "%s: %s written, %d unchanged, %d removed, %d undecided\n",
+		e.vaultDir, count(written, "note"), len(result.Files)-written, len(result.Removed), len(result.Undecided))
+
+	if len(result.Undecided) > 0 {
+		return exitProblems
+	}
+
+	return exitOK
+}
+
+// chapterNotes works out a chapter's notes without changing the vault.
+func chapterNotes(slug string, e env) (write.Result, error) {
+	lib, b, err := gather(slug, e)
+	if err != nil {
+		return write.Result{}, err
+	}
+
+	decisions, err := write.ReadDecisions(e.open(e.decisionsDir))
+	if err != nil {
+		return write.Result{}, fmt.Errorf("%s: %w", e.decisionsDir, err)
+	}
+
+	notes, err := vault.ReadVault(e.open(e.vaultDir))
+	if err != nil {
+		return write.Result{}, err
+	}
+
+	return write.Chapter(lib, b, decisions, notes)
+}
+
+// updateNotes writes the notes that changed, removes those with a new name,
+// and returns how many it wrote. It cannot change a file outside the vault.
+func updateNotes(e env, result write.Result) (int, error) {
+	root, err := os.OpenRoot(e.vaultDir)
+	if err != nil {
+		return 0, err //nolint:wrapcheck // the error names the folder
+	}
+	defer func() { _ = root.Close() }()
+
+	written := 0
+
+	for _, f := range result.Files {
+		if old, err := root.ReadFile(f.Path); err == nil && string(old) == f.Contents {
+			continue
+		}
+
+		if err := root.MkdirAll(path.Dir(f.Path), 0o755); err != nil {
+			return written, err //nolint:wrapcheck // the error names the folder
+		}
+
+		if err := root.WriteFile(f.Path, []byte(f.Contents), 0o644); err != nil {
+			return written, err //nolint:wrapcheck // the error names the file
+		}
+
+		written++
+	}
+
+	for _, p := range result.Removed {
+		if err := root.Remove(p); err != nil {
+			return written, err //nolint:wrapcheck // the error names the file
+		}
+	}
+
+	return written, nil
 }
 
 // writeIn writes a file in dir, creating dir if needed. The file cannot be

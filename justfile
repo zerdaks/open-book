@@ -78,6 +78,12 @@ import chapter:
     @echo "{{RED}}{{BOLD}}Gathering {{chapter}}...{{RESET}}"
     @go run ./cmd/openbook import {{chapter}}
 
+# Write one chapter's notes, such as genesis-12, from the sources and agent/decisions
+[group('vault')]
+write chapter:
+    @echo "{{RED}}{{BOLD}}Writing {{chapter}}...{{RESET}}"
+    @go run ./cmd/openbook write {{chapter}}
+
 # Check the vault against the conventions
 [group('vault')]
 check:

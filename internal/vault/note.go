@@ -60,6 +60,9 @@ type Note struct {
 	Name string
 	// Properties holds the front matter as YAML decodes it.
 	Properties map[string]any
+	// Body is everything after the front matter, as written, with line endings
+	// as "\n".
+	Body string
 	// Links lists every link in the note, front matter first, then the body
 	// in order.
 	Links []Link
@@ -152,6 +155,7 @@ func ParseNote(notePath string, contents []byte) (Note, error) {
 		note.Properties = map[string]any{}
 	}
 
+	note.Body = string(body)
 	note.Links = propertyLinks(note.Properties)
 
 	r := reader{source: body, isChapter: note.IsChapter()}
