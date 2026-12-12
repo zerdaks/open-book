@@ -8,10 +8,9 @@
 
 The vault records the narrative of the canonical text: who, where, when and which
 passages echo each other. Much of what makes a passage worth studying lies outside
-that: the texts it quotes or that grew from it, the ideas it is read through, and what
-each tradition claims it means. The owner's own research (for example, on Enoch from
-Genesis 5 to Metatron, the katechon, and the gods of the nations) is almost entirely of
-this kind, and the vault has no place for any of it.
+that: the texts it quotes or that grew from it, the themes that run through it, the
+ideas it is read through, and what traditions and scholars claim it means. The vault has
+no place for any of it.
 
 Test case: Genesis 5:24 says God "took" Enoch; Jude 14–15 quotes 1 Enoch; 3 Enoch and
 later Jewish tradition identify Enoch with the angel Metatron. Today the vault can hold
@@ -23,17 +22,23 @@ them.
 - **Works outside the canon.** A note type for texts such as 1 Enoch, 3 Enoch, the
   Talmud, the Zohar and the Corpus Hermeticum, with cross-references from canonical
   verses into passages of those works (Jude 1:14 to 1 Enoch 1:9).
-- **Concepts.** A note type for ideas and beings the text or its readers name but that
-  are not people, places, groups, events or periods: the Watchers, the Nephilim, the
-  katechon, the divine council, Metatron.
-- **Attributed claims.** A way to record what a tradition or author claims, and on what
-  passage, without the vault or the agent deciding: "Enoch is Metatron, according to
-  3 Enoch", "the katechon is the Roman Empire, according to Tertullian and Chrysostom".
-  The agent still adds nothing of its own; it records who claims what.
-- **New sources**, openly licensed, for these texts and traditions, such as Sefaria for
-  Jewish texts, public-domain translations of 1 Enoch, and CCEL for the Church Fathers.
+- **Concepts.** A note type for themes, ideas and beings the text or its readers name but
+  that are not people, places, groups, events or periods. They range from broad themes
+  that run through the whole Bible (covenant, exile, temple) to specific ideas and beings
+  (the Watchers, the Nephilim, the katechon, the divine council, Metatron).
+- **Attributed claims.** A way to record what a tradition, author or scholar claims, and
+  on what passage or concept, without the vault or the agent deciding: "Enoch is
+  Metatron, according to 3 Enoch", "the katechon is the Roman Empire, according to
+  Tertullian and Chrysostom". The agent still adds nothing of its own; it records who
+  claims what.
+- **New sources** from a wide range of traditions and periods. Text is copied only from
+  openly licensed or public-domain sources, such as Sefaria for Jewish texts,
+  public-domain translations of 1 Enoch, and CCEL for the Church Fathers and later
+  Christian writers. Modern scholarship, which is mostly under copyright, is summarised
+  in the vault's own words and cited, never copied.
 - **Topic imports** beside chapter imports: concepts and claims are not found by reading
-  one chapter's data, so the agent needs a way to import a topic, such as Metatron.
+  one chapter's data, so the agent needs a way to import a topic, such as Metatron or
+  covenant.
 - **The reading site** shows works, concepts and claims beside the passages they concern,
   under the same toggles as other annotations.
 
@@ -46,9 +51,9 @@ yet archived into `openspec/specs/`.
 
 - `extra-canonical-works`: notes for texts outside the canon, their passages, and
   cross-references into them.
-- `concepts`: notes for ideas and beings that are not narrative entities.
-- `attributed-claims`: what a tradition or author claims, about what, on which passage,
-  recorded without judgement.
+- `concepts`: notes for themes, ideas and beings that are not narrative entities.
+- `attributed-claims`: what a tradition, author or scholar claims, about what, on which
+  passage, recorded without judgement.
 
 ### Modified Capabilities
 
@@ -63,9 +68,11 @@ yet archived into `openspec/specs/`.
   Attributed claims need per-claim provenance; the likely answer is a note per claim,
   which leaves existing notes unchanged.
 - Expands the source list beyond the six sources and the Berean Standard Bible, each
-  with its licence checked against the vault's CC BY-SA.
-- The owner's research in the separate `notes` repository stays personal and
-  unpublished; it can link to the vault's verse and entity addresses.
+  with its licence checked against the vault's CC BY-SA; works that are only summarised
+  and cited need a citation instead.
+- Coverage will be uneven: every claim needs a source that can be cited, so some topics
+  will be deeper than others.
 - Open questions for the design: how claims are modelled and named; how a topic import
-  is scoped and reviewed; how much of each work's text the vault holds; and how the site
-  presents competing claims fairly.
+  is scoped and reviewed, above all for a broad theme; which passages a broad theme
+  links to; how the agent finds scholarship and how its citations are checked; how much
+  of each work's text the vault holds; and how the site presents competing claims fairly.
