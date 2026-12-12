@@ -98,9 +98,17 @@ The site SHALL be designed for desktop screens. Narrower screens SHALL NOT be a 
 - **WHEN** a reader opens a chapter in a desktop browser
 - **THEN** the text and the side panel are visible side by side
 
-### Requirement: Light and dark follow the system
-The site SHALL have a minimal, subdued look, and SHALL show a light or dark colour scheme according to the reader's system setting, with no control on the page to switch it.
+### Requirement: Light and dark follow the system by default
+The site SHALL have a minimal, subdued look, and SHALL show a light or dark colour scheme according to the reader's system setting by default. Every page SHALL offer an unobtrusive control to choose light, dark or the system's setting, and the site SHALL remember the choice across pages and visits.
 
 #### Scenario: Reading with the system in dark mode
 - **WHEN** a reader whose system is set to dark mode opens a chapter
-- **THEN** the page shows light text on a dark background, with no switch for the colour scheme on the page
+- **THEN** the page shows light text on a dark background, unless the reader has chosen light
+
+#### Scenario: Choosing a scheme
+- **WHEN** a reader whose system is set to light mode chooses dark and opens another page
+- **THEN** that page also shows light text on a dark background
+
+#### Scenario: Returning to the system's setting
+- **WHEN** a reader who chose dark chooses the system's setting again
+- **THEN** the page follows the system

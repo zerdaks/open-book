@@ -2,7 +2,8 @@
    reading; Newsreader, a serif, is for titles and, in italics, for verse numbers;
    with depth from tinted callouts in the manner of Obsidian's. Each
    annotation type has one muted colour, shared by its toggle, its names and
-   its callouts. Colours follow the system's light or dark setting. */
+   its callouts. Colours follow the system's light or dark setting
+   unless the reader chooses one in the footer. */
 
 :root {
   color-scheme: light dark;
@@ -20,6 +21,14 @@
   --serif: "Newsreader Variable", Georgia, serif;
   --tint: 10%;
   --margin-width: 13rem;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 body {
@@ -77,8 +86,34 @@ h1 {
 footer {
   padding-top: 3rem;
   padding-bottom: 2rem;
+  display: flex;
   font-size: 0.72rem;
   color: var(--muted);
+}
+
+.theme {
+  display: flex;
+  gap: 0.9rem;
+  margin-left: auto;
+}
+
+.theme label {
+  cursor: pointer;
+}
+
+.theme label:hover,
+.theme label:has(:checked) {
+  color: var(--ink);
+}
+
+.theme label:has(:checked) {
+  text-decoration: underline 1px var(--muted);
+  text-underline-offset: 0.35em;
+}
+
+.theme label:has(:focus-visible) {
+  outline: 2px solid var(--muted);
+  outline-offset: 3px;
 }
 
 footer a:hover,
@@ -228,7 +263,8 @@ main > ul a[href^="/bible/"]:hover {
 }
 
 /* Hidden from sight only, so that the keyboard and screen readers keep it. */
-.toggles input {
+.toggles input,
+.theme input {
   position: absolute;
   opacity: 0;
   pointer-events: none;

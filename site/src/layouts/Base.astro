@@ -1,6 +1,6 @@
 ---
 // The page shell every layout shares: the stylesheet, the site name and the
-// footer.
+// footer, with the switch for the colour scheme.
 import "@fontsource-variable/inter";
 import "@fontsource-variable/newsreader/opsz.css";
 import "@fontsource-variable/newsreader/opsz-italic.css";
@@ -11,6 +11,12 @@ interface Props {
 }
 
 const { title } = Astro.props;
+
+const themes = [
+  { value: "auto", label: "Auto" },
+  { value: "light", label: "Light" },
+  { value: "dark", label: "Dark" },
+];
 ---
 
 <html lang="en">
@@ -19,6 +25,13 @@ const { title } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <title>{title === "Open Book" ? title : `${title} · Open Book`}</title>
+    <script is:inline>
+      // Inline, so that a chosen scheme applies before the page is drawn.
+      const theme = localStorage.getItem("open-book:theme");
+      if (theme === "light" || theme === "dark") {
+        document.documentElement.dataset.theme = theme;
+      }
+    </script>
   </head>
   <body>
     <header>
@@ -30,6 +43,23 @@ const { title } = Astro.props;
     </main>
     <footer>
       <a href="/credits/">Credits</a>
+      <form class="theme" role="radiogroup" aria-label="Colour scheme">
+        {themes.map(({ value, label }) => (
+          <label>
+            <input
+              type="radio"
+              name="theme"
+              value={value}
+              checked={value === "auto"}
+            />
+            {label}
+          </label>
+        ))}
+      </form>
     </footer>
   </body>
 </html>
+
+<script>
+  import "../scripts/theme";
+</script>
