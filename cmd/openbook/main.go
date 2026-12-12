@@ -29,7 +29,8 @@
 //
 // site writes the reading site's pages from vault, which defaults to "vault",
 // and from CREDITS.md, into site/src/pages as plain Markdown. It first removes
-// whatever that folder holds, since every page in it is generated.
+// every Markdown file in that folder, since they are all generated, and leaves
+// other files alone.
 package main
 
 import (
@@ -417,13 +418,9 @@ func writeSite(dir string, e env) int {
 	return exitOK
 }
 
-// writePages empties dir and writes the pages into it. No page can be written
-// outside dir.
+// writePages replaces the Markdown files in dir with the pages. It leaves other
+// files alone, and cannot change a file outside dir.
 func writePages(dir string, pages []site.Page) error {
-	if err := os.RemoveAll(dir); err != nil {
-		return err //nolint:wrapcheck // the error names the folder
-	}
-
 	if err := os.MkdirAll(dir, 0o750); err != nil {
 		return err //nolint:wrapcheck // the error names the folder
 	}
@@ -433,6 +430,10 @@ func writePages(dir string, pages []site.Page) error {
 		return err //nolint:wrapcheck // the error names the folder
 	}
 	defer func() { _ = root.Close() }()
+
+	if err := removeMarkdown(root); err != nil {
+		return err
+	}
 
 	for _, p := range pages {
 		if err := root.MkdirAll(path.Dir(p.Path), 0o750); err != nil {
@@ -445,6 +446,18 @@ func writePages(dir string, pages []site.Page) error {
 	}
 
 	return nil
+}
+
+// removeMarkdown removes every Markdown file under root.
+func removeMarkdown(root *os.Root) error {
+	//nolint:wrapcheck // the errors name the file
+	return fs.WalkDir(root.FS(), ".", func(p string, d fs.DirEntry, err error) error {
+		if err != nil || d.IsDir() || path.Ext(p) != ".md" {
+			return err
+		}
+
+		return root.Remove(p)
+	})
 }
 
 // count returns n and the noun, plural unless n is 1, such as "12 notes".

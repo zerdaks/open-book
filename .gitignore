@@ -12,7 +12,7 @@ site/node_modules/
 site/dist/
 site/.astro/
 # written by openbook site
-site/src/pages/
+site/src/pages/**/*.md
 
 # Obsidian: share only vault-wide settings
 vault/.obsidian/*

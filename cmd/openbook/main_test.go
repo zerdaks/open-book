@@ -231,7 +231,8 @@ func TestRun_Usage(t *testing.T) {
 	}
 }
 
-// site replaces the pages folder with the pages generated from the vault.
+// site replaces the Markdown in the pages folder with the pages generated from
+// the vault, and keeps files written by hand.
 func TestSite(t *testing.T) {
 	e, stdout, stderr := testEnv(t)
 	e.creditsFile = "../../CREDITS.md"
@@ -241,12 +242,16 @@ func TestSite(t *testing.T) {
 	require.NoError(t, os.MkdirAll(filepath.Dir(stale), 0o750))
 	require.NoError(t, os.WriteFile(stale, []byte("old"), 0o600))
 
+	byHand := filepath.Join(e.pagesDir, "sitemap.xml.ts")
+	require.NoError(t, os.WriteFile(byHand, []byte("by hand"), 0o600))
+
 	code := run(t.Context(), []string{"site", "../../internal/vault/testdata/vault"}, e)
 
 	assert.Equal(t, exitOK, code)
 	assert.Empty(t, stderr.String())
 	assert.Equal(t, e.pagesDir+": 3 pages from 12 notes\n", stdout.String())
 	assert.NoFileExists(t, stale)
+	assert.FileExists(t, byHand)
 
 	for _, page := range []string{"index.md", "credits.md", "bible/genesis/genesis-12.md"} {
 		assert.FileExists(t, filepath.Join(e.pagesDir, page))

@@ -1,2 +1,2 @@
 # Written by openbook site
-src/pages/
+src/pages/**/*.md
