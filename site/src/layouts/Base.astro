@@ -8,9 +8,27 @@ import "../styles/site.css";
 
 interface Props {
   title: string;
+  description: string;
+  // The title for browser tabs and search results, if not the heading's.
+  headTitle?: string;
 }
 
-const { title } = Astro.props;
+const { title, description, headTitle } = Astro.props;
+
+const siteName = "Open Book";
+const fullTitle = headTitle ?? `${title} · ${siteName}`;
+
+// The page's full address, once astro.config.mjs sets the site's.
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
+
+// Tells Google the site's name, which it reads from the home page only.
+const website = Astro.url.pathname === "/" &&
+  canonical && {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: siteName,
+    url: canonical,
+  };
 
 const themes = [
   { value: "auto", label: "Auto" },
@@ -25,7 +43,21 @@ const themes = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>{title === "Open Book" ? title : `${title} · Open Book`}</title>
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {canonical && <meta property="og:url" content={canonical} />}
+    {website && (
+      <script
+        is:inline
+        type="application/ld+json"
+        set:html={JSON.stringify(website)}
+      />
+    )}
     <script is:inline>
       // Inline, so that a chosen scheme applies before the page is drawn.
       const theme = localStorage.getItem("open-book:theme");

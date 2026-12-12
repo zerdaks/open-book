@@ -10,14 +10,19 @@ interface PageLink {
 }
 
 interface Props {
-  frontmatter: { title: string; previous?: PageLink; next?: PageLink };
+  frontmatter: {
+    title: string;
+    description: string;
+    previous?: PageLink;
+    next?: PageLink;
+  };
 }
 
 const { frontmatter } = Astro.props;
 const { previous, next } = frontmatter;
 ---
 
-<Base title={frontmatter.title}>
+<Base title={frontmatter.title} description={frontmatter.description}>
   <form class="toggles" aria-label="Show annotations">
     <span aria-hidden="true">Show</span>
     {annotationTypes.map(({ key, label }) => (

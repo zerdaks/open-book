@@ -58,6 +58,7 @@ func TestPages_Chapter(t *testing.T) {
 	assert.Equal(t, `---
 layout: "../../../layouts/Chapter.astro"
 title: "Genesis 12"
+description: "Genesis 12: Then the LORD said to Abram, “Leave your country, your kindred, and your father’s household, and go to the land I will show you. I will make…"
 ---
 
 **1** [Patriarchal age](/periods/patriarchal-age/) [Abraham's journey to Canaan (1–5)](/events/abrahams-journey-to-canaan/) *Acts 7:2–3* *Hebrews 11:8* Then the LORD said to [Abram](/people/abraham/), “Leave your country, your kindred, and your father’s household, and go to the land I will show you.
@@ -91,7 +92,7 @@ func TestPages_PreviousAndNext(t *testing.T) {
 	})
 
 	assert.Contains(t, pages["bible/genesis/genesis-2.md"],
-		"title: \"Genesis 2\"\nnext: {\"title\":\"Genesis 12\",\"href\":\"/bible/genesis/genesis-12/\"}\n---")
+		"title: \"Genesis 2\"\ndescription: \"Genesis 2: Text.\"\nnext: {\"title\":\"Genesis 12\",\"href\":\"/bible/genesis/genesis-12/\"}\n---")
 	assert.Contains(t, pages["bible/genesis/genesis-12.md"],
 		"previous: {\"title\":\"Genesis 2\",\"href\":\"/bible/genesis/genesis-2/\"}\n"+
 			"next: {\"title\":\"Exodus 1\",\"href\":\"/bible/exodus/exodus-1/\"}\n")
@@ -102,6 +103,8 @@ func TestPages_PreviousAndNext(t *testing.T) {
 	assert.Equal(t, `---
 layout: "../layouts/Page.astro"
 title: "Chapters"
+headTitle: "Open Book: the Bible with its people, places and events"
+description: "Read the Bible with its people, places, groups, events, periods and cross-references shown beside the text."
 ---
 
 ## Genesis
@@ -165,8 +168,7 @@ func TestPages_BadChapterName(t *testing.T) {
 func TestPages_EmptyIndex(t *testing.T) {
 	pages := pagesOf(t, nil)
 
-	assert.Equal(t, "---\nlayout: \"../layouts/Page.astro\"\ntitle: \"Chapters\"\n---\n\nNo chapters have been imported yet.\n",
-		pages["index.md"])
+	assert.Contains(t, pages["index.md"], "\n---\n\nNo chapters have been imported yet.\n")
 }
 
 // the credits page lists every source in CREDITS.md, under its heading as
@@ -186,7 +188,7 @@ func TestPages_Credits(t *testing.T) {
 		}
 	}
 
-	assert.True(t, strings.HasPrefix(page, "---\nlayout: \"../layouts/Page.astro\"\ntitle: \"Credits\"\n---\n\n"))
+	assert.True(t, strings.HasPrefix(page, "---\nlayout: \"../layouts/Page.astro\"\ntitle: \"Credits\"\ndescription: "))
 	assert.NotContains(t, page, "# Credits")
 	assert.Contains(t, page, "CC BY-SA 4.0")
 

@@ -187,7 +187,7 @@ func writeField(b *strings.Builder, f field) {
 // cross-references as markers inside the verses they concern.
 func (s site) chapterPage(c vault.Note, previous, next *vault.Note) Page {
 	pagePath := c.Path
-	fields := []field{{"title", title(c)}}
+	fields := []field{{"title", title(c)}, {"description", chapterDescription(c)}}
 
 	if previous != nil {
 		fields = append(fields, field{"previous", pageLink{title(*previous), address(*previous)}})
@@ -407,7 +407,12 @@ func indexPage(chapters []vault.Note) (Page, error) {
 
 	var b strings.Builder
 
-	b.WriteString(frontMatter(pagePath, pageLayout, field{"title", "Chapters"}))
+	b.WriteString(frontMatter(pagePath, pageLayout,
+		field{"title", "Chapters"},
+		field{"headTitle", "Open Book: the Bible with its people, places and events"},
+		field{"description", "Read the Bible with its people, places, groups, events, periods and " +
+			"cross-references shown beside the text."},
+	))
 
 	if len(chapters) == 0 {
 		b.WriteString("\nNo chapters have been imported yet.\n")
@@ -446,8 +451,10 @@ func creditsPage(credits string) Page {
 		body = rest
 	}
 
-	return Page{
-		Path:     pagePath,
-		Contents: frontMatter(pagePath, pageLayout, field{"title", pageTitle}) + "\n" + strings.TrimLeft(body, "\n"),
-	}
+	front := frontMatter(pagePath, pageLayout,
+		field{"title", pageTitle},
+		field{"description", "The sources Open Book is built from, with their authors, licences and links."},
+	)
+
+	return Page{Path: pagePath, Contents: front + "\n" + strings.TrimLeft(body, "\n")}
 }
