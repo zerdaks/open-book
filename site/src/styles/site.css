@@ -146,7 +146,7 @@ main a:not(.chapter a) {
 
 /* The index: a row per book, its name on the left and its chapters as pills. */
 
-h2:has(+ ul a[href^="/bible/"]) {
+main > h2:has(+ ul a[href^="/bible/"]) {
   float: left;
   clear: left;
   width: 10rem;
@@ -187,30 +187,41 @@ main > ul a[href^="/bible/"]:hover {
   );
 }
 
-/* Annotation colours: the toggle, the names and the margin links of each type. */
+/* Annotation colours: the toggle, the names, the margin links and the entry
+   pages of each type. */
 
 .toggles label:has([name="people"]),
-.chapter a[href^="/people/"] {
+.chapter a[href^="/people/"],
+.entry a[href^="/people/"],
+.entry[data-type="people"] {
   --type: var(--people);
 }
 
 .toggles label:has([name="places"]),
-.chapter a[href^="/places/"] {
+.chapter a[href^="/places/"],
+.entry a[href^="/places/"],
+.entry[data-type="places"] {
   --type: var(--places);
 }
 
 .toggles label:has([name="groups"]),
-.chapter a[href^="/groups/"] {
+.chapter a[href^="/groups/"],
+.entry a[href^="/groups/"],
+.entry[data-type="groups"] {
   --type: var(--groups);
 }
 
 .toggles label:has([name="events"]),
-.chapter a[href^="/events/"] {
+.chapter a[href^="/events/"],
+.entry a[href^="/events/"],
+.entry[data-type="events"] {
   --type: var(--events);
 }
 
 .toggles label:has([name="periods"]),
-.chapter a[href^="/periods/"] {
+.chapter a[href^="/periods/"],
+.entry a[href^="/periods/"],
+.entry[data-type="periods"] {
   --type: var(--periods);
 }
 
@@ -453,6 +464,115 @@ main > ul a[href^="/bible/"]:hover {
 .chapter:not(:has(> ul em, > ul a[href^="/bible/"])) + .score-note,
 .hide-cross-references .score-note {
   display: none;
+}
+
+/* Entry pages: what the entry is, its facts in a callout of its type's
+   colour, then its sections. Labels and verse references share a column on
+   the left. */
+
+.entry {
+  --label-width: 8rem;
+}
+
+.entry > p:first-child {
+  margin: 0 0 1.6rem;
+  color: var(--muted);
+}
+
+.entry > p:first-child strong {
+  margin-right: 0.5rem;
+  padding: 0.15rem 0.65rem;
+  border-radius: 1rem;
+  background: color-mix(
+    in srgb,
+    var(--type) calc(1.5 * var(--tint)),
+    transparent
+  );
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--type);
+}
+
+.entry a:not([href^="/bible/"]) {
+  text-decoration-color: color-mix(in srgb, var(--type) 55%, transparent);
+}
+
+.entry h2 {
+  margin: 2.6rem 0 0.7rem;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.entry > ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entry > p:first-child + ul {
+  padding: 1rem 1.2rem 0.65rem;
+  border-left: 2px solid var(--type);
+  border-radius: 0.3rem;
+  background: color-mix(
+    in srgb,
+    var(--type) calc(0.7 * var(--tint)),
+    transparent
+  );
+}
+
+/* The entry's own name, where a verse mentions it */
+#mentioned-in + ul strong {
+  font-weight: 450;
+  color: var(--type);
+}
+
+/* The facts, and the verses that mention the entry */
+.entry > p:first-child + ul > li,
+#mentioned-in + ul > li {
+  display: flow-root;
+  margin-bottom: 0.35rem;
+  padding-left: var(--label-width);
+}
+
+#mentioned-in + ul > li {
+  margin-bottom: 0.8rem;
+}
+
+.entry > p:first-child + ul > li > strong:first-child,
+#mentioned-in + ul > li > a:first-child {
+  float: left;
+  width: calc(var(--label-width) - 1rem);
+  margin-left: calc(-1 * var(--label-width));
+  font-weight: inherit;
+  color: var(--muted);
+}
+
+/* "Traditional chronology", beside a date */
+.entry > p:first-child + ul em {
+  margin-left: 0.4rem;
+  font-size: 0.75rem;
+  font-style: normal;
+  color: var(--muted);
+}
+
+/* The sources, in one small line */
+.entry #sources,
+#sources + p {
+  margin: 3rem 0 0;
+  font: inherit;
+  font-size: 0.75rem;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+/* Raised by a line, to sit beside its label */
+#sources + p {
+  --type: var(--muted);
+  margin-top: -1.8em;
+  padding-left: var(--label-width);
 }
 
 /* A person's family tree: the ancestors in one line, ending with the person,

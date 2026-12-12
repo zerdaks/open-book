@@ -9,13 +9,15 @@ interface Props {
 
 const { frontmatter } = Astro.props;
 const { title, description, coordinates, region, certainty } = frontmatter;
+// The folder of its address, such as "places", which gives its colour.
+const type = Astro.url.pathname.split("/")[1];
 const about = region
   ? "Region"
   : certainty && `${certainty[0].toUpperCase()}${certainty.slice(1)} location`;
 ---
 
 <Base title={title} description={description}>
-  <article class="entry">
+  <article class="entry" data-type={type}>
     <slot />
   </article>
   {coordinates && (
