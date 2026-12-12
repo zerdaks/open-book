@@ -55,6 +55,13 @@ lint:
 run: pages
     @cd site && ASTRO_TELEMETRY_DISABLED=1 npm run start
 
+# Write the site's pages from tmp/sample-vault, then run the site locally
+[group('dev')]
+sample:
+    @echo "{{RED}}{{BOLD}}Writing the sample pages...{{RESET}}"
+    @go run ./cmd/openbook site tmp/sample-vault
+    @cd site && ASTRO_TELEMETRY_DISABLED=1 npm run start
+
 # Write the site's pages from the vault, then build the site into site/dist
 [group('dev')]
 build: pages
