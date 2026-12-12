@@ -7,7 +7,7 @@ Defines the published reading site, which presents the vault's chapters with the
 ## ADDED Requirements
 
 ### Requirement: Site is built from the vault alone
-The site SHALL be generated from the contents of `vault/` at build time, SHALL NOT contact external sources while building or running, and SHALL run both locally and on a public host.
+The site SHALL be generated from the contents of `vault/` at build time, SHALL NOT contact external sources while building, SHALL contact one while running only when the reader opens a map, and SHALL run both locally and on a public host.
 
 #### Scenario: Local preview
 - **WHEN** the user starts the site locally
@@ -108,6 +108,13 @@ Each annotation SHALL also have its own page that can be linked to directly, sho
 #### Scenario: Sharing an entry
 - **WHEN** a reader opens the address of Abraham's entry page
 - **THEN** the page shows his entry without needing a chapter open
+
+### Requirement: A place's map
+The page of a place with coordinates SHALL offer a map that opens over the page and can be zoomed. The map SHALL show land, water and places in the Bible only, SHALL follow the site's light or dark setting, and SHALL say when the location is uncertain or is a region.
+
+#### Scenario: Opening a map
+- **WHEN** a reader opens the map on Bethel's page
+- **THEN** it shows Bethel among the Bible's places near it and says its location is probable, and only then is the map service contacted
 
 ### Requirement: Credits page
 The site SHALL include a credits page listing every source with its author, licence and link, and stating the licence of the published data.

@@ -501,6 +501,91 @@ main > ul a[href^="/bible/"]:hover {
   list-style: none;
 }
 
+/* A place's map, opened over its page */
+
+.map {
+  --water: light-dark(#d3dfe5, #222d35);
+  --river: light-dark(#b3c8d2, #38505e);
+  box-sizing: border-box;
+  width: min(44rem, calc(100vw - 3rem));
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--faint);
+  border-radius: 0.6rem;
+  background: var(--paper);
+  color: var(--body);
+}
+
+.map::backdrop {
+  background: rgb(0 0 0 / 45%);
+}
+
+.map .bar {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  padding: 0.7rem 1.1rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.map .bar strong {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.map .bar button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.map .bar button:hover {
+  color: var(--ink);
+}
+
+.map .bar button:focus-visible {
+  outline: 2px solid var(--muted);
+  outline-offset: 2px;
+}
+
+.map .bar .in,
+.map .bar .out {
+  width: 1.2rem;
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.map .bar .out {
+  margin-left: auto;
+}
+
+/* Until the map is drawn, its place holds a line of text. */
+.map .view {
+  height: min(26rem, 65vh);
+  font:
+    320 0.62rem/1.8 "Inter Variable",
+    system-ui,
+    sans-serif;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* The credit the map service asks for */
+.map .view .maplibregl-ctrl-attrib {
+  background: none;
+  color: var(--muted);
+}
+
+.map .view .maplibregl-ctrl-attrib a {
+  color: inherit;
+}
+
 /* Previous and next chapters */
 
 .pager {

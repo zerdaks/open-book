@@ -1,20 +1,44 @@
 ---
 // The layout of an entry page: one person, place, group, event or period.
+import type { PlacePage } from "../lib/places";
 import Base from "./Base.astro";
 
 interface Props {
-  frontmatter: { title: string; description: string };
+  frontmatter: PlacePage & { description: string; certainty?: string };
 }
 
 const { frontmatter } = Astro.props;
+const { title, description, coordinates, region, certainty } = frontmatter;
+const about = region
+  ? "Region"
+  : certainty && `${certainty[0].toUpperCase()}${certainty.slice(1)} location`;
 ---
 
-<Base title={frontmatter.title} description={frontmatter.description}>
+<Base title={title} description={description}>
   <article class="entry">
     <slot />
   </article>
+  {coordinates && (
+    <dialog class="map" aria-label={`Map of ${title}`}>
+      <div class="bar">
+        <strong>{title}</strong>
+        <span>{about}</span>
+        <button type="button" class="out" aria-label="Zoom out">
+          −
+        </button>
+        <button type="button" class="in" aria-label="Zoom in">
+          +
+        </button>
+        <button type="button" class="close">
+          Close
+        </button>
+      </div>
+      <div class="view" />
+    </dialog>
+  )}
 </Base>
 
 <script>
+  import "../scripts/map";
   import "../scripts/tree";
 </script>
