@@ -627,6 +627,9 @@ func TestReadDecisions_Errors(t *testing.T) {
 	_, err = decide(t, map[string]string{"genesis-11": lot, "genesis-12": "places:\n  lot: {theographic: rec1}\n"})
 	require.ErrorContains(t, err, `share the note name "lot"`)
 
+	_, err = decide(t, map[string]string{"genesis-11": lot, "genesis-12": "places:\n  Lot (city): {theographic: rec1}\n"})
+	require.ErrorContains(t, err, `"Lot" shares its name with "Lot (city)" (genesis-12): qualify both`)
+
 	_, err = decide(t, map[string]string{"abraham": lot})
 	require.ErrorContains(t, err, "not a chapter")
 

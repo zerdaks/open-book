@@ -319,6 +319,13 @@ func (d *Decisions) addVerses(chapter string, f file) error {
 func (d *Decisions) checkEntities() error {
 	slugs := map[string]*entity{}
 	ids := map[string]*entity{}
+	qualified := map[string]*entity{} // by the slug of the name they share
+
+	for _, e := range d.entities {
+		if bare, _, ok := strings.Cut(e.name, " ("); ok {
+			qualified[vault.Slug(bare)] = e
+		}
+	}
 
 	for _, e := range d.entities {
 		fail := func(format string, args ...any) error {
@@ -334,6 +341,10 @@ func (d *Decisions) checkEntities() error {
 		}
 
 		slugs[e.slug] = e
+
+		if other := qualified[e.slug]; other != nil {
+			return fail("shares its name with %q (%s): qualify both", other.name, other.chapter)
+		}
 
 		if len(e.Theographic) == 0 && e.TIPNR == "" {
 			return fail("has no theographic or tipnr ID")
