@@ -39,7 +39,7 @@
 
 ## 4. Reading site
 
-- [ ] 4.1 Build the in-memory graph in `internal/` from the whole vault, reusing the parsing from 3.1, and derive children, siblings, group members, appearances, events per person and place, and event and period order; verify with unit tests for each derived relationship
+- [x] 4.1 Build the in-memory graph in `internal/` from the whole vault, reusing the parsing from 3.1, and derive children, siblings, group members, appearances, events per person and place, and event and period order; verify with unit tests for each derived relationship
 - [x] 4.2 Implement `openbook site` to write one plain Markdown page per chapter into `site/src/pages/`, with wikilinks converted to links at the folder-based addresses, verses as numbered paragraphs without block IDs, and previous and next links; replace the placeholder page and ignore `site/src/pages/` in git; verify with Go tests over the example fixtures that the output contains no HTML
 - [x] 4.3 Add the chapter layout using only Astro's standard features; verify the fixture chapter renders with block IDs hidden and links working, that it follows the system's light or dark setting, and that `site/` has no custom loader, Markdown plugin or integration
 - [x] 4.4 Add subtle link styling by address in CSS and a toggle per annotation type in a small script; verify switching off places leaves people and groups marked
