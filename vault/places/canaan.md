@@ -3,6 +3,8 @@ aliases:
   - Canaan
   - Promised Land
 instance_of: place
+place_type:
+  - region
 coordinate_location: [32.766667, 35.333333]
 coordinate_confidence: 1000
 sources:

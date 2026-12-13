@@ -3,6 +3,9 @@ aliases:
   - Ur
   - Ur of the Chaldees
 instance_of: place
+place_type:
+  - region
+  - settlement
 coordinate_location: [30.962222, 46.104444]
 coordinate_confidence: 703
 sources:

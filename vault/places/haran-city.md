@@ -3,6 +3,8 @@ aliases:
   - Haran (city)
   - Haran
 instance_of: place
+place_type:
+  - settlement
 coordinate_location: [36.864444, 39.032778]
 coordinate_confidence: 922
 sources:

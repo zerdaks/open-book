@@ -65,8 +65,8 @@ type facts struct {
 
 	entity     *entity
 	properties []property
-	// located is true once a coordinate_location was written.
-	located bool
+	// geocoded is true once a fact from OpenBible.info was written.
+	geocoded bool
 	// settled holds the properties the entity's choices can settle.
 	settled map[string]bool
 	err     error
@@ -116,6 +116,11 @@ func (f *facts) place() {
 	places := pick(f.records.places, f.entity.Theographic)
 	f.one("located_in", claimsOf(places, func(p sources.TheographicPlace) []string { return p.PartOf }), place)
 
+	if types := f.records.ancient[f.entity.OpenBible].Types; len(types) > 0 {
+		f.add("place_type", list(types, text))
+		f.geocoded = true
+	}
+
 	if f.omitted("coordinate_location") || f.entity.OpenBible == "" {
 		return
 	}
@@ -128,7 +133,7 @@ func (f *facts) place() {
 	if value, ok := coordinates(site.LonLat); ok {
 		f.add("coordinate_location", value)
 		f.add("coordinate_confidence", number(site.Score))
-		f.located = true
+		f.geocoded = true
 	}
 }
 
@@ -454,7 +459,7 @@ func (f *facts) provenance() {
 		from = append(from, theographicSource)
 	}
 
-	if f.located {
+	if f.geocoded {
 		from = append(from, geocodingSource)
 	}
 

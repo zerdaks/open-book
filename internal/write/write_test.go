@@ -201,6 +201,8 @@ aliases:
   - Haran (city)
   - Haran
 instance_of: place
+place_type:
+  - settlement
 coordinate_location: [36.864444, 39.032778]
 coordinate_confidence: 922
 sources:
@@ -473,7 +475,7 @@ func TestChapter_Sites(t *testing.T) {
 	require.NoError(t, err)
 	assert.Equal(t, []string{"Haran (city): coordinate_location: OpenBible.info Bible Geocoding proposes 2 sites: " +
 		"name one as site, or choose []"}, r.Undecided)
-	assert.NotContains(t, contents(r)["places/haran-city.md"], "OpenBible", "no fact comes from it")
+	assert.NotContains(t, contents(r)["places/haran-city.md"], "coordinate")
 
 	chosen := with(t, "    openbible: a6d9af3\n", "    openbible: a6d9af3\n    site: m000001\n")
 	r, err = chapter(t, lib, "genesis-12", map[string]string{"genesis-12": chosen}, nil)

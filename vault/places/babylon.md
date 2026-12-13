@@ -8,6 +8,8 @@ aliases:
   - Shinar
   - Sheshak
 instance_of: place
+place_type:
+  - settlement
 coordinate_location: [32.543333, 44.422222]
 coordinate_confidence: 1000
 sources:

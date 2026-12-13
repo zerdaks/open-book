@@ -66,6 +66,7 @@ var properties = map[string]property{
 	"member_of":             {types: []string{person}},
 	"part_of":               {types: []string{group, event}},
 	"located_in":            {types: []string{place}},
+	"place_type":            {types: []string{place}},
 	"coordinate_location":   {types: []string{place}},
 	"coordinate_confidence": {types: []string{place}},
 	"participant":           {types: []string{event}},
