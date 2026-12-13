@@ -390,6 +390,28 @@ func TestChapter_SeveralRecords(t *testing.T) {
 	assert.Contains(t, contents(r)["people/abraham.md"], "father: \"[[terah]]\"")
 }
 
+// a fact the decisions leave out is blank too.
+func TestChapter_Blank(t *testing.T) {
+	r := writeGenesis12(t, with(t, "    wikidata: Q9181\n", "    wikidata: Q9181\n    choose: {father: []}\n"), nil)
+
+	assert.Equal(t, []string{
+		"people: father: all 3",
+		"people: mother: all 3",
+		"people: spouse: Lot",
+		"people: sibling: Lot",
+		"people: date_of_birth: Lot, Sarah",
+		"people: date_of_death: Lot, Sarah",
+		"people: place_of_birth: all 3",
+		"people: place_of_death: all 3",
+		"people: member_of: all 3",
+		"places: located_in: Haran (city)",
+		"events: part_of: Abraham enters Canaan",
+		"events: time_period: Abraham enters Canaan",
+		"events: follows: Abraham enters Canaan",
+	}, r.Blank)
+	assert.Empty(t, r.Undecided)
+}
+
 // a choice about a spouse or sibling holds in both people's notes.
 func TestChapter_ChoiceHoldsOnBothSides(t *testing.T) {
 	r := writeGenesis12(t, with(t, "    wikidata: Q9181\n", "    wikidata: Q9181\n    choose: {sibling: []}\n"), nil)

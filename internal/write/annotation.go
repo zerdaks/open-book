@@ -48,6 +48,13 @@ func (w *writer) annotation(e *entity, body string) (string, error) {
 	f.chronology()
 	f.provenance()
 
+	names = names[:0]
+	for _, p := range f.properties {
+		names = append(names, p.name)
+	}
+
+	w.written = append(w.written, written{e, names})
+
 	return note(f.properties, body)
 }
 

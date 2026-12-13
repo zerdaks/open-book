@@ -29,6 +29,8 @@ type Result struct {
 	// Undecided lists what the sources say that no decision covers, and so
 	// the notes leave out.
 	Undecided []string
+	// Blank lists the facts the chapter's annotation notes lack.
+	Blank []string
 }
 
 // File is one note to write.
@@ -45,6 +47,7 @@ type writer struct {
 	// existing holds the vault's note of each entity that has one.
 	existing  map[*entity]vault.Note
 	undecided []string
+	written   []written
 }
 
 // leavef records something the notes leave out.
@@ -109,6 +112,7 @@ func Chapter(lib *sources.Library, b brief.Brief, decisions *Decisions, notes []
 	w.listStaleChapters(renamed, notes)
 
 	result.Undecided = w.undecided
+	result.Blank = blanks(w.written)
 
 	return result, nil
 }

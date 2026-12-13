@@ -188,6 +188,7 @@ func TestWrite(t *testing.T) {
 	assert.Equal(t, exitProblems, code)
 	assert.Empty(t, stderr.String())
 	assert.Contains(t, stdout.String(), "genesis-12: verse 4: TIPNR records \"Haran\", Haran@Gen.11.31-Act\n")
+	assert.Contains(t, stdout.String(), "blank: people: date_of_birth: Abraham\n")
 	assert.Contains(t, stdout.String(), e.vaultDir+": 2 notes written, 0 unchanged, 1 removed, ")
 	assert.FileExists(t, filepath.Join(e.vaultDir, "bible", "genesis", "genesis-12.md"))
 	assert.NoFileExists(t, old)
