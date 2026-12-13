@@ -40,7 +40,7 @@ documentation, in `cmd/openbook/main.go`, describes each subcommand.
 | OpenBible.info Bible Geocoding  | primary       | where a place is today, its `coordinate_location` and how certain that is                         |
 | OpenBible.info Cross References | primary       | cross-references, and their scores                                                                |
 | TIPNR                           | primary       | telling apart people and places that share a name; family relations; other names                  |
-| Wikipedia                       | supplementary | checking an identification the primary sources leave unclear                                      |
+| Wikipedia                       | supplementary | checking an identification the primary sources leave unclear; what it says about a conflict       |
 | Wikidata                        | supplementary | the `wikidata` ID; checking an identification                                                     |
 
 - A supplementary source never overrides a primary one. If they disagree, that is a
@@ -185,17 +185,21 @@ different people, leave the name out of `verses` and report a conflict.
 
 ### Conflicts and gaps
 
-A conflict is a disagreement between sources. The agent does not choose between them: it
-leaves the fact undecided, so that `openbook write` leaves it out of the notes and goes on
-listing it, and reports it. It does the same with a value a source marks as uncertain. The
-user decides.
+Everything the sources do not simply agree on goes in the report:
 
-A gap is a fact the chapter would need that no source states, including a name in the
-text that no source records. The agent leaves it out and reports it.
+- **The user decides a conflict**: the sources disagree with each other or with the Bible
+  text, or one marks a value as uncertain. Leave the fact undecided, so that `openbook write`
+  leaves it out of the notes and goes on listing it. If the notes hold it all the same, the
+  report says so. Check Wikipedia and report what it says, with a link: it informs the
+  decision and never settles it.
+- **The agent settles the rest**, and reports each under Settled: the passage itself makes the
+  answer plain, one source gives a value that another's record of the same property lacks, a
+  source's label is not followed, or a place has several candidate sites. For a site, name
+  OpenBible.info's most likely one as `site`, and give a `certainty` if it is not certain.
+- **A gap** is a fact the chapter would need that no source states, including a name in the
+  text that no source records. Leave it out.
 
-It is not a conflict when one source says less than another, or when the sources' records
-differ only in spelling. Nor are several candidate sites for a place: name OpenBible.info's
-most likely one as `site`, and give a `certainty` if it is not certain.
+Differences only in spelling are not reported.
 
 ### Certainty
 
@@ -225,12 +229,26 @@ OpenBible.info Cross References and TIPNR. Verse text from the Berean Standard B
 
 ## Conflicts
 
-### Who is Abraham's father?
+### 1. Genesis 11:12
 
-- Verse: Genesis 12:1
-- Theographic Bible Metadata: …
-- TIPNR: …
-- Decision: _undecided_
+> When Arphaxad was 35 years old, he became the father of **Shelah**.
+
+Luke 3:36 puts another man, Cainan, between them. Who should Shelah's page give as his father?
+
+- **A:** nobody, leave it blank ← my pick
+- **B:** Cainan
+
+**Wiki:** the Hebrew text of Genesis says Arphaxad. The ancient Greek translation and Luke say
+Cainan. ([Selah](https://en.wikipedia.org/wiki/Selah_(biblical_figure)), [Cainan](https://en.wikipedia.org/wiki/Cainan))
+
+**Sources:** Theographic and TIPNR give Cainan.
+
+**Decision:** _undecided_
+
+## Settled
+
+- Canaan, Genesis 11:31: Theographic lists the man as well as the land, TIPNR only the land.
+  Linked the land: the verse says "the land of Canaan".
 
 ## Gaps
 
@@ -246,8 +264,12 @@ OpenBible.info Cross References and TIPNR. Verse text from the Berean Standard B
 - `bethel`, `coordinate_location`: the site was Beitin, corrected to Al Bira. Reason: …
 ```
 
-- **Conflicts** has one entry per disagreement: the question, the verses it concerns, what
-  each source says, and the user's decision once there is one.
+- **Conflicts** has one entry per disagreement, in the form above: the passage with the word
+  in bold, a question, the choices with the agent's pick, what wiki says, what each source
+  says, and the user's decision once there is one. Show it to the user in the same form, up
+  to what wiki says.
+- **Settled** has one entry per difference the agent settled: what differs, what it chose and
+  why. The user can overrule any of them.
 - **Gaps** has one entry per missing fact: the note, the property and the sources checked.
 - **Lookups** has one entry per name a supplementary source settled: the note, the verse and
   a link to the page.

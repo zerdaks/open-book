@@ -20,4 +20,4 @@ add-chapter <book>-<chapter>
 6. report    agent/reports/<chapter>.md       Claude
 ```
 
-Leave everything uncommitted, and tell the user which conflicts to settle.
+Leave everything uncommitted, and show the user each conflict as the report has it.
