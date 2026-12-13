@@ -20,6 +20,7 @@
 - [x] 2.2 Add the property table: every property, the note types that store it, its Wikidata ID and one-sided storage rule, checked against wikidata.org; verify each ID resolves to the intended property
 - [x] 2.3 Add the import rules: allowed sources, reusing existing notes, unresolved links, the report format at `agent/reports/<book>-<chapter>.md`, recording accepted corrections and re-runs; verify each chapter-import requirement is covered
 - [x] 2.4 Write example notes for one chapter, person, place, group, event (with legs) and period as test fixtures outside `vault/`; verify they follow the conventions by reading them against the property table
+- [x] 2.5 Add the `add-chapter` skill in `.claude/skills/`, which starts an import by following `agent/conventions.md` and repeats none of its rules; verify every file, section and command it names exists
 
 ## 3. The openbook command
 
@@ -53,7 +54,7 @@
 
 ## 5. Pilot chapter
 
-- [ ] 5.1 Import the pilot chapter (Genesis 11 suggested) by running `openbook fetch` and `openbook import`, then having the agent record its decisions from the brief by following `agent/conventions.md` and run `openbook write`; verify the chapter note and its annotation notes are created and the report lists conflicts and gaps with their sources
+- [ ] 5.1 Import the pilot chapter (Genesis 11 suggested) with the `add-chapter` skill: running `openbook fetch` and `openbook import`, then having the agent record its decisions from the brief by following `agent/conventions.md` and run `openbook write`; verify the chapter note and its annotation notes are created and the report lists conflicts and gaps with their sources
 - [ ] 5.2 Run `openbook check` on the result; verify it reports no errors
 - [ ] 5.3 Review the import as one change, settle the reported conflicts by correcting decisions and running `openbook write` again, and commit; verify the commit contains the chapter, its notes, its decisions file and its report
 - [ ] 5.4 Re-run the pilot import; verify the accepted corrections remain and no duplicate notes are created
