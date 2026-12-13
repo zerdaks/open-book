@@ -20,8 +20,9 @@
 // events and periods it involves, into the vault. It works from the downloaded
 // sources and the decisions in agent/decisions, and keeps the body of a note
 // that exists. It lists whatever the sources say that no decision covers, which
-// the notes leave out, and then exits 1. It also lists the facts left blank.
-// If a decision cannot be followed, it writes nothing and exits 2.
+// the notes leave out, and then exits 1. It also lists the family facts
+// that only one source gives, and the facts left blank. If a decision cannot
+// be followed, it writes nothing and exits 2.
 //
 // check reports every way the vault breaks the conventions in
 // agent/conventions.md, one problem per line, and changes nothing. vault
@@ -245,7 +246,7 @@ func importChapter(slug string, e env) int {
 }
 
 // writeChapter writes one chapter's notes into the vault, and lists what is
-// undecided or blank.
+// undecided, from one source only, or blank.
 func writeChapter(slug string, e env) int {
 	result, err := chapterNotes(slug, e)
 	if err != nil {
@@ -263,6 +264,10 @@ func writeChapter(slug string, e env) int {
 
 	for _, u := range result.Undecided {
 		printf(e.stdout, "%s: %s\n", slug, u)
+	}
+
+	for _, o := range result.OneSource {
+		printf(e.stdout, "only %s\n", o)
 	}
 
 	for _, b := range result.Blank {

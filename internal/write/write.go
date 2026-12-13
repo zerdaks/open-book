@@ -31,6 +31,8 @@ type Result struct {
 	Undecided []string
 	// Blank lists the facts the chapter's annotation notes lack.
 	Blank []string
+	// OneSource lists the family facts written that only one source gives.
+	OneSource []string
 }
 
 // File is one note to write.
@@ -48,6 +50,7 @@ type writer struct {
 	existing  map[*entity]vault.Note
 	undecided []string
 	written   []written
+	oneSource []string
 }
 
 // leavef records something the notes leave out.
@@ -113,6 +116,7 @@ func Chapter(lib *sources.Library, b brief.Brief, decisions *Decisions, notes []
 
 	result.Undecided = w.undecided
 	result.Blank = blanks(w.written)
+	result.OneSource = w.oneSource
 
 	return result, nil
 }

@@ -18,8 +18,8 @@ The agent imports one chapter at a time. For Genesis 12, from the repository roo
    [The decisions file](#the-decisions-file)).
 4. `just write genesis-12` writes the chapter's notes into the vault, and lists what the
    sources say that no decision covers. Decide each item, or report it as a conflict,
-   and run it again until only conflicts are left. It also lists the facts left blank,
-   for the report's gaps.
+   and run it again until only conflicts are left. It also lists the family facts
+   that only one source gives, to settle, and the facts left blank, for the report's gaps.
 5. `just check` checks the whole vault. Fix every problem by correcting a decision.
 6. Write the report, `agent/reports/genesis-12.md` (see [The report](#the-report)), and
    leave everything uncommitted for review.

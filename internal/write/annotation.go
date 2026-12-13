@@ -319,6 +319,7 @@ func (f *facts) one(property string, claims []claim, kinds ...noteType) {
 		f.undecidedf(property, "the sources give %s: choose one", strings.Join(names, " and "))
 	case len(entities) == 1 && complete:
 		f.add(property, quoted(noteLink(entities[0])))
+		f.listOneSource(property, claims, entities)
 	}
 }
 
@@ -333,6 +334,30 @@ func (f *facts) many(property string, claims []claim, kinds ...noteType) {
 
 	if len(links) > 0 {
 		f.add(property, list(links, quoted))
+		f.listOneSource(property, claims, entities)
+	}
+}
+
+// listOneSource lists the relatives that only one source gives, if both have a
+// record of the person.
+func (f *facts) listOneSource(property string, claims []claim, relatives []*entity) {
+	if !slices.Contains([]string{"father", "mother", "spouse", "sibling"}, property) ||
+		len(f.entity.Theographic) == 0 || f.entity.TIPNR == "" {
+		return
+	}
+
+	for _, relative := range relatives {
+		var from []string
+
+		for _, c := range claims {
+			if f.decisions.find(c.id, person) == relative {
+				from = appendNew(from, c.source)
+			}
+		}
+
+		if len(from) == 1 {
+			f.oneSource = append(f.oneSource, fmt.Sprintf("%s: %s: %s: %s", from[0], f.entity.name, property, relative.name))
+		}
 	}
 }
 

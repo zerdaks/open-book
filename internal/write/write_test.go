@@ -413,6 +413,24 @@ func TestChapter_Blank(t *testing.T) {
 	assert.Empty(t, r.Undecided)
 }
 
+// a relative only one source gives is written, and listed.
+func TestChapter_OneSource(t *testing.T) {
+	lib := library(t)
+
+	for i := range lib.TheographicPeople {
+		if lib.TheographicPeople[i].ID == "reccdFYIq50NyxNej" {
+			lib.TheographicPeople[i].Partners = nil
+		}
+	}
+
+	r, err := chapter(t, lib, "genesis-12", map[string]string{"genesis-12": genesis12}, nil)
+	require.NoError(t, err)
+
+	assert.Contains(t, r.OneSource, "TIPNR: Abraham: spouse: Sarah")
+	assert.NotContains(t, strings.Join(r.OneSource, "\n"), "father", "both sources give Terah")
+	assert.Contains(t, contents(r)["people/abraham.md"], "spouse:\n  - \"[[sarah]]\"\n")
+}
+
 // a choice about a spouse or sibling holds in both people's notes.
 func TestChapter_ChoiceHoldsOnBothSides(t *testing.T) {
 	r := writeGenesis12(t, with(t, "    wikidata: Q9181\n", "    wikidata: Q9181\n    choose: {sibling: []}\n"), nil)
