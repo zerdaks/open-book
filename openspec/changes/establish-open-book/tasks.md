@@ -34,6 +34,7 @@
 - [x] 3.8 Slim `agent/conventions.md` to what needs judgement (ambiguous names and qualifiers, divine names, conflicts and gaps, the report, review and re-runs), the property table, the decisions file's format, and short pointers to `openbook import`, `openbook write` and `openbook check` for everything they gather, write or enforce; verify each vault-model and chapter-import requirement is still covered by the document or the commands
 - [x] 3.9 Keep each cross-reference's score in the chapter note, show it in the site's markers with a short explanation, and have `openbook check` report a cross-reference without one; verify with unit tests, including a negative score
 - [x] 3.10 Have `openbook write` record `chronology: traditional` in every note with a date, and `openbook check` report a date without it and it without a date; verify with unit tests
+- [ ] 3.11 Let a decision give an entity more than one record of a source, so that what a source says of either record reaches the one note, such as Theographic's separate records for Babel and Babylon; verify with a unit test, and that writing Genesis 11 again gives the Tower of Babel the location Babylon and lists nothing undecided
 
 ## 4. Reading site
 
