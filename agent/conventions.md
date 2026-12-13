@@ -179,9 +179,9 @@ write each of those again.
 ### Ambiguous names
 
 Two sources' records are the same entity only if their facts and verses agree. If the
-brief leaves it unclear who a name refers to, the supplementary sources can settle it. If
-they do not, or two primary sources identify different people, leave the name out of
-`verses` and report a conflict.
+brief leaves it unclear who a name refers to, the supplementary sources can settle it:
+list it in the report under Lookups. If they do not, or two primary sources identify
+different people, leave the name out of `verses` and report a conflict.
 
 ### Conflicts and gaps
 
@@ -237,6 +237,10 @@ OpenBible.info Cross References and TIPNR. Verse text from the Berean Standard B
 - `haran-city`, `located_in`: no source states it. Checked: Theographic Bible Metadata,
   Wikidata.
 
+## Lookups
+
+- `nahor-son-of-serug`, Genesis 11:22: settled by [Wikidata](https://www.wikidata.org/wiki/Q888890).
+
 ## Corrections
 
 - `bethel`, `coordinate_location`: the site was Beitin, corrected to Al Bira. Reason: …
@@ -245,6 +249,8 @@ OpenBible.info Cross References and TIPNR. Verse text from the Berean Standard B
 - **Conflicts** has one entry per disagreement: the question, the verses it concerns, what
   each source says, and the user's decision once there is one.
 - **Gaps** has one entry per missing fact: the note, the property and the sources checked.
+- **Lookups** has one entry per name a supplementary source settled: the note, the verse and
+  a link to the page.
 - **Corrections** has one entry per decision the user changed in review: what it was, what
   it is now, and why.
 
