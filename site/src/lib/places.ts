@@ -12,7 +12,8 @@ export interface Place {
 export interface PlacePage {
   title: string;
   coordinates?: [number, number];
-  region?: boolean;
+  // What OpenBible.info calls it, such as "settlement" or "region".
+  kind?: string;
 }
 
 // Returns the places to show on the maps: those with a page, by its address,
@@ -27,7 +28,7 @@ export function places(
       {
         // A map has no need of what tells two names apart, as in "Haran (city)".
         name: page.title.replace(/ \(.*\)$/, ""),
-        kind: page.region ? "region" : "town",
+        kind: page.kind === "region" ? "region" : "town",
         coordinates: page.coordinates,
         href,
       },

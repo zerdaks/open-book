@@ -119,8 +119,28 @@ func coordinates(n vault.Note) ([]any, bool) {
 	return at, ok && len(at) == 2
 }
 
-// mapFields returns what the map on a place's page needs. A place that is also
-// a settlement, not only a region, is shown as a town.
+// kind returns the one kind a place's map shows. A place that is a settlement
+// among other kinds is shown as one. "special" marks a name OpenBible.info
+// handles differently, which is no kind of place.
+func kind(n vault.Note) string {
+	types := texts(n, "place_type")
+
+	for _, first := range []string{"settlement", "region"} {
+		if slices.Contains(types, first) {
+			return first
+		}
+	}
+
+	for _, t := range types {
+		if t != "special" {
+			return t
+		}
+	}
+
+	return ""
+}
+
+// mapFields returns what the map on a place's page needs.
 func mapFields(n vault.Note) []field {
 	at, ok := coordinates(n)
 	if !ok {
@@ -129,9 +149,8 @@ func mapFields(n vault.Note) []field {
 
 	fields := []field{{"coordinates", at}}
 
-	types := texts(n, "place_type")
-	if slices.Contains(types, "region") && !slices.Contains(types, "settlement") {
-		fields = append(fields, field{"region", true})
+	if k := kind(n); k != "" {
+		fields = append(fields, field{"kind", k})
 	}
 
 	if certainty, ok := n.Properties["certainty"].(string); ok {

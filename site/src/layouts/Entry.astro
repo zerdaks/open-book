@@ -8,12 +8,14 @@ interface Props {
 }
 
 const { frontmatter } = Astro.props;
-const { title, description, coordinates, region, certainty } = frontmatter;
+const { title, description, coordinates, kind, certainty } = frontmatter;
 // The folder of its address, such as "places", which gives its colour.
 const type = Astro.url.pathname.split("/")[1];
-const about = region
-  ? "Region"
-  : certainty && `${certainty[0].toUpperCase()}${certainty.slice(1)} location`;
+// The map's header, such as "Settlement · Probable location".
+const about = [kind, certainty ? `${certainty} location` : undefined]
+  .filter((part) => part !== undefined)
+  .map((part) => `${part[0].toUpperCase()}${part.slice(1)}`)
+  .join(" · ");
 ---
 
 <Base title={title} description={description}>

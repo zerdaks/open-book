@@ -61,7 +61,7 @@ func TestPages_OtherEntries(t *testing.T) {
 		"- **Follows** Primeval History\n\n## Events\n\n- [Abraham's journey to Canaan](/events/abrahams-journey-to-canaan/)\n")
 }
 
-// a place's page gives the map its coordinates, and whether it is a region.
+// a place's page gives the map its coordinates, its kind and its certainty.
 func TestPages_Map(t *testing.T) {
 	place := func(types string) string {
 		return pagesOf(t, []vault.Note{note(t, "places/canaan.md", "---\naliases:\n  - Canaan\nplace_type:\n"+types+
@@ -69,9 +69,11 @@ func TestPages_Map(t *testing.T) {
 	}
 
 	region := place("  - region\n")
-	assert.Contains(t, region, "\ncoordinates: [32.5,35]\nregion: true\ncertainty: \"probable\"\n---\n")
+	assert.Contains(t, region, "\ncoordinates: [32.5,35]\nkind: \"region\"\ncertainty: \"probable\"\n---\n")
 	assert.Contains(t, region, "- **Confidence** 703 out of 1,000, from OpenBible.info\n")
-	assert.NotContains(t, place("  - region\n  - settlement\n"), "region:")
+	assert.Contains(t, place("  - region\n  - settlement\n"), "\nkind: \"settlement\"\n")
+	assert.Contains(t, place("  - special\n  - river\n"), "\nkind: \"river\"\n")
+	assert.NotContains(t, place("  - special\n"), "\nkind:")
 	assert.NotContains(t, fixturePages(t)["people/abraham.md"], "coordinates")
 }
 

@@ -11,11 +11,12 @@ test("lists places with coordinates, then landmarks without a page", () => {
     "/places/haran-city/": {
       title: "Haran (city)",
       coordinates: [36.86, 39.03] as [number, number],
+      kind: "settlement",
     },
     "/places/egypt/": {
       title: "Egypt",
       coordinates: [30.13, 31.31] as [number, number],
-      region: true,
+      kind: "region",
     },
     "/places/judah/": { title: "Judah" },
   };
