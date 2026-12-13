@@ -640,29 +640,52 @@ main > ul a[href^="/bible/"]:hover {
   background: rgb(0 0 0 / 45%);
 }
 
+/* Over the map: what the place is, in a pill like the one on its page, and the
+   buttons. The map can be dragged between them. */
 .map .bar {
+  position: absolute;
+  z-index: 3;
+  inset: 0.8rem 0.8rem auto;
   display: flex;
-  align-items: baseline;
-  gap: 0.8rem;
-  padding: 0.7rem 1.1rem;
+  align-items: center;
+  gap: 0.4rem;
   font-size: 0.75rem;
-  color: var(--muted);
+  line-height: 1.5rem;
+  pointer-events: none;
 }
 
-.map .bar strong {
-  font-family: var(--serif);
-  font-size: 1.2rem;
-  font-weight: 400;
-  color: var(--ink);
+.map .bar span {
+  margin-right: auto;
+  padding: 0 0.65rem;
+  border-radius: 1rem;
+  background: color-mix(
+    in srgb,
+    var(--places) calc(1.5 * var(--tint)),
+    transparent
+  );
+  backdrop-filter: blur(4px);
+  color: var(--places);
+}
+
+.map .bar span:empty {
+  visibility: hidden;
 }
 
 .map .bar button {
+  min-width: 1.5rem;
   padding: 0;
   border: 0;
-  background: none;
-  color: inherit;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--muted) var(--tint), transparent);
+  backdrop-filter: blur(4px);
+  color: var(--body);
   font: inherit;
   cursor: pointer;
+  pointer-events: auto;
+}
+
+.map .bar .close {
+  padding: 0 0.65rem;
 }
 
 .map .bar button:hover {
@@ -674,20 +697,9 @@ main > ul a[href^="/bible/"]:hover {
   outline-offset: 2px;
 }
 
-.map .bar .in,
-.map .bar .out {
-  width: 1.2rem;
-  font-size: 1.05rem;
-  line-height: 1;
-}
-
-.map .bar .out {
-  margin-left: auto;
-}
-
 /* Until the map is drawn, its place holds a line of text. */
 .map .view {
-  height: min(26rem, 65vh);
+  height: min(28rem, 70vh);
   font:
     320 0.62rem/1.8 "Inter Variable",
     system-ui,
