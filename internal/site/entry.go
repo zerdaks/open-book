@@ -1,0 +1,249 @@
+package site
+
+import (
+	"fmt"
+	"strings"
+
+	"github.com/zerdaks/open-book/internal/vault"
+)
+
+// kinds maps each annotation folder to what its notes are.
+var kinds = map[string]string{
+	"people": "Person", "places": "Place", "groups": "Group", "events": "Event", "periods": "Period",
+}
+
+// fact is one labelled relationship of an entry.
+type fact struct {
+	label string
+	// of returns the names of the notes it holds.
+	of func(s site, n vault.Note) []string
+}
+
+// stored reads a relationship from the entry's own note.
+func stored(label, property string) fact {
+	return fact{label, func(_ site, n vault.Note) []string {
+		var names []string
+
+		for _, l := range n.Links {
+			if l.In == vault.InProperty && l.Property == property {
+				names = append(names, l.Target)
+			}
+		}
+
+		return names
+	}}
+}
+
+// derived reads a relationship from the notes that name the entry.
+func derived(label, property string) fact {
+	return fact{label, func(s site, n vault.Note) []string { return s.graph.LinkedBy(n.Name, property) }}
+}
+
+// facts lists the relationships an entry can have, in the order shown.
+var facts = []fact{
+	stored("Father", "father"),
+	stored("Mother", "mother"),
+	stored("Spouse", "spouse"),
+	{"Siblings", func(s site, n vault.Note) []string { return s.graph.Siblings(n.Name) }},
+	{"Children", func(s site, n vault.Note) []string { return s.graph.Children(n.Name) }},
+	stored("Born in", "place_of_birth"),
+	stored("Died in", "place_of_death"),
+	stored("Member of", "member_of"),
+	derived("Members", "member_of"),
+	stored("Located in", "located_in"),
+	derived("Contains", "located_in"),
+	derived("Born here", "place_of_birth"),
+	derived("Died here", "place_of_death"),
+	stored("Participants", "participant"),
+	stored("Location", "location"),
+	stored("Period", "time_period"),
+	stored("Part of", "part_of"),
+	derived("Includes", "part_of"),
+	stored("Follows", "follows"),
+	derived("Followed by", "follows"),
+}
+
+// entryPage writes the page of one person, place, group, event or period: its
+// facts, the text its note holds, and its events, verses and sources.
+func (s site) entryPage(n vault.Note) Page {
+	entryPath := pagePath(n)
+	folder, _, _ := strings.Cut(n.Path, "/")
+
+	about := "**" + kinds[folder] + "**"
+	if aliases := texts(n, "aliases"); len(aliases) > 1 {
+		about += " Also called " + escape(strings.Join(aliases[1:], ", "))
+	}
+
+	blocks := []string{about}
+
+	if rows := s.facts(n); len(rows) > 0 {
+		blocks = append(blocks, strings.Join(rows, "\n"))
+	}
+
+	if body := strings.TrimSpace(n.Body); body != "" {
+		blocks = append(blocks, s.convertLinks(body, func(text string) string { return text }))
+	}
+
+	section := func(heading string, lines []string, separator string) {
+		if len(lines) > 0 {
+			blocks = append(blocks, "## "+heading, strings.Join(lines, separator))
+		}
+	}
+
+	section("Events", s.events(n), "\n")
+	section("Verses", s.verses(n), ", ")
+	section("Mentioned in", s.mentions(n), "\n")
+
+	sources := texts(n, "sources")
+
+	from := make([]string, 0, len(sources))
+	for _, source := range sources {
+		from = append(from, "["+escape(source)+"](/credits/)")
+	}
+
+	section("Sources", from, ", ")
+
+	front := frontMatter(entryPath, entryLayout,
+		field{"title", title(n)},
+		field{"description", title(n) + ": facts, relationships and verses."},
+	)
+
+	return Page{Path: entryPath, Contents: front + "\n" + strings.Join(blocks, "\n\n") + "\n"}
+}
+
+// facts writes an entry's dates, relationships, coordinates and certainty.
+func (s site) facts(n vault.Note) []string {
+	var rows []string
+
+	row := func(label, value string) { rows = append(rows, "- **"+label+"** "+value) }
+
+	for _, date := range []struct{ label, from, to string }{
+		{"Born", "date_of_birth", ""}, {"Died", "date_of_death", ""},
+		{"Date", "point_in_time", ""}, {"Date", "start_time", "end_time"},
+	} {
+		from, ok := n.Properties[date.from].(int)
+		if !ok {
+			continue
+		}
+
+		value := year(from)
+		if to, ok := n.Properties[date.to].(int); ok {
+			value += " to " + year(to)
+		}
+
+		row(date.label, value+" _traditional chronology_")
+	}
+
+	for _, f := range facts {
+		var links []string
+		for _, name := range f.of(s, n) {
+			links = append(links, s.link(name, "", s.readable(name)))
+		}
+
+		if len(links) > 0 {
+			row(f.label, strings.Join(links, ", "))
+		}
+	}
+
+	if at, ok := n.Properties["coordinate_location"].([]any); ok && len(at) == 2 {
+		row("Coordinates", fmt.Sprintf("%v, %v", at[0], at[1]))
+	}
+
+	if certainty, ok := n.Properties["certainty"].(string); ok {
+		row("Certainty", escape(certainty))
+	}
+
+	return rows
+}
+
+// events links the events of a person, place, group or period, in order.
+func (s site) events(n vault.Note) []string {
+	names := append(s.graph.Events(n.Name), s.graph.LinkedBy(n.Name, "time_period")...)
+	items := make([]string, 0, len(names))
+
+	for _, name := range names {
+		items = append(items, "- "+s.link(name, "", s.readable(name)))
+	}
+
+	return items
+}
+
+// verses links the passages an event covers.
+func (s site) verses(n vault.Note) []string {
+	var links []string
+
+	for _, l := range n.Links {
+		if l.In == vault.InProperty && l.Property == "verses" {
+			links = append(links, s.link(l.Target, "^"+l.Block, l.Text))
+		}
+	}
+
+	return links
+}
+
+// mentions lists the verses that name an entry, its name in bold.
+func (s site) mentions(n vault.Note) []string {
+	appearances := s.graph.Appearances(n.Name)
+	items := make([]string, 0, len(appearances))
+
+	for _, a := range appearances {
+		text := replaceLinks(a.Verse.Text, escape, func(target, _, display string) string {
+			if target == n.Name {
+				return "**" + escape(display) + "**"
+			}
+
+			return escape(display)
+		})
+		reference := fmt.Sprintf("%s:%d", title(s.byName[a.Chapter]), a.Verse.Number)
+		items = append(items, "- "+s.link(a.Chapter, "^"+a.Verse.BlockID, reference)+" "+text)
+	}
+
+	return items
+}
+
+// readable returns a note's title. A note not yet in the vault has only its
+// name, such as "birth-of-shem", which becomes "Birth of Shem".
+func (s site) readable(name string) string {
+	if n, ok := s.byName[name]; ok {
+		return title(n)
+	}
+
+	words := strings.Split(name, "-")
+	for i, word := range words {
+		switch word {
+		case "of", "in", "and", "the", "to", "son", "daughter", "city":
+			if i > 0 {
+				continue
+			}
+		}
+
+		if word != "" {
+			words[i] = strings.ToUpper(word[:1]) + word[1:]
+		}
+	}
+
+	return strings.Join(words, " ")
+}
+
+// year writes a year as a reader knows it, such as "1996 BC".
+func year(y int) string {
+	if y < 0 {
+		return fmt.Sprintf("%d BC", -y)
+	}
+
+	return fmt.Sprintf("AD %d", y)
+}
+
+// texts returns a list property's strings.
+func texts(n vault.Note, property string) []string {
+	var list []string
+
+	items, _ := n.Properties[property].([]any)
+	for _, item := range items {
+		if s, ok := item.(string); ok {
+			list = append(list, s)
+		}
+	}
+
+	return list
+}

@@ -103,7 +103,7 @@ Each person, place and group entry SHALL list the verses that mention it, with t
 - **THEN** the Haran entry lists those three verses with their text
 
 ### Requirement: Entry pages
-Each annotation SHALL also have its own page that can be linked to directly, showing the same content as its side panel.
+Each annotation SHALL also have its own page that can be linked to directly, showing the same content as its side panel, including any text its note holds.
 
 #### Scenario: Sharing an entry
 - **WHEN** a reader opens the address of Abraham's entry page

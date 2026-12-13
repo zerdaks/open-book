@@ -250,7 +250,7 @@ func TestSite(t *testing.T) {
 
 	assert.Equal(t, exitOK, code)
 	assert.Empty(t, stderr.String())
-	assert.Equal(t, e.pagesDir+": 3 pages from 12 notes\n", stdout.String())
+	assert.Equal(t, e.pagesDir+": 14 pages from 12 notes\n", stdout.String())
 	assert.NoFileExists(t, stale)
 	assert.FileExists(t, byHand)
 

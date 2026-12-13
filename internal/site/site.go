@@ -11,6 +11,7 @@ import (
 	"strings"
 
 	"github.com/zerdaks/open-book/internal/brief"
+	"github.com/zerdaks/open-book/internal/graph"
 	"github.com/zerdaks/open-book/internal/sources"
 	"github.com/zerdaks/open-book/internal/vault"
 )
@@ -27,20 +28,24 @@ type Page struct {
 // Layouts the pages use, in site/src/layouts.
 const (
 	chapterLayout = "Chapter.astro"
+	entryLayout   = "Entry.astro"
 	pageLayout    = "Page.astro"
 )
 
-// Pages returns every page of the site: one per chapter, the index and the
-// credits page, written from credits, the contents of CREDITS.md.
+// Pages returns every page of the site: one per chapter and per annotation,
+// the index and the credits page, written from credits, the contents of CREDITS.md.
 func Pages(notes []vault.Note, credits string) ([]Page, error) {
-	s := newSite(notes)
+	s, err := newSite(notes)
+	if err != nil {
+		return nil, err
+	}
 
 	chapters, err := s.chapters()
 	if err != nil {
 		return nil, err
 	}
 
-	pages := make([]Page, 0, len(chapters)+2)
+	pages := make([]Page, 0, len(notes)+2)
 
 	for i, c := range chapters {
 		var previous, next *vault.Note
@@ -53,6 +58,12 @@ func Pages(notes []vault.Note, credits string) ([]Page, error) {
 		}
 
 		pages = append(pages, s.chapterPage(c, previous, next))
+	}
+
+	for _, n := range notes {
+		if !n.IsChapter() {
+			pages = append(pages, s.entryPage(n))
+		}
 	}
 
 	index, err := indexPage(chapters)
@@ -69,15 +80,21 @@ func Pages(notes []vault.Note, credits string) ([]Page, error) {
 type site struct {
 	notes  []vault.Note
 	byName map[string]vault.Note
+	graph  *graph.Graph
 }
 
-func newSite(notes []vault.Note) site {
+func newSite(notes []vault.Note) (site, error) {
 	byName := make(map[string]vault.Note, len(notes))
 	for _, n := range notes {
 		byName[n.Name] = n
 	}
 
-	return site{notes: notes, byName: byName}
+	g, err := graph.New(notes)
+	if err != nil {
+		return site{}, fmt.Errorf("site: %w", err)
+	}
+
+	return site{notes: notes, byName: byName, graph: g}, nil
 }
 
 // chapters returns the chapter notes in canonical order.
@@ -241,12 +258,24 @@ var wikilink = regexp.MustCompile(`\[\[([^\[\]|#]+)(?:#([^\[\]|]*))?(?:\|([^\[\]
 // vault becomes a link to its page, with its display text, and a link to a
 // note not yet in the vault becomes its display text.
 func (s site) verseText(text string) string {
+	return s.convertLinks(text, escape)
+}
+
+// convertLinks links each wikilink in text to its page, and passes the text
+// between them through plain.
+func (s site) convertLinks(text string, plain func(string) string) string {
+	return replaceLinks(text, plain, s.link)
+}
+
+// replaceLinks writes each wikilink in text with write, given its target, its
+// fragment and its display text, and the text between them with plain.
+func replaceLinks(text string, plain func(string) string, write func(target, fragment, display string) string) string {
 	var b strings.Builder
 
 	last := 0
 
 	for _, m := range wikilink.FindAllStringSubmatchIndex(text, -1) {
-		b.WriteString(escape(text[last:m[0]]))
+		b.WriteString(plain(text[last:m[0]]))
 
 		target := text[m[2]:m[3]]
 		fragment := ""
@@ -260,12 +289,12 @@ func (s site) verseText(text string) string {
 			display = text[m[6]:m[7]]
 		}
 
-		b.WriteString(s.link(target, fragment, display))
+		b.WriteString(write(target, fragment, display))
 
 		last = m[1]
 	}
 
-	b.WriteString(escape(text[last:]))
+	b.WriteString(plain(text[last:]))
 
 	return b.String()
 }
