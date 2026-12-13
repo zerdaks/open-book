@@ -26,6 +26,13 @@ description: "Abraham: facts, relationships and verses."
 - **Children** [Isaac](/people/isaac/)
 - **Member of** [Hebrews](/groups/hebrews/)
 
+## Family tree
+
+1. [Terah](/people/terah/)
+2. **Abraham**
+
+- [Isaac](/people/isaac/)
+
 ## Events
 
 - [Journey from Ur to Haran](/events/journey-from-ur-to-haran/)

@@ -22,17 +22,20 @@ type fact struct {
 
 // stored reads a relationship from the entry's own note.
 func stored(label, property string) fact {
-	return fact{label, func(_ site, n vault.Note) []string {
-		var names []string
+	return fact{label, func(_ site, n vault.Note) []string { return linked(n, property) }}
+}
 
-		for _, l := range n.Links {
-			if l.In == vault.InProperty && l.Property == property {
-				names = append(names, l.Target)
-			}
+// linked returns the names a note's property links to.
+func linked(n vault.Note, property string) []string {
+	var names []string
+
+	for _, l := range n.Links {
+		if l.In == vault.InProperty && l.Property == property {
+			names = append(names, l.Target)
 		}
+	}
 
-		return names
-	}}
+	return names
 }
 
 // derived reads a relationship from the notes that name the entry.
@@ -65,7 +68,7 @@ var facts = []fact{
 }
 
 // entryPage writes the page of one person, place, group, event or period: its
-// facts, the text its note holds, and its events, verses and sources.
+// facts, the text its note holds, a person's family tree, and its events, verses and sources.
 func (s site) entryPage(n vault.Note) Page {
 	entryPath := pagePath(n)
 	folder, _, _ := strings.Cut(n.Path, "/")
@@ -89,6 +92,10 @@ func (s site) entryPage(n vault.Note) Page {
 		if len(lines) > 0 {
 			blocks = append(blocks, "## "+heading, strings.Join(lines, separator))
 		}
+	}
+
+	if folder == "people" {
+		section("Family tree", s.tree(n), "\n")
 	}
 
 	section("Events", s.events(n), "\n")
