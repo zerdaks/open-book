@@ -115,7 +115,7 @@ people:
     tipnr: Reumah@Gen.22.24
 places:
   Babylon: # "Babel" in verse 9
-    theographic: recpqKANUDcRgN4HU
+    theographic: [recpqKANUDcRgN4HU, recO7At5WvGRe0Xsu] # its records for Babylon and Babel
     tipnr: Babylon@Gen.10.10-Rev
     openbible: a217d18
     wikidata: Q5684
@@ -311,7 +311,6 @@ skip:
   reccZB8SVU5bEMcgo: everywhere # God
   Early Patriarch: everywhere # TIPNR's label for an era, not a tribe
   rechHR2dYztVvgNWa: everywhere # Genealogy of Jesus: a list of names, not a people
-  recO7At5WvGRe0Xsu: [9] # Babel, which Theographic gives as another name of Babylon
   ab8fdbc: [9] # Babel, which OpenBible.info identifies with Babylon
   a32a4f8: [28, 31] # Chaldea: the verses name its people
   recGc4mBQC3rOkQ8m: [31] # Canaan the person: the verse names the land

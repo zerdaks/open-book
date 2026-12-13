@@ -89,9 +89,6 @@ Should Abraham's page give a birth year?
 
 ## Gaps
 
-- `tower-of-babel`, `location`: Theographic Bible Metadata gives Babel, its separate record for
-  Babylon under another name. A decision can give an entity only one of its records, so the
-  location cannot be written.
 - `tower-of-babel`, `participant`: no source states any. Checked: Theographic Bible Metadata.
 - `mother`: no source states one for anyone in the chapter, apart from Shem's, above. Checked:
   Theographic Bible Metadata, TIPNR.

@@ -2,6 +2,8 @@
 aliases:
   - Tower of Babel
 instance_of: event
+location:
+  - "[[babylon]]"
 verses:
   - "[[genesis-11#^v1|Genesis 11:1–9]]"
 point_in_time: -2246
