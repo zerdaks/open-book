@@ -35,6 +35,7 @@
 - [x] 3.9 Keep each cross-reference's score in the chapter note, show it in the site's markers with a short explanation, and have `openbook check` report a cross-reference without one; verify with unit tests, including a negative score
 - [x] 3.10 Have `openbook write` record `chronology: traditional` in every note with a date, and `openbook check` report a date without it and it without a date; verify with unit tests
 - [x] 3.11 Let a decision give an entity more than one Theographic record, so that what Theographic says of either record reaches the one note, such as Theographic's separate records for Babel and Babylon; verify with a unit test, and that writing Genesis 11 again gives the Tower of Babel the location Babylon and lists nothing undecided
+- [ ] 3.12 Have `openbook write` also list the facts left blank in the chapter's notes; verify with a unit test and by running it on Genesis 11
 
 ## 4. Reading site
 
