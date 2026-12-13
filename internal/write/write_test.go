@@ -350,6 +350,46 @@ func TestChapter_Conflict(t *testing.T) {
 	}
 }
 
+// what the sources say of any of an entity's records reaches its one note,
+// and records that disagree wait for a decision.
+func TestChapter_SeveralRecords(t *testing.T) {
+	lib := library(t)
+	lib.TheographicPlaces = append(lib.TheographicPlaces,
+		sources.TheographicPlace{ID: "recCharran", Lookup: "charran_1", KJVName: "Charran"})
+	lib.TheographicPeople = append(lib.TheographicPeople,
+		sources.TheographicPerson{ID: "recAbram", Lookup: "abram_1", Name: "Abram", BirthYear: "-1990"})
+
+	for i := range lib.TheographicEvents {
+		if lib.TheographicEvents[i].ID == "rechJv1ksZ00ye38i" {
+			lib.TheographicEvents[i].Locations = []string{"recCharran"}
+		}
+	}
+
+	write := func(decisions string) Result {
+		r, err := chapter(t, lib, "genesis-12", map[string]string{"genesis-12": decisions}, nil)
+		require.NoError(t, err)
+
+		return r
+	}
+
+	r := write(genesis12)
+	assert.Equal(t, []string{"Abraham enters Canaan: location: Theographic Bible Metadata gives " +
+		"charran_1 (recCharran), which no decision names"}, r.Undecided)
+
+	r = write(with(t, "recyuzIRhPm1IFEu0", "[recyuzIRhPm1IFEu0, recCharran]"))
+	assert.Empty(t, r.Undecided)
+	assert.Contains(t, contents(r)["events/abraham-enters-canaan.md"], "location:\n  - \"[[haran-city]]\"\n")
+	assert.Contains(t, contents(r)["places/haran-city.md"], "  - Charran\n")
+	assert.Contains(t, contents(r)["places/haran-city.md"], "theographic_id: recyuzIRhPm1IFEu0\n")
+	assert.Empty(t, vault.Check(read(t, contents(r))))
+
+	r = write(with(t, "reccdFYIq50NyxNej", "[reccdFYIq50NyxNej, recAbram]"))
+	assert.Contains(t, r.Undecided,
+		"Abraham: date_of_birth: its Theographic Bible Metadata records give different dates: choose []")
+	assert.NotContains(t, contents(r)["people/abraham.md"], "date_of_birth")
+	assert.Contains(t, contents(r)["people/abraham.md"], "father: \"[[terah]]\"")
+}
+
 // a choice about a spouse or sibling holds in both people's notes.
 func TestChapter_ChoiceHoldsOnBothSides(t *testing.T) {
 	r := writeGenesis12(t, with(t, "    wikidata: Q9181\n", "    wikidata: Q9181\n    choose: {sibling: []}\n"), nil)
@@ -503,6 +543,8 @@ func TestChapter_Errors(t *testing.T) {
 		{"- Lot: Lot", "- Lot: Lott", `"Lot" links to "Lott", which no decision names`},
 		{"  5:\n", "  6:\n", "has no verse 6"},
 		{"  Lot: {theographic: recH5aFqTzpwfDSRi}", "  Lot: {theographic: recNone}", "has no person recNone"},
+		{"  Lot: {theographic: recH5aFqTzpwfDSRi}", "  Lot: {theographic: [recH5aFqTzpwfDSRi, recNone]}", "has no person recNone"},
+		{"  Lot: {theographic: recH5aFqTzpwfDSRi}", "  Lot: {theographic: [recH5aFqTzpwfDSRi, reccdFYIq50NyxNej]}", "are the same entity"},
 		{"  Lot: {theographic: recH5aFqTzpwfDSRi}", "  Lot: {wikidata: Q1}", "no theographic or tipnr ID"},
 		{"  Lot: {theographic: recH5aFqTzpwfDSRi}", "  Lot: {theographic: reccdFYIq50NyxNej}", "are the same entity"},
 		{"  Lot: {theographic: recH5aFqTzpwfDSRi}", "  Lot: {site: m1, theographic: recH5aFqTzpwfDSRi}", "only a place"},

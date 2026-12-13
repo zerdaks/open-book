@@ -21,7 +21,8 @@ import (
 //
 //	people:
 //	  Abraham:                          # the note's readable name
-//	    theographic: reccdFYIq50NyxNej  # the entity's ID in each source
+//	    theographic: reccdFYIq50NyxNej  # the entity's ID in each source, or a list
+//	                                    # if Theographic has several records of it
 //	    tipnr: Abraham@Gen.11.26-1Pe
 //	    wikidata: Q9181
 //	places:
@@ -58,13 +59,32 @@ type file struct {
 // entityDecision says which record of each source describes an entity, and
 // settles what the sources leave open.
 type entityDecision struct {
-	Theographic string              `yaml:"theographic"`
+	Theographic recordIDs           `yaml:"theographic"`
 	TIPNR       string              `yaml:"tipnr"`
 	OpenBible   string              `yaml:"openbible"`
 	Wikidata    string              `yaml:"wikidata"`
 	Site        string              `yaml:"site"`
 	Certainty   string              `yaml:"certainty"`
 	Choose      map[string][]string `yaml:"choose"`
+}
+
+// recordIDs lists the records a source has of one entity, its main record
+// first: Theographic has one for Babylon and another for Babel.
+type recordIDs []string
+
+// UnmarshalYAML reads one ID or a list of them.
+func (r *recordIDs) UnmarshalYAML(node *yaml.Node) error {
+	ids := []string{node.Value}
+
+	if node.Kind != yaml.ScalarNode {
+		if err := node.Decode(&ids); err != nil {
+			return fmt.Errorf("line %d: %w", node.Line, err)
+		}
+	}
+
+	*r = appendNew(nil, ids...)
+
+	return nil
 }
 
 // skipped says where a source's ID is not followed: everywhere, or in some of
@@ -123,6 +143,12 @@ type entity struct {
 
 func (e *entity) path() string {
 	return folders[e.kind] + "/" + e.slug + ".md"
+}
+
+// ids lists the entity's ID in every record of every source.
+func (e *entity) ids() []string {
+	return slices.DeleteFunc(slices.Concat(e.Theographic, []string{e.TIPNR, e.OpenBible}),
+		func(id string) bool { return id == "" })
 }
 
 // link is one decision on a word of a verse: the entity it links to, or nil
@@ -309,7 +335,7 @@ func (d *Decisions) checkEntities() error {
 
 		slugs[e.slug] = e
 
-		if e.Theographic == "" && e.TIPNR == "" {
+		if len(e.Theographic) == 0 && e.TIPNR == "" {
 			return fail("has no theographic or tipnr ID")
 		}
 
@@ -329,11 +355,7 @@ func (d *Decisions) checkEntities() error {
 			return fail("has wikidata %q, which is not an item ID such as Q9181", e.Wikidata)
 		}
 
-		for _, id := range []string{e.Theographic, e.TIPNR, e.OpenBible} {
-			if id == "" {
-				continue
-			}
-
+		for _, id := range e.ids() {
 			if d.everywhere[id] {
 				return fail("has the ID %s, which is also skipped everywhere", id)
 			}
@@ -359,7 +381,7 @@ func (d *Decisions) checkEntities() error {
 // find returns the entity of one of the kinds with a source's ID, or nil.
 func (d *Decisions) find(id string, kinds ...noteType) *entity {
 	for _, e := range d.entities {
-		if slices.Contains(kinds, e.kind) && (e.Theographic == id || e.TIPNR == id) {
+		if slices.Contains(kinds, e.kind) && (slices.Contains(e.Theographic, id) || e.TIPNR == id) {
 			return e
 		}
 	}

@@ -2,6 +2,7 @@ package write
 
 import (
 	"fmt"
+	"slices"
 	"strings"
 
 	"github.com/zerdaks/open-book/internal/sources"
@@ -64,28 +65,41 @@ func index[T any](list []T, id func(T) string) map[string]T {
 	return m
 }
 
+// pick returns the records with the IDs, in their order.
+func pick[T any](records map[string]T, ids []string) []T {
+	picked := make([]T, 0, len(ids))
+
+	for _, id := range ids {
+		if record, ok := records[id]; ok {
+			picked = append(picked, record)
+		}
+	}
+
+	return picked
+}
+
 // check returns an error if an entity has an ID its sources do not.
 func (r records) check(e *entity) error {
 	fail := func(source, id string) error {
 		return fmt.Errorf("%w: %s: %q: %s has no %s %s", errDecision, e.chapter, e.name, source, e.kind, id)
 	}
 
-	if e.Theographic != "" {
+	for _, id := range e.Theographic {
 		var ok bool
 
 		switch e.kind {
 		case person:
-			_, ok = r.people[e.Theographic]
+			_, ok = r.people[id]
 		case place:
-			_, ok = r.places[e.Theographic]
+			_, ok = r.places[id]
 		case group:
-			_, ok = r.groups[e.Theographic]
+			_, ok = r.groups[id]
 		case event, period:
-			_, ok = r.events[e.Theographic]
+			_, ok = r.events[id]
 		}
 
 		if !ok {
-			return fail(theographicSource, e.Theographic)
+			return fail(theographicSource, id)
 		}
 	}
 
@@ -152,6 +166,16 @@ type claim struct {
 	certain bool
 }
 
+// claimsOf reads one property from each of an entity's Theographic records.
+func claimsOf[T any](records []T, property func(T) []string) []claim {
+	ids := make([][]string, 0, len(records))
+	for _, record := range records {
+		ids = append(ids, property(record))
+	}
+
+	return theographicClaims(ids...)
+}
+
 func theographicClaims(ids ...[]string) []claim {
 	var claims []claim
 
@@ -198,12 +222,17 @@ func (r records) siblings(e *entity) []claim {
 func (r records) mutual(e *entity, theographic func(sources.TheographicPerson) [][]string,
 	tipnr func(sources.TIPNREntity) []sources.Relation,
 ) []claim {
-	claims := theographicClaims(theographic(r.people[e.Theographic])...)
+	var claims []claim
+
+	for _, p := range pick(r.people, e.Theographic) {
+		claims = append(claims, theographicClaims(theographic(p)...)...)
+	}
+
 	claims = append(claims, tipnrClaims(tipnr(r.tipnr[e.TIPNR]))...)
 
 	for _, p := range r.lib.TheographicPeople {
 		for _, c := range theographicClaims(theographic(p)...) {
-			if c.id == e.Theographic {
+			if slices.Contains(e.Theographic, c.id) {
 				c.id = p.ID
 				claims = append(claims, c)
 			}

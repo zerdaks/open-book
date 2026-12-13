@@ -29,7 +29,8 @@ func (w *writer) annotation(e *entity, body string) (string, error) {
 	case place:
 		f.place()
 	case group:
-		f.one("part_of", theographicClaims(w.records.groups[e.Theographic].PartOf), group)
+		groups := pick(w.records.groups, e.Theographic)
+		f.one("part_of", claimsOf(groups, func(g sources.TheographicGroup) []string { return g.PartOf }), group)
 	case event, period:
 		f.event()
 	}
@@ -77,18 +78,26 @@ func (f *facts) undecidedf(property, format string, args ...any) {
 }
 
 func (f *facts) person() {
-	p, t := f.records.people[f.entity.Theographic], f.records.tipnr[f.entity.TIPNR]
+	people, t := pick(f.records.people, f.entity.Theographic), f.records.tipnr[f.entity.TIPNR]
+	claims := func(property func(sources.TheographicPerson) []string) []claim { return claimsOf(people, property) }
 
-	f.one("father", append(theographicClaims(p.Father), tipnrClaims(t.Fathers)...), person)
-	f.one("mother", append(theographicClaims(p.Mother), tipnrClaims(t.Mothers)...), person)
+	f.one("father", append(claims(func(p sources.TheographicPerson) []string { return p.Father }), tipnrClaims(t.Fathers)...), person)
+	f.one("mother", append(claims(func(p sources.TheographicPerson) []string { return p.Mother }), tipnrClaims(t.Mothers)...), person)
 	f.many("spouse", f.records.spouses(f.entity), person)
 	f.many("sibling", f.records.siblings(f.entity), person)
-	f.year("date_of_birth", p.BirthYear)
-	f.year("date_of_death", p.DeathYear)
-	f.one("place_of_birth", theographicClaims(p.BirthPlace), place)
-	f.one("place_of_death", theographicClaims(p.DeathPlace), place)
 
-	groups := theographicClaims(p.MemberOf)
+	births, deaths := make([]string, 0, len(people)), make([]string, 0, len(people))
+
+	for _, p := range people {
+		births, deaths = append(births, p.BirthYear), append(deaths, p.DeathYear)
+	}
+
+	f.year("date_of_birth", births)
+	f.year("date_of_death", deaths)
+	f.one("place_of_birth", claims(func(p sources.TheographicPerson) []string { return p.BirthPlace }), place)
+	f.one("place_of_death", claims(func(p sources.TheographicPerson) []string { return p.DeathPlace }), place)
+
+	groups := claims(func(p sources.TheographicPerson) []string { return p.MemberOf })
 	if tribe, certain := tribeOf(t); tribe != "" {
 		groups = append(groups, claim{source: tipnrSource, id: tribe, certain: certain})
 	}
@@ -97,7 +106,8 @@ func (f *facts) person() {
 }
 
 func (f *facts) place() {
-	f.one("located_in", theographicClaims(f.records.places[f.entity.Theographic].PartOf), place)
+	places := pick(f.records.places, f.entity.Theographic)
+	f.one("located_in", claimsOf(places, func(p sources.TheographicPlace) []string { return p.PartOf }), place)
 
 	if f.omitted("coordinate_location") || f.entity.OpenBible == "" {
 		return
@@ -150,31 +160,40 @@ func (f *facts) site() (sources.Identification, bool) {
 }
 
 func (f *facts) event() {
-	e := f.records.events[f.entity.Theographic]
+	events := pick(f.records.events, f.entity.Theographic)
+	claims := func(property func(sources.TheographicEvent) []string) []claim { return claimsOf(events, property) }
 
 	if f.entity.kind == event {
-		people := theographicClaims(e.Participants, e.Groups)
+		larger := claims(func(e sources.TheographicEvent) []string { return e.PartOf })
+		people := claims(func(e sources.TheographicEvent) []string { return slices.Concat(e.Participants, e.Groups) })
 
 		// An event is part of a larger event, or lies in a period.
-		f.one("part_of", theographicClaims(e.PartOf), event)
+		f.one("part_of", larger, event)
 		f.many("participant", people, person, group)
-		f.many("location", theographicClaims(e.Locations), place)
-		f.one("time_period", theographicClaims(e.PartOf), period)
+		f.many("location", claims(func(e sources.TheographicEvent) []string { return e.Locations }), place)
+		f.one("time_period", larger, period)
 	}
 
-	f.one("follows", theographicClaims(e.Predecessor), f.entity.kind)
+	f.one("follows", claims(func(e sources.TheographicEvent) []string { return e.Predecessor }), f.entity.kind)
 
 	if f.entity.kind == event {
-		f.verses(e)
+		f.verses(events)
 	}
 
-	f.times(e)
+	f.times(events)
 }
 
-func (f *facts) verses(e sources.TheographicEvent) {
-	var refs []sources.Ref
+func (f *facts) verses(events []sources.TheographicEvent) {
+	var (
+		ids  []string
+		refs []sources.Ref
+	)
 
-	for _, id := range e.Verses {
+	for _, e := range events {
+		ids = appendNew(ids, e.Verses...)
+	}
+
+	for _, id := range ids {
 		ref, err := sources.ParseOSIS(f.records.verses[id])
 		if err != nil {
 			f.undecidedf("verses", "%s has no verse %s, so it is left out", theographicSource, id)
@@ -192,23 +211,39 @@ func (f *facts) verses(e sources.TheographicEvent) {
 
 // times writes an event's year, or its first and last if it lasted a year or
 // more.
-func (f *facts) times(e sources.TheographicEvent) {
-	if f.omitted("point_in_time") || f.omitted("start_time") || e.StartDate == "" {
+func (f *facts) times(events []sources.TheographicEvent) {
+	type dates struct{ start, duration string }
+
+	var given []dates
+
+	for _, e := range events {
+		if e.StartDate != "" {
+			given = appendNew(given, dates{e.StartDate, e.Duration})
+		}
+	}
+
+	if f.omitted("point_in_time") || f.omitted("start_time") || len(given) == 0 {
 		f.settled["end_time"] = true
 
 		return
 	}
 
-	start, ok := parseYear(e.StartDate)
-	if !ok {
-		f.undecidedf("start_time", "cannot read the date %q", e.StartDate)
+	if len(given) > 1 {
+		f.undecidedf("start_time", "its %s records give different dates: choose []", theographicSource)
 
 		return
 	}
 
-	years, ok := wholeYears(e.Duration)
+	start, ok := parseYear(given[0].start)
 	if !ok {
-		f.undecidedf("end_time", "cannot read the duration %q", e.Duration)
+		f.undecidedf("start_time", "cannot read the date %q", given[0].start)
+
+		return
+	}
+
+	years, ok := wholeYears(given[0].duration)
+	if !ok {
+		f.undecidedf("end_time", "cannot read the duration %q", given[0].duration)
 
 		return
 	}
@@ -223,14 +258,23 @@ func (f *facts) times(e sources.TheographicEvent) {
 	f.add("end_time", number(historical(start+years)))
 }
 
-func (f *facts) year(property, date string) {
-	if f.omitted(property) || date == "" {
+// year writes the year the entity's records give, if they agree on it.
+func (f *facts) year(property string, dates []string) {
+	given := slices.DeleteFunc(appendNew(nil, dates...), func(date string) bool { return date == "" })
+
+	if f.omitted(property) || len(given) == 0 {
 		return
 	}
 
-	year, ok := parseYear(date)
+	if len(given) > 1 {
+		f.undecidedf(property, "its %s records give different dates: choose []", theographicSource)
+
+		return
+	}
+
+	year, ok := parseYear(given[0])
 	if !ok {
-		f.undecidedf(property, "cannot read the date %q", date)
+		f.undecidedf(property, "cannot read the date %q", given[0])
 
 		return
 	}
@@ -373,7 +417,7 @@ func (f *facts) provenance() {
 
 	var from []string
 
-	if e.Theographic != "" {
+	if len(e.Theographic) > 0 {
 		from = append(from, theographicSource)
 	}
 
@@ -399,8 +443,8 @@ func (f *facts) provenance() {
 		f.add("wikidata", text(e.Wikidata))
 	}
 
-	if e.Theographic != "" {
-		f.add("theographic_id", text(e.Theographic))
+	if len(e.Theographic) > 0 {
+		f.add("theographic_id", text(e.Theographic[0]))
 	}
 
 	// The property table keeps tipnr_id to people and places.
@@ -458,22 +502,28 @@ func (w *writer) sourceNames(e *entity) []string {
 
 	switch e.kind {
 	case person:
-		p := w.records.people[e.Theographic]
-		add(p.Name, p.DisplayTitle, p.AlsoCalled)
+		for _, p := range pick(w.records.people, e.Theographic) {
+			add(p.Name, p.DisplayTitle, p.AlsoCalled)
+		}
 	case place:
-		p := w.records.places[e.Theographic]
-		add(p.DisplayTitle, p.ESVName, p.KJVName, p.Aliases)
+		for _, p := range pick(w.records.places, e.Theographic) {
+			add(p.DisplayTitle, p.ESVName, p.KJVName, p.Aliases)
 
-		for _, id := range p.OtherNames {
-			add(w.records.places[id].ESVName)
+			for _, id := range p.OtherNames {
+				add(w.records.places[id].ESVName)
+			}
 		}
 
 		add(w.ancientName(e))
 	case group:
-		add(w.records.groups[e.Theographic].Name)
+		for _, g := range pick(w.records.groups, e.Theographic) {
+			add(g.Name)
+		}
 	case event, period:
 		// A title is one name, commas included.
-		names = append(names, w.records.events[e.Theographic].Title)
+		for _, record := range pick(w.records.events, e.Theographic) {
+			names = append(names, record.Title)
+		}
 	}
 
 	if t, ok := w.records.tipnr[e.TIPNR]; ok {

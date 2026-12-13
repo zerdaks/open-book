@@ -132,9 +132,11 @@ func matchNotes(entities []*entity, notes []vault.Note) map[*entity]vault.Note {
 	}
 
 	match(func(e *entity, n vault.Note) bool {
-		for name, id := range map[string]string{
-			"theographic_id": e.Theographic, "tipnr_id": e.TIPNR, "wikidata": e.Wikidata,
-		} {
+		if id, ok := n.Properties["theographic_id"].(string); ok && slices.Contains(e.Theographic, id) {
+			return true
+		}
+
+		for name, id := range map[string]string{"tipnr_id": e.TIPNR, "wikidata": e.Wikidata} {
 			if id != "" && n.Properties[name] == id {
 				return true
 			}
@@ -169,7 +171,10 @@ func (w *writer) entitiesToWrite(renamed map[string]*entity) []*entity {
 		for _, id := range ids {
 			if e := w.decisions.find(id, event, period); e != nil && !involved[e] {
 				involved[e] = true
-				addEvents(w.records.events[id].PartOf)
+
+				for _, record := range pick(w.records.events, e.Theographic) {
+					addEvents(record.PartOf)
+				}
 			}
 		}
 	}
@@ -365,7 +370,7 @@ func (w *writer) listUndecidedRecords(v brief.Verse, links []link) {
 	covered := func(id string) bool {
 		return w.decisions.everywhere[id] || slices.Contains(w.decisions.skips[w.brief.Slug][id], v.Number) ||
 			slices.ContainsFunc(links, func(l link) bool {
-				return l.entity != nil && slices.Contains([]string{l.entity.Theographic, l.entity.TIPNR, l.entity.OpenBible}, id)
+				return l.entity != nil && slices.Contains(l.entity.ids(), id)
 			})
 	}
 

@@ -106,7 +106,8 @@ skip: # IDs in the sources not to follow
 - `theographic` is Theographic's record ID, which starts with `rec`; the brief shows it
   in brackets. `tipnr` is TIPNR's unique name and `openbible` is OpenBible.info's ID for
   the place. Give every ID the sources have for the entity, and at least one of the
-  first two.
+  first two. If Theographic has several records of one entity, list them, the main one
+  first: `theographic: [recpqKANUDcRgN4HU, recO7At5WvGRe0Xsu]` for Babylon and Babel.
 - TIPNR lists a people under its land or ancestor, with the same ID, so a group can share
   its `tipnr` with a place or a person. A group it gives only as someone's tribe has the
   tribe's name as its `tipnr`, such as `Tribe of Levi`.
