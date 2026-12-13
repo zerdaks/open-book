@@ -139,6 +139,7 @@ func Check(notes []Note) []Problem {
 		checkChronology(n, report)
 		checkLinkForms(n, report)
 		checkVerseLinks(n, byName, report)
+		checkFollows(n, byName, report)
 
 		if noteType == chapter {
 			checkVerses(n, report)
@@ -301,6 +302,21 @@ func checkVerseLinks(n Note, byName map[string]Note, report reporter) {
 
 		if !slices.ContainsFunc(target.Verses, func(v Verse) bool { return v.BlockID == link.Block }) {
 			report(n, "link to %q: %s has no block ^%s", link.Target+"#^"+link.Block, target.Path, link.Block)
+		}
+	}
+}
+
+// checkFollows reports an event or period dated before the one it follows.
+func checkFollows(n Note, byName map[string]Note, report reporter) {
+	year, dated := n.Year()
+
+	for _, link := range n.Links {
+		if link.In != InProperty || link.Property != "follows" {
+			continue
+		}
+
+		if before, ok := byName[link.Target].Year(); ok && dated && year < before {
+			report(n, "is dated %d, before %q in %d, which it follows", year, link.Target, before)
 		}
 	}
 }

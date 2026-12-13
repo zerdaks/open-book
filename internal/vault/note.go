@@ -120,6 +120,18 @@ func (n Note) IsChapter() bool {
 	return strings.HasPrefix(n.Path, "bible/")
 }
 
+// Year returns the year the note starts with: a person's birth, or when an
+// event or a period happened or began.
+func (n Note) Year() (int, bool) {
+	for _, property := range []string{"date_of_birth", "point_in_time", "start_time"} {
+		if year, ok := n.Properties[property].(int); ok {
+			return year, true
+		}
+	}
+
+	return 0, false
+}
+
 var (
 	verseNumber       = regexp.MustCompile(`^(\d+) `)
 	trailingBlockID   = regexp.MustCompile(` \^([A-Za-z0-9-]+)$`)

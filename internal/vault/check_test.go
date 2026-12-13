@@ -227,6 +227,18 @@ func TestCheck_Chronology(t *testing.T) {
 	}, check(t, map[string]string{"people/lot.md": personNote("Lot", "chronology: traditional\n")}))
 }
 
+// an event or period cannot be dated before the one it follows.
+func TestCheck_Follows(t *testing.T) {
+	problems := check(t, map[string]string{
+		"periods/flood.md": "---\naliases:\n  - Flood\ninstance_of: period\nstart_time: -2348\nend_time: -2347\n" +
+			"chronology: traditional\nsources:\n  - TIPNR\n---\n",
+		"periods/babel.md": "---\naliases:\n  - Babel\ninstance_of: period\nfollows: \"[[flood]]\"\npoint_in_time: -2400\n" +
+			"chronology: traditional\nsources:\n  - TIPNR\n---\n",
+	})
+
+	assert.Equal(t, []string{`periods/babel.md: is dated -2400, before "flood" in -2348, which it follows`}, problems)
+}
+
 // a cross-reference must be followed by its score, which can be negative.
 func TestCheck_Scores(t *testing.T) {
 	body := "1 In the beginning ^v1\n\n## Cross-references\n\n- Verse 1: [[john-1#^v1|John 1:1]] (24), [[job-38#^v4|Job 38:4]]"
