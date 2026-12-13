@@ -575,6 +575,44 @@ main > ul a[href^="/bible/"]:hover {
   padding-left: var(--label-width);
 }
 
+/* A timeline: the dates in the labels' column, and the entry's own name in its
+   type's colour */
+#timeline + p {
+  margin: -0.5rem 0 0.7rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+#timeline ~ ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#timeline ~ ol > li {
+  display: flow-root;
+  margin-bottom: 0.35rem;
+  padding-left: var(--label-width);
+}
+
+#timeline ~ ol em {
+  float: left;
+  width: calc(var(--label-width) - 1rem);
+  margin-left: calc(-1 * var(--label-width));
+  font-style: normal;
+  color: var(--muted);
+}
+
+#timeline ~ ol strong {
+  font-weight: 450;
+  color: var(--type);
+}
+
+/* Periods have two dates. */
+.entry[data-type="periods"] #timeline ~ ol {
+  --label-width: 11rem;
+}
+
 /* A person's family tree: the ancestors in one line, ending with the person,
    then their descendants. */
 

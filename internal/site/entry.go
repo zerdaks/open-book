@@ -68,7 +68,8 @@ var facts = []fact{
 }
 
 // entryPage writes the page of one person, place, group, event or period: its
-// facts, the text its note holds, a person's family tree, and its events, verses and sources.
+// facts, the text its note holds, its family tree or timeline, and its events,
+// verses and sources.
 func (s site) entryPage(n vault.Note) Page {
 	entryPath := pagePath(n)
 	folder, _, _ := strings.Cut(n.Path, "/")
@@ -100,6 +101,11 @@ func (s site) entryPage(n vault.Note) Page {
 
 	section("Events", s.events(n), "\n")
 	section("Verses", s.verses(n), ", ")
+
+	if folder == "events" || folder == "periods" {
+		section("Timeline", s.timeline(n), "\n")
+	}
+
 	section("Mentioned in", s.mentions(n), "\n")
 
 	sources := texts(n, "sources")
@@ -173,21 +179,18 @@ func (s site) facts(n vault.Note) []string {
 
 	row := func(label, value string) { rows = append(rows, "- **"+label+"** "+value) }
 
-	for _, date := range []struct{ label, from, to string }{
-		{"Born", "date_of_birth", ""}, {"Died", "date_of_death", ""},
-		{"Date", "point_in_time", ""}, {"Date", "start_time", "end_time"},
-	} {
-		from, ok := n.Properties[date.from].(int)
-		if !ok {
-			continue
-		}
+	dated := func(label, date string) { row(label, date+" _traditional chronology_") }
 
-		value := year(from)
-		if to, ok := n.Properties[date.to].(int); ok {
-			value += " to " + year(to)
-		}
+	if born, ok := n.Properties["date_of_birth"].(int); ok {
+		dated("Born", year(born))
+	}
 
-		row(date.label, value+" _traditional chronology_")
+	if died, ok := n.Properties["date_of_death"].(int); ok {
+		dated("Died", year(died))
+	}
+
+	if date := when(n); date != "" {
+		dated("Date", date)
 	}
 
 	for _, f := range facts {

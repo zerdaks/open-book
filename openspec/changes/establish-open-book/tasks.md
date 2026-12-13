@@ -47,7 +47,7 @@
 - [x] 4.6 Have `openbook site` write one entry page per annotation, with labelled stored and derived relationships, dates labelled as traditional chronology, the note's text, appearances and sources, and add the entry layout; verify the fixture person page lists derived children and siblings
 - [ ] 4.7 Add the side panel script that loads an entry page and shows it beside the passage, replacing its content on the next click, and the script that gives each verse its `v<number>` ID; verify the text stays visible with the panel open and a link to a verse lands on it
 - [x] 4.8 Have `openbook site` write the genealogy tree as nested lists in person entries, and add the script that makes them expandable up and down; verify it shows the fixture family across three generations
-- [ ] 4.9 Have `openbook site` write the timeline in event and period entries as an ordered list, sorted by date and then by `follows`, its dates labelled as traditional chronology; verify an undated event appears after the dated event it follows
+- [x] 4.9 Have `openbook site` write the timeline in event and period entries as an ordered list, sorted by date and then by `follows`, its dates labelled as traditional chronology; verify an undated event appears after the dated event it follows
 - [ ] 4.10 Add the expand control for the tree and timeline using `<dialog>`; verify closing it returns to the passage with the panel open
 - [x] 4.11 Have `openbook site` write the credits page from `CREDITS.md`; verify every source appears
 - [x] 4.12 Make `just run` and `just build` run `openbook site` before Astro; verify the site builds with no network access, by building with networking disabled
