@@ -50,64 +50,19 @@ documentation, in `cmd/openbook/main.go`, describes each subcommand.
 
 ## The decisions file
 
-`agent/decisions/<book>-<chapter>.yaml` holds the chapter's decisions. Every
-imported chapter has one, empty if the chapter names nobody.
-
-```yaml
-people:
-  Abraham: # the note's readable name
-    theographic: reccdFYIq50NyxNej # the entity's ID in each source, from the brief
-    tipnr: Abraham@Gen.11.26-1Pe
-    wikidata: Q9181
-  Lot:
-    theographic: recH5aFqTzpwfDSRi
-    tipnr: Lot@Gen.11.27-2Pe
-    choose: # which of the sources' values to write
-      spouse: [] # none of them
-places:
-  Haran (city):
-    theographic: recyuzIRhPm1IFEu0
-    tipnr: Haran@Gen.11.31-Act
-    openbible: a6d9af3
-  Bethel:
-    theographic: recJK76HLZSOzxTWW
-    tipnr: Bethel@Gen.12.8-Zec
-    openbible: a64f355
-    site: me58522 # one of the candidate sites
-    certainty: probable
-groups:
-  Canaanites:
-    tipnr: Canaan@Gen.10.18-Act
-events:
-  Abraham enters Canaan:
-    theographic: rechJv1ksZ00ye38i
-periods:
-  Sojourn in Canaan and Egypt:
-    theographic: recc78JIsfuTy7cNu
-verses:
-  4: # the names to link, in the verse's order
-    - Abram: Abraham
-    - Lot: Lot
-    - Abram: Abraham
-    - Haran: Haran (city)
-  6:
-    - Abram: Abraham
-    - Canaanites: Canaanites
-skip: # IDs in the sources not to follow
-  reccZB8SVU5bEMcgo: everywhere # God
-  recOdl9oB4UWmbiqP: [15] # the Pharaoh of the Exodus, not this one
-```
+`agent/decisions/<book>-<chapter>.yaml` holds the chapter's decisions, in the form of
+[schemas/decisions.yaml](schemas/decisions.yaml). Every imported chapter has one, empty if the
+chapter names nobody.
 
 **Entities** are listed under their type by readable name.
 
-- An entity is decided once for the whole vault. Before adding one, search
-  `agent/decisions/` for its IDs and names. If another chapter's file has it, refer to it
-  by its readable name, and correct it there.
+- If another chapter's file already has an entity, refer to it by its readable name, and
+  correct it there.
 - `theographic` is Theographic's record ID, which starts with `rec`; the brief shows it
   in brackets. `tipnr` is TIPNR's unique name and `openbible` is OpenBible.info's ID for
-  the place. Give every ID the sources have for the entity, and at least one of the
-  first two. If Theographic has several records of one entity, list them, the main one
-  first: `theographic: [recpqKANUDcRgN4HU, recO7At5WvGRe0Xsu]` for Babylon and Babel.
+  the place. Give every ID the sources have for the entity. If Theographic has several
+  records of one entity, list them, the main one first:
+  `theographic: [recpqKANUDcRgN4HU, recO7At5WvGRe0Xsu]` for Babylon and Babel.
 - TIPNR lists a people under its land or ancestor, with the same ID, so a group can share
   its `tipnr` with a place or a person. A group it gives only as someone's tribe has the
   tribe's name as its `tipnr`, such as `Tribe of Levi`.
@@ -119,12 +74,11 @@ skip: # IDs in the sources not to follow
 
 **`choose`** settles a property when the sources disagree, are uncertain, or give a value
 that is wrong for it, such as Lot's daughters, whom TIPNR lists as his partners. It lists
-readable names among those the sources give, or is `[]` to leave the property out. It
-cannot add a value.
+readable names among those the sources give, or is `[]` to leave the property out.
 
-**`verses`** lists each verse's links, in order. Each is the translation's own words, then
-the entity's readable name. Where a word is linked once in a verse and is not a name, or
-not this one, elsewhere in it, `- Israel: ~` leaves that use plain.
+**`verses`** lists each verse's links: the translation's words, then the entity's readable
+name. Where a word is linked once in a verse and is not a name, or not this one, elsewhere
+in it, `- Israel: ~` leaves that use plain.
 
 **`skip`** lists IDs in the brief that are not to be followed: in the verses given, where
 a source is wrong or the translation uses no name, or `everywhere`, for what never has a
@@ -161,10 +115,7 @@ For example, "the Lord Jesus Christ" becomes `the Lord [[jesus|Jesus Christ]]`.
 ### Names and qualifiers
 
 An entity's readable name is its common name: the one most English readers know it by,
-such as `Abraham` rather than `Abram`. It must be a name the sources use, the Berean
-Standard Bible's included. The note's name is its slug, such as
-`zechariah-son-of-jehoiada`, and is unique across the whole vault, because Obsidian
-resolves a link by name alone.
+such as `Abraham` rather than `Abram`.
 
 When two entities share a name, both get a qualifier in brackets: the shortest
 description that tells them apart. Prefer, in order: a relation, a role, a type, a place.
@@ -173,9 +124,7 @@ description that tells them apart. Prefer, in order: a relation, a role, a type,
 - `Asshur (son of Shem)` and `Asshur (city)`
 
 No entity keeps the bare name once it is shared. When a second one arrives, rename the
-first in the file that decides it, and in every file whose `verses` use it. The next
-`openbook write` renames the note and lists the chapters that still link to its old name:
-write each of those again.
+first in the file that decides it, and in every file whose `verses` use it.
 
 ### Ambiguous names
 
@@ -216,66 +165,13 @@ sites, which are often not the ancient place's own item.
 
 ## The report
 
-Every import writes a report to `agent/reports/<book>-<chapter>.md`, committed with the
-chapter, so the reasons for its decisions remain on record. It is the agent's only prose.
-The download date and checksum come from `tmp/sources/manifest.json`. Each section holds
-`None.` when empty.
+Every import writes a report to `agent/reports/<book>-<chapter>.md`, in the form of
+[schemas/report.md](schemas/report.md), committed with the chapter, so the reasons for its
+decisions remain on record. It is the agent's only prose. The download date and checksum come
+from `tmp/sources/manifest.json`. Each section holds `None.` when empty.
 
-```markdown
-# Genesis 12
-
-Imported 2026-12-11 from Theographic Bible Metadata, OpenBible.info Bible Geocoding,
-OpenBible.info Cross References and TIPNR. Verse text from the Berean Standard Bible,
-`bsb.txt` downloaded 2026-12-11, SHA-256 `2ac3af1d…`.
-
-## Conflicts
-
-### 1. Genesis 11:12
-
-> When Arphaxad was 35 years old, he became the father of **Shelah**.
-
-Luke 3:36 puts another man, Cainan, between them. Who should Shelah's page give as his father?
-
-- **A:** nobody, leave it blank ← my pick
-- **B:** Cainan
-
-**Wiki:** the Hebrew text of Genesis says Arphaxad. The ancient Greek translation and Luke say
-Cainan. ([Selah](https://en.wikipedia.org/wiki/Selah_(biblical_figure)), [Cainan](https://en.wikipedia.org/wiki/Cainan))
-
-**Sources:** Theographic and TIPNR give Cainan.
-
-**Decision:** _undecided_
-
-## Settled
-
-- Canaan, Genesis 11:31: Theographic lists the man as well as the land, TIPNR only the land.
-  Linked the land: the verse says "the land of Canaan".
-
-## Gaps
-
-- `haran-city`, `located_in`: no source states it. Checked: Theographic Bible Metadata,
-  Wikidata.
-
-## Lookups
-
-- `nahor-son-of-serug`, Genesis 11:22: settled by [Wikidata](https://www.wikidata.org/wiki/Q888890).
-
-## Corrections
-
-- `bethel`, `coordinate_location`: the site was Beitin, corrected to Al Bira. Reason: …
-```
-
-- **Conflicts** has one entry per disagreement, in the form above: the passage with the word
-  in bold, a question, the choices with the agent's pick, what wiki says, what each source
-  says, and the user's decision once there is one. Show it to the user in the same form, up
-  to what wiki says.
-- **Settled** has one entry per difference the agent settled: what differs, what it chose and
-  why. The user can overrule any of them.
-- **Gaps** has one entry per missing fact: the note, the property and the sources checked.
-- **Lookups** has one entry per name a supplementary source settled: the note, the verse and
-  a link to the page.
-- **Corrections** has one entry per decision the user changed in review: what it was, what
-  it is now, and why.
+Show the user each conflict in the same form, up to what wiki says. The user can overrule
+anything the agent settled.
 
 ## Review
 
@@ -299,72 +195,9 @@ change, like a first import.
 
 ## The notes
 
-`openbook write` writes the notes and `openbook check` enforces their form, so this is
-for reading them. The example notes in `internal/vault/testdata/vault/` show one of each
-type.
+`openbook write` writes the notes and `openbook check` enforces their form, which the
+`vault-model` spec describes. [schemas/notes.md](schemas/notes.md) lists the properties a note
+can have, and the example notes in `internal/vault/testdata/vault/` show one of each type.
 
-- The vault holds only published reference content and Obsidian's settings: no personal
-  notes, drafts or scratch files. A chapter is at `vault/bible/<book>/<book>-<chapter>.md`,
-  and an annotation in the folder for its type: `people/`, `places/`, `groups/`, `events/`
-  or `periods/`. Cross-references have no notes: each chapter lists those that start from
-  it, highest score first, with the score in brackets: `[[hebrews-11#^v8|Hebrews 11:8]] (24)`.
-  The score is OpenBible.info's, from its visitors' votes. None is left out for its score,
-  even a negative one.
-- The text after an annotation note's front matter is for the user's own curated prose.
-  `openbook write` keeps it, and it is the only part of a note edited by hand. Its links
-  are wikilinks with display text, such as `[[abraham|Abraham]]`.
-- A journey is an event, and each of its legs is an event that is `part_of` it and
-  `follows` the leg before.
-
-### Properties
-
-Properties are named after Wikidata properties: the English label, lowercase, with spaces
-replaced by underscores. Where Wikidata's label is long or split across several
-properties, we use one short name and record which Wikidata properties it stands for.
-
-A note uses only the properties below. Every note has `aliases`, and every annotation note
-has `instance_of` and `sources`; the rest are recorded when a source states them.
-
-| Property              | Stored in             | Value                                           | Wikidata                                                                                                                                                                                 | Derived, never stored                 |
-| --------------------- | --------------------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
-| `aliases`             | every note            | names, readable name first                      | none: Obsidian's own property                                                                                                                                                            |                                       |
-| `instance_of`         | annotation notes      | `person`, `place`, `group`, `event` or `period` | [P31](https://www.wikidata.org/wiki/Property:P31) instance of                                                                                                                            |                                       |
-| `father`              | person                | a person                                        | [P22](https://www.wikidata.org/wiki/Property:P22) father                                                                                                                                 | children                              |
-| `mother`              | person                | a person                                        | [P25](https://www.wikidata.org/wiki/Property:P25) mother                                                                                                                                 | children                              |
-| `spouse`              | person, on both sides | people                                          | [P26](https://www.wikidata.org/wiki/Property:P26) spouse                                                                                                                                 | none: stored on both sides            |
-| `sibling`             | person, on both sides | people                                          | [P3373](https://www.wikidata.org/wiki/Property:P3373) sibling                                                                                                                            | none: stored on both sides            |
-| `date_of_birth`       | person                | a year                                          | [P569](https://www.wikidata.org/wiki/Property:P569) date of birth                                                                                                                        |                                       |
-| `date_of_death`       | person                | a year                                          | [P570](https://www.wikidata.org/wiki/Property:P570) date of death                                                                                                                        |                                       |
-| `place_of_birth`      | person                | a place                                         | [P19](https://www.wikidata.org/wiki/Property:P19) place of birth                                                                                                                         | people born there                     |
-| `place_of_death`      | person                | a place                                         | [P20](https://www.wikidata.org/wiki/Property:P20) place of death                                                                                                                         | people who died there                 |
-| `member_of`           | person                | groups                                          | [P463](https://www.wikidata.org/wiki/Property:P463) member of                                                                                                                            | a group's members                     |
-| `part_of`             | group, event          | a group, or an event                            | [P361](https://www.wikidata.org/wiki/Property:P361) part of                                                                                                                              | a group's subgroups, a journey's legs |
-| `located_in`          | place                 | a place                                         | [P131](https://www.wikidata.org/wiki/Property:P131) located in the administrative territorial entity; [P706](https://www.wikidata.org/wiki/Property:P706) located in/on physical feature | the places within a place             |
-| `coordinate_location` | place                 | latitude and longitude                          | [P625](https://www.wikidata.org/wiki/Property:P625) coordinate location                                                                                                                  |                                       |
-| `participant`         | event                 | people and groups                               | [P710](https://www.wikidata.org/wiki/Property:P710) participant                                                                                                                          | a person's or group's events          |
-| `location`            | event                 | places                                          | [P276](https://www.wikidata.org/wiki/Property:P276) location                                                                                                                             | the events at a place                 |
-| `time_period`         | event                 | a period                                        | [P2348](https://www.wikidata.org/wiki/Property:P2348) time period                                                                                                                        | a period's events                     |
-| `follows`             | event, period         | an event, or a period                           | [P155](https://www.wikidata.org/wiki/Property:P155) follows                                                                                                                              | `followed_by`                         |
-| `verses`              | event                 | verse links                                     | [P958](https://www.wikidata.org/wiki/Property:P958) section, verse, paragraph, or clause                                                                                                 | a chapter's events                    |
-| `point_in_time`       | event, period         | a year                                          | [P585](https://www.wikidata.org/wiki/Property:P585) point in time                                                                                                                        |                                       |
-| `start_time`          | event, period         | a year                                          | [P580](https://www.wikidata.org/wiki/Property:P580) start time                                                                                                                           |                                       |
-| `end_time`            | event, period         | a year                                          | [P582](https://www.wikidata.org/wiki/Property:P582) end time                                                                                                                             |                                       |
-| `chronology`          | person, event, period | `traditional`                                   | [P459](https://www.wikidata.org/wiki/Property:P459) determination method or standard                                                                                                     |                                       |
-| `sources`             | annotation notes      | source names                                    | [P248](https://www.wikidata.org/wiki/Property:P248) stated in                                                                                                                            |                                       |
-| `certainty`           | annotation notes      | `probable` or `possible`                        | [P1480](https://www.wikidata.org/wiki/Property:P1480) sourcing circumstances                                                                                                             |                                       |
-| `wikidata`            | annotation notes      | an item ID, such as `Q9181`                     | none: the item itself                                                                                                                                                                    |                                       |
-| `theographic_id`      | annotation notes      | the entity's ID in Theographic Bible Metadata   | none: a source's own ID                                                                                                                                                                  |                                       |
-| `tipnr_id`            | person, place         | the entity's unique name in TIPNR               | none: a source's own ID                                                                                                                                                                  |                                       |
-
-- Each relationship is stored in one note only: the smaller or later entity names the
-  larger or earlier one, and the site derives the inverse. `spouse` and `sibling` are the
-  exceptions: both people's notes record them, and must agree.
-- A property that can have several values is always a list, even with one entry.
-- A date is a year as a whole number, with years BC negative and no year 0: 2091 BC is
-  `-2091`. An event or a period has a `point_in_time`, or a `start_time` and `end_time`,
-  never both.
-- Every note with a date has `chronology: traditional`, and no other note has it: the dates
-  are Theographic's, which follow a traditional chronology that is widely disputed.
-- `member_of` is used for tribes and nations too. Wikidata would use
-  [P172](https://www.wikidata.org/wiki/Property:P172) ethnic group for those, but one
-  property keeps a person's groups in one place.
+The text after an annotation note's front matter is for the user's own curated prose.
+`openbook write` keeps it, and it is the only part of a note edited by hand.

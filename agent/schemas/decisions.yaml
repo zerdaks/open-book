@@ -1,0 +1,18 @@
+# agent/decisions/<book>-<chapter>.yaml, which openbook write reads and
+# validates. Every part can be left out.
+
+people | places | groups | events | periods:
+  <readable name>:
+    theographic: <ID, or a list of IDs>
+    tipnr: <ID> # not for events and periods
+    openbible: <ID> # places only
+    site: <site ID> # places only: one of the candidate sites
+    wikidata: <item ID, such as Q9181>
+    certainty: probable | possible # left out when certain
+    choose:
+      <property>: [<readable names>] # [] leaves the property out
+verses:
+  <verse number>: # the names to link, in the verse's order
+    - <words in the verse>: <readable name> # or ~ to leave them as plain text
+skip:
+  <source ID>: everywhere | [<verse numbers>]

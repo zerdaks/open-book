@@ -30,7 +30,7 @@ open-book/
 ├── internal/         shared Go code (reading notes, front matter, links)
 ├── vault/            the Obsidian vault
 ├── site/             the Astro site: layouts, CSS and small scripts
-├── agent/            conventions.md, import decisions and reports
+├── agent/            conventions.md, file schemas, import decisions and reports
 ├── hooks/            git hooks (pre-push)
 ├── .claude/          Claude Code settings, session hook and add-chapter skill
 ├── openspec/

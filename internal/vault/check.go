@@ -43,7 +43,7 @@ var noteTypes = map[string]string{
 
 var annotationTypes = []string{person, place, group, event, period}
 
-// property is one row of the conventions' property table.
+// property is one row of the property table in agent/schemas/notes.md.
 type property struct {
 	// types lists the note types that may store the property.
 	types []string
@@ -51,7 +51,7 @@ type property struct {
 	required bool
 }
 
-// properties is the conventions' property table.
+// properties is the property table in agent/schemas/notes.md.
 var properties = map[string]property{
 	"aliases":             {types: append([]string{chapter}, annotationTypes...), required: true},
 	"instance_of":         {types: annotationTypes, required: true},

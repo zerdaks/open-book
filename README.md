@@ -30,6 +30,6 @@ Go code follows the common [project layout](https://github.com/golang-standards/
 | `site/`              | the Astro reading site                    |
 | `cmd/openbook/`      | the `openbook` command                    |
 | `internal/`          | Go code shared by the `openbook` command  |
-| `agent/`             | import conventions, decisions and reports |
+| `agent/`             | import rules, schemas, decisions, reports |
 | `hooks/`, `.claude/` | the git pre-push hook and Claude settings |
 | `openspec/`          | specs and changes                         |

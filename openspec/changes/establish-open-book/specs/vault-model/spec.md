@@ -120,7 +120,7 @@ Annotation note properties SHALL be named after Wikidata properties, using the p
 - **THEN** the property is `father`, its value is a link to the father's note, and the note has `instance_of: person`
 
 ### Requirement: Relationships are stored on one side
-Each relationship SHALL be stored in exactly one note, chosen so the smaller or later entity names the larger or earlier one, as the property table in the conventions assigns: a person names its parents, groups and places of birth and death, and an event names its participants and places. The inverse, such as a person's children, a group's members or a place's events, SHALL NOT be stored.
+Each relationship SHALL be stored in exactly one note, chosen so the smaller or later entity names the larger or earlier one, as the property table in `agent/schemas/notes.md` assigns: a person names its parents, groups and places of birth and death, and an event names its participants and places. The inverse, such as a person's children, a group's members or a place's events, SHALL NOT be stored.
 
 #### Scenario: Parent stored on the child
 - **WHEN** Isaac's note records `father: [[abraham]]`
