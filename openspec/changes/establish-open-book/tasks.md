@@ -56,9 +56,9 @@
 
 ## 5. Pilot chapter
 
-- [ ] 5.1 Import the pilot chapter (Genesis 11 suggested) with the `add-chapter` skill: running `openbook fetch` and `openbook import`, then having the agent record its decisions from the brief by following `agent/conventions.md` and run `openbook write`; verify the chapter note and its annotation notes are created and the report lists conflicts and gaps with their sources
-- [ ] 5.2 Run `openbook check` on the result; verify it reports no errors
-- [ ] 5.3 Review the import as one change, settle the reported conflicts by correcting decisions and running `openbook write` again, and commit; verify the commit contains the chapter, its notes, its decisions file and its report
+- [x] 5.1 Import the pilot chapter (Genesis 11 suggested) with the `add-chapter` skill: running `openbook fetch` and `openbook import`, then having the agent record its decisions from the brief by following `agent/conventions.md` and run `openbook write`; verify the chapter note and its annotation notes are created and the report lists conflicts and gaps with their sources
+- [x] 5.2 Run `openbook check` on the result; verify it reports no errors
+- [x] 5.3 Review the import as one change, settle the reported conflicts by correcting decisions and running `openbook write` again, and commit; verify the commit contains the chapter, its notes, its decisions file and its report
 - [ ] 5.4 Re-run the pilot import; verify the accepted corrections remain and no duplicate notes are created
 - [ ] 5.5 Update `agent/conventions.md` with what the pilot showed, and add to `openbook check` any mistake the agent made that a rule can catch; verify a re-run follows the updated conventions
 
