@@ -110,7 +110,7 @@ Each annotation SHALL also have its own page that can be linked to directly, sho
 - **THEN** the page shows his entry without needing a chapter open
 
 ### Requirement: A place's map
-The page of a place with coordinates SHALL offer a map that opens over the page and can be zoomed. The map SHALL show land, water and places in the Bible only, SHALL follow the site's light or dark setting, and SHALL say when the location is uncertain or is a region.
+The page of a place with coordinates SHALL offer a map that opens over the page and can be zoomed. The map SHALL show land, water and places in the Bible only, SHALL follow the site's light or dark setting, and SHALL say when the location is uncertain or is a region. The page SHALL show OpenBible.info's confidence in the location beside the map.
 
 #### Scenario: Opening a map
 - **WHEN** a reader opens the map on Bethel's page

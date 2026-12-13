@@ -3,6 +3,7 @@ aliases:
   - Shinar
 instance_of: place
 coordinate_location: [32.543333, 44.422222]
+coordinate_confidence: 1000
 sources:
   - Theographic Bible Metadata
   - OpenBible.info Bible Geocoding

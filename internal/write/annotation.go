@@ -127,6 +127,7 @@ func (f *facts) place() {
 
 	if value, ok := coordinates(site.LonLat); ok {
 		f.add("coordinate_location", value)
+		f.add("coordinate_confidence", number(site.Score))
 		f.located = true
 	}
 }

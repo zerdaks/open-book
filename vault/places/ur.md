@@ -4,6 +4,7 @@ aliases:
   - Ur of the Chaldees
 instance_of: place
 coordinate_location: [30.962222, 46.104444]
+coordinate_confidence: 703
 sources:
   - Theographic Bible Metadata
   - OpenBible.info Bible Geocoding

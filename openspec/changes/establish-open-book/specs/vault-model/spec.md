@@ -167,7 +167,7 @@ Every note that records a date SHALL also record `chronology: traditional`, beca
 - **THEN** `openbook check` reports it
 
 ### Requirement: Every annotation note records its sources
-Each annotation note SHALL list the sources its facts came from, and SHALL record a certainty where the sources disagree or an identification is uncertain. Where a matching Wikidata item exists, the note SHALL record its Wikidata ID.
+Each annotation note SHALL list the sources its facts came from, and SHALL record a certainty where the sources disagree or an identification is uncertain. Where a matching Wikidata item exists, the note SHALL record its Wikidata ID. A place with coordinates SHALL record OpenBible.info's confidence in them.
 
 #### Scenario: Uncertain place identification
 - **WHEN** the modern location of a place is disputed

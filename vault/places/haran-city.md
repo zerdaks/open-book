@@ -4,6 +4,7 @@ aliases:
   - Haran
 instance_of: place
 coordinate_location: [36.864444, 39.032778]
+coordinate_confidence: 922
 sources:
   - Theographic Bible Metadata
   - OpenBible.info Bible Geocoding
