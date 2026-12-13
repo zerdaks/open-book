@@ -1,0 +1,15 @@
+---
+aliases:
+  - Canaan
+  - Promised Land
+instance_of: place
+coordinate_location: [32.766667, 35.333333]
+sources:
+  - Theographic Bible Metadata
+  - OpenBible.info Bible Geocoding
+  - TIPNR
+  - Wikidata
+wikidata: Q163329
+theographic_id: recRxBBePxyyV6TFO
+tipnr_id: Canaan@Gen.10.18-Act
+---

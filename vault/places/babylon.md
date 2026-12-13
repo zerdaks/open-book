@@ -1,0 +1,20 @@
+---
+aliases:
+  - Babylon
+  - Babel
+  - Merathaim
+  - Pekod
+  - Babylonian
+  - Shinar
+  - Sheshak
+instance_of: place
+coordinate_location: [32.543333, 44.422222]
+sources:
+  - Theographic Bible Metadata
+  - OpenBible.info Bible Geocoding
+  - TIPNR
+  - Wikidata
+wikidata: Q5684
+theographic_id: recpqKANUDcRgN4HU
+tipnr_id: Babylon@Gen.10.10-Rev
+---

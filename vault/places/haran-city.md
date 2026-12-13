@@ -1,0 +1,15 @@
+---
+aliases:
+  - Haran (city)
+  - Haran
+instance_of: place
+coordinate_location: [36.864444, 39.032778]
+sources:
+  - Theographic Bible Metadata
+  - OpenBible.info Bible Geocoding
+  - TIPNR
+  - Wikidata
+wikidata: Q3660711
+theographic_id: recyuzIRhPm1IFEu0
+tipnr_id: Haran@Gen.11.31-Act
+---

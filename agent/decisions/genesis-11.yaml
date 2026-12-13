@@ -1,0 +1,317 @@
+people:
+  Abraham:
+    theographic: reccdFYIq50NyxNej
+    tipnr: Abraham@Gen.11.26-1Pe
+    wikidata: Q9181
+  Arphaxad:
+    theographic: recDncefA67SnXVsu
+    tipnr: Arpachshad@Gen.10.22-Luk
+    wikidata: Q457520
+  Eber:
+    theographic: recRO35quNb37mHVy
+    tipnr: Eber@Gen.10.21-Luk
+    wikidata: Q502282
+  Haran (son of Terah):
+    theographic: recAZ1svRqs8DDACR
+    tipnr: Haran@Gen.11.26-
+    wikidata: Q1199156
+  Iscah:
+    theographic: recTm23wkG8napV5L
+    tipnr: Iscah@Gen.11.29
+    wikidata: Q6079192
+  Lot:
+    theographic: recH5aFqTzpwfDSRi
+    tipnr: Lot@Gen.11.27-2Pe
+    wikidata: Q40574
+    choose:
+      spouse: [] # TIPNR lists an unnamed wife, and his daughters as partners
+  Milcah:
+    theographic: recu1NkHTdTZhdbo7
+    tipnr: Milcah@Gen.11.29-
+    wikidata: Q1752707
+  Nahor (son of Serug):
+    theographic: recyVuQvM4Ue7gOd4
+    tipnr: Nahor@Gen.11.22-Luk
+    wikidata: Q888890
+  Nahor (son of Terah):
+    theographic: reco9eltuMG5wxarS
+    tipnr: Nahor@Gen.11.26-
+    wikidata: Q6323112
+  Peleg:
+    theographic: recIkDyjqErbTqdt0
+    tipnr: Peleg@Gen.10.25-Luk
+    wikidata: Q1648259
+  Reu:
+    theographic: recmCYRmiSdCy63Fc
+    tipnr: Reu@Gen.11.18-Luk
+    wikidata: Q2040793
+  Sarah:
+    theographic: rechda7WMDuW1jBTq
+    tipnr: Sarah@Gen.11.29-1Pe
+    wikidata: Q194808
+  Serug:
+    theographic: rec5I7GZ9sLwh0hI2
+    tipnr: Serug@Gen.11.20-Luk
+    wikidata: Q1161313
+  Shelah:
+    theographic: recMoCCDPVw5IzYq8
+    tipnr: Shelah@Gen.10.24-Luk
+    wikidata: Q1827950
+    choose:
+      father: [] # Genesis 11:12 gives Arphaxad, the sources Cainan: see the note's text
+  Shem:
+    theographic: recOCbR2kuXoxyvkq
+    tipnr: Shem@Gen.5.32-Luk
+    wikidata: Q200902
+    choose:
+      mother: [] # TIPNR is uncertain of Naamah
+  Terah:
+    theographic: recXBYSWubfkpqNQm
+    tipnr: Terah@Gen.11.24-Luk
+    wikidata: Q586541
+  # Not in this chapter, but named by its people's records.
+  Aram:
+    theographic: recT8u51EoS9dm05Q
+    tipnr: Aram@Gen.10.22-1Ch
+    wikidata: Q625667
+  Asshur:
+    theographic: recSlH57E2nlC5aif
+    tipnr: Asshur@Gen.10.22-1Ch
+    wikidata: Q2426606
+  Elam:
+    theographic: recwvoWxx6OGXX1eK
+    tipnr: Elam@Gen.10.22-1Ch
+    wikidata: Q1147704
+  Hagar:
+    theographic: recL1zd3NT68owBAG
+    tipnr: Hagar@Gen.16.1-Gal
+    wikidata: Q214617
+  Ham:
+    theographic: recN6jpLG2OGhtemf
+    tipnr: Ham@Gen.5.32-1Ch
+    wikidata: Q229702
+  Japheth:
+    theographic: recya4tTkl2NXT35H
+    tipnr: Japheth@Gen.5.32-1Ch
+    wikidata: Q200637
+  Joktan:
+    theographic: recASuQRC4jxc1Zmv
+    tipnr: Joktan@Gen.10.25-1Ch
+    wikidata: Q1553059
+  Keturah:
+    theographic: recr0xWgepJBPsiGH
+    tipnr: Keturah@Gen.25.1-1Ch
+    wikidata: Q908531
+  Lud:
+    theographic: recFF4kBvfcodp6aG
+    tipnr: Lud@Gen.10.22-Ezk
+    wikidata: Q1815870
+  Noah:
+    theographic: recVMHzYdllgvTo09
+    tipnr: Noah@Gen.5.29-2Pe
+    wikidata: Q81422
+  Reumah:
+    theographic: rec4O1x2QpHHS4lBI
+    tipnr: Reumah@Gen.22.24
+places:
+  Babylon: # "Babel" in verse 9
+    theographic: recpqKANUDcRgN4HU
+    tipnr: Babylon@Gen.10.10-Rev
+    openbible: a217d18
+    wikidata: Q5684
+  Canaan:
+    theographic: recRxBBePxyyV6TFO
+    tipnr: Canaan@Gen.10.18-Act
+    openbible: a581f0c
+    wikidata: Q163329
+  Haran (city):
+    theographic: recyuzIRhPm1IFEu0
+    tipnr: Haran@Gen.11.31-Act
+    openbible: a6d9af3
+    wikidata: Q3660711
+  Shinar: # TIPNR makes it another name for Babylon
+    theographic: rechl3VIoaKFb2C9f
+    openbible: af725b1
+    wikidata: Q1404297
+    certainty: probable
+  Ur:
+    theographic: recgQtoCtBjbsPwAw
+    tipnr: Ur@Gen.11.28-Neh
+    openbible: a6cf75c
+    wikidata: Q5373099
+    site: aa01373
+    certainty: probable
+  # Not in this chapter, but places of Abraham's entry into Canaan.
+  Ai:
+    theographic: recedRWoiFNdeGFm4
+    tipnr: Ai@Gen.12.8-Isa
+    openbible: a7e13e1
+    wikidata: Q403166
+    site: m902bcf
+    certainty: probable
+  Bethel:
+    theographic: recJK76HLZSOzxTWW
+    tipnr: Bethel@Gen.12.8-Zec
+    openbible: a64f355
+    wikidata: Q3876767
+    site: me58522
+    certainty: probable
+  Moreh:
+    theographic: recyFR0y4HsEM2kds
+    tipnr: Moreh@Gen.12.6-Deu
+    openbible: a38ad9f
+    site: adf74d4
+  Negev:
+    theographic: recsX4et9ux7g07Zg
+    tipnr: Negeb@Gen.12.9-Zec
+    openbible: a1cb244
+  Shechem:
+    theographic: recUySlrBva4ffoVs
+    tipnr: Shechem@Gen.12.6-Act
+    openbible: adf74d4
+    wikidata: Q7951237
+groups:
+  Chaldeans:
+    tipnr: Chaldea@Gen.11.28-Act
+    wikidata: Q130293850
+events:
+  Tower of Babel: {theographic: recy4o2BxavybTuX6}
+  Birth of Shem: {theographic: recpUCaR0HNgYjco5}
+  Birth of Arphaxad: {theographic: rec7uQ8Nhf6h5zdfj}
+  Birth of Salah: {theographic: recN97j5QCkdCwVOC}
+  Birth of Eber: {theographic: rec1JFgGFGfK07blt}
+  Birth of Peleg: {theographic: recsQpAQgJcwaSk9l}
+  Birth of Reu: {theographic: recO9NRftpoIMlYmr}
+  Birth of Serug: {theographic: recfX4yWDQUMG8Oqh}
+  Birth of Nahor: {theographic: rec1LWfxUiRxxCrbn}
+  Birth of Terah: {theographic: recePREjv2zZ8Esoo}
+  Birth of Abraham: {theographic: recXveJRjCtPNMLqs}
+  Death of Shem: {theographic: recTZ4anILXT9AMbx}
+  Death of Arphaxad: {theographic: reciSatPkxfnd664i}
+  Death of Salah: {theographic: recefHHfdDlITHHsH}
+  Death of Eber: {theographic: rec6BqgiWIs1ADP6z}
+  Death of Peleg: {theographic: recyn98EnxpfPAaEq}
+  Death of Reu: {theographic: rec8LzDmLtoQ5PD6q}
+  Death of Serug: {theographic: rechmkETHJXlw66eb}
+  Death of Nahor: {theographic: rec118tvZQItG2hEI}
+  Death of Terah: {theographic: recYgh6yAIxRItDC9}
+  Abraham enters Canaan: {theographic: rechJv1ksZ00ye38i}
+periods:
+  Lifetime of Shem: {theographic: recxg4gEuXG5R6PUZ}
+  Lifetime of Arphaxad: {theographic: recQDMfXnyQKhXj01}
+  Lifetime of Salah: {theographic: rectmsC3P5l7oRNpD}
+  Lifetime of Eber: {theographic: rec3cw1D7e1QItoGc}
+  Lifetime of Peleg: {theographic: recFXC4GpemMuhURF}
+  Lifetime of Reu: {theographic: recZegzr6mX3DH8vc}
+  Lifetime of Serug: {theographic: recLx9SIvsFEIJgVo}
+  Lifetime of Nahor: {theographic: recIfpeMJFEOdSQhh}
+  Lifetime of Terah: {theographic: recB5Rg7JlgsMcPyq}
+  Lifetime of Abraham: {theographic: recfnatCOLEHFYeLB}
+  Sojourn in Canaan and Egypt: {theographic: recc78JIsfuTy7cNu}
+verses:
+  2:
+    - Shinar: Shinar
+  9:
+    - Babel: Babylon
+  10:
+    - Shem: Shem
+    - Shem: Shem
+    - Arphaxad: Arphaxad
+  11:
+    - Arphaxad: Arphaxad
+    - Shem: Shem
+  12:
+    - Arphaxad: Arphaxad
+    - Shelah: Shelah
+  13:
+    - Shelah: Shelah
+    - Arphaxad: Arphaxad
+  14:
+    - Shelah: Shelah
+    - Eber: Eber
+  15:
+    - Eber: Eber
+    - Shelah: Shelah
+  16:
+    - Eber: Eber
+    - Peleg: Peleg
+  17:
+    - Peleg: Peleg
+    - Eber: Eber
+  18:
+    - Peleg: Peleg
+    - Reu: Reu
+  19:
+    - Reu: Reu
+    - Peleg: Peleg
+  20:
+    - Reu: Reu
+    - Serug: Serug
+  21:
+    - Serug: Serug
+    - Reu: Reu
+  22:
+    - Serug: Serug
+    - Nahor: Nahor (son of Serug)
+  23:
+    - Nahor: Nahor (son of Serug)
+    - Serug: Serug
+  24:
+    - Nahor: Nahor (son of Serug)
+    - Terah: Terah
+  25:
+    - Terah: Terah
+    - Nahor: Nahor (son of Serug)
+  26:
+    - Terah: Terah
+    - Abram: Abraham
+    - Nahor: Nahor (son of Terah)
+    - Haran: Haran (son of Terah)
+  27:
+    - Terah: Terah
+    - Terah: Terah
+    - Abram: Abraham
+    - Nahor: Nahor (son of Terah)
+    - Haran: Haran (son of Terah)
+    - Haran: Haran (son of Terah)
+    - Lot: Lot
+  28:
+    - Terah: Terah
+    - Haran: Haran (son of Terah)
+    - Ur: Ur
+    - Chaldeans: Chaldeans
+  29:
+    - Abram: Abraham
+    - Nahor: Nahor (son of Terah)
+    - Abram: Abraham
+    - Sarai: Sarah
+    - Nahor: Nahor (son of Terah)
+    - Milcah: Milcah
+    - Haran: Haran (son of Terah)
+    - Milcah: Milcah
+    - Iscah: Iscah
+  30:
+    - Sarai: Sarah
+  31:
+    - Terah: Terah
+    - Abram: Abraham
+    - Lot: Lot
+    - Haran: Haran (son of Terah)
+    - Sarai: Sarah
+    - Abram: Abraham
+    - Ur: Ur
+    - Chaldeans: Chaldeans
+    - Canaan: Canaan
+    - Haran: Haran (city)
+  32:
+    - Terah: Terah
+    - Haran: Haran (city)
+skip:
+  Babylon@Gen.10.10-Rev: [2] # Shinar, which is a place of its own
+  reccZB8SVU5bEMcgo: everywhere # God
+  Early Patriarch: everywhere # TIPNR's label for an era, not a tribe
+  rechHR2dYztVvgNWa: everywhere # Genealogy of Jesus: a list of names, not a people
+  recO7At5WvGRe0Xsu: [9] # Babel, which Theographic gives as another name of Babylon
+  ab8fdbc: [9] # Babel, which OpenBible.info identifies with Babylon
+  a32a4f8: [28, 31] # Chaldea: the verses name its people
+  recGc4mBQC3rOkQ8m: [31] # Canaan the person: the verse names the land

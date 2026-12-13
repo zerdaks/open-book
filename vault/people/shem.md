@@ -1,0 +1,20 @@
+---
+aliases:
+  - Shem
+  - Sem
+instance_of: person
+father: "[[noah]]"
+sibling:
+  - "[[japheth]]"
+  - "[[ham]]"
+date_of_birth: -2446
+date_of_death: -1846
+chronology: traditional
+sources:
+  - Theographic Bible Metadata
+  - TIPNR
+  - Wikidata
+wikidata: Q200902
+theographic_id: recOCbR2kuXoxyvkq
+tipnr_id: Shem@Gen.5.32-Luk
+---

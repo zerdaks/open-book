@@ -1,0 +1,12 @@
+---
+aliases:
+  - Tower of Babel
+instance_of: event
+verses:
+  - "[[genesis-11#^v1|Genesis 11:1–9]]"
+point_in_time: -2246
+chronology: traditional
+sources:
+  - Theographic Bible Metadata
+theographic_id: recy4o2BxavybTuX6
+---

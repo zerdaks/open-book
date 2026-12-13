@@ -1,0 +1,11 @@
+---
+aliases:
+  - Lifetime of Salah
+instance_of: period
+start_time: -2311
+end_time: -1878
+chronology: traditional
+sources:
+  - Theographic Bible Metadata
+theographic_id: rectmsC3P5l7oRNpD
+---
