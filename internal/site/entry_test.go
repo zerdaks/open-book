@@ -49,7 +49,9 @@ func TestPages_OtherEntries(t *testing.T) {
 	pages := fixturePages(t)
 
 	assert.Contains(t, pages["places/haran-city.md"], "**Place** Also called Haran\n\n"+
-		"- **Located in** Paddan Aram\n- **Coordinates** 36.8667, 39.0333\n- **Certainty** probable\n\n## Events\n")
+		"- **Located in** Paddan Aram\n- **Coordinates** 36.8667, 39.0333 · "+
+		"[View map](https://www.openstreetmap.org/?mlat=36.8667&mlon=39.0333#map=8/36.8667/39.0333)\n"+
+		"- **Certainty** probable\n\n## Events\n")
 	assert.Contains(t, pages["groups/hebrews.md"], "**Group**\n\n- **Members** [Abraham](/people/abraham/)\n- **Part of** Semites\n")
 	assert.Contains(t, pages["events/journey-from-ur-to-haran.md"], "- **Date** 2092 BC _traditional chronology_\n")
 	assert.Contains(t, pages["events/journey-from-ur-to-haran.md"],
@@ -57,6 +59,20 @@ func TestPages_OtherEntries(t *testing.T) {
 	assert.Contains(t, pages["events/abrahams-journey-to-canaan.md"], "Genesis 11:31–32, [Genesis 12:1–5](/bible/genesis/12/#v1)\n")
 	assert.Contains(t, pages["periods/patriarchal-age.md"], "- **Date** 2166 BC to 1805 BC _traditional chronology_\n"+
 		"- **Follows** Primeval History\n\n## Events\n\n- [Abraham's journey to Canaan](/events/abrahams-journey-to-canaan/)\n")
+}
+
+// a place's page gives the map its coordinates, and whether it is a region.
+func TestPages_Map(t *testing.T) {
+	place := func(types string) string {
+		return pagesOf(t, []vault.Note{note(t, "places/canaan.md", "---\naliases:\n  - Canaan\nplace_type:\n"+types+
+			"coordinate_location: [32.5, 35]\ncoordinate_confidence: 703\ncertainty: probable\n---\n")})["places/canaan.md"]
+	}
+
+	region := place("  - region\n")
+	assert.Contains(t, region, "\ncoordinates: [32.5,35]\nregion: true\ncertainty: \"probable\"\n---\n")
+	assert.Contains(t, region, "- **Confidence** 703 out of 1,000, from OpenBible.info\n")
+	assert.NotContains(t, place("  - region\n  - settlement\n"), "region:")
+	assert.NotContains(t, fixturePages(t)["people/abraham.md"], "coordinates")
 }
 
 // the text of a note follows its facts, as Markdown with its links converted.

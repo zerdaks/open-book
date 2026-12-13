@@ -52,7 +52,7 @@
 - [x] 4.11 Have `openbook site` write the credits page from `CREDITS.md`; verify every source appears
 - [x] 4.12 Make `just run` and `just build` run `openbook site` before Astro; verify the site builds with no network access, by building with networking disabled
 - [x] 4.13 Gather each verse's markers into one compact margin note that shows its highest-scored cross-references and opens the full list, with scores, on request, and set the verse text apart from it; verify with Go tests for the generated lists, and in a browser with three real chapters that each note starts beside its verse and that Esc and a click outside close the list
-- [ ] 4.14 Add a map to the page of each place with coordinates, opened over the page (the layout, script and landmarks are done), and have `openbook site` write the coordinates, certainty and link it needs, and show OpenBible.info's confidence in the coordinates beside it; verify in a browser that nothing outside is contacted until the map is opened
+- [x] 4.14 Add a map to the page of each place with coordinates, opened over the page (the layout, script and landmarks are done), and have `openbook site` write the coordinates, certainty and link it needs, and show OpenBible.info's confidence in the coordinates beside it; verify in a browser that nothing outside is contacted until the map is opened
 
 ## 5. Pilot chapter
 

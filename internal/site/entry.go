@@ -2,6 +2,7 @@ package site
 
 import (
 	"fmt"
+	"slices"
 	"strings"
 
 	"github.com/zerdaks/open-book/internal/vault"
@@ -103,12 +104,41 @@ func (s site) entryPage(n vault.Note) Page {
 
 	section("Sources", from, ", ")
 
-	front := frontMatter(entryPath, entryLayout,
-		field{"title", title(n)},
-		field{"description", title(n) + ": facts, relationships and verses."},
-	)
+	front := frontMatter(entryPath, entryLayout, append([]field{
+		{"title", title(n)},
+		{"description", title(n) + ": facts, relationships and verses."},
+	}, mapFields(n)...)...)
 
 	return Page{Path: entryPath, Contents: front + "\n" + strings.Join(blocks, "\n\n") + "\n"}
+}
+
+// coordinates returns a place's latitude and longitude.
+func coordinates(n vault.Note) ([]any, bool) {
+	at, ok := n.Properties["coordinate_location"].([]any)
+
+	return at, ok && len(at) == 2
+}
+
+// mapFields returns what the map on a place's page needs. A place that is also
+// a settlement, not only a region, is shown as a town.
+func mapFields(n vault.Note) []field {
+	at, ok := coordinates(n)
+	if !ok {
+		return nil
+	}
+
+	fields := []field{{"coordinates", at}}
+
+	types := texts(n, "place_type")
+	if slices.Contains(types, "region") && !slices.Contains(types, "settlement") {
+		fields = append(fields, field{"region", true})
+	}
+
+	if certainty, ok := n.Properties["certainty"].(string); ok {
+		fields = append(fields, field{"certainty", certainty})
+	}
+
+	return fields
 }
 
 // facts writes an entry's dates, relationships, coordinates and certainty.
@@ -145,8 +175,13 @@ func (s site) facts(n vault.Note) []string {
 		}
 	}
 
-	if at, ok := n.Properties["coordinate_location"].([]any); ok && len(at) == 2 {
-		row("Coordinates", fmt.Sprintf("%v, %v", at[0], at[1]))
+	if at, ok := coordinates(n); ok {
+		row("Coordinates", fmt.Sprintf("%v, %v · [View map](https://www.openstreetmap.org/?mlat=%v&mlon=%v#map=8/%v/%v)",
+			at[0], at[1], at[0], at[1], at[0], at[1]))
+	}
+
+	if confidence, ok := n.Properties["coordinate_confidence"].(int); ok {
+		row("Confidence", fmt.Sprintf("%d out of 1,000, from OpenBible.info", confidence))
 	}
 
 	if certainty, ok := n.Properties["certainty"].(string); ok {

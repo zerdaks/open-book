@@ -205,7 +205,7 @@ type field struct {
 func writeField(b *strings.Builder, f field) {
 	value, err := json.Marshal(f.value)
 	if err != nil {
-		// Only strings and pageLinks are written, which always marshal.
+		// Only values that always marshal are written.
 		panic(err)
 	}
 
