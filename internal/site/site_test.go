@@ -92,6 +92,17 @@ func TestPages_NoHTML(t *testing.T) {
 	}
 }
 
+// a verse the translation leaves out says so after its number.
+func TestPages_VerseWithoutText(t *testing.T) {
+	pages := pagesOf(t, []vault.Note{
+		note(t, "bible/matthew/matthew-17.md",
+			"---\naliases:\n  - Matthew 17\n---\n\n20 Before. ^v20\n\n21  ^v21\n\n22 After. ^v22\n"),
+	})
+
+	assert.Contains(t, pages["bible/matthew/17.md"],
+		"\n**20** Before.\n\n**21** *Not in the Berean Standard Bible's text.*\n\n**22** After.\n")
+}
+
 // chapters link to the previous and next imported chapters in canonical
 // order, across books.
 func TestPages_PreviousAndNext(t *testing.T) {

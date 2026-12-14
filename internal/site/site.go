@@ -212,6 +212,10 @@ func writeField(b *strings.Builder, f field) {
 	fmt.Fprintf(b, "%s: %s\n", f.name, value)
 }
 
+// noText stands in for a verse the translation numbers but leaves out, such as
+// Matthew 17:21.
+const noText = "*Not in the Berean Standard Bible's text.*"
+
 // chapterPage writes one chapter: its verses as paragraphs starting with their
 // number, names linked, each after the list that is its margin note: the
 // periods, events and cross-references that concern it.
@@ -244,7 +248,12 @@ func (s site) chapterPage(c vault.Note, previous, next *vault.Note) Page {
 			fmt.Fprintf(&b, "**%d** ", v.Number)
 		}
 
-		b.WriteString(s.verseText(v.Text) + "\n")
+		text := s.verseText(v.Text)
+		if text == "" {
+			text = noText
+		}
+
+		b.WriteString(text + "\n")
 	}
 
 	return Page{Path: chapterPath, Contents: b.String()}
