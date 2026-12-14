@@ -1,5 +1,6 @@
 // Package site writes the reading site's pages from the vault, as plain
-// Markdown for Astro to render with its layouts.
+// Markdown for Astro to render with its layouts. The only HTML in them is the
+// <mark> of a highlight, which Markdown has no form for.
 package site
 
 import (
@@ -265,10 +266,13 @@ var wikilink = regexp.MustCompile(`\[\[([^\[\]|#]+)(?:#([^\[\]|]*))?(?:\|([^\[\]
 
 // verseText converts a verse's text to Markdown: each link to a note in the
 // vault becomes a link to its page, with its display text, and a link to a
-// note not yet in the vault becomes its display text.
+// note not yet in the vault becomes its display text. Highlights are marked.
 func (s site) verseText(text string) string {
-	return s.convertLinks(text, escape)
+	return highlight.ReplaceAllString(s.convertLinks(text, escape), "<mark>$1</mark>")
 }
+
+// highlight matches a highlight in verse text, which may hold links.
+var highlight = regexp.MustCompile(vault.HighlightMark + "(.+?)" + vault.HighlightMark)
 
 // convertLinks links each wikilink in text to its page, and passes the text
 // between them through plain.
