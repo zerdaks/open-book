@@ -146,7 +146,7 @@ main a:not(.chapter a) {
 
 /* The index: a row per book, its name on the left and its chapters as pills. */
 
-main > h2:has(+ ul a[href^="/bible/"]) {
+main > h2:has(+ ul a[href*="/bible/"]) {
   float: left;
   clear: left;
   width: 10rem;
@@ -158,7 +158,7 @@ main > h2:has(+ ul a[href^="/bible/"]) {
   color: var(--ink);
 }
 
-main > ul:has(a[href^="/bible/"]) {
+main > ul:has(a[href*="/bible/"]) {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
@@ -167,7 +167,7 @@ main > ul:has(a[href^="/bible/"]) {
   list-style: none;
 }
 
-main > ul a[href^="/bible/"] {
+main > ul a[href*="/bible/"] {
   display: block;
   min-width: 1.2rem;
   padding: 0.1rem 0.5rem;
@@ -179,7 +179,7 @@ main > ul a[href^="/bible/"] {
   color: var(--body);
 }
 
-main > ul a[href^="/bible/"]:hover {
+main > ul a[href*="/bible/"]:hover {
   background: color-mix(
     in srgb,
     var(--muted) calc(2 * var(--tint)),
@@ -191,42 +191,42 @@ main > ul a[href^="/bible/"]:hover {
    pages of each type. */
 
 .toggles label:has([name="people"]),
-.chapter a[href^="/people/"],
-.entry a[href^="/people/"],
+.chapter a[href*="/people/"],
+.entry a[href*="/people/"],
 .entry[data-type="people"] {
   --type: var(--people);
 }
 
 .toggles label:has([name="places"]),
-.chapter a[href^="/places/"],
-.entry a[href^="/places/"],
+.chapter a[href*="/places/"],
+.entry a[href*="/places/"],
 .entry[data-type="places"] {
   --type: var(--places);
 }
 
 .toggles label:has([name="groups"]),
-.chapter a[href^="/groups/"],
-.entry a[href^="/groups/"],
+.chapter a[href*="/groups/"],
+.entry a[href*="/groups/"],
 .entry[data-type="groups"] {
   --type: var(--groups);
 }
 
 .toggles label:has([name="events"]),
-.chapter a[href^="/events/"],
-.entry a[href^="/events/"],
+.chapter a[href*="/events/"],
+.entry a[href*="/events/"],
 .entry[data-type="events"] {
   --type: var(--events);
 }
 
 .toggles label:has([name="periods"]),
-.chapter a[href^="/periods/"],
-.entry a[href^="/periods/"],
+.chapter a[href*="/periods/"],
+.entry a[href*="/periods/"],
 .entry[data-type="periods"] {
   --type: var(--periods);
 }
 
 .toggles label:has([name="cross-references"]),
-.chapter a[href^="/bible/"] {
+.chapter a[href*="/bible/"] {
   --type: var(--cross-references);
 }
 
@@ -301,18 +301,18 @@ main > ul a[href^="/bible/"]:hover {
 }
 
 /* Names: underlined in their type's colour. */
-.chapter a[href^="/people/"],
-.chapter a[href^="/places/"],
-.chapter a[href^="/groups/"] {
+.chapter a[href*="/people/"],
+.chapter a[href*="/places/"],
+.chapter a[href*="/groups/"] {
   color: var(--ink);
   text-decoration: underline 1px
     color-mix(in srgb, var(--type) 45%, transparent);
   text-underline-offset: 0.25em;
 }
 
-.chapter a[href^="/people/"]:hover,
-.chapter a[href^="/places/"]:hover,
-.chapter a[href^="/groups/"]:hover {
+.chapter a[href*="/people/"]:hover,
+.chapter a[href*="/places/"]:hover,
+.chapter a[href*="/groups/"]:hover {
   color: var(--type);
 }
 
@@ -342,8 +342,8 @@ main > ul a[href^="/bible/"]:hover {
   content: " · ";
 }
 
-.chapter > ul a[href^="/events/"],
-.chapter > ul a[href^="/periods/"] {
+.chapter > ul a[href*="/events/"],
+.chapter > ul a[href*="/periods/"] {
   color: var(--type);
 }
 
@@ -353,7 +353,7 @@ main > ul a[href^="/bible/"]:hover {
   opacity: 0.75;
 }
 
-.chapter > ul a[href^="/bible/"],
+.chapter > ul a[href*="/bible/"],
 .chapter > ul em {
   white-space: nowrap;
 }
@@ -419,20 +419,20 @@ main > ul a[href^="/bible/"]:hover {
 }
 
 /* Switched-off names read as plain text; switched-off markers disappear. */
-.hide-people .chapter a[href^="/people/"],
-.hide-places .chapter a[href^="/places/"],
-.hide-groups .chapter a[href^="/groups/"] {
+.hide-people .chapter a[href*="/people/"],
+.hide-places .chapter a[href*="/places/"],
+.hide-groups .chapter a[href*="/groups/"] {
   color: inherit;
   text-decoration: none;
   pointer-events: none;
 }
 
-.hide-events .chapter > ul > li:has(> a[href^="/events/"]),
-.hide-periods .chapter > ul > li:has(> a[href^="/periods/"]),
+.hide-events .chapter > ul > li:has(> a[href*="/events/"]),
+.hide-periods .chapter > ul > li:has(> a[href*="/periods/"]),
 .hide-cross-references
   .chapter
   > ul
-  > li:not(:has(> a[href^="/events/"], > a[href^="/periods/"])) {
+  > li:not(:has(> a[href*="/events/"], > a[href*="/periods/"])) {
   display: none;
 }
 
@@ -440,18 +440,18 @@ main > ul a[href^="/bible/"]:hover {
 .hide-periods
   .chapter
   > ul
-  > li:has(> a[href^="/periods/"])
-  + li:not(:has(> a[href^="/periods/"]))::before,
+  > li:has(> a[href*="/periods/"])
+  + li:not(:has(> a[href*="/periods/"]))::before,
 .hide-events
   .chapter
-  > ul:not(:has(> li > a[href^="/periods/"]))
-  > li:has(> a[href^="/events/"])
-  + li:not(:has(> a[href^="/events/"]))::before,
+  > ul:not(:has(> li > a[href*="/periods/"]))
+  > li:has(> a[href*="/events/"])
+  + li:not(:has(> a[href*="/events/"]))::before,
 .hide-events.hide-periods
   .chapter
   > ul
-  > li:has(> a[href^="/events/"])
-  + li:not(:has(> a[href^="/events/"]))::before {
+  > li:has(> a[href*="/events/"])
+  + li:not(:has(> a[href*="/events/"]))::before {
   content: none !important;
 }
 
@@ -463,7 +463,7 @@ main > ul a[href^="/bible/"]:hover {
   color: var(--muted);
 }
 
-.chapter:not(:has(> ul em, > ul a[href^="/bible/"])) + .score-note,
+.chapter:not(:has(> ul em, > ul a[href*="/bible/"])) + .score-note,
 .hide-cross-references .score-note {
   display: none;
 }
@@ -495,7 +495,7 @@ main > ul a[href^="/bible/"]:hover {
   color: var(--type);
 }
 
-.entry a:not([href^="/bible/"]) {
+.entry a:not([href*="/bible/"]) {
   text-decoration-color: color-mix(in srgb, var(--type) 55%, transparent);
 }
 

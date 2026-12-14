@@ -1,9 +1,11 @@
 // Returns the address of a page from its file's path under src/pages, such as
-// "/credits/" for "./credits.md".
+// "/credits/" for "./credits.md", after the site's base.
 export function pageAddress(file: string): string {
   const path = file.replace(/^\.\//, "").replace(/\.md$/, "");
 
-  return path === "index" ? "/" : `/${path}/`;
+  const base = import.meta.env.BASE_URL;
+
+  return path === "index" ? base : `${base}${path}/`;
 }
 
 // Returns the sitemap of a site, listing the page of each file.

@@ -16,13 +16,14 @@ interface Props {
 const { title, description, headTitle } = Astro.props;
 
 const siteName = "Open Book";
+const base = import.meta.env.BASE_URL;
 const fullTitle = headTitle ?? `${title} · ${siteName}`;
 
 // The page's full address, once astro.config.mjs sets the site's.
 const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
 
 // Tells Google the site's name, which it reads from the home page only.
-const website = Astro.url.pathname === "/" &&
+const website = Astro.url.pathname === base &&
   canonical && {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -42,7 +43,7 @@ const themes = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta property="og:title" content={fullTitle} />
@@ -68,14 +69,14 @@ const themes = [
   </head>
   <body>
     <header>
-      <a href="/">Open Book</a>
+      <a href={base}>Open Book</a>
     </header>
     <main>
       <h1>{title}</h1>
       <slot />
     </main>
     <footer>
-      <a href="/credits/">Credits</a>
+      <a href={`${base}credits/`}>Credits</a>
       <form class="theme" role="radiogroup" aria-label="Colour scheme">
         {themes.map(({ value, label }) => (
           <label>
