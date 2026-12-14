@@ -1,6 +1,7 @@
 ---
 aliases:
   - Milcah
+  - Milkah
 instance_of: person
 father: "[[haran-son-of-terah]]"
 spouse:
