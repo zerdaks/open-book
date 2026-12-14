@@ -20,6 +20,7 @@ interface Props {
 
 const { frontmatter } = Astro.props;
 const { previous, next } = frontmatter;
+const base = import.meta.env.BASE_URL;
 ---
 
 <Base title={frontmatter.title} description={frontmatter.description}>
@@ -40,9 +41,9 @@ const { previous, next } = frontmatter;
     visitors vote links up or down. Higher is more relevant.
   </p>
   <nav class="pager">
-    {previous && <a href={previous.href}>← {previous.title}</a>}
+    {previous && <a href={base + previous.href.slice(1)}>← {previous.title}</a>}
     {next && (
-      <a class="next" href={next.href}>
+      <a class="next" href={base + next.href.slice(1)}>
         {next.title} →
       </a>
     )}

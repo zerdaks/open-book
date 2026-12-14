@@ -10,7 +10,9 @@ interface Props {
 const { frontmatter } = Astro.props;
 const { title, description, coordinates, kind, certainty } = frontmatter;
 // The folder of its address, such as "places", which gives its colour.
-const type = Astro.url.pathname.split("/")[1];
+const type = Astro.url.pathname
+  .slice(import.meta.env.BASE_URL.length)
+  .split("/")[0];
 // The map's header, such as "Settlement · Probable location".
 const about = [kind, certainty ? `${certainty} location` : undefined]
   .filter((part) => part !== undefined)
