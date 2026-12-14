@@ -285,6 +285,8 @@ main > ul a[href^="/bible/"]:hover {
 .chapter p {
   margin: 0 0 0.9rem;
   color: var(--ink);
+  /* Space above a verse that a link lands on. */
+  scroll-margin-top: 2rem;
 }
 
 /* The verse number. */
