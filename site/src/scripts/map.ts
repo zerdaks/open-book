@@ -25,7 +25,7 @@ function addMap(dialog: HTMLDialogElement, link: HTMLAnchorElement) {
           import("maplibre-gl"),
           import("maplibre-gl/dist/maplibre-gl-worker.mjs?url"),
           import("maplibre-gl/dist/maplibre-gl.css?url"),
-          fetch("/places.json"),
+          fetch(`${import.meta.env.BASE_URL}places.json`),
         ]);
       const places: Place[] = await response.json();
       await addStylesheet(css);
