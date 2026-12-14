@@ -31,5 +31,6 @@ Go code follows the common [project layout](https://github.com/golang-standards/
 | `cmd/openbook/`      | the `openbook` command                    |
 | `internal/`          | Go code shared by the `openbook` command  |
 | `agent/`             | import rules, schemas, decisions, reports |
-| `hooks/`, `.claude/` | the git pre-push hook and Claude settings |
+| `hooks/`             | the git pre-push hook                     |
+| `.claude/`           | Claude settings, hooks and skills         |
 | `openspec/`          | specs and changes                         |
