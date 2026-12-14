@@ -2,9 +2,11 @@ package sources
 
 import (
 	"bufio"
+	"errors"
 	"fmt"
 	"io"
 	"regexp"
+	"slices"
 	"strings"
 )
 
@@ -29,9 +31,6 @@ type TIPNREntity struct {
 	// Tribe is a person's tribe or nation, through the father, such as
 	// "Tribe of Levi" or "Early Patriarch".
 	Tribe string
-	// Unread lists references TIPNR wrote that could not be read, such as a
-	// reference to an unknown book.
-	Unread []string
 }
 
 // Relation is a link from one TIPNR entity to another.
@@ -40,7 +39,8 @@ type Relation struct {
 	ID string
 	// Marks holds TIPNR's marks on the link, such as "a" when the parent is
 	// an ancestor rather than the actual parent, "d" when a group descended
-	// from them, "f" for a founder, and "?" for an uncertain decision.
+	// from them, "f" for a founder, and "?" for an uncertain decision, or two
+	// of them, such as "d?".
 	Marks string
 }
 
@@ -48,8 +48,12 @@ type Relation struct {
 type TIPNRForm struct {
 	// Significance is TIPNR's kind of form, such as "Named" or "Greek".
 	Significance string
-	// Name is the form as the ESV writes it, such as "Abram".
+	// Name is the form as the ESV writes it, such as "Abram", or the first
+	// form TIPNR lists if the ESV has none.
 	Name string
+	// OtherNames lists TIPNR's other spellings of the form, such as "Didymus"
+	// where the ESV has "Twin".
+	OtherNames []string
 	// Mentions lists every verse that uses this form.
 	Mentions []Mention
 }
@@ -62,11 +66,17 @@ type Mention struct {
 	Occurrence int
 }
 
-var relationMarks = regexp.MustCompile(`\(([adf?])\)`)
+var relationMarks = regexp.MustCompile(`\(([adf]\??|\?)\)`)
+
+var (
+	errRelation = errors.New("not a relation")
+	errForm     = errors.New("not a form of a name")
+)
 
 // ReadTIPNR reads TIPNR's text file. Records are separated by lines starting
 // with "$"; each has a header line of tab-separated fields, then a line per
-// form of the name starting with "– ", then lines starting with "@".
+// form of the name starting with "– ", then lines starting with "@". A
+// reference, relation or form that cannot be read is an error.
 func ReadTIPNR(r io.Reader) ([]TIPNREntity, error) {
 	var (
 		entities []TIPNREntity
@@ -85,7 +95,9 @@ func ReadTIPNR(r io.Reader) ([]TIPNREntity, error) {
 	scanner := bufio.NewScanner(r)
 	scanner.Buffer(make([]byte, 0, 64*1024), 4*1024*1024)
 
-	for scanner.Scan() {
+	for line := 1; scanner.Scan(); line++ {
+		var err error
+
 		fields := strings.Split(strings.TrimRight(scanner.Text(), "\r"), "\t")
 		first := strings.TrimSpace(fields[0])
 
@@ -96,14 +108,18 @@ func ReadTIPNR(r io.Reader) ([]TIPNREntity, error) {
 			kind = sectionKind(first)
 			atHeader = true
 		case atHeader && strings.Contains(first, "@"):
-			current = tipnrHeader(fields, kind)
+			current, err = tipnrHeader(fields, kind)
 			atHeader = false
 		case current == nil:
 			atHeader = atHeader && first == ""
 		case strings.HasPrefix(first, "– ") && first != "– Total":
-			current.addForm(fields)
+			err = current.addForm(fields)
 		case strings.HasPrefix(first, "@Briefest="):
 			current.Briefest = strings.TrimSpace(strings.TrimPrefix(first, "@Briefest="))
+		}
+
+		if err != nil {
+			return nil, fmt.Errorf("tipnr.txt line %d: %w", line, err)
 		}
 	}
 
@@ -128,7 +144,7 @@ func sectionKind(separator string) string {
 // tipnrHeader reads a record's header line. For people, its fields are:
 // unique name and Strong number, description, parents (male + female),
 // siblings, partners, offspring, and more.
-func tipnrHeader(fields []string, kind string) *TIPNREntity {
+func tipnrHeader(fields []string, kind string) (*TIPNREntity, error) {
 	// field returns one field, or "" for a missing one or TIPNR's ">", which
 	// marks an empty cell.
 	field := func(i int) string {
@@ -142,32 +158,41 @@ func tipnrHeader(fields []string, kind string) *TIPNREntity {
 	id, _, _ := strings.Cut(field(0), "=")
 	e := &TIPNREntity{ID: id, Kind: kind, Description: field(1)}
 
+	var err error
+
+	read := func(list string) []Relation {
+		result, listErr := relations(list)
+		err = errors.Join(err, listErr)
+
+		return result
+	}
+
 	if kind == "person" || kind == "place+person" {
 		fathers, mothers, _ := strings.Cut(field(2), "+")
-		e.Fathers = relations(fathers)
-		e.Mothers = relations(mothers)
+		e.Fathers = read(fathers)
+		e.Mothers = read(mothers)
 	}
 
 	// A place that is also a person has only parents; its other fields are
 	// a place's, such as links to maps.
 	if kind == "person" {
-		e.Siblings = relations(field(3))
-		e.Partners = relations(field(4))
-		e.Offspring = relations(field(5))
+		e.Siblings = read(field(3))
+		e.Partners = read(field(4))
+		e.Offspring = read(field(5))
 		e.Tribe = field(6)
 	}
 
-	return e
+	return e, err
 }
 
 // relations reads a comma-separated list of unique names, each perhaps
 // followed by marks such as "(a)".
-func relations(s string) []Relation {
+func relations(s string) ([]Relation, error) {
 	var result []Relation
 
 	for item := range strings.SplitSeq(s, ",") {
 		item = strings.TrimSpace(item)
-		if !strings.Contains(item, "@") {
+		if item == "" {
 			continue
 		}
 
@@ -177,48 +202,104 @@ func relations(s string) []Relation {
 		}
 
 		id := strings.TrimSpace(relationMarks.ReplaceAllString(item, ""))
+		if !strings.Contains(id, "@") || strings.ContainsAny(id, "()") {
+			return nil, fmt.Errorf("%w: %q", errRelation, item)
+		}
+
 		result = append(result, Relation{ID: id, Marks: marks.String()})
 	}
 
-	return result
+	return result, nil
 }
 
 // addForm reads a form line: significance, unique name, Strong numbers, the
 // name as translated, then every reference.
-func (e *TIPNREntity) addForm(fields []string) {
+func (e *TIPNREntity) addForm(fields []string) error {
 	if len(fields) < 5 {
-		return
+		return fmt.Errorf("%w: %q", errForm, strings.Join(fields, " "))
 	}
 
-	form := TIPNRForm{
+	found, err := mentions(fields[4])
+	if err != nil {
+		return err
+	}
+
+	name, others := formNames(fields[3])
+
+	e.Forms = append(e.Forms, TIPNRForm{
 		Significance: strings.TrimSpace(strings.TrimPrefix(strings.TrimSpace(fields[0]), "– ")),
-		Name:         esvName(fields[3]),
-	}
+		Name:         name,
+		OtherNames:   others,
+		Mentions:     found,
+	})
 
-	for ref := range strings.SplitSeq(fields[4], ";") {
-		ref = strings.TrimSpace(ref)
-		if ref == "" {
-			continue
-		}
-
-		parsed, occurrence, err := parseTIPNR(ref)
-		if err != nil {
-			e.Unread = append(e.Unread, ref)
-
-			continue
-		}
-
-		form.Mentions = append(form.Mentions, Mention{Ref: parsed, Occurrence: occurrence})
-	}
-
-	e.Forms = append(e.Forms, form)
+	return nil
 }
 
-// esvName reads the ESV's form from a translated name such as
-// "Haran =ESV,KJV; Harran =NIV", or returns the name if it is plain.
-func esvName(s string) string {
-	first, _, _ := strings.Cut(s, ";")
-	name, _, _ := strings.Cut(first, " =")
+// mentions reads a list of references separated by semicolons. A few are
+// joined by commas instead, and may then leave out the book and chapter they
+// share with the one before, such as "Num.13.8,16".
+func mentions(s string) ([]Mention, error) {
+	var result []Mention
 
-	return strings.TrimSpace(name)
+	for group := range strings.SplitSeq(s, ";") {
+		chapter := "" // of the reference before, such as "Num.13."
+
+		for ref := range strings.SplitSeq(group, ",") {
+			ref = strings.TrimSpace(ref)
+
+			// The Septuagint's verses are not the Berean Standard Bible's, and
+			// "etc" ends a list TIPNR cut short.
+			if ref == "" || ref == "etc" || strings.HasPrefix(ref, "LXX.") {
+				continue
+			}
+
+			if !strings.Contains(ref, ".") {
+				ref = chapter + ref
+			}
+
+			parsed, occurrence, err := parseTIPNR(ref)
+			if err != nil {
+				return nil, err
+			}
+
+			result = append(result, Mention{Ref: parsed, Occurrence: occurrence})
+			chapter = ref[:strings.LastIndexByte(ref, '.')+1]
+		}
+	}
+
+	return result, nil
+}
+
+// formNames reads the ESV's form from a translated name such as
+// "Didymus =NIV,KJV; Twin =ESV", or the first form if the ESV has none, which
+// TIPNR writes as "[ ]". It returns that form, then the others.
+func formNames(s string) (string, []string) {
+	var (
+		names []string
+		esv   string
+	)
+
+	for form := range strings.SplitSeq(s, ";") {
+		name, versions, _ := strings.Cut(form, "=")
+
+		name = strings.TrimSpace(name)
+		if name == "" || strings.HasPrefix(name, "[") {
+			continue
+		}
+
+		if esv == "" && strings.Contains(versions, "ESV") {
+			esv = name
+		}
+
+		if !slices.Contains(names, name) {
+			names = append(names, name)
+		}
+	}
+
+	if esv == "" && len(names) > 0 {
+		esv = names[0]
+	}
+
+	return esv, slices.DeleteFunc(names, func(name string) bool { return name == esv })
 }

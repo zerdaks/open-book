@@ -2,6 +2,7 @@
 aliases:
   - Chaldeans
   - Chaldean
+  - Babylonian
 instance_of: group
 sources:
   - TIPNR

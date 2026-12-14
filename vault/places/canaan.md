@@ -2,6 +2,9 @@
 aliases:
   - Canaan
   - Promised Land
+  - Canaanite
+  - Phoenicia
+  - Chanaan
 instance_of: place
 place_type:
   - region

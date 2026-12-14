@@ -2,6 +2,8 @@
 aliases:
   - Haran (city)
   - Haran
+  - Harran
+  - Charran
 instance_of: place
 place_type:
   - settlement

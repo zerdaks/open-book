@@ -5,8 +5,10 @@ aliases:
   - Merathaim
   - Pekod
   - Babylonian
+  - Babylonia
   - Shinar
   - Sheshak
+  - Sheshach
 instance_of: place
 place_type:
   - settlement

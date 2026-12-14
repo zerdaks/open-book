@@ -200,6 +200,8 @@ tipnr_id: Abraham@Gen.11.26-1Pe
 aliases:
   - Haran (city)
   - Haran
+  - Harran
+  - Charran
 instance_of: place
 place_type:
   - settlement
@@ -637,4 +639,22 @@ func TestReadDecisions_Errors(t *testing.T) {
 
 	_, err = chapter(t, library(t), "genesis-12", map[string]string{"genesis-11": lot}, nil)
 	require.ErrorContains(t, err, "genesis-12 has no decisions file")
+}
+
+// every spelling TIPNR gives a name is an alias, unless it is not a name.
+func TestChapter_OtherSpellings(t *testing.T) {
+	lib := library(t)
+
+	for i := range lib.TIPNR {
+		if lib.TIPNR[i].ID == "Abraham@Gen.11.26-1Pe" {
+			lib.TIPNR[i].Forms = append(lib.TIPNR[i].Forms,
+				sources.TIPNRForm{Significance: "Named", Name: "Abraham", OtherNames: []string{"Avraham", "his father"}})
+		}
+	}
+
+	r, err := chapter(t, lib, "genesis-12", map[string]string{"genesis-12": genesis12}, nil)
+	require.NoError(t, err)
+
+	assert.Contains(t, contents(r)["people/abraham.md"], "  - Avraham\n")
+	assert.NotContains(t, contents(r)["people/abraham.md"], "his father")
 }

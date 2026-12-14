@@ -2,6 +2,7 @@
 aliases:
   - Sarah
   - Sarai
+  - Sara
 instance_of: person
 father: "[[terah]]"
 spouse:

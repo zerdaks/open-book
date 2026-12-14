@@ -574,6 +574,7 @@ func (w *writer) sourceNames(e *entity) []string {
 			// TIPNR lists a people under its place or ancestor.
 			if (form.Significance == "Group") == (e.kind == group) {
 				add(form.Name)
+				add(form.OtherNames...)
 			}
 		}
 	} else if e.TIPNR != "" {

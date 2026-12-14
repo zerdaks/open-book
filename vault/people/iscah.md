@@ -1,6 +1,7 @@
 ---
 aliases:
   - Iscah
+  - Iskah
 instance_of: person
 father: "[[haran-son-of-terah]]"
 sibling:

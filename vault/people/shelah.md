@@ -2,6 +2,7 @@
 aliases:
   - Shelah
   - Salah
+  - Sala
 instance_of: person
 date_of_birth: -2311
 date_of_death: -1878
