@@ -264,3 +264,17 @@ func TestPages_Credits(t *testing.T) {
 		assert.Contains(t, page, r[0], r[1])
 	}
 }
+
+// a highlight is marked in its chapter, links included, and nowhere else.
+func TestPages_Highlight(t *testing.T) {
+	pages := pagesOf(t, []vault.Note{
+		note(t, "bible/genesis/genesis-1.md",
+			"---\naliases:\n  - Genesis 1\n---\n\n1 ==So [[abraham|Abram]]== went, ==as told.== ^v1\n"),
+		note(t, "people/abraham.md", "---\naliases:\n  - Abraham\n---\n"),
+	})
+
+	assert.Contains(t, pages["bible/genesis/1.md"],
+		"**1** <mark>So [Abram](/people/abraham/)</mark> went, <mark>as told.</mark>\n")
+	assert.Contains(t, pages["bible/genesis/1.md"], `description: "Genesis 1: So Abram went, as told."`)
+	assert.Contains(t, pages["people/abraham.md"], " So **Abram** went, as told.\n")
+}

@@ -15,7 +15,7 @@ const descriptionLength = 155
 func chapterDescription(c vault.Note) string {
 	texts := make([]string, len(c.Verses))
 	for i, v := range c.Verses {
-		texts[i] = plainText(v.Text)
+		texts[i] = plainText(vault.WithoutHighlights(v.Text))
 	}
 
 	return shorten(strings.TrimSpace(title(c)+": "+strings.Join(texts, " ")), descriptionLength)

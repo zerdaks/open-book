@@ -251,7 +251,7 @@ func (s site) mentions(n vault.Note) []string {
 	items := make([]string, 0, len(appearances))
 
 	for _, a := range appearances {
-		text := replaceLinks(a.Verse.Text, escape, func(target, _, display string) string {
+		text := replaceLinks(vault.WithoutHighlights(a.Verse.Text), escape, func(target, _, display string) string {
 			if target == n.Name {
 				return "**" + escape(display) + "**"
 			}
