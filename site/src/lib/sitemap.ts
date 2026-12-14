@@ -1,7 +1,7 @@
 // Returns the address of a page from its file's path under src/pages, such as
 // "/credits/" for "./credits.md", after the site's base.
 export function pageAddress(file: string): string {
-  const path = file.replace(/^\.\//, "").replace(/\.md$/, "");
+  const path = file.replace(/^\.\//, "").replace(/\.(md|astro)$/, "");
 
   const base = import.meta.env.BASE_URL;
 
