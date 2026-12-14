@@ -249,3 +249,20 @@ func TestCheck_Scores(t *testing.T) {
 		`bible/genesis/genesis-1.md: cross-reference to "job-38#^v4" has no score after it, such as (24)`,
 	}, check(t, map[string]string{"bible/genesis/genesis-1.md": chapterNote(body + "\n")}))
 }
+
+// a highlight must be closed, hold words and take in whole links.
+func TestCheck_Highlights(t *testing.T) {
+	assert.Empty(t, check(t, map[string]string{
+		"bible/genesis/genesis-1.md": chapterNote("1 ==In the== beginning ==[[adam|Adam]] was.== ^v1\n"),
+	}))
+
+	assert.Equal(t, []string{
+		`bible/genesis/genesis-1.md: verse 1 has a highlight that is not closed`,
+		`bible/genesis/genesis-1.md: verse 2 highlights "": start and end a highlight with a word`,
+		`bible/genesis/genesis-1.md: verse 3 highlights "God ": start and end a highlight with a word`,
+		`bible/genesis/genesis-1.md: verse 4 has a highlight inside a link: highlight the whole link`,
+	}, check(t, map[string]string{
+		"bible/genesis/genesis-1.md": chapterNote("1 In ==the beginning ^v1\n\n2 And ==== the earth ^v2\n\n" +
+			"3 And ==God ==said ^v3\n\n4 And [[adam|==Adam==]] ^v4\n"),
+	}))
+}

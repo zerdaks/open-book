@@ -144,6 +144,7 @@ func Check(notes []Note) []Problem {
 
 		if noteType == chapter {
 			checkVerses(n, report)
+			checkHighlights(n, report)
 			checkScores(n, report)
 		}
 
@@ -341,6 +342,33 @@ func checkVerses(n Note, report reporter) {
 
 		if wantID := strings.TrimPrefix(VerseBlockID(want), "^"); v.BlockID != wantID {
 			report(n, "verse %d ends with block ID %q, not %q", want, blockIDText(v.BlockID), "^"+wantID)
+		}
+	}
+}
+
+// highlightInLink matches a highlight that starts or ends inside a link.
+var highlightInLink = regexp.MustCompile(`\[\[[^\[\]]*==`)
+
+// checkHighlights reports highlights that Obsidian would not show.
+func checkHighlights(n Note, report reporter) {
+	for _, v := range n.Verses {
+		// Every second part is highlighted.
+		parts := strings.Split(v.Text, HighlightMark)
+
+		if len(parts)%2 == 0 {
+			report(n, "verse %d has a highlight that is not closed", v.Number)
+
+			continue
+		}
+
+		for i := 1; i < len(parts); i += 2 {
+			if words := parts[i]; words == "" || words != strings.TrimSpace(words) {
+				report(n, "verse %d highlights %q: start and end a highlight with a word", v.Number, words)
+			}
+		}
+
+		if highlightInLink.MatchString(v.Text) {
+			report(n, "verse %d has a highlight inside a link: highlight the whole link", v.Number)
 		}
 	}
 }

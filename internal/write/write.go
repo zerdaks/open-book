@@ -47,10 +47,12 @@ type writer struct {
 	records   records
 	decisions *Decisions
 	// existing holds the vault's note of each entity that has one.
-	existing  map[*entity]vault.Note
-	undecided []string
-	written   []written
-	oneSource []string
+	existing map[*entity]vault.Note
+	// highlighted holds the vault's text of each verse the user highlighted.
+	highlighted map[int]string
+	undecided   []string
+	written     []written
+	oneSource   []string
 }
 
 // leavef records something the notes leave out.
@@ -60,8 +62,8 @@ func (w *writer) leavef(format string, args ...any) {
 
 // Chapter writes one chapter's note, and the notes of the people, places,
 // groups, events and periods it involves. notes is the vault as it is: a note
-// already there keeps its body. It returns an error, and no notes, if a
-// decision cannot be followed.
+// already there keeps its body, and a chapter its highlights. It returns an
+// error, and no notes, if a decision cannot be followed or a highlight kept.
 func Chapter(lib *sources.Library, b brief.Brief, decisions *Decisions, notes []vault.Note) (Result, error) {
 	if _, ok := decisions.verses[b.Slug]; !ok {
 		return Result{}, fmt.Errorf("%w: %s has no decisions file", errDecision, b.Slug)
@@ -76,6 +78,7 @@ func Chapter(lib *sources.Library, b brief.Brief, decisions *Decisions, notes []
 	}
 
 	w.existing = matchNotes(decisions.entities, notes)
+	w.highlighted = highlightedVerses(b.Slug, notes)
 
 	var result Result
 
@@ -235,7 +238,8 @@ func (w *writer) listStaleChapters(renamed map[string]*entity, notes []vault.Not
 }
 
 // chapterNote writes the chapter's note: its verses, with the names the
-// decisions link, then its cross-references.
+// decisions link and the words the user highlighted, then its
+// cross-references.
 func (w *writer) chapterNote() (File, error) {
 	book, _, err := brief.ParseChapter(w.brief.Slug)
 	if err != nil {
@@ -255,12 +259,24 @@ func (w *writer) chapterNote() (File, error) {
 			return File{}, verseErr
 		}
 
+		if old, ok := w.highlighted[v.Number]; ok {
+			if text, verseErr = highlight(text, old); verseErr != nil {
+				return File{}, fmt.Errorf("%s: verse %d: %w", w.brief.Slug, v.Number, verseErr)
+			}
+		}
+
 		fmt.Fprintf(&body, "\n%d %s %s\n", v.Number, text, vault.VerseBlockID(v.Number))
 	}
 
 	for _, n := range sortedKeys(decided) {
 		if !numbers[n] {
 			return File{}, fmt.Errorf("%w: %s has no verse %d", errDecision, w.brief.Slug, n)
+		}
+	}
+
+	for _, n := range sortedKeys(w.highlighted) {
+		if !numbers[n] {
+			return File{}, fmt.Errorf("%w: %s no longer has verse %d", errHighlight, w.brief.Slug, n)
 		}
 	}
 

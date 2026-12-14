@@ -18,6 +18,8 @@
   --events: light-dark(#4c78a8, #8aafd6);
   --periods: light-dark(#a0607c, #cf97b0);
   --cross-references: light-dark(#706d67, #a09d96);
+  --highlights: light-dark(#857021, #cdb96e);
+  --highlight: light-dark(#f5e8bd, #4a4022);
   --serif: "Newsreader Variable", Georgia, serif;
   --tint: 10%;
   --margin-width: 13rem;
@@ -230,6 +232,10 @@ main > ul a[href*="/bible/"]:hover {
   --type: var(--cross-references);
 }
 
+.toggles label:has([name="highlights"]) {
+  --type: var(--highlights);
+}
+
 /* Toggles: a tinted pill when on, an outline when off. */
 
 .toggles {
@@ -247,7 +253,7 @@ main > ul a[href*="/bible/"]:hover {
 }
 
 .toggles label {
-  padding: 0.1rem 0.65rem;
+  padding: 0.1rem 0.5rem;
   border: 1px solid var(--faint);
   border-radius: 1rem;
   color: var(--muted);
@@ -314,6 +320,21 @@ main > ul a[href*="/bible/"]:hover {
 .chapter a[href*="/places/"]:hover,
 .chapter a[href*="/groups/"]:hover {
   color: var(--type);
+}
+
+/* Words highlighted in the vault. */
+.chapter mark {
+  padding: 0.1em 0.15em;
+  margin: 0 -0.15em;
+  border-radius: 0.2em;
+  background: var(--highlight);
+  color: inherit;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.hide-highlights .chapter mark {
+  background: none;
 }
 
 /* Margin notes: the list before a verse, with its periods, events and

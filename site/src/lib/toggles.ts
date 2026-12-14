@@ -1,6 +1,6 @@
 // The annotation types a reader can switch on and off. Each key is the first
 // folder of its links' addresses, except cross-references, which link to
-// chapters under /bible/.
+// chapters under /bible/, and highlights, which are not links.
 export const annotationTypes = [
   { key: "people", label: "People" },
   { key: "places", label: "Places" },
@@ -8,6 +8,7 @@ export const annotationTypes = [
   { key: "events", label: "Events" },
   { key: "periods", label: "Periods" },
   { key: "cross-references", label: "Cross-references" },
+  { key: "highlights", label: "Highlights" },
 ] as const;
 
 export type AnnotationType = (typeof annotationTypes)[number]["key"];
