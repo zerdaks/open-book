@@ -45,10 +45,10 @@
 - [x] 4.4 Add subtle link styling by address in CSS and a toggle per annotation type in a small script; verify switching off places leaves people and groups marked
 - [x] 4.5 Have `openbook site` place event, period and cross-reference links in the verses they concern, and style them into the margin in CSS, covered by the toggles; verify an event spanning verses 1–5 shows its marker there
 - [x] 4.6 Have `openbook site` write one entry page per annotation, with labelled stored and derived relationships, dates labelled as traditional chronology, the note's text, appearances and sources, and add the entry layout; verify the fixture person page lists derived children and siblings
-- [ ] 4.7 Add the side panel script that loads an entry page and shows it beside the passage, replacing its content on the next click, and the script that gives each verse its `v<number>` ID; verify the text stays visible with the panel open and a link to a verse lands on it
+- [x] 4.7 **Won't do:** ~~Add the side panel script that loads an entry page and shows it beside the passage, replacing its content on the next click, and the script that gives each verse its `v<number>` ID; verify the text stays visible with the panel open and a link to a verse lands on it~~ Beside the passage an entry is too cramped, and over it the passage is hidden, so names open the entry's page instead. The script that gives each verse its ID is done
 - [x] 4.8 Have `openbook site` write the genealogy tree as nested lists in person entries, and add the script that makes them expandable up and down; verify it shows the fixture family across three generations
 - [x] 4.9 Have `openbook site` write the timeline in event and period entries as an ordered list, sorted by date and then by `follows`, its dates labelled as traditional chronology; verify an undated event appears after the dated event it follows
-- [ ] 4.10 Add the expand control for the tree and timeline using `<dialog>`; verify closing it returns to the passage with the panel open
+- [x] 4.10 **Won't do:** ~~Add the expand control for the tree and timeline using `<dialog>`; verify closing it returns to the passage with the panel open~~ It gave the tree and timeline more room than the side panel, which 4.7 dropped; the entry's page has that room
 - [x] 4.11 Have `openbook site` write the credits page from `CREDITS.md`; verify every source appears
 - [x] 4.12 Make `just run` and `just build` run `openbook site` before Astro; verify the site builds with no network access, by building with networking disabled
 - [x] 4.13 Gather each verse's markers into one compact margin note that shows its highest-scored cross-references and opens the full list, with scores, on request, and set the verse text apart from it; verify with Go tests for the generated lists, and in a browser with three real chapters that each note starts beside its verse and that Esc and a click outside close the list
@@ -65,7 +65,7 @@
 ## 6. Integration
 
 - [x] 6.1 Open `vault/` in Obsidian after the pilot; verify verse links, name links, aliases and backlinks work, and cross-references to unimported chapters show as unresolved
-- [ ] 6.2 Build and serve the site from the pilot vault; verify the chapter page, toggles, margin markers, side panel, tree, timeline and credits work with real data
+- [x] 6.2 Build and serve the site from the pilot vault; verify the chapter page, toggles, margin markers, ~~side panel,~~ tree, timeline and credits work with real data
 
 ## Workflow follow-up
 
