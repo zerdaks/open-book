@@ -2,17 +2,15 @@
 import { satteri } from "@astrojs/markdown-satteri";
 import { defineConfig } from "astro/config";
 
-// The path GitHub Pages serves the site under. Only this line changes if the
-// site gets its own domain: its base is then "/".
+// The path GitHub Pages serves the site under.
 const base = "/open-book/";
 
 export default defineConfig({
   base,
-  // The site's public address, such as "https://example.com". While it is
-  // unset, there is no sitemap and pages have no canonical link. When setting
-  // it, also add this line to public/robots.txt:
-  // Sitemap: https://example.com/sitemap.xml
-  site: undefined,
+  // The public address, without the base. If the site gets its own domain, set
+  // it here, change base to "/" and add the sitemap to public/robots.txt, which
+  // crawlers only read at a domain's root.
+  site: "https://zerdaks.github.io",
   markdown: {
     processor: satteri({
       mdastPlugins: [
