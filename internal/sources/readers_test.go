@@ -80,7 +80,6 @@ func TestReadTIPNR(t *testing.T) {
 		{ID: "Sarah@Gen.11.29-1Pe"}, {ID: "Hagar@Gen.16.1-Gal"}, {ID: "Keturah@Gen.25.1-1Ch"},
 	}, abraham.Partners)
 	assert.Contains(t, abraham.Offspring, Relation{ID: "Isaac@Gen.17.19-Jas"})
-	assert.Empty(t, abraham.Unread)
 
 	require.Len(t, abraham.Forms, 3)
 
@@ -102,25 +101,81 @@ func TestReadTIPNR(t *testing.T) {
 }
 
 // relations keep TIPNR's marks, a psalm title's verse 0 is read as verse 1,
-// where the BSB prints the title, and references the BSB has no verse for are
-// kept aside.
-func TestReadTIPNR_MarksAndUnread(t *testing.T) {
+// where the BSB prints the title, and what names no verse of the BSB is left out.
+func TestReadTIPNR_MarksAndReferences(t *testing.T) {
 	record := "$========== PERSON(s)\n" +
-		"Zerah@Gen.38.30-Mat=H2226\tSon of Judah\tMahol@1Ki.4.31(a) + Tamar@Gen.38.6-Mat(?)\t\t\t\t>\n" +
-		"– Named\tZerah@Gen.38.30-Mat\tH2226\tZerah =ESV\tGen.38.30; Psa.3.0; LXX.Est.3.1\n"
+		"Zerah@Gen.38.30-Mat=H2226\tSon of Judah\tMahol@1Ki.4.31(a) + Tamar@Gen.38.6-Mat(?), Rahab@Jos.2.1-Jas(d?)\t\t\t\t>\n" +
+		"– Named\tZerah@Gen.38.30-Mat\tH2226\tZerah =ESV\tGen.38.30; Psa.3.0; LXX.Est.3.1; etc\n"
 
 	entities, err := ReadTIPNR(strings.NewReader(record))
 	require.NoError(t, err)
 	require.Len(t, entities, 1)
 
 	assert.Equal(t, []Relation{{ID: "Mahol@1Ki.4.31", Marks: "a"}}, entities[0].Fathers)
-	assert.Equal(t, []Relation{{ID: "Tamar@Gen.38.6-Mat", Marks: "?"}}, entities[0].Mothers)
+	assert.Equal(t, []Relation{
+		{ID: "Tamar@Gen.38.6-Mat", Marks: "?"}, {ID: "Rahab@Jos.2.1-Jas", Marks: "d?"},
+	}, entities[0].Mothers)
 	assert.Equal(t, []Mention{
 		{Ref: Ref{Book: "Gen", Chapter: 38, Verse: 30}},
 		{Ref: Ref{Book: "Ps", Chapter: 3, Verse: 1}},
 	}, entities[0].Forms[0].Mentions)
-	assert.Equal(t, []string{"LXX.Est.3.1"}, entities[0].Unread)
 	assert.Empty(t, entities[0].Tribe, "TIPNR's > marks an empty cell")
+}
+
+// TIPNR joins a few references with commas, with or without repeating the book
+// and chapter.
+func TestReadTIPNR_CommaJoinedReferences(t *testing.T) {
+	record := "$========== PERSON(s)\n" +
+		"Joshua@Exo.17.9-Heb=H3091\tLeader\t\t\t\t\t>\n" +
+		"– Named\tJoshua@Exo.17.9-Heb\tH1954\tHoshea\tNum.13.8,16a; Exo.1.13, Exo.1.19\n"
+
+	entities, err := ReadTIPNR(strings.NewReader(record))
+	require.NoError(t, err)
+	require.Len(t, entities, 1)
+
+	assert.Equal(t, []Mention{
+		{Ref: Ref{Book: "Num", Chapter: 13, Verse: 8}},
+		{Ref: Ref{Book: "Num", Chapter: 13, Verse: 16}, Occurrence: 1},
+		{Ref: Ref{Book: "Exod", Chapter: 1, Verse: 13}},
+		{Ref: Ref{Book: "Exod", Chapter: 1, Verse: 19}},
+	}, entities[0].Forms[0].Mentions)
+}
+
+// what cannot be read is an error, not skipped.
+func TestReadTIPNR_Unreadable(t *testing.T) {
+	const form = "– Named\tTerah@Gen.11.24-Luk\tH8646\tTerah\t"
+
+	for name, tc := range map[string]struct{ parents, form, want string }{
+		"unknown book":        {"", form + "Gen.11.24; Foo.1.1", `line 3: not a verse reference: unknown book in "Foo.1.1"`},
+		"verse with no book":  {"", form + "Gen.11.24; 26", `line 3: not a verse reference: "26"`},
+		"form with no verses": {"", "– Named\tTerah@Gen.11.24-Luk", "line 3: not a form of a name"},
+		"relation with no ID": {"Nahor", form + "Gen.11.24", `line 2: not a relation: "Nahor"`},
+		"unknown mark":        {"Nahor@Gen.11.22-Luk(x)", form + "Gen.11.24", `line 2: not a relation: "Nahor@Gen.11.22-Luk(x)"`},
+		"mother with no ID":   {"Nahor@Gen.11.22-Luk + Milcah", form + "Gen.11.24", `line 2: not a relation: "Milcah"`},
+	} {
+		t.Run(name, func(t *testing.T) {
+			_, err := ReadTIPNR(strings.NewReader("$========== PERSON(s)\n" +
+				"Terah@Gen.11.24-Luk=H8646\tMan\t" + tc.parents + "\t\t\t\t>\n" + tc.form + "\n"))
+
+			assert.ErrorContains(t, err, "tipnr.txt "+tc.want)
+		})
+	}
+}
+
+func TestFormNames(t *testing.T) {
+	for translated, want := range map[string][]string{
+		"Abram":                               {"Abram"},
+		"Haran =ESV,KJV; Harran =NIV":         {"Haran", "Harran"},
+		"Didymus =NIV,KJV; Twin =ESV":         {"Twin", "Didymus"},
+		"Jether; Jethro =ESV,NIV,KJV":         {"Jethro", "Jether"},
+		"Hoshea =ESV; Oshea =KJV;Hoshea =NIV": {"Hoshea", "Oshea"},
+		"Achaicus =KJV; [ ] =ESV,NIV":         {"Achaicus"}, // the ESV leaves the name out
+		"Jeuel =LK":                           {"Jeuel"},
+	} {
+		name, others := formNames(translated)
+
+		assert.Equal(t, want, append([]string{name}, others...), translated)
+	}
 }
 
 // a place that is also a person has parents, but its other fields are a
