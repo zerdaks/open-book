@@ -9,7 +9,7 @@ aliases:
 
 3 And they said to one another, “Come, let us make bricks and bake them thoroughly.” So they used brick instead of stone, and tar instead of mortar. ^v3
 
-4 “Come,” they said, “let us build for ourselves a city with a tower that reaches to the heavens, that we may make a name for ourselves and not be scattered over the face of all the earth.” ^v4
+4 ==“Come,” they said, “let us build for ourselves a city with a tower that reaches to the heavens, that we may make a name for ourselves and not be scattered over the face of all the earth.”== ^v4
 
 5 Then the LORD came down to see the city and the tower that the sons of men were building. ^v5
 
