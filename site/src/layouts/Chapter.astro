@@ -25,7 +25,7 @@ const base = import.meta.env.BASE_URL;
 
 <Base title={frontmatter.title} description={frontmatter.description}>
   <form class="toggles" aria-label="Show annotations">
-    <span aria-hidden="true">Show</span>
+    <button type="button">Hide all</button>
     {annotationTypes.map(({ key, label }) => (
       <label>
         <input type="checkbox" name={key} checked />
