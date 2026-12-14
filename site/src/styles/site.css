@@ -89,6 +89,7 @@ footer {
   padding-top: 3rem;
   padding-bottom: 2rem;
   display: flex;
+  gap: 0.9rem;
   font-size: 0.72rem;
   color: var(--muted);
 }
