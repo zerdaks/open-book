@@ -94,30 +94,21 @@ footer {
 }
 
 .theme {
-  display: flex;
-  gap: 0.9rem;
   margin-left: auto;
-}
-
-.theme label {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
   cursor: pointer;
 }
 
-.theme label:hover,
-.theme label:has(:checked) {
-  color: var(--ink);
-}
-
-.theme label:has(:checked) {
-  text-decoration: underline 1px var(--muted);
-  text-underline-offset: 0.35em;
-}
-
-.theme label:has(:focus-visible) {
+.theme:focus-visible {
   outline: 2px solid var(--muted);
   outline-offset: 3px;
 }
 
+.theme:hover,
 footer a:hover,
 .pager a:hover {
   color: var(--ink);
@@ -296,8 +287,7 @@ main > ul a[href*="/bible/"]:hover {
 }
 
 /* Hidden from sight only, so that the keyboard and screen readers keep it. */
-.toggles input,
-.theme input {
+.toggles input {
   position: absolute;
   opacity: 0;
   pointer-events: none;

@@ -30,12 +30,6 @@ const website = Astro.url.pathname === base &&
     name: siteName,
     url: canonical,
   };
-
-const themes = [
-  { value: "auto", label: "Auto" },
-  { value: "light", label: "Light" },
-  { value: "dark", label: "Dark" },
-];
 ---
 
 <html lang="en">
@@ -77,19 +71,7 @@ const themes = [
     </main>
     <footer>
       <a href={`${base}credits/`}>Credits</a>
-      <form class="theme" role="radiogroup" aria-label="Colour scheme">
-        {themes.map(({ value, label }) => (
-          <label>
-            <input
-              type="radio"
-              name="theme"
-              value={value}
-              checked={value === "auto"}
-            />
-            {label}
-          </label>
-        ))}
-      </form>
+      <button type="button" class="theme" hidden></button>
     </footer>
   </body>
 </html>
