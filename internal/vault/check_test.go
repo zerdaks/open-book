@@ -250,6 +250,48 @@ func TestCheck_Scores(t *testing.T) {
 	}, check(t, map[string]string{"bible/genesis/genesis-1.md": chapterNote(body + "\n")}))
 }
 
+// a cross-reference row must name its verse.
+func TestCheck_CrossReferenceRows(t *testing.T) {
+	assert.Equal(t, []string{
+		`bible/genesis/genesis-1.md: cross-reference to "john-1#^v1" is in a row that does not start with "Verse N:"`,
+	}, check(t, map[string]string{
+		"bible/genesis/genesis-1.md": chapterNote("1 In the beginning ^v1\n\n## Cross-references\n\n- Verse one: [[john-1#^v1|John 1:1]] (24)\n"),
+	}))
+}
+
+// each property's value must have the form the schema gives it.
+func TestCheck_PropertyValues(t *testing.T) {
+	assert.Empty(t, check(t, map[string]string{
+		"people/abraham.md": personNote("Abraham", "father: \"[[terah]]\"\nmember_of:\n  - \"[[hebrews]]\"\n"+
+			"date_of_birth: -2166\nchronology: traditional\ncertainty: possible\nwikidata: Q9181\ntipnr_id: test-abraham\n"),
+		"places/haran.md": noteFile("aliases:\n  - Haran\ninstance_of: place\nsources:\n  - TIPNR\nplace_type:\n  - settlement\n"+
+			"coordinate_location: [36.8667, 39]\ncoordinate_confidence: 922\n", ""),
+		"places/ur.md": noteFile("aliases:\n  - Ur\ninstance_of: place\nsources:\n  - TIPNR\ncoordinate_location: []\n", ""),
+	}))
+
+	assert.Equal(t, []string{
+		`people/abraham.md: "certainty" must be "probable" or "possible"`,
+		`people/abraham.md: "date_of_birth" must be a year, such as -2166`,
+		`people/abraham.md: "father" must be a link, such as "[[terah]]"`,
+		`people/abraham.md: "member_of" must be a list of links, such as - "[[hebrews]]"`,
+		`people/abraham.md: "spouse" must be a list of links, such as - "[[hebrews]]"`,
+		`people/abraham.md: "wikidata" must be an item ID, such as Q9181`,
+	}, check(t, map[string]string{
+		"people/abraham.md": personNote("Abraham", "father: Terah\nmember_of: \"[[hebrews]]\"\nspouse:\n  - Sarah\n"+
+			"date_of_birth: 2166 BC\nchronology: traditional\ncertainty: likely\nwikidata: 9181\n"),
+	}))
+
+	assert.Equal(t, []string{
+		`places/haran.md: "coordinate_confidence" must be a whole number from 0 to 1000`,
+		`places/haran.md: "coordinate_location" must be a latitude and a longitude, such as [36.8667, 39.0333]`,
+		`places/haran.md: "place_type" must be a list of text`,
+		`places/haran.md: "sources" must be a list of text`,
+	}, check(t, map[string]string{
+		"places/haran.md": noteFile("aliases:\n  - Haran\ninstance_of: place\nsources: TIPNR\nplace_type: settlement\n"+
+			"coordinate_location: 36.8667, 39.0333\ncoordinate_confidence: 1200\n", ""),
+	}))
+}
+
 // a highlight must be closed, hold words and take in whole links.
 func TestCheck_Highlights(t *testing.T) {
 	assert.Empty(t, check(t, map[string]string{

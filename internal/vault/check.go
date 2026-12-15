@@ -49,40 +49,74 @@ type property struct {
 	types []string
 	// required is true if every note of those types must have it.
 	required bool
+	// value is the form its value takes.
+	value valueKind
+}
+
+// valueKind is a form of property value, from the Value column of the
+// property table.
+type valueKind int
+
+const (
+	// anyValue is not checked here: instance_of and chronology have their
+	// own checks.
+	anyValue valueKind = iota
+	linkValue
+	linksValue
+	yearValue
+	coordinatesValue
+	confidenceValue
+	textsValue
+	textValue
+	certaintyValue
+	itemIDValue
+)
+
+// valueForms says what each kind of value must be, for its problem message.
+var valueForms = map[valueKind]string{
+	linkValue:        `a link, such as "[[terah]]"`,
+	linksValue:       `a list of links, such as - "[[hebrews]]"`,
+	yearValue:        "a year, such as -2166",
+	coordinatesValue: "a latitude and a longitude, such as [36.8667, 39.0333]",
+	confidenceValue:  "a whole number from 0 to 1000",
+	textsValue:       "a list of text",
+	textValue:        "text",
+	certaintyValue:   `"probable" or "possible"`,
+	itemIDValue:      "an item ID, such as Q9181",
 }
 
 // properties is the property table in agent/schemas/notes.md.
 var properties = map[string]property{
-	"aliases":               {types: append([]string{chapter}, annotationTypes...), required: true},
+	"aliases":               {types: append([]string{chapter}, annotationTypes...), required: true, value: textsValue},
 	"instance_of":           {types: annotationTypes, required: true},
-	"father":                {types: []string{person}},
-	"mother":                {types: []string{person}},
-	"spouse":                {types: []string{person}},
-	"sibling":               {types: []string{person}},
-	"date_of_birth":         {types: []string{person}},
-	"date_of_death":         {types: []string{person}},
-	"place_of_birth":        {types: []string{person}},
-	"place_of_death":        {types: []string{person}},
-	"member_of":             {types: []string{person}},
-	"part_of":               {types: []string{group, event}},
-	"located_in":            {types: []string{place}},
-	"place_type":            {types: []string{place}},
-	"coordinate_location":   {types: []string{place}},
-	"coordinate_confidence": {types: []string{place}},
-	"participant":           {types: []string{event}},
-	"location":              {types: []string{event}},
-	"time_period":           {types: []string{event}},
-	"follows":               {types: []string{event, period}},
-	"verses":                {types: []string{event}},
-	"point_in_time":         {types: []string{event, period}},
-	"start_time":            {types: []string{event, period}},
-	"end_time":              {types: []string{event, period}},
+	"father":                {types: []string{person}, value: linkValue},
+	"mother":                {types: []string{person}, value: linkValue},
+	"spouse":                {types: []string{person}, value: linksValue},
+	"sibling":               {types: []string{person}, value: linksValue},
+	"date_of_birth":         {types: []string{person}, value: yearValue},
+	"date_of_death":         {types: []string{person}, value: yearValue},
+	"place_of_birth":        {types: []string{person}, value: linkValue},
+	"place_of_death":        {types: []string{person}, value: linkValue},
+	"member_of":             {types: []string{person}, value: linksValue},
+	"part_of":               {types: []string{group, event}, value: linkValue},
+	"located_in":            {types: []string{place}, value: linkValue},
+	"place_type":            {types: []string{place}, value: textsValue},
+	"coordinate_location":   {types: []string{place}, value: coordinatesValue},
+	"coordinate_confidence": {types: []string{place}, value: confidenceValue},
+	"participant":           {types: []string{event}, value: linksValue},
+	"location":              {types: []string{event}, value: linksValue},
+	"time_period":           {types: []string{event}, value: linkValue},
+	"follows":               {types: []string{event, period}, value: linkValue},
+	"verses":                {types: []string{event}, value: linksValue},
+	"point_in_time":         {types: []string{event, period}, value: yearValue},
+	"start_time":            {types: []string{event, period}, value: yearValue},
+	"end_time":              {types: []string{event, period}, value: yearValue},
 	"chronology":            {types: []string{person, event, period}},
-	"sources":               {types: annotationTypes, required: true},
-	"certainty":             {types: annotationTypes},
-	"wikidata":              {types: annotationTypes},
-	"theographic_id":        {types: annotationTypes},
-	"tipnr_id":              {types: []string{person, place}},
+	"sources":               {types: annotationTypes, required: true, value: textsValue},
+	"certainty":             {types: annotationTypes, value: certaintyValue},
+	"wikidata":              {types: annotationTypes, value: itemIDValue},
+	"theographic_id":        {types: annotationTypes, value: textValue},
+	"tipnr_id":              {types: []string{person, place}, value: textValue},
 }
 
 // dateProperties lists the properties that hold a date.
@@ -108,7 +142,12 @@ var inverses = map[string]string{
 	"followed_by":    "follows",
 }
 
-var slug = regexp.MustCompile(`^[a-z0-9]+(-[a-z0-9]+)*$`)
+var (
+	slug = regexp.MustCompile(`^[a-z0-9]+(-[a-z0-9]+)*$`)
+	// oneLink matches a value that is a single wikilink and nothing else.
+	oneLink = regexp.MustCompile(`^\[\[[^\[\]]+\]\]$`)
+	itemID  = regexp.MustCompile(`^Q[0-9]+$`)
+)
 
 // Check reports every way the notes break the conventions, sorted by path.
 // It changes nothing.
@@ -137,6 +176,7 @@ func Check(notes []Note) []Problem {
 		}
 
 		checkProperties(n, noteType, report)
+		checkValues(n, report)
 		checkChronology(n, report)
 		checkLinkForms(n, report)
 		checkVerseLinks(n, byName, report)
@@ -233,6 +273,90 @@ func checkProperties(n Note, noteType string, report reporter) {
 		if got, ok := n.Properties["instance_of"].(string); ok && got != noteType {
 			report(n, "instance_of is %q, but the note is in the folder for %s notes", got, noteType)
 		}
+	}
+}
+
+// checkValues reports property values that do not have the form the property
+// table gives them. An empty value is left to checkProperties, and
+// coordinate_location: [] records that a place has no site.
+func checkValues(n Note, report reporter) {
+	names := make([]string, 0, len(n.Properties))
+	for name := range n.Properties {
+		names = append(names, name)
+	}
+
+	sort.Strings(names)
+
+	for _, name := range names {
+		value := n.Properties[name]
+		kind := properties[name].value
+
+		if kind != anyValue && !isEmpty(value) && !hasForm(kind, value) {
+			report(n, "%q must be %s", name, valueForms[kind])
+		}
+	}
+}
+
+// hasForm reports whether a value, which is not empty, has the form kind.
+func hasForm(kind valueKind, value any) bool {
+	switch kind {
+	case linkValue:
+		s, ok := value.(string)
+
+		return ok && oneLink.MatchString(s)
+	case linksValue:
+		return eachItem(value, func(item any) bool { return hasForm(linkValue, item) })
+	case yearValue:
+		_, ok := value.(int)
+
+		return ok
+	case coordinatesValue:
+		at, ok := value.([]any)
+		if !ok || len(at) != 2 {
+			return false
+		}
+
+		lat, latOK := number(at[0])
+		lon, lonOK := number(at[1])
+
+		return latOK && lonOK && lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180
+	case confidenceValue:
+		c, ok := value.(int)
+
+		return ok && c >= 0 && c <= 1000
+	case textsValue:
+		return eachItem(value, func(item any) bool { return hasForm(textValue, item) })
+	case textValue:
+		s, ok := value.(string)
+
+		return ok && s != ""
+	case certaintyValue:
+		return value == "probable" || value == "possible"
+	case itemIDValue:
+		s, ok := value.(string)
+
+		return ok && itemID.MatchString(s)
+	default:
+		return true
+	}
+}
+
+// eachItem reports whether value is a list whose every item passes ok.
+func eachItem(value any, ok func(any) bool) bool {
+	items, isList := value.([]any)
+
+	return isList && !slices.ContainsFunc(items, func(item any) bool { return !ok(item) })
+}
+
+// number returns a YAML number, whole or not, as a float.
+func number(value any) (float64, bool) {
+	switch v := value.(type) {
+	case int:
+		return float64(v), true
+	case float64:
+		return v, true
+	default:
+		return 0, false
 	}
 }
 
@@ -373,9 +497,14 @@ func checkHighlights(n Note, report reporter) {
 	}
 }
 
-// checkScores reports cross-references without their score.
+// checkScores reports cross-references without their score, or in a row
+// that does not name its verse.
 func checkScores(n Note, report reporter) {
 	for _, link := range n.Links {
+		if link.In == InCrossReferences && link.Verse == 0 {
+			report(n, `cross-reference to %q is in a row that does not start with "Verse N:"`, link.Target+"#^"+link.Block)
+		}
+
 		if link.In == InCrossReferences && link.Score == "" {
 			report(n, "cross-reference to %q has no score after it, such as (24)", link.Target+"#^"+link.Block)
 		}
