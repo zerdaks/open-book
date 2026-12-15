@@ -167,8 +167,9 @@ type Decisions struct {
 	// verses and skips hold each chapter's links and skipped IDs by verse.
 	verses map[string]map[int][]link
 	skips  map[string]map[string][]int
-	// everywhere holds the IDs skipped in every chapter.
-	everywhere map[string]bool
+	// everywhere holds the IDs skipped in every chapter, and the chapter whose
+	// file skips each.
+	everywhere map[string]string
 }
 
 var (
@@ -188,7 +189,7 @@ func ReadDecisions(fsys fs.FS) (*Decisions, error) {
 		byName:     map[string]*entity{},
 		verses:     map[string]map[int][]link{},
 		skips:      map[string]map[string][]int{},
-		everywhere: map[string]bool{},
+		everywhere: map[string]string{},
 	}
 
 	files := make(map[string]file, len(names))
@@ -265,7 +266,7 @@ func (d *Decisions) addEntities(chapter string, f file) error {
 
 	for _, id := range sortedKeys(f.Skip) {
 		if f.Skip[id].everywhere {
-			d.everywhere[id] = true
+			d.everywhere[id] = chapter
 
 			continue
 		}
@@ -354,6 +355,10 @@ func (d *Decisions) checkEntities() error {
 			return fail("is a %s: only a place has openbible and site", e.kind)
 		}
 
+		if e.Site != "" && e.OpenBible == "" {
+			return fail("has a site but no openbible")
+		}
+
 		if (e.kind == event || e.kind == period) && e.TIPNR != "" {
 			return fail("is a %s, which TIPNR does not list", e.kind)
 		}
@@ -367,7 +372,7 @@ func (d *Decisions) checkEntities() error {
 		}
 
 		for _, id := range e.ids() {
-			if d.everywhere[id] {
+			if d.everywhere[id] != "" {
 				return fail("has the ID %s, which is also skipped everywhere", id)
 			}
 

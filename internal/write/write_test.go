@@ -370,8 +370,11 @@ func TestChapter_SeveralRecords(t *testing.T) {
 		}
 	}
 
+	// The event's other locations are now named by no source, so not skipped.
+	unskip := strings.NewReplacer("  recRxBBePxyyV6TFO: everywhere\n", "", "  recUySlrBva4ffoVs: everywhere\n", "")
+
 	write := func(decisions string) Result {
-		r, err := chapter(t, lib, "genesis-12", map[string]string{"genesis-12": decisions}, nil)
+		r, err := chapter(t, lib, "genesis-12", map[string]string{"genesis-12": unskip.Replace(decisions)}, nil)
 		require.NoError(t, err)
 
 		return r
@@ -427,7 +430,11 @@ func TestChapter_OneSource(t *testing.T) {
 		}
 	}
 
-	r, err := chapter(t, lib, "genesis-12", map[string]string{"genesis-12": genesis12}, nil)
+	// Abraham's other partners are now named by no source, so not skipped.
+	decisions := strings.NewReplacer("  recL1zd3NT68owBAG: everywhere\n", "", "  recr0xWgepJBPsiGH: everywhere\n", "").
+		Replace(genesis12)
+
+	r, err := chapter(t, lib, "genesis-12", map[string]string{"genesis-12": decisions}, nil)
 	require.NoError(t, err)
 
 	assert.Contains(t, r.OneSource, "TIPNR: Abraham: spouse: Sarah")
@@ -596,6 +603,7 @@ func TestChapter_Errors(t *testing.T) {
 		{"  Lot: {theographic: recH5aFqTzpwfDSRi}", "  Lot: {id: recH5aFqTzpwfDSRi}", "field id not found"},
 		{"openbible: a6d9af3", "openbible: a6d9af3\n    site: m1", "has the site m1, which"},
 		{"openbible: a6d9af3", "openbible: none", "has no place none"},
+		{"openbible: a6d9af3", "site: m1", "has a site but no openbible"},
 		{"certainty: probable", "certainty: sure", "use probable or possible"},
 		{"wikidata: Q9181", "wikidata: Abraham", "not an item ID"},
 		{"wikidata: Q9181", "choose: {father: [Lot]}", `chooses "Lot" for father, which no source gives`},
@@ -603,6 +611,8 @@ func TestChapter_Errors(t *testing.T) {
 		{"wikidata: Q9181", "choose: {location: []}", "not a choice for a person"},
 		{"reccZB8SVU5bEMcgo: everywhere", "reccZB8SVU5bEMcgo: always", `skip takes "everywhere"`},
 		{"reccZB8SVU5bEMcgo: everywhere", "recH5aFqTzpwfDSRi: everywhere", "also skipped everywhere"},
+		{"reccZB8SVU5bEMcgo: everywhere", "recNone: everywhere", "genesis-12: skips recNone, which no source has"},
+		{"reccZB8SVU5bEMcgo: everywhere", "recNone: [4]", "genesis-12: skips recNone, which no source has"},
 	} {
 		_, err := chapter(t, library(t), "genesis-12",
 			map[string]string{"genesis-12": with(t, test.old, test.replacement)}, nil)

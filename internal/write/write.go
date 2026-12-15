@@ -77,6 +77,10 @@ func Chapter(lib *sources.Library, b brief.Brief, decisions *Decisions, notes []
 		}
 	}
 
+	if err := w.checkSkips(); err != nil {
+		return Result{}, err
+	}
+
 	w.existing = matchNotes(decisions.entities, notes)
 	w.highlighted = highlightedVerses(b.Slug, notes)
 
@@ -388,11 +392,35 @@ func (w *writer) listUndecidedWords(v brief.Verse, links []link, decided []span)
 	}
 }
 
+// checkSkips returns an error if a skip names an ID no source has, which
+// would skip nothing.
+func (w *writer) checkSkips() error {
+	fail := func(chapter, id string) error {
+		return fmt.Errorf("%w: %s: skips %s, which no source has", errDecision, chapter, id)
+	}
+
+	for _, id := range sortedKeys(w.decisions.everywhere) {
+		if !w.records.has(id) {
+			return fail(w.decisions.everywhere[id], id)
+		}
+	}
+
+	for _, chapter := range sortedKeys(w.decisions.skips) {
+		for _, id := range sortedKeys(w.decisions.skips[chapter]) {
+			if !w.records.has(id) {
+				return fail(chapter, id)
+			}
+		}
+	}
+
+	return nil
+}
+
 // listUndecidedRecords lists the entities the sources record in a verse that
 // it neither links to nor skips.
 func (w *writer) listUndecidedRecords(v brief.Verse, links []link) {
 	covered := func(id string) bool {
-		return w.decisions.everywhere[id] || slices.Contains(w.decisions.skips[w.brief.Slug][id], v.Number) ||
+		return w.decisions.everywhere[id] != "" || slices.Contains(w.decisions.skips[w.brief.Slug][id], v.Number) ||
 			slices.ContainsFunc(links, func(l link) bool {
 				return l.entity != nil && slices.Contains(l.entity.ids(), id)
 			})
