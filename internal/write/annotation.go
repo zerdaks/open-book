@@ -389,7 +389,7 @@ func (f *facts) resolve(property string, claims []claim, kinds []noteType) ([]*e
 		target := f.decisions.find(c.id, kinds...)
 
 		switch {
-		case target == f.entity || f.decisions.everywhere[c.id]:
+		case target == f.entity || f.decisions.everywhere[c.id] != "":
 		case target != nil:
 			entities = appendNew(entities, target)
 			certain[target] = certain[target] || c.certain

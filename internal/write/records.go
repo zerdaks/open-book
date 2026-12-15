@@ -28,6 +28,9 @@ type records struct {
 	tipnr   map[string]sources.TIPNREntity
 	ancient map[string]sources.AncientPlace
 	tribes  map[string]bool
+	// mentioned holds the IDs another record names, such as a relative or
+	// a location, which may have no record of their own.
+	mentioned map[string]bool
 }
 
 func newRecords(lib *sources.Library) records {
@@ -41,10 +44,46 @@ func newRecords(lib *sources.Library) records {
 		ancient: index(lib.AncientPlaces, func(p sources.AncientPlace) string { return p.ID }),
 		verses:  make(map[string]string, len(lib.TheographicVerses)),
 		tribes:  map[string]bool{},
+
+		mentioned: map[string]bool{},
+	}
+
+	mention := func(lists ...[]string) {
+		for _, ids := range lists {
+			for _, id := range ids {
+				r.mentioned[id] = true
+			}
+		}
+	}
+
+	for _, p := range lib.TheographicPeople {
+		mention(p.BirthPlace, p.DeathPlace, p.Father, p.Mother, p.Partners, p.Siblings,
+			p.HalfSiblingsSameFather, p.HalfSiblingsSameMother, p.MemberOf)
+	}
+
+	for _, p := range lib.TheographicPlaces {
+		mention(p.PartOf)
+	}
+
+	for _, e := range lib.TheographicEvents {
+		mention(e.Participants, e.Groups, e.Locations, e.PartOf, e.Predecessor)
+	}
+
+	for _, g := range lib.TheographicGroups {
+		mention(g.Members, g.PartOf)
+	}
+
+	for _, e := range lib.TIPNR {
+		for _, relations := range [][]sources.Relation{e.Fathers, e.Mothers, e.Siblings, e.Partners, e.Offspring} {
+			for _, rel := range relations {
+				r.mentioned[rel.ID] = true
+			}
+		}
 	}
 
 	for _, v := range lib.TheographicVerses {
 		r.verses[v.ID] = v.OSIS
+		mention(v.People, v.Places, v.Events)
 	}
 
 	for _, e := range lib.TIPNR {
@@ -125,6 +164,20 @@ func (r records) check(e *entity) error {
 	}
 
 	return nil
+}
+
+// has reports whether a Theographic record, TIPNR entity or tribe, or
+// OpenBible place has the ID, or another record names it: the IDs a skip can
+// name.
+func (r records) has(id string) bool {
+	_, person := r.people[id]
+	_, place := r.places[id]
+	_, group := r.groups[id]
+	_, event := r.events[id]
+	_, name := r.tipnr[id]
+	_, ancient := r.ancient[id]
+
+	return person || place || group || event || name || ancient || r.tribes[id] || r.mentioned[id]
 }
 
 // label names a source's ID in a message, such as "terah_2841 (recXBYSWubfkpqNQm)".
