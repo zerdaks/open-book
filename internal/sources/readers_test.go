@@ -38,7 +38,7 @@ func TestBooks(t *testing.T) {
 	assert.Len(t, Books, 66)
 	assert.Len(t, byOSIS, 66)
 	assert.Len(t, byBSB, 66)
-	assert.Len(t, byTIPNR, 68, "66 codes and two alternatives")
+	assert.Len(t, byTIPNR, 66)
 }
 
 // ReadBSB skips the header and reads every verse, whatever the book's name.
@@ -100,8 +100,8 @@ func TestReadTIPNR(t *testing.T) {
 	assert.Contains(t, haran.Forms[0].Mentions, Mention{Ref: Ref{Book: "Gen", Chapter: 12, Verse: 5}})
 }
 
-// relations keep TIPNR's marks, a psalm title's verse 0 is read as verse 1,
-// where the BSB prints the title, and what names no verse of the BSB is left out.
+// relations keep TIPNR's marks, a psalm title keeps verse 0, and what names
+// no verse of the BSB is left out.
 func TestReadTIPNR_MarksAndReferences(t *testing.T) {
 	record := "$========== PERSON(s)\n" +
 		"Zerah@Gen.38.30-Mat=H2226\tSon of Judah\tMahol@1Ki.4.31(a) + Tamar@Gen.38.6-Mat(?), Rahab@Jos.2.1-Jas(d?)\t\t\t\t>\n" +
@@ -117,7 +117,7 @@ func TestReadTIPNR_MarksAndReferences(t *testing.T) {
 	}, entities[0].Mothers)
 	assert.Equal(t, []Mention{
 		{Ref: Ref{Book: "Gen", Chapter: 38, Verse: 30}},
-		{Ref: Ref{Book: "Ps", Chapter: 3, Verse: 1}},
+		{Ref: Ref{Book: "Ps", Chapter: 3, Verse: 0}},
 	}, entities[0].Forms[0].Mentions)
 	assert.Empty(t, entities[0].Tribe, "TIPNR's > marks an empty cell")
 }
@@ -328,7 +328,7 @@ func TestReadGeocoding_BadLine(t *testing.T) {
 
 // Load reads every source file, and says to fetch them when one is missing.
 func TestLoad(t *testing.T) {
-	lib, err := Load(os.DirFS("testdata"))
+	lib, err := Load(os.DirFS("testdata"), nil)
 	require.NoError(t, err)
 
 	assert.Len(t, lib.Verses, 7)
@@ -342,7 +342,7 @@ func TestLoad(t *testing.T) {
 	assert.Len(t, lib.AncientPlaces, 1)
 	assert.Len(t, lib.ModernPlaces, 1)
 
-	_, err = Load(os.DirFS(t.TempDir()))
+	_, err = Load(os.DirFS(t.TempDir()), nil)
 	require.ErrorContains(t, err, "bsb.txt")
 	assert.ErrorContains(t, err, "run openbook fetch")
 }

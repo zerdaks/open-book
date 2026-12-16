@@ -1,0 +1,112 @@
+# Where a source's references differ from the Berean Standard Bible's.
+# openbook stops when an entry no longer applies.
+#
+# verses: per source (cross-references, tipnr, theographic, geocoding), its
+# verse -> the Berean Standard Bible's.
+verses:
+  cross-references:
+    # The BSB prints verse 15 at the end of verse 14.
+    3John.1.15: 3John.1.14
+  tipnr:
+    # TIPNR numbers a psalm's title as verse 0; the BSB prints it in verse 1.
+    Ps.3.0: Ps.3.1
+    Ps.4.0: Ps.4.1
+    Ps.5.0: Ps.5.1
+    Ps.6.0: Ps.6.1
+    Ps.7.0: Ps.7.1
+    Ps.8.0: Ps.8.1
+    Ps.9.0: Ps.9.1
+    Ps.11.0: Ps.11.1
+    Ps.12.0: Ps.12.1
+    Ps.13.0: Ps.13.1
+    Ps.14.0: Ps.14.1
+    Ps.15.0: Ps.15.1
+    Ps.16.0: Ps.16.1
+    Ps.17.0: Ps.17.1
+    Ps.18.0: Ps.18.1
+    Ps.19.0: Ps.19.1
+    Ps.20.0: Ps.20.1
+    Ps.21.0: Ps.21.1
+    Ps.22.0: Ps.22.1
+    Ps.23.0: Ps.23.1
+    Ps.24.0: Ps.24.1
+    Ps.25.0: Ps.25.1
+    Ps.26.0: Ps.26.1
+    Ps.27.0: Ps.27.1
+    Ps.28.0: Ps.28.1
+    Ps.29.0: Ps.29.1
+    Ps.30.0: Ps.30.1
+    Ps.31.0: Ps.31.1
+    Ps.32.0: Ps.32.1
+    Ps.34.0: Ps.34.1
+    Ps.35.0: Ps.35.1
+    Ps.36.0: Ps.36.1
+    Ps.37.0: Ps.37.1
+    Ps.38.0: Ps.38.1
+    Ps.39.0: Ps.39.1
+    Ps.40.0: Ps.40.1
+    Ps.41.0: Ps.41.1
+    Ps.42.0: Ps.42.1
+    Ps.44.0: Ps.44.1
+    Ps.45.0: Ps.45.1
+    Ps.46.0: Ps.46.1
+    Ps.47.0: Ps.47.1
+    Ps.48.0: Ps.48.1
+    Ps.49.0: Ps.49.1
+    Ps.50.0: Ps.50.1
+    Ps.51.0: Ps.51.1
+    Ps.52.0: Ps.52.1
+    Ps.53.0: Ps.53.1
+    Ps.54.0: Ps.54.1
+    Ps.55.0: Ps.55.1
+    Ps.56.0: Ps.56.1
+    Ps.57.0: Ps.57.1
+    Ps.58.0: Ps.58.1
+    Ps.59.0: Ps.59.1
+    Ps.60.0: Ps.60.1
+    Ps.61.0: Ps.61.1
+    Ps.62.0: Ps.62.1
+    Ps.63.0: Ps.63.1
+    Ps.64.0: Ps.64.1
+    Ps.65.0: Ps.65.1
+    Ps.68.0: Ps.68.1
+    Ps.69.0: Ps.69.1
+    Ps.70.0: Ps.70.1
+    Ps.72.0: Ps.72.1
+    Ps.73.0: Ps.73.1
+    Ps.74.0: Ps.74.1
+    Ps.75.0: Ps.75.1
+    Ps.76.0: Ps.76.1
+    Ps.77.0: Ps.77.1
+    Ps.78.0: Ps.78.1
+    Ps.79.0: Ps.79.1
+    Ps.80.0: Ps.80.1
+    Ps.81.0: Ps.81.1
+    Ps.82.0: Ps.82.1
+    Ps.83.0: Ps.83.1
+    Ps.84.0: Ps.84.1
+    Ps.85.0: Ps.85.1
+    Ps.86.0: Ps.86.1
+    Ps.87.0: Ps.87.1
+    Ps.88.0: Ps.88.1
+    Ps.89.0: Ps.89.1
+    Ps.90.0: Ps.90.1
+    Ps.101.0: Ps.101.1
+    Ps.103.0: Ps.103.1
+    Ps.108.0: Ps.108.1
+    Ps.109.0: Ps.109.1
+    Ps.110.0: Ps.110.1
+    Ps.122.0: Ps.122.1
+    Ps.124.0: Ps.124.1
+    Ps.127.0: Ps.127.1
+    Ps.131.0: Ps.131.1
+    Ps.132.0: Ps.132.1
+    Ps.133.0: Ps.133.1
+    Ps.138.0: Ps.138.1
+    Ps.139.0: Ps.139.1
+    Ps.140.0: Ps.140.1
+    Ps.141.0: Ps.141.1
+    Ps.142.0: Ps.142.1
+    Ps.143.0: Ps.143.1
+    Ps.144.0: Ps.144.1
+    Ps.145.0: Ps.145.1

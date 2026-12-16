@@ -37,8 +37,11 @@ linters:
     depguard:
       rules:
         base: # standard library, and the module's own internal packages
-          files: ["$all", "!**/internal/vault/*.go", "!**/internal/write/*.go", "!**/cmd/**/*.go", "!$test"]
+          files: ["$all", "!**/internal/vault/*.go", "!**/internal/write/*.go", "!**/internal/sources/inconsistencies.go", "!**/cmd/**/*.go", "!$test"]
           allow: [$gostd, github.com/zerdaks/open-book/internal]
+        inconsistencies: # reads inconsistencies.yaml
+          files: ["**/internal/sources/inconsistencies.go"]
+          allow: [$gostd, go.yaml.in/yaml/v3]
         vault: # reads notes: YAML front matter, Markdown body
           files: ["**/internal/vault/*.go", "!$test"]
           allow: [$gostd, go.yaml.in/yaml/v3, github.com/yuin/goldmark, go.abhg.dev/goldmark/wikilink, go.abhg.dev/goldmark/hashtag]

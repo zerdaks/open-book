@@ -14,7 +14,9 @@
 //
 // import gathers what the downloaded sources say about one chapter, such as
 // "genesis-12", into a brief at tmp/briefs/<chapter>.md, for the agent to
-// decide from. It changes nothing in the vault.
+// decide from. It changes nothing in the vault. It applies
+// inconsistencies.yaml, and fails on a stale entry or a verse of the chapter
+// the Berean Standard Bible lacks.
 //
 // write writes one chapter's note, and the notes of the people, places, groups,
 // events and periods it involves, into the vault. It works from the downloaded
@@ -36,6 +38,8 @@ package main
 
 import (
 	"context"
+	_ "embed" // for inconsistenciesYAML
+	"errors"
 	"fmt"
 	"io"
 	"io/fs"
@@ -43,6 +47,7 @@ import (
 	"os"
 	"path"
 	"path/filepath"
+	"strings"
 	"time"
 
 	"github.com/zerdaks/open-book/internal/brief"
@@ -65,7 +70,12 @@ const (
 	briefsDir    = "tmp/briefs"
 	decisionsDir = "agent/decisions"
 	vaultDir     = "vault"
+	// inconsistenciesFile is the file built into the command.
+	inconsistenciesFile = "cmd/openbook/inconsistencies.yaml"
 )
+
+//go:embed inconsistencies.yaml
+var inconsistenciesYAML string
 
 // Files site reads and writes.
 const (
@@ -95,6 +105,8 @@ type env struct {
 	files []sources.File
 	// sourcesDir and briefsDir are the folders import reads and writes.
 	sourcesDir, briefsDir string
+	// inconsistencies opens inconsistencies.yaml.
+	inconsistencies func() io.Reader
 	// decisionsDir and vaultDir are the folders write reads the decisions from
 	// and writes notes to.
 	decisionsDir, vaultDir string
@@ -111,8 +123,9 @@ func main() {
 		now:    time.Now,
 		files:  sources.Files,
 
-		sourcesDir: sourcesDir,
-		briefsDir:  briefsDir,
+		sourcesDir:      sourcesDir,
+		briefsDir:       briefsDir,
+		inconsistencies: func() io.Reader { return strings.NewReader(inconsistenciesYAML) },
 
 		decisionsDir: decisionsDir,
 		vaultDir:     vaultDir,
@@ -209,8 +222,15 @@ func gather(slug string, e env) (*sources.Library, brief.Brief, error) {
 		return nil, brief.Brief{}, err
 	}
 
-	lib, err := sources.Load(e.open(e.sourcesDir))
+	inc, err := sources.ReadInconsistencies(e.inconsistencies())
 	if err != nil {
+		return nil, brief.Brief{}, fmt.Errorf("%s: %w", inconsistenciesFile, err)
+	}
+
+	lib, err := sources.Load(e.open(e.sourcesDir), inc)
+	if errors.Is(err, sources.ErrInconsistency) {
+		return nil, brief.Brief{}, fmt.Errorf("%s: %w", inconsistenciesFile, err)
+	} else if err != nil {
 		return nil, brief.Brief{}, fmt.Errorf("%s: %w", e.sourcesDir, err)
 	}
 

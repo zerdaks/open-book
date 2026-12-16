@@ -20,8 +20,10 @@ type Library struct {
 	ModernPlaces      []ModernPlace
 }
 
-// Load reads every file in Files from fsys, the download folder.
-func Load(fsys fs.FS) (*Library, error) {
+// Load reads every file in Files from fsys, the download folder, and applies
+// inc, which may be nil. It fails on an unreadable Theographic or
+// OpenBible.info reference, and with ErrInconsistency on a stale entry.
+func Load(fsys fs.FS, inc *Inconsistencies) (*Library, error) {
 	var (
 		lib Library
 		err error
@@ -65,7 +67,65 @@ func Load(fsys fs.FS) (*Library, error) {
 		return nil, err
 	}
 
+	used, err := lib.apply(inc)
+	if err != nil {
+		return nil, err
+	}
+
+	if err := inc.check(lib.Verses, used); err != nil {
+		return nil, err
+	}
+
 	return &lib, nil
+}
+
+// apply moves the references inc lists, failing on one it cannot read, and
+// returns the entries it used.
+func (lib *Library) apply(inc *Inconsistencies) (map[string]bool, error) {
+	used := map[string]bool{}
+
+	for i := range lib.CrossReferences {
+		c := &lib.CrossReferences[i]
+		c.From = inc.verse(sourceCrossReferences, c.From, used)
+		c.To = inc.verse(sourceCrossReferences, c.To, used)
+
+		if c.ToEnd != (Ref{}) {
+			c.ToEnd = inc.verse(sourceCrossReferences, c.ToEnd, used)
+		}
+	}
+
+	for i := range lib.TIPNR {
+		for j := range lib.TIPNR[i].Forms {
+			for k := range lib.TIPNR[i].Forms[j].Mentions {
+				m := &lib.TIPNR[i].Forms[j].Mentions[k]
+				m.Ref = inc.verse(sourceTIPNR, m.Ref, used)
+			}
+		}
+	}
+
+	for i := range lib.TheographicVerses {
+		v := &lib.TheographicVerses[i]
+		r, err := ParseOSIS(v.OSIS)
+		if err != nil {
+			return nil, fmt.Errorf("theographic-verses.json: %w", err)
+		}
+
+		v.OSIS = inc.verse(sourceTheographic, r, used).String()
+	}
+
+	for i := range lib.AncientPlaces {
+		p := &lib.AncientPlaces[i]
+		for j, osis := range p.Verses {
+			r, err := ParseOSIS(osis)
+			if err != nil {
+				return nil, fmt.Errorf("geocoding-ancient.jsonl: %s: %w", p.ID, err)
+			}
+
+			p.Verses[j] = inc.verse(sourceGeocoding, r, used).String()
+		}
+	}
+
+	return used, nil
 }
 
 // into returns a function that reads a file with readFile into dst.
