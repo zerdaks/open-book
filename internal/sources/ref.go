@@ -70,25 +70,17 @@ var Books = []Book{
 
 // Books by each source's name for them.
 var (
-	byOSIS = booksBy(func(b Book) string { return b.OSIS }, nil)
-	byBSB  = booksBy(func(b Book) string { return b.BSB }, nil)
-	// TIPNR writes a few references with other codes.
-	byTIPNR = booksBy(func(b Book) string { return b.TIPNR }, map[string]string{"Jam": "Jas", "Ezra": "Ezra"})
+	byOSIS  = booksBy(func(b Book) string { return b.OSIS })
+	byBSB   = booksBy(func(b Book) string { return b.BSB })
+	byTIPNR = booksBy(func(b Book) string { return b.TIPNR })
 )
 
-// booksBy indexes Books by key, and by each other name in others, which maps
-// a name to a book's OSIS code.
-func booksBy(key func(Book) string, others map[string]string) map[string]Book {
-	m := make(map[string]Book, len(Books)+len(others))
-	osis := make(map[string]Book, len(Books))
+// booksBy indexes Books by key.
+func booksBy(key func(Book) string) map[string]Book {
+	m := make(map[string]Book, len(Books))
 
 	for _, b := range Books {
 		m[key(b)] = b
-		osis[b.OSIS] = b
-	}
-
-	for name, code := range others {
-		m[name] = osis[code]
 	}
 
 	return m
@@ -111,6 +103,11 @@ var errRef = errors.New("not a verse reference")
 
 // ParseOSIS reads a reference such as "Gen.12.4".
 func ParseOSIS(s string) (Ref, error) {
+	return parseOSIS(s, 1)
+}
+
+// parseOSIS reads a reference whose verse is at least first.
+func parseOSIS(s string, first int) (Ref, error) {
 	parts := strings.Split(s, ".")
 	if len(parts) != 3 {
 		return Ref{}, fmt.Errorf("%w: %q", errRef, s)
@@ -120,7 +117,7 @@ func ParseOSIS(s string) (Ref, error) {
 		return Ref{}, fmt.Errorf("%w: unknown book in %q", errRef, s)
 	}
 
-	return refFrom(parts[0], parts[1], parts[2], s)
+	return refFrom(parts[0], parts[1], parts[2], s, first)
 }
 
 // parseBSB reads a reference such as "Genesis 12:4" or "1 Samuel 17:4".
@@ -140,7 +137,7 @@ func parseBSB(s string) (Ref, error) {
 		return Ref{}, fmt.Errorf("%w: %q", errRef, s)
 	}
 
-	return refFrom(book.OSIS, chapter, verse, s)
+	return refFrom(book.OSIS, chapter, verse, s, 1)
 }
 
 // parseTIPNR reads a reference such as "Gen.12.4a", where a letter marks
@@ -163,26 +160,20 @@ func parseTIPNR(s string) (Ref, int, error) {
 		verse = verse[:n-1]
 	}
 
-	// TIPNR numbers a psalm's title as verse 0. The Berean Standard Bible
-	// prints the title at the start of verse 1, so a name in the title is
-	// in verse 1. Every other verse is numbered alike.
-	if verse == "0" {
-		verse = "1"
-	}
-
-	ref, err := refFrom(book.OSIS, parts[1], verse, s)
+	// A psalm's title is verse 0; inconsistencies.yaml moves it.
+	ref, err := refFrom(book.OSIS, parts[1], verse, s, 0)
 
 	return ref, occurrence, err
 }
 
-func refFrom(book, chapter, verse, s string) (Ref, error) {
+func refFrom(book, chapter, verse, s string, first int) (Ref, error) {
 	c, err := strconv.Atoi(chapter)
 	if err != nil || c < 1 {
 		return Ref{}, fmt.Errorf("%w: chapter in %q", errRef, s)
 	}
 
 	v, err := strconv.Atoi(verse)
-	if err != nil || v < 1 {
+	if err != nil || v < first {
 		return Ref{}, fmt.Errorf("%w: verse in %q", errRef, s)
 	}
 

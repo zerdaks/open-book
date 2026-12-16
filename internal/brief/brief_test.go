@@ -17,7 +17,7 @@ import (
 func excerpts(t *testing.T) *sources.Library {
 	t.Helper()
 
-	lib, err := sources.Load(os.DirFS("../sources/testdata"))
+	lib, err := sources.Load(os.DirFS("../sources/testdata"), nil)
 	require.NoError(t, err)
 
 	return lib
@@ -127,6 +127,44 @@ func TestGather_NoVerses(t *testing.T) {
 
 	_, err = Gather(excerpts(t), book, chapter)
 	assert.ErrorIs(t, err, errNoVerses)
+}
+
+// a reference to a verse the Berean Standard Bible lacks stops the brief.
+func TestGather_Unplaced(t *testing.T) {
+	book, chapter, err := ParseChapter("genesis-12")
+	require.NoError(t, err)
+
+	gen := func(verse int) sources.Ref { return sources.Ref{Book: "Gen", Chapter: 12, Verse: verse} }
+
+	for name, tc := range map[string]struct {
+		add  func(*sources.Library)
+		want string
+	}{
+		"TIPNR": {func(lib *sources.Library) {
+			lib.TIPNR[0].Forms[0].Mentions = append(lib.TIPNR[0].Forms[0].Mentions, sources.Mention{Ref: gen(9)})
+		}, "TIPNR: Gen.12.9"},
+		"Theographic": {func(lib *sources.Library) {
+			lib.TheographicVerses = append(lib.TheographicVerses, sources.TheographicVerse{OSIS: "Gen.12.9"})
+		}, "Theographic: Gen.12.9"},
+		"geocoding": {func(lib *sources.Library) {
+			lib.AncientPlaces[0].Verses = append(lib.AncientPlaces[0].Verses, "Gen.12.9")
+		}, "geocoding: Gen.12.9"},
+		"cross-reference from": {func(lib *sources.Library) {
+			lib.CrossReferences = append(lib.CrossReferences, sources.CrossReference{From: gen(9), To: gen(1), ToEnd: gen(1)})
+		}, "cross-references: Gen.12.9"},
+		"cross-reference to": {func(lib *sources.Library) {
+			lib.CrossReferences = append(lib.CrossReferences, sources.CrossReference{From: gen(1), To: gen(2), ToEnd: gen(8)})
+		}, "cross-references: Gen.12.8"},
+	} {
+		t.Run(name, func(t *testing.T) {
+			lib := excerpts(t)
+			tc.add(lib)
+
+			_, err := Gather(lib, book, chapter)
+			require.ErrorIs(t, err, errNotInBSB)
+			assert.ErrorContains(t, err, tc.want)
+		})
+	}
 }
 
 // the same sources always give the same brief.

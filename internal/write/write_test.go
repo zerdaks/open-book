@@ -21,7 +21,7 @@ import (
 func library(t *testing.T) *sources.Library {
 	t.Helper()
 
-	lib, err := sources.Load(os.DirFS("../sources/testdata"))
+	lib, err := sources.Load(os.DirFS("../sources/testdata"), nil)
 	require.NoError(t, err)
 
 	lib.TheographicPeople = append(

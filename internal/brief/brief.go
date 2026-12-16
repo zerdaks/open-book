@@ -10,6 +10,7 @@ import (
 	"cmp"
 	"errors"
 	"fmt"
+	"maps"
 	"slices"
 	"strconv"
 	"strings"
@@ -91,7 +92,10 @@ func ParseChapter(slug string) (sources.Book, int, error) {
 	return sources.Book{}, 0, fmt.Errorf("%w: unknown book in %q", errChapter, slug)
 }
 
-var errNoVerses = errors.New("no verses in the Berean Standard Bible")
+var (
+	errNoVerses = errors.New("no verses in the Berean Standard Bible")
+	errNotInBSB = errors.New("not a verse of the Berean Standard Bible; list it in cmd/openbook/inconsistencies.yaml")
+)
 
 // Gather collects what lib says about one chapter of book.
 func Gather(lib *sources.Library, book sources.Book, chapter int) (Brief, error) {
@@ -119,6 +123,10 @@ func Gather(lib *sources.Library, book sources.Book, chapter int) (Brief, error)
 		byNumber[b.Verses[i].Number] = &b.Verses[i]
 	}
 
+	if err := unplaced(lib, inChapter, byNumber); err != nil {
+		return Brief{}, fmt.Errorf("%s: %w", b.Name, err)
+	}
+
 	gatherTIPNR(&b, lib, inChapter, byNumber)
 	gatherTheographic(&b, lib, inChapter, byNumber)
 	gatherGeocoding(&b, lib, inChapter, byNumber)
@@ -136,6 +144,71 @@ func Gather(lib *sources.Library, book sources.Book, chapter int) (Brief, error)
 	}
 
 	return b, nil
+}
+
+// unplaced reports references to verses the Berean Standard Bible lacks: in
+// the chapter, and cross-reference targets in chapters it has.
+func unplaced(lib *sources.Library, inChapter func(sources.Ref) bool, verses map[int]*Verse) error {
+	missing := map[string]bool{}
+
+	check := func(source string, r sources.Ref) {
+		if inChapter(r) && verses[r.Verse] == nil {
+			missing[source+": "+r.String()] = true
+		}
+	}
+
+	for _, e := range lib.TIPNR {
+		for _, form := range e.Forms {
+			for _, m := range form.Mentions {
+				check("TIPNR", m.Ref)
+			}
+		}
+	}
+
+	for _, v := range lib.TheographicVerses {
+		if r, err := sources.ParseOSIS(v.OSIS); err == nil {
+			check("Theographic", r)
+		}
+	}
+
+	for _, p := range lib.AncientPlaces {
+		for _, osis := range p.Verses {
+			if r, err := sources.ParseOSIS(osis); err == nil {
+				check("OpenBible.info geocoding", r)
+			}
+		}
+	}
+
+	type chapter struct {
+		book   string
+		number int
+	}
+
+	have, chapters := map[sources.Ref]bool{}, map[chapter]bool{}
+	for _, v := range lib.Verses {
+		have[v.Ref] = true
+		chapters[chapter{v.Ref.Book, v.Ref.Chapter}] = true
+	}
+
+	for _, c := range lib.CrossReferences {
+		if !inChapter(c.From) {
+			continue
+		}
+
+		check("cross-references", c.From)
+
+		for _, r := range []sources.Ref{c.To, c.ToEnd} {
+			if r != (sources.Ref{}) && !have[r] && chapters[chapter{r.Book, r.Chapter}] {
+				missing["cross-references: "+r.String()] = true
+			}
+		}
+	}
+
+	if len(missing) == 0 {
+		return nil
+	}
+
+	return fmt.Errorf("%s: %w", strings.Join(slices.Sorted(maps.Keys(missing)), ", "), errNotInBSB)
 }
 
 // gatherTIPNR records each name TIPNR lists in the chapter, and the entities

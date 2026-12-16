@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"encoding/json"
+	"io"
 	"io/fs"
 	"net/http"
 	"net/http/httptest"
@@ -32,6 +33,8 @@ func testEnv(t *testing.T) (env, *bytes.Buffer, *bytes.Buffer) {
 		open:   os.DirFS,
 		client: http.DefaultClient,
 		now:    func() time.Time { return time.Date(2026, 12, 11, 15, 0, 0, 0, time.UTC) },
+
+		inconsistencies: func() io.Reader { return strings.NewReader("") },
 	}, &stdout, &stderr
 }
 
@@ -169,6 +172,19 @@ func TestImport_Errors(t *testing.T) {
 	}
 }
 
+// import stops when the inconsistencies cannot be read.
+func TestImport_BrokenInconsistencies(t *testing.T) {
+	e, _, stderr := testEnv(t)
+	e.sourcesDir = "../../internal/sources/testdata"
+	e.briefsDir = t.TempDir()
+	e.inconsistencies = func() io.Reader { return strings.NewReader("verses: [") }
+
+	code := run(t.Context(), []string{"import", "genesis-12"}, e)
+
+	assert.Equal(t, exitError, code)
+	assert.Contains(t, stderr.String(), "cmd/openbook/inconsistencies.yaml: inconsistencies")
+}
+
 // write writes the chapter's notes into the vault, lists what is undecided,
 // and changes nothing the second time.
 func TestWrite(t *testing.T) {
@@ -271,4 +287,10 @@ func TestSite_NoCredits(t *testing.T) {
 	assert.Empty(t, stdout.String())
 	assert.Contains(t, stderr.String(), "CREDITS.md")
 	assert.NoDirExists(t, e.pagesDir)
+}
+
+// the inconsistencies built into the command can be read.
+func TestInconsistenciesFile(t *testing.T) {
+	_, err := sources.ReadInconsistencies(strings.NewReader(inconsistenciesYAML))
+	assert.NoError(t, err)
 }
