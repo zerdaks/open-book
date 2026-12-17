@@ -52,19 +52,17 @@ lint:
 
 # Write the site's pages from the vault, then run the site locally
 [group('dev')]
-run: pages
+run:
+    @echo "{{RED}}{{BOLD}}Writing the site's pages...{{RESET}}"
+    @go run ./cmd/openbook site
     @cd site && ASTRO_TELEMETRY_DISABLED=1 npm run start
 
 # Write the site's pages from the vault, then build the site into site/dist
 [group('dev')]
-build: pages
-    @cd site && ASTRO_TELEMETRY_DISABLED=1 npm run build
-
-# Write the site's pages from the vault into site/src/pages
-[group('vault')]
-pages:
+build:
     @echo "{{RED}}{{BOLD}}Writing the site's pages...{{RESET}}"
     @go run ./cmd/openbook site
+    @cd site && ASTRO_TELEMETRY_DISABLED=1 npm run build
 
 # Download every source into tmp/sources
 [group('vault')]
