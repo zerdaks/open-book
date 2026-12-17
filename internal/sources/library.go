@@ -22,7 +22,8 @@ type Library struct {
 
 // Load reads every file in Files from fsys, the download folder, and applies
 // inc, which may be nil. It fails on an unreadable Theographic or
-// OpenBible.info reference, and with ErrInconsistency on a stale entry.
+// OpenBible.info reference, and with ErrInconsistency on a stale entry or a
+// marked-up name that inc lacks.
 func Load(fsys fs.FS, inc *Inconsistencies) (*Library, error) {
 	var (
 		lib Library
@@ -79,8 +80,9 @@ func Load(fsys fs.FS, inc *Inconsistencies) (*Library, error) {
 	return &lib, nil
 }
 
-// apply moves the references inc lists, failing on one it cannot read, and
-// returns the entries it used.
+// apply moves the references and reads the names inc lists, failing on a
+// reference it cannot read or a marked-up name inc lacks, and returns the
+// entries it used.
 func (lib *Library) apply(inc *Inconsistencies) (map[string]bool, error) {
 	used := map[string]bool{}
 
@@ -96,9 +98,8 @@ func (lib *Library) apply(inc *Inconsistencies) (map[string]bool, error) {
 
 	for i := range lib.TIPNR {
 		for j := range lib.TIPNR[i].Forms {
-			for k := range lib.TIPNR[i].Forms[j].Mentions {
-				m := &lib.TIPNR[i].Forms[j].Mentions[k]
-				m.Ref = inc.verse(sourceTIPNR, m.Ref, used)
+			if err := lib.TIPNR[i].Forms[j].apply(inc, used); err != nil {
+				return nil, err
 			}
 		}
 	}
@@ -126,6 +127,26 @@ func (lib *Library) apply(inc *Inconsistencies) (map[string]bool, error) {
 	}
 
 	return used, nil
+}
+
+// apply moves the form's verses and reads its names as inc lists them.
+func (f *TIPNRForm) apply(inc *Inconsistencies, used map[string]bool) error {
+	for i := range f.Mentions {
+		f.Mentions[i].Ref = inc.verse(sourceTIPNR, f.Mentions[i].Ref, used)
+	}
+
+	var err error
+	if f.Name, err = inc.name(sourceTIPNR, f.Name, used); err != nil {
+		return err
+	}
+
+	for i := range f.OtherNames {
+		if f.OtherNames[i], err = inc.name(sourceTIPNR, f.OtherNames[i], used); err != nil {
+			return err
+		}
+	}
+
+	return nil
 }
 
 // into returns a function that reads a file with readFile into dst.

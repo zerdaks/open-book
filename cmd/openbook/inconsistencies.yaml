@@ -1,8 +1,12 @@
-# Where a source's references differ from the Berean Standard Bible's.
-# openbook stops when an entry no longer applies.
+# Where a source's references differ from the Berean Standard Bible's, and how
+# to read the names it marks up. openbook stops when an entry no longer applies.
 #
 # verses: per source (cross-references, tipnr, theographic, geocoding), its
 # verse -> the Berean Standard Bible's.
+#
+# names: TIPNR's capitalized names with "(", ")" or "/" -> the plain name, which
+# can be an alias, or "" for what is not a name of its entity. openbook also
+# stops on one that is not listed.
 verses:
   cross-references:
     # The BSB prints verse 15 at the end of verse 14.
@@ -110,3 +114,272 @@ verses:
     Ps.143.0: Ps.143.1
     Ps.144.0: Ps.144.1
     Ps.145.0: Ps.145.1
+names:
+  tipnr:
+    Adami,/ Nekeb: "" # two names
+    Adami/ Nekeb: Adami Nekeb
+    Adami/-nekeb: Adami-nekeb
+    Adriatic( Sea): Adriatic Sea
+    Appii/ forum: Appii forum
+    Aram/ Maakah: Aram Maakah
+    Aram/-maacah: Aram-maacah
+    Ashdoth/-pisgah: Ashdoth-pisgah
+    Asherah( poles): "" # objects, not the goddess
+    Baalah in/ Judah: Baalah in Judah
+    Baale of/ Judah: Baale of Judah
+    Baale/-judah: Baale-judah
+    Bamoth/ Baal: Bamoth Baal
+    Bamoth/-baal: Bamoth-baal
+    Bath/-shua: Bath-shua
+    Beautiful (Gate): Beautiful Gate
+    Beeroth/ Bene-jaakan: Beeroth Bene-jaakan
+    Beeroth of/ children of Jaakan: "" # a phrase
+    Benjamin (Gate): Benjamin Gate
+    Beth/ Ashbea: Beth Ashbea
+    Beth/ Baal Meon: Beth Baal Meon
+    Beth/ Haggan: Beth Haggan
+    Beth/ Togarmah: Beth Togarmah
+    Beth/-ashbea: Beth-ashbea
+    Beth/-baal-meon: Beth-baal-meon
+    Beth/-haggan: Beth-haggan
+    (Beth-)lehemite: "" # not a name for Lahmi
+    Beth/-togarmah: Beth-togarmah
+    Broad/ Wall: Broad Wall
+    Brook of/ Egypt: Brook of Egypt
+    Brook of/ the Arabah: Brook of the Arabah
+    Brook of/ the Willows: Brook of the Willows
+    Caesarea/ Philippi: Caesarea Philippi
+    Caleb(-ephratah): Caleb-ephratah
+    Cesarea/ Philippi: Cesarea Philippi
+    Chephar/-ammonah: "" # in no translation checked
+    Chephar/-ammoni: Chephar-ammoni
+    Chephar/-haammonai: Chephar-haammonai
+    City of/ Destruction: City of Destruction
+    City of/ Palms: City of Palms
+    City of/ the Lord: City of the Lord
+    Corner (Gate): Corner Gate
+    Crags of/ the Wild Goats: Crags of the Wild Goats
+    Dibon/ Gad: Dibon Gad
+    Dibon/-gad: Dibon-gad
+    Diviners'/ Oak: Diviners' Oak
+    Dragon/ Spring: Dragon Spring
+    Dung (Gate): Dung Gate
+    East (Gate): East Gate
+    Egyptian (Sea): Egyptian Sea
+    El/ Elohe/ Israel: El Elohe Israel
+    El/-berith: El-berith
+    El/-Elohe/ Israel: El-Elohe Israel
+    Emek/ Keziz: Emek Keziz
+    Emek/-keziz: Emek-keziz
+    Ephraim (Gate): Ephraim Gate
+    Fair/ Havens: Fair Havens
+    Field of/ Blood: Field of Blood
+    Fish (Gate): Fish Gate
+    Forest of/ Ephraim: Forest of Ephraim
+    Forum of/ Appius: Forum of Appius
+    Fountain (Gate): Fountain Gate
+    (Gate of )Benjamin: Gate of Benjamin
+    (Gate of )Jeshanah: Gate of Jeshanah
+    (Gate of the )Foundation: Gate of the Foundation
+    (Gate of the )Guard: Gate of the Guard
+    (Gate of )Yeshan: "" # in no translation checked
+    (Gate of )Yeshanah: Gate of Yeshanah
+    Ge/ Harashim: Ge Harashim
+    Ge/-harashim: Ge-harashim
+    Geruth/ Chimham: Geruth Chimham
+    Geruth/ Kimham: Geruth Kimham
+    Gibeah of/ God: Gibeah of God
+    Gibeath/ Haaraloth: Gibeath Haaraloth
+    Gibeath/-elohim: Gibeath-elohim
+    Gibeath/-haaraloth: Gibeath-haaraloth
+    God/ Most High: God Most High
+    Great (Sea): Great Sea
+    Greater/ Sidon: Greater Sidon
+    Hall of/ Judgment: Hall of Judgment
+    Hall of/ Justice: Hall of Justice
+    Hall of/ Pillars: Hall of Pillars
+    Hall of/ the Throne: Hall of the Throne
+    Harosheth/ Haggoyim: Harosheth Haggoyim
+    Harosheth of/ the Gentiles: Harosheth of the Gentiles
+    Harosheth/-hagoyim: Harosheth-hagoyim
+    Heliopolis (LXX): "" # a comment; listed plainly elsewhere
+    Hill of/ God: Hill of God
+    Horse (Gate): Horse Gate
+    House of/ the Forest: House of the Forest
+    House of/ the Forest of/ Lebanon: House of the Forest of Lebanon
+    Huram/ my father: "" # a phrase
+    Huram/-abi: Huram-abi
+    Ir/ Nahash: Ir Nahash
+    Ir/-nahash: Ir-nahash
+    Ish/-tob: Ish-tob
+    Jabesh/ Gilead: Jabesh Gilead
+    Jabesh/-gilead: Jabesh-gilead
+    Jackal/ Well: Jackal Well
+    Jegar/ Sahadutha: Jegar Sahadutha
+    Jegar/-sahadutha: Jegar-sahadutha
+    "Jehovah/–jireh:": Jehovah-jireh
+    JEHOVAH/–nissi: JEHOVAH-nissi
+    Jehovah/–shalom: Jehovah-shalom
+    Kedesh in/ Naphtali: Kedesh in Naphtali
+    Kedesh/-naphtali: Kedesh-naphtali
+    Kephar/ Ammoni: Kephar Ammoni
+    Kerioth and/ Hezron: "" # two names
+    Kerioth/ Hezron: Kerioth Hezron
+    Kerioth/-hezron: Kerioth-hezron
+    King's/ Highway: King's Highway
+    King's/ Pool: King's Pool
+    King's/ Valley: King's Valley
+    Launderer's/ Field: Launderer's Field
+    Leb/ Kamai: Leb Kamai
+    Leb/-kamai: Leb-kamai
+    Lebo/ Hamath: Lebo Hamath
+    Lebo/-hamath: Lebo-hamath
+    LORD/ is my Banner: LORD is my Banner
+    LORD/ is Peace: LORD is Peace
+    LORD/ our Righteous Saviour: LORD our Righteous Saviour
+    LORD/ our Righteousness: LORD our Righteousness
+    LORD/ will provide: LORD will provide
+    Lower/ Beth Horon: Lower Beth Horon
+    Lower/ Beth-horon: Lower Beth-horon
+    (Maaleh-)acrabbim: Maaleh-acrabbim
+    Maareh/-geba: Maareh-geba
+    Mediterranean( Sea): Mediterranean Sea
+    Meribah/ Kadesh: Meribah Kadesh
+    Meribah/-kadesh: Meribah-kadesh
+    Meshech,/ Tubal: "" # two names
+    Meshech/-Tubal: Meshech-Tubal
+    Meshek and/ Tubal: "" # two names
+    (Mount )Baalah: Mount Baalah
+    (Mount )Carmel: Mount Carmel
+    (Mount )Ebal: Mount Ebal
+    (Mount )Ephraim: Mount Ephraim
+    (Mount )Ephron: Mount Ephron
+    (Mount )Esau: Mount Esau
+    (Mount )Gerizim: Mount Gerizim
+    (Mount )Gilboa: Mount Gilboa
+    (Mount )Gilead: Mount Gilead
+    (Mount )Halak: Mount Halak
+    (Mount )Heres: Mount Heres
+    (Mount )Hermon: Mount Hermon
+    (Mount )Hor: Mount Hor
+    (Mount )Horeb: Mount Horeb
+    (Mount )Jearim: Mount Jearim
+    (Mount )Lebanon: Mount Lebanon
+    (Mount )Mizar: Mount Mizar
+    (Mount )Moriah: Mount Moriah
+    (Mount )Nebo: Mount Nebo
+    (Mount of )Olives: Mount of Olives
+    (Mount )Olivet: Mount Olivet
+    (Mount )Paran: Mount Paran
+    (Mount )Perazim: Mount Perazim
+    (Mount )Seir: Mount Seir
+    (Mount )Shepher: Mount Shepher
+    (Mount )Sinai: Mount Sinai
+    (Mount )Sirion: Mount Sirion
+    (Mount )Tabor: Mount Tabor
+    (Mount )Zalmon: Mount Zalmon
+    (Mount )Zemaraim: Mount Zemaraim
+    (Mount )Zion: Mount Zion
+    Muster (Gate): Muster Gate
+    Naphath/-dor: Naphath-dor
+    Naphoth/ Dor: Naphoth Dor
+    New (Gate): New Gate
+    Padan/-aram: Padan-aram
+    Paddan/ Aram: Paddan Aram
+    Paddan/-aram: Paddan-aram
+    Palace of/ the Forest: Palace of the Forest
+    Palace of/ the Forest of/ Lebanon: Palace of the Forest of Lebanon
+    Passover (festival): "" # a comment
+    Passover (lamb): "" # a comment
+    People's (Gate): People's Gate
+    Pharaoh/ Necho: Pharaoh Necho
+    Pharaoh/ Neco: Pharaoh Neco
+    Pharaoh/ Necoh: Pharaoh Necoh
+    Pharaoh/-hophra: Pharaoh-hophra
+    Pharaoh/-necho: Pharaoh-necho
+    Pharaoh/-nechoh: Pharaoh-nechoh
+    Pit (or pit): "" # a comment
+    Potsherd (Gate): Potsherd Gate
+    Pur (lot): "" # a comment
+    Purim (festival): "" # a comment
+    Queen( of Sheba): Queen of Sheba
+    Queen( of the South): Queen of the South
+    Ramoth/ Gilead: Ramoth Gilead
+    Ramoth/-gilead: Ramoth-gilead
+    Ravine of/ the Poplars: Ravine of the Poplars
+    Red (sea): Red sea
+    Red (Sea): Red Sea
+    Rehoboth/ Ir: Rehoboth Ir
+    Rehoboth/-Ir: Rehoboth-Ir
+    (Roman) colony: "" # not a name for Rome
+    Salt (Sea): Salt Sea
+    (Sea of )Chinnereth: Sea of Chinnereth
+    (Sea of )Chinneroth: Sea of Chinneroth
+    (Sea of )Egypt: Sea of Egypt
+    (Sea of )Galilee: Sea of Galilee
+    (Sea of )Galilee,Kinnereth: Sea of Galilee,Kinnereth
+    (Sea of )Jazer: Sea of Jazer
+    (Sea of the )Arabah: Sea of the Arabah
+    (Sea of the )Philistines: Sea of the Philistines
+    (Sea of )Tiberias: Sea of Tiberias
+    Sergius/ Paulus: Sergius Paulus
+    Serpent's/ Stone: Serpent's Stone
+    Shaveh/ Kiriathaim: Shaveh Kiriathaim
+    Shaveh/-kiriathaim: Shaveh-kiriathaim
+    Sheep (Gate): Sheep Gate
+    Sidon/ the Great,Great/ Sidon: Sidon the Great,Great Sidon
+    Solomon's/ Colonade: Solomon's Colonnade
+    Solomon's/ porch: Solomon's porch
+    Solomon's/ Portico: Solomon's Portico
+    Stone of/ Zoheleth: Stone of Zoheleth
+    Syria/-maachah: Syria-maachah
+    The Lord/ Is There: The Lord Is There
+    Three/ Taverns: Three Taverns
+    Tower of/ Hananel: Tower of Hananel
+    Tower of/ the Hundred: Tower of the Hundred
+    Tower of/ the Ovens: Tower of the Ovens
+    Upper/ Beth Horon: Upper Beth Horon
+    Upper/ Beth-horon: Upper Beth-horon
+    Valley (Gate): Valley Gate
+    Valley of/ Achor: Valley of Achor
+    Valley of/ Aven: Valley of Aven
+    Valley of/ Baca: Valley of Baca
+    Valley of/ Baka: Valley of Baka
+    Valley of/ Beracah: Valley of Beracah
+    Valley of/ Berakah: Valley of Berakah
+    Valley of/ Elah: Valley of Elah
+    Valley of/ Eshcol: Valley of Eshcol
+    Valley of/ Eshkol: Valley of Eshkol
+    Valley of/ Hamon Gog: Valley of Hamon Gog
+    Valley of/ Hamon-gog: Valley of Hamon-gog
+    Valley of/ Hebron: Valley of Hebron
+    Valley of/ Hinnom: Valley of Hinnom
+    Valley of/ Iphtah El: Valley of Iphtah El
+    Valley of/ Iphtahel: Valley of Iphtahel
+    Valley of/ Jehoshaphat: Valley of Jehoshaphat
+    Valley of/ Jericho: Valley of Jericho
+    Valley of/ Jezreel: Valley of Jezreel
+    Valley of/ Lebanon: Valley of Lebanon
+    Valley of/ Mizpah: Valley of Mizpah
+    Valley of/ Mizpeh: Valley of Mizpeh
+    Valley of/ Rephaim: Valley of Rephaim
+    Valley of/ Salt: Valley of Salt
+    (Valley of )Shaveh: Valley of Shaveh
+    Valley of/ Shittim: Valley of Shittim
+    Valley of/ Siddim: Valley of Siddim
+    Valley of/ Slaughter: Valley of Slaughter
+    Valley of/ Sorek: Valley of Sorek
+    Valley of/ the children of/ Hinnom: Valley of the children of Hinnom
+    Valley of/ the Son of/ Hinnom: Valley of the Son of Hinnom
+    Valley of/ the Travelers: Valley of the Travelers
+    Valley of/ the Zeboyim: "" # in no translation checked
+    Valley of/ Zeboim: Valley of Zeboim
+    Valley of/ Zephathah: Valley of Zephathah
+    Wadi of/ Egypt: Wadi of Egypt
+    Washer's/ Field: Washer's Field
+    Water (Gate): Water Gate
+    Way of/ Holiness: Way of Holiness
+    Wildgoats'/ Rocks: Wildgoats' Rocks
+    Zobah, in the vicinity of/ Hamath: "" # a phrase
+    Zobah/ unto Hamath: "" # a phrase
+    Zobah/-Hamath: Zobah-Hamath
