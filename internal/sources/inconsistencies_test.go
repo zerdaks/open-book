@@ -21,10 +21,12 @@ func loadWith(t *testing.T, yaml string) (*Library, error) {
 
 func TestReadInconsistencies_Errors(t *testing.T) {
 	for name, yaml := range map[string]string{
-		"not YAML":       "verses: [",
-		"unknown field":  "verse: {}",
-		"unknown source": "verses:\n  bsb:\n    Gen.1.1: Gen.1.2",
-		"bad verse":      "verses:\n  tipnr:\n    Gen.1: Gen.1.2",
+		"not YAML":                "verses: [",
+		"unknown field":           "verse: {}",
+		"unknown source":          "verses:\n  bsb:\n    Gen.1.1: Gen.1.2",
+		"bad verse":               "verses:\n  tipnr:\n    Gen.1: Gen.1.2",
+		"names of another source": "names:\n  theographic:\n    (Mount )Seir: Mount Seir",
+		"name still marked up":    "names:\n  tipnr:\n    (Mount )Seir: (Mount) Seir",
 	} {
 		t.Run(name, func(t *testing.T) {
 			_, err := ReadInconsistencies(strings.NewReader(yaml))
@@ -52,6 +54,7 @@ func TestLoad_StaleInconsistencies(t *testing.T) {
 		"verse it lacks": {
 			"verses:\n  cross-references:\n    Gen.1.1: Gen.1.2\n", "Gen.1.2 is not a verse of the Berean Standard Bible",
 		},
+		"unused name": {"names:\n  tipnr:\n    (Mount )Seir: Mount Seir\n", `no name is written "(Mount )Seir"`},
 	} {
 		t.Run(name, func(t *testing.T) {
 			_, err := loadWith(t, tc.yaml)
@@ -87,4 +90,34 @@ func TestLoad_PsalmTitle(t *testing.T) {
 	require.NoError(t, err)
 	assert.Equal(t, "Ps.3.1", lib.TIPNR[0].Forms[0].Mentions[0].Ref.String())
 	assert.NoError(t, inc.check(lib.Verses, used))
+}
+
+// TIPNR's marked-up names are read as listed, or left alone if listed as "".
+func TestLoad_MarkedUpNames(t *testing.T) {
+	library := func() *Library {
+		return &Library{TIPNR: []TIPNREntity{{Forms: []TIPNRForm{
+			{Name: "(Mount )Seir", OtherNames: []string{"Water (Gate)", "Seir"}},
+			{Name: "Pur (lot)", OtherNames: []string{"men of/ Tob"}},
+		}}}}
+	}
+
+	inc, err := ReadInconsistencies(strings.NewReader(
+		"names:\n  tipnr:\n    (Mount )Seir: Mount Seir\n    Water (Gate): Water Gate\n    Pur (lot): \"\"\n"))
+	require.NoError(t, err)
+
+	lib := library()
+	used, err := lib.apply(inc)
+	require.NoError(t, err)
+	require.NoError(t, inc.check(lib.Verses, used))
+	assert.Equal(t, []TIPNRForm{
+		{Name: "Mount Seir", OtherNames: []string{"Water Gate", "Seir"}},
+		{Name: "Pur (lot)", OtherNames: []string{"men of/ Tob"}},
+	}, lib.TIPNR[0].Forms)
+
+	inc, err = ReadInconsistencies(strings.NewReader("names:\n  tipnr:\n    (Mount )Seir: Mount Seir\n"))
+	require.NoError(t, err)
+
+	_, err = library().apply(inc)
+	require.ErrorIs(t, err, ErrInconsistency)
+	assert.ErrorContains(t, err, `"Water (Gate)" is not listed`)
 }

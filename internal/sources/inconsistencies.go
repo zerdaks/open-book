@@ -5,16 +5,22 @@ import (
 	"fmt"
 	"io"
 	"maps"
+	"regexp"
 	"slices"
+	"strings"
 
 	"go.yaml.in/yaml/v3"
 )
 
 // Inconsistencies lists where a source's references differ from the Berean
-// Standard Bible's. Nothing changes it once read.
+// Standard Bible's, and how to read the names it marks up. Nothing changes it
+// once read.
 type Inconsistencies struct {
 	// Verses maps each source's verse to the Berean Standard Bible's.
 	Verses map[string]map[string]string `yaml:"verses"`
+	// Names maps each source's marked-up name to the plain one, or to "" to
+	// leave it as it is, which no alias can be.
+	Names map[string]map[string]string `yaml:"names"`
 
 	verses map[string]map[Ref]Ref
 }
@@ -29,6 +35,13 @@ const (
 
 // ErrInconsistency marks a bad or stale inconsistency.
 var ErrInconsistency = errors.New("inconsistencies")
+
+// nameMarks are the characters TIPNR marks up names with, such as
+// "(Mount )Seir" and "Valley of/ Salt".
+const nameMarks = "()/"
+
+// capitalized matches a name whose first letter is a capital.
+var capitalized = regexp.MustCompile(`^\P{L}*\p{Lu}`)
 
 // ReadInconsistencies reads Inconsistencies from YAML, rejecting anything it
 // does not know.
@@ -63,6 +76,18 @@ func ReadInconsistencies(r io.Reader) (*Inconsistencies, error) {
 			}
 
 			inc.verses[source][f] = t
+		}
+	}
+
+	for source, names := range inc.Names {
+		if source != sourceTIPNR {
+			return nil, fmt.Errorf("%w: names: unknown source %q", ErrInconsistency, source)
+		}
+
+		for from, to := range names {
+			if strings.ContainsAny(to, nameMarks) {
+				return nil, fmt.Errorf("%w: names: %s: %q is still marked up as %q", ErrInconsistency, source, from, to)
+			}
 		}
 	}
 
@@ -102,6 +127,15 @@ func (inc *Inconsistencies) check(verses []Verse, used map[string]bool) error {
 		}
 	}
 
+	for _, source := range slices.Sorted(maps.Keys(inc.Names)) {
+		for _, name := range slices.Sorted(maps.Keys(inc.Names[source])) {
+			if !used[source+" "+name] {
+				errs = append(errs, fmt.Errorf("%w: names: %s: no name is written %q; the source may have fixed it",
+					ErrInconsistency, source, name))
+			}
+		}
+	}
+
 	return errors.Join(errs...)
 }
 
@@ -119,4 +153,26 @@ func (inc *Inconsistencies) verse(source string, r Ref, used map[string]bool) Re
 	used[source+" "+r.String()] = true
 
 	return to
+}
+
+// name returns the plain form of a marked-up name, recording the entry in
+// used. A capitalized one that inc does not list is an error; the others are
+// phrases, such as "men of/ Tob".
+func (inc *Inconsistencies) name(source, name string, used map[string]bool) (string, error) {
+	if inc == nil || !strings.ContainsAny(name, nameMarks) || !capitalized.MatchString(name) {
+		return name, nil
+	}
+
+	plain, ok := inc.Names[source][name]
+	if !ok {
+		return "", fmt.Errorf("%w: names: %s: %q is not listed", ErrInconsistency, source, name)
+	}
+
+	used[source+" "+name] = true
+
+	if plain == "" {
+		return name, nil
+	}
+
+	return plain, nil
 }
