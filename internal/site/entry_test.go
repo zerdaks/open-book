@@ -77,7 +77,7 @@ func TestPages_Map(t *testing.T) {
 
 	region := place("  - region\n")
 	assert.Contains(t, region, "\ncoordinates: [32.5,35]\nkind: \"region\"\ncertainty: \"probable\"\n---\n")
-	assert.Contains(t, region, "- **Confidence** 703 out of 1,000, from OpenBible.info\n")
+	assert.Contains(t, region, "- **Confidence** 703 out of 1000 _from OpenBible.info_\n")
 	assert.Contains(t, place("  - region\n  - settlement\n"), "\nkind: \"settlement\"\n")
 	assert.Contains(t, place("  - special\n  - river\n"), "\nkind: \"river\"\n")
 	assert.NotContains(t, place("  - special\n"), "\nkind:")

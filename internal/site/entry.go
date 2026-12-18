@@ -210,7 +210,7 @@ func (s site) facts(n vault.Note) []string {
 	}
 
 	if confidence, ok := n.Properties["coordinate_confidence"].(int); ok {
-		row("Confidence", fmt.Sprintf("%d out of 1,000, from OpenBible.info", confidence))
+		row("Confidence", fmt.Sprintf("%d out of 1000 _from OpenBible.info_", confidence))
 	}
 
 	if certainty, ok := n.Properties["certainty"].(string); ok {
