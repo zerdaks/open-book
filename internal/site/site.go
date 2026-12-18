@@ -31,6 +31,7 @@ const (
 	chapterLayout = "Chapter.astro"
 	entryLayout   = "Entry.astro"
 	pageLayout    = "Page.astro"
+	listLayout    = "List.astro"
 )
 
 // Pages returns every page of the site: one per chapter and per annotation,
@@ -67,7 +68,7 @@ func Pages(notes []vault.Note, credits string) ([]Page, error) {
 		}
 	}
 
-	index, err := indexPage(chapters)
+	index, err := s.indexPage(chapters)
 	if err != nil {
 		return nil, err
 	}
@@ -532,8 +533,8 @@ func marker(text string, n vault.Note, kind string) string {
 
 // indexPage lists the imported chapters, which are in canonical order: each
 // book's name as a heading, then its chapters' numbers. It ends with links to
-// the lists of entries.
-func indexPage(chapters []vault.Note) (Page, error) {
+// a sentence linking to the lists of entries, each with how many it holds.
+func (s site) indexPage(chapters []vault.Note) (Page, error) {
 	const indexPath = "index.md"
 
 	var b strings.Builder
@@ -566,11 +567,27 @@ func indexPage(chapters []vault.Note) (Page, error) {
 		fmt.Fprintf(&b, "- [%d](%s)\n", chapter, address(c))
 	}
 
-	b.WriteString("\n## Browse\n\n")
+	entries := map[string]int{}
+
+	for _, n := range s.notes {
+		if folder, _, ok := strings.Cut(n.Path, "/"); ok && !n.IsChapter() {
+			entries[folder]++
+		}
+	}
+
+	links := make([]string, 0, len(lists))
 
 	for _, l := range lists {
-		fmt.Fprintf(&b, "- [%s](/%s/)\n", l.title, l.folder)
+		name := l.many
+		if entries[l.folder] == 1 {
+			name = l.one
+		}
+
+		links = append(links, fmt.Sprintf("[%d %s](/%s/)", entries[l.folder], name, l.folder))
 	}
+
+	last := len(links) - 1
+	fmt.Fprintf(&b, "\nBrowse %s and %s.\n", strings.Join(links[:last], ", "), links[last])
 
 	return Page{Path: indexPath, Contents: b.String()}, nil
 }

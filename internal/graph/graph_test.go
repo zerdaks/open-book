@@ -120,4 +120,15 @@ func TestTimeline(t *testing.T) {
 		"b-undated", "a-undated", "circle-2", "circle-1",
 	}, g.Timeline("event"))
 	assert.Equal(t, []string{"lifetime"}, g.Timeline("period"))
+
+	for name, want := range map[string]int{"flood": -2348, "later": -2348, "before": -2346, "lifetime": -2400} {
+		year, ok := g.Year(name)
+		assert.True(t, ok, name)
+		assert.Equal(t, want, year, name)
+	}
+
+	for _, name := range []string{"a-undated", "circle-1", "nowhere"} {
+		_, ok := g.Year(name)
+		assert.False(t, ok, name)
+	}
 }

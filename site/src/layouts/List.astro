@@ -1,0 +1,20 @@
+---
+// The layout of a list of entries: every person, place, group, event or period.
+import Base from "./Base.astro";
+
+interface Props {
+  frontmatter: { title: string; description: string };
+}
+
+const { frontmatter } = Astro.props;
+// The folder of its address, such as "people", which gives its colour.
+const type = Astro.url.pathname
+  .slice(import.meta.env.BASE_URL.length)
+  .split("/")[0];
+---
+
+<Base title={frontmatter.title} description={frontmatter.description}>
+  <article class="list" data-type={type}>
+    <slot />
+  </article>
+</Base>

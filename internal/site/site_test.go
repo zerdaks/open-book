@@ -138,13 +138,7 @@ description: "Read the Bible with its people, places, groups, events, periods an
 
 - [1](/bible/exodus/1/)
 
-## Browse
-
-- [People](/people/)
-- [Places](/places/)
-- [Groups](/groups/)
-- [Events](/events/)
-- [Periods](/periods/)
+Browse [0 people](/people/), [0 places](/places/), [0 groups](/groups/), [0 events](/events/) and [0 periods](/periods/).
 `, pages["index.md"])
 }
 
@@ -241,6 +235,14 @@ func TestPages_EmptyIndex(t *testing.T) {
 	pages := pagesOf(t, nil)
 
 	assert.Contains(t, pages["index.md"], "\n---\n\nNo chapters have been imported yet.\n")
+}
+
+// the index ends with a sentence linking to each list, saying how many entries
+// it holds, in the singular for one.
+func TestPages_IndexCounts(t *testing.T) {
+	pages := fixturePages(t)
+	assert.Contains(t, pages["index.md"], "\n\nBrowse [5 people](/people/), [1 place](/places/), [1 group](/groups/), "+
+		"[3 events](/events/) and [1 period](/periods/).\n")
 }
 
 // the credits page lists every source in CREDITS.md, under its heading as

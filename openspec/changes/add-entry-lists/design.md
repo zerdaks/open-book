@@ -128,11 +128,15 @@ doubles the pages for a view few readers need.
 
 ### The home page links to the lists
 
-`indexPage` adds a section, "Browse", below the chapters, linking to the five lists by
-plural name: People, Places, Groups, Events, Periods. It is styled like the chapters
-above it: each name as a serif label, with how many entries its list holds in the same
-rounded chip as a chapter number, such as "People 16". The first sketch, a bold heading
-over a bulleted list, did not match the chapters.
+`indexPage` ends with one sentence below the chapters, linking to the five lists with how
+many entries each holds: "Browse 16 people, 5 places, 1 group, 20 events and 11
+periods." A kind with one entry is named in the singular. Like the lists, the home page
+has no margin notes, so on a narrow screen it takes their room.
+
+Alternatives considered: a bold heading over a bulleted list, which did not match the
+chapters; a row per list styled like the chapters, with its count in a chip, which
+looked heavier than a set of links needs; coloured pills; and links in the site's
+header, which crowd it on a phone.
 
 ## Risks / Trade-offs
 
