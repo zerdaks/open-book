@@ -18,11 +18,11 @@
 
 ## 3. Presentation
 
-- [ ] 3.1 In `internal/site`, write the people and places counts as bare emphasis (`_277_`) instead of "named in 277 verses", and give the home page's Browse links each list's number of entries (`_16_`); update the tests in `lists_test.go` and `site_test.go`; verify `just test` passes
-- [ ] 3.2 In `internal/site`, divide the events and periods lists by century, with a heading such as "20th century BC" before the first entry that starts in it and "Undated" before undated ones, parts staying under their larger event; verify with tests for BC and AD centuries, the 1st century on each side, an undated entry and a part from another century
-- [ ] 3.3 Add `site/src/layouts/List.astro`, which wraps a list page in `<article class="list" data-type="…">` with the type taken from the address as `Entry.astro` does, and use it for the five list pages; verify `npm run check` passes and the built pages carry the class and type
-- [ ] 3.4 Style the lists in `site/src/styles/site.css`: no bullets, names in their kind's colour, counts right-aligned in a muted column with tabular figures, dates in a muted fixed-width column as in the timeline, parts indented, century headings small and muted; verify with screenshots of each list at desktop and phone widths, in light and dark mode
-- [ ] 3.5 Style the home page's Browse section like the chapters: serif labels and entry counts in the chapter chip; verify with screenshots at desktop and phone widths
+- [x] 3.1 In `internal/site`, write the people and places counts as bare emphasis (`_277_`) instead of "named in 277 verses", and end the home page with one sentence linking to each list with its number of entries, such as "Browse 16 people, 5 places, 1 group, 20 events and 11 periods."; update the tests in `lists_test.go` and `site_test.go`; verify `just test` passes
+- [x] 3.2 In `internal/site`, divide the events and periods lists by century, with a heading such as "20th century BC" before the first entry that starts in it and "Undated" before undated ones, parts staying under their larger event; verify with tests for BC and AD centuries, the 1st century on each side, an undated entry and a part from another century
+- [x] 3.3 Add `site/src/layouts/List.astro`, which wraps a list page in `<article class="list" data-type="…">` with the type taken from the address as `Entry.astro` does, and use it for the five list pages; verify `npm run check` passes and the built pages carry the class and type
+- [x] 3.4 Style the lists in `site/src/styles/site.css`: no bullets, names in their kind's colour, counts right-aligned in a muted column with tabular figures, dates in a muted fixed-width column as in the timeline, parts indented, century headings small and muted; verify with screenshots of each list at desktop and phone widths, in light and dark mode
+- [x] 3.5 Set the home page's Browse sentence apart from the chapters above it, and let the home page use the width kept for margin notes on a narrow screen; verify with screenshots at desktop and phone widths
 
 ## 4. Filter
 

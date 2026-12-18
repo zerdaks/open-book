@@ -17,23 +17,26 @@ type list struct {
 	description string
 	// intro, if any, opens the list.
 	intro string
-	// items writes the list's lines from its entries.
-	items func(s site, entries []vault.Note) []string
+	// blocks writes the list from its entries, as Markdown blocks: lists, and
+	// the headings that divide them.
+	blocks func(s site, entries []vault.Note) []string
+	// one and many name an entry and several in running text.
+	one, many string
 }
 
 // lists are the pages that list the entries of each kind, in the order the
 // home page links to them.
 var lists = []list{
 	{"people", "People", "No people", "Every person in Open Book, the most named first.",
-		countedIntro, site.counted},
+		countedIntro, site.counted, "person", "people"},
 	{"places", "Places", "No places", "Every place in Open Book, the most named first.",
-		countedIntro, site.counted},
+		countedIntro, site.counted, "place", "places"},
 	{"groups", "Groups", "No groups", "Every group in Open Book, by name.",
-		"", site.byTitle},
+		"", site.byTitle, "group", "groups"},
 	{"events", "Events", "No events", "Every event in Open Book, in order of date.",
-		datedIntro, site.timelineList},
+		datedIntro, site.timelineList, "event", "events"},
 	{"periods", "Periods", "No periods", "Every period in Open Book, in order of date.",
-		datedIntro, site.timelineList},
+		datedIntro, site.timelineList, "period", "periods"},
 }
 
 const (
@@ -56,7 +59,7 @@ func (s site) listPages() []Page {
 
 	for _, l := range lists {
 		listPath := l.folder + "/index.md"
-		front := frontMatter(listPath, pageLayout, field{"title", l.title}, field{"description", l.description})
+		front := frontMatter(listPath, listLayout, field{"title", l.title}, field{"description", l.description})
 
 		entries := byFolder[l.folder]
 		if len(entries) == 0 {
@@ -65,7 +68,7 @@ func (s site) listPages() []Page {
 			continue
 		}
 
-		blocks := []string{strings.Join(l.items(s, entries), "\n")}
+		blocks := l.blocks(s, entries)
 		if l.intro != "" {
 			blocks = append([]string{l.intro}, blocks...)
 		}
@@ -83,8 +86,8 @@ func verseCount(n vault.Note) (int, bool) {
 	return count, ok
 }
 
-// counted lists people or places, the most named first, then by name; those
-// without a count come last, by name.
+// counted lists people or places, the most named first, each with its count,
+// then by name; those without a count come last, by name.
 func (s site) counted(entries []vault.Note) []string {
 	slices.SortFunc(entries, func(x, y vault.Note) int {
 		cx, okX := verseCount(x)
@@ -107,18 +110,13 @@ func (s site) counted(entries []vault.Note) []string {
 		item := "- " + s.link(n.Name, "", title(n))
 
 		if count, ok := verseCount(n); ok {
-			verses := "verses"
-			if count == 1 {
-				verses = "verse"
-			}
-
-			item += fmt.Sprintf(" _named in %d %s_", count, verses)
+			item += fmt.Sprintf(" _%d_", count)
 		}
 
 		items = append(items, item)
 	}
 
-	return items
+	return []string{strings.Join(items, "\n")}
 }
 
 // byTitle lists entries by name.
@@ -130,7 +128,7 @@ func (s site) byTitle(entries []vault.Note) []string {
 		items = append(items, "- "+s.link(n.Name, "", title(n)))
 	}
 
-	return items
+	return []string{strings.Join(items, "\n")}
 }
 
 // byName orders notes by their readable names, then by their note names.
@@ -139,7 +137,8 @@ func byName(x, y vault.Note) int {
 }
 
 // timelineList lists events or periods in order of date, each with its date
-// when known. An event that is part of another imported event comes under it.
+// when known, under a heading for each century. An event that is part of
+// another imported event comes under it, whatever its century.
 func (s site) timelineList(entries []vault.Note) []string {
 	noteType, _ := entries[0].Properties["instance_of"].(string)
 	order := s.graph.Timeline(noteType)
@@ -156,7 +155,10 @@ func (s site) timelineList(entries []vault.Note) []string {
 		}
 	}
 
-	var items []string
+	var (
+		blocks, items []string
+		heading       string
+	)
 
 	var write func(name string, depth int)
 	write = func(name string, depth int) {
@@ -173,10 +175,52 @@ func (s site) timelineList(entries []vault.Note) []string {
 	}
 
 	for _, name := range top {
+		if h := s.century(name); h != heading {
+			if len(items) > 0 {
+				blocks = append(blocks, strings.Join(items, "\n"))
+				items = nil
+			}
+
+			blocks = append(blocks, "## "+h)
+			heading = h
+		}
+
 		write(name, 0)
 	}
 
-	return items
+	return append(blocks, strings.Join(items, "\n"))
+}
+
+// century names the century an event or period is placed in, such as
+// "20th century BC", or "Undated".
+func (s site) century(name string) string {
+	year, ok := s.graph.Year(name)
+	if !ok {
+		return "Undated"
+	}
+
+	if year < 0 {
+		return ordinal((-year-1)/100+1) + " century BC"
+	}
+
+	return ordinal(max(year-1, 0)/100+1) + " century AD"
+}
+
+// ordinal writes a number such as 1, 2 or 11 as "1st", "2nd" or "11th".
+func ordinal(n int) string {
+	suffix := "th"
+
+	switch {
+	case n%100 >= 11 && n%100 <= 13:
+	case n%10 == 1:
+		suffix = "st"
+	case n%10 == 2:
+		suffix = "nd"
+	case n%10 == 3:
+		suffix = "rd"
+	}
+
+	return fmt.Sprintf("%d%s", n, suffix)
 }
 
 // larger returns the imported event that an event is part of, or "" when it

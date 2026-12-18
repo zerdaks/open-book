@@ -181,41 +181,52 @@ main > ul a[href*="/bible/"]:hover {
   );
 }
 
+/* Below the books, a sentence linking to the lists of entries */
+main > ul:has(a[href*="/bible/"]) + p {
+  clear: both;
+  margin-top: 2.4rem;
+}
+
 /* Annotation colours: the toggle, the names, the margin links and the entry
    pages of each type. */
 
 .toggles label:has([name="people"]),
 .chapter a[href*="/people/"],
 .entry a[href*="/people/"],
-.entry[data-type="people"] {
+.entry[data-type="people"],
+.list[data-type="people"] {
   --type: var(--people);
 }
 
 .toggles label:has([name="places"]),
 .chapter a[href*="/places/"],
 .entry a[href*="/places/"],
-.entry[data-type="places"] {
+.entry[data-type="places"],
+.list[data-type="places"] {
   --type: var(--places);
 }
 
 .toggles label:has([name="groups"]),
 .chapter a[href*="/groups/"],
 .entry a[href*="/groups/"],
-.entry[data-type="groups"] {
+.entry[data-type="groups"],
+.list[data-type="groups"] {
   --type: var(--groups);
 }
 
 .toggles label:has([name="events"]),
 .chapter a[href*="/events/"],
 .entry a[href*="/events/"],
-.entry[data-type="events"] {
+.entry[data-type="events"],
+.list[data-type="events"] {
   --type: var(--events);
 }
 
 .toggles label:has([name="periods"]),
 .chapter a[href*="/periods/"],
 .entry a[href*="/periods/"],
-.entry[data-type="periods"] {
+.entry[data-type="periods"],
+.list[data-type="periods"] {
   --type: var(--periods);
 }
 
@@ -800,4 +811,108 @@ main > ul a[href*="/bible/"]:hover {
 
 .pager .next {
   margin-left: auto;
+}
+
+/* Lists of entries: a row per entry, its name underlined in its type's colour.
+   People and places end in their verse count, right-aligned; events and
+   periods start with their date, in a column on the left, as in a timeline. */
+
+.list {
+  --label-width: 6rem;
+}
+
+.list[data-type="periods"] {
+  --label-width: 11rem;
+}
+
+.list > p:first-child {
+  margin: 0 0 1.6rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list a {
+  color: var(--ink);
+  text-decoration-color: color-mix(in srgb, var(--type) 55%, transparent);
+}
+
+.list h2 {
+  margin: 2rem 0 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 450;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+
+.list > p:first-child + h2 {
+  margin-top: 0;
+}
+
+.list em {
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+/* A count, on the right of its row */
+.list[data-type="people"] li,
+.list[data-type="places"] li {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid var(--faint);
+}
+
+.list[data-type="people"] li em,
+.list[data-type="places"] li em {
+  margin-left: auto;
+  font-size: 0.8rem;
+}
+
+/* A date, in the column on the left; a part of an event is indented under it,
+   while its date stays in the column. */
+.list[data-type="events"] li,
+.list[data-type="periods"] li {
+  display: flow-root;
+  margin-bottom: 0.3rem;
+  padding-left: var(--label-width);
+}
+
+.list[data-type="events"] li em,
+.list[data-type="periods"] li em {
+  float: left;
+  width: calc(var(--label-width) - 1rem);
+  margin-left: calc(-1 * var(--label-width) - var(--indent, 0rem));
+}
+
+.list li > ul {
+  margin-top: 0.3rem;
+}
+
+.list[data-type] li li {
+  padding-left: 1.2rem;
+}
+
+.list ul ul {
+  --indent: 1.2rem;
+}
+
+.list ul ul ul {
+  --indent: 2.4rem;
+}
+
+/* A list, like the home page, has no margin notes, so on a narrow screen it
+   takes their room. */
+@media (max-width: 75rem) {
+  main:has(> .list),
+  main:has(> ul a[href*="/bible/"]) {
+    padding-right: 2rem;
+  }
 }

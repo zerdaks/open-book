@@ -23,6 +23,8 @@ type Graph struct {
 	appearances map[string][]Appearance
 	// position is each note's place in the order.
 	position map[string]int
+	// year is the year each note is placed at, if any.
+	year map[string]int
 }
 
 // link is one property's link to a note.
@@ -135,6 +137,15 @@ func (g *Graph) Timeline(noteType string) []string {
 	return g.sorted(names)
 }
 
+// Year returns the year a note is placed at in the order: its own, or that of
+// the event it follows or that follows it. It is false for a note placed at no
+// year, which comes last.
+func (g *Graph) Year(name string) (int, bool) {
+	year, ok := g.year[name]
+
+	return year, ok
+}
+
 // addAppearances records each note a chapter's verses name, once a verse.
 func (g *Graph) addAppearances(chapter vault.Note) {
 	verses := make(map[int]vault.Verse, len(chapter.Verses))
@@ -196,6 +207,7 @@ func (g *Graph) order() {
 	}
 
 	years := g.years()
+	g.year = years
 	items := make([]item, 0, len(g.notes))
 
 	for name, n := range g.notes {

@@ -1,6 +1,7 @@
 package site
 
 import (
+	"regexp"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -33,17 +34,17 @@ func TestPages_PeopleList(t *testing.T) {
 	})
 
 	assert.Equal(t, `---
-layout: "../../layouts/Page.astro"
+layout: "../../layouts/List.astro"
 title: "People"
 description: "Every person in Open Book, the most named first."
 ---
 
 Most named first, by the number of verses that name them in the whole Bible, according to [Theographic Bible Metadata](/credits/).
 
-- [Abraham](/people/abraham/) _named in 277 verses_
-- [Arphaxad](/people/arphaxad/) _named in 10 verses_
-- [Terah](/people/terah/) _named in 10 verses_
-- [Iscah](/people/iscah/) _named in 1 verse_
+- [Abraham](/people/abraham/) _277_
+- [Arphaxad](/people/arphaxad/) _10_
+- [Terah](/people/terah/) _10_
+- [Iscah](/people/iscah/) _1_
 - [Eber](/people/eber/)
 - [Lot](/people/lot/)
 `, pages["people/index.md"])
@@ -59,7 +60,7 @@ func TestPages_PlacesAndGroupsLists(t *testing.T) {
 	})
 
 	assert.Contains(t, pages["places/index.md"],
-		"- [Babylon](/places/babylon/) _named in 257 verses_\n- [Ur](/places/ur/) _named in 4 verses_\n")
+		"- [Babylon](/places/babylon/) _257_\n- [Ur](/places/ur/) _4_\n")
 	assert.Contains(t, pages["groups/index.md"], "---\n\n- [Chaldeans](/groups/chaldeans/)\n- [Hebrews](/groups/hebrews/)\n")
 }
 
@@ -92,19 +93,27 @@ func TestPages_EventsList(t *testing.T) {
 	})
 
 	assert.Equal(t, `---
-layout: "../../layouts/Page.astro"
+layout: "../../layouts/List.astro"
 title: "Events"
 description: "Every event in Open Book, in order of date."
 ---
 
 Traditional chronology
 
+## 1st century BC
+
 - _4 BC_ [Birth of Jesus](/events/birth-of-jesus/)
+
+## 1st century AD
+
 - _AD 30_ [Holy Week](/events/holy-week/)
   - _AD 30_ [Triumphal Entry](/events/triumphal-entry/)
   - _AD 30_ [Last Supper](/events/last-supper/)
     - [Foot washing](/events/foot-washing/)
 - _AD 30_ [Pentecost](/events/pentecost/)
+
+## Undated
+
 - [Tower of Babel](/events/tower-of-babel/)
 `, pages["events/index.md"])
 }
@@ -123,7 +132,7 @@ func TestPages_EventsListCycle(t *testing.T) {
 func TestPages_PeriodsList(t *testing.T) {
 	pages := fixturePages(t)
 
-	assert.Contains(t, pages["periods/index.md"], "\n---\n\nTraditional chronology\n\n- ")
+	assert.Contains(t, pages["periods/index.md"], "\n---\n\nTraditional chronology\n\n## ")
 	assert.Contains(t, pages["periods/index.md"], "[Patriarchal age](/periods/patriarchal-age/)\n")
 
 	pages = pagesOf(t, []vault.Note{
@@ -132,5 +141,43 @@ func TestPages_PeriodsList(t *testing.T) {
 	})
 
 	assert.Contains(t, pages["periods/index.md"],
-		"\n\n- _2446 BC to 1846 BC_ [A](/periods/a/)\n- _1921 BC to 1491 BC_ [B](/periods/b/)\n")
+		"\n\n## 25th century BC\n\n- _2446 BC to 1846 BC_ [A](/periods/a/)\n\n"+
+			"## 20th century BC\n\n- _1921 BC to 1491 BC_ [B](/periods/b/)\n")
+}
+
+// a century heading names the century an entry starts in, and a part stays
+// under its larger event across centuries.
+func TestPages_CenturyHeadings(t *testing.T) {
+	event := func(name, extra string) vault.Note {
+		return note(t, "events/"+name+".md", "---\naliases:\n  - "+name+"\ninstance_of: event\n"+extra+"---\n")
+	}
+
+	pages := pagesOf(t, []vault.Note{
+		event("e2001", "point_in_time: -2001\n"),
+		event("e2000", "point_in_time: -2000\n"),
+		event("e1", "point_in_time: -1\n"),
+		event("a1", "point_in_time: 1\n"),
+		event("a100", "point_in_time: 100\n"),
+		event("a101", "point_in_time: 101\n"),
+		event("a1011", "point_in_time: 1011\n"),
+		event("a2022", "point_in_time: 2022\n"),
+		event("after", "follows: \"[[a101]]\"\n"),
+		event("part", "part_of: \"[[e2001]]\"\npoint_in_time: 1050\n"),
+	})
+
+	headings := regexp.MustCompile(`(?m)^## .*$`).FindAllString(pages["events/index.md"], -1)
+	assert.Equal(t, []string{
+		"## 21st century BC", "## 20th century BC", "## 1st century BC", "## 1st century AD",
+		"## 2nd century AD", "## 11th century AD", "## 21st century AD",
+	}, headings, "an undated event takes the century of the one it follows")
+	assert.Contains(t, pages["events/index.md"], "## 21st century BC\n\n- _2001 BC_ [e2001](/events/e2001/)\n"+
+		"  - _AD 1050_ [part](/events/part/)\n\n")
+	assert.Contains(t, pages["events/index.md"], "- _AD 101_ [a101](/events/a101/)\n- [after](/events/after/)\n")
+}
+
+func TestOrdinal(t *testing.T) {
+	for n, want := range map[int]string{1: "1st", 2: "2nd", 3: "3rd", 4: "4th", 11: "11th", 12: "12th", 13: "13th",
+		21: "21st", 22: "22nd", 23: "23rd", 111: "111th", 101: "101st"} {
+		assert.Equal(t, want, ordinal(n))
+	}
 }
