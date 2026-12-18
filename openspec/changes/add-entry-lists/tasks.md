@@ -16,14 +16,27 @@
 - [x] 2.5 Add a section to the home page below the chapters linking to People, Places, Groups, Events and Periods; verify with a test on `indexPage`
 - [x] 2.6 Run `just run`; verify that the home page links reach all five lists, that `/people/` puts Shem's count beside his name, and that `/sitemap.xml` lists the five pages
 
-## 3. Alphabetical order
+## 3. Presentation
 
-- [ ] 3.1 Add a script and a tested helper in `site/src/lib` that re-sort a list's items by name and back on a button press, with the button hidden when scripts do not run, on the people, places, events and periods lists; verify `npm test`, `npm run lint` and `npm run check` pass in `site/`
-- [ ] 3.2 On the events list, check that sorting by name flattens nested events and that sorting back restores the nesting; verify in the browser with `just run`, and with scripts disabled that the default order shows and the button does not
+- [ ] 3.1 In `internal/site`, write the people and places counts as bare emphasis (`_277_`) instead of "named in 277 verses", and give the home page's Browse links each list's number of entries (`_16_`); update the tests in `lists_test.go` and `site_test.go`; verify `just test` passes
+- [ ] 3.2 In `internal/site`, divide the events and periods lists by century, with a heading such as "20th century BC" before the first entry that starts in it and "Undated" before undated ones, parts staying under their larger event; verify with tests for BC and AD centuries, the 1st century on each side, an undated entry and a part from another century
+- [ ] 3.3 Add `site/src/layouts/List.astro`, which wraps a list page in `<article class="list" data-type="…">` with the type taken from the address as `Entry.astro` does, and use it for the five list pages; verify `npm run check` passes and the built pages carry the class and type
+- [ ] 3.4 Style the lists in `site/src/styles/site.css`: no bullets, names in their kind's colour, counts right-aligned in a muted column with tabular figures, dates in a muted fixed-width column as in the timeline, parts indented, century headings small and muted; verify with screenshots of each list at desktop and phone widths, in light and dark mode
+- [ ] 3.5 Style the home page's Browse section like the chapters: serif labels and entry counts in the chapter chip; verify with screenshots at desktop and phone widths
 
-## 4. Integration
+## 4. Filter
 
-- [ ] 4.1 Run `just lint test` and `just build`; verify both pass and the built site holds `people/index.html`, `places/index.html`, `groups/index.html`, `events/index.html` and `periods/index.html`
+- [ ] 4.1 Add a tested helper in `site/src/lib` that, given the rows of a list and the text typed, returns the rows to show: a row whose name contains the text, ignoring case and accents, and the larger events of a matching part; and the headings left with no row; verify `npm test` covers case, accents, a nested match and an empty result
+- [ ] 4.2 Add a search box to `List.astro`, hidden without scripts, and a script that applies the helper as the reader types, hides empty headings and says when nothing matches; verify `npm run lint` and `npm run check` pass, and in the browser that typing "nah" on the people list leaves both Nahors, and that with scripts disabled the box does not show and the whole list does
+
+## 5. Alphabetical order
+
+- [ ] 5.1 Add a script and a tested helper in `site/src/lib` that re-sort a list's items by name and back on a button press, adding a heading for each first letter when sorted by name and hiding the century headings, with the button hidden when scripts do not run, on the people, places, events and periods lists; verify `npm test`, `npm run lint` and `npm run check` pass in `site/`
+- [ ] 5.2 On the events list, check that sorting by name flattens nested events and that sorting back restores the nesting and the century headings, and that the filter works in both orders; verify in the browser with `just run`, and with scripts disabled that the default order shows and the button does not
+
+## 6. Integration
+
+- [ ] 6.1 Run `just lint test` and `just build`; verify both pass and the built site holds `people/index.html`, `places/index.html`, `groups/index.html`, `events/index.html` and `periods/index.html`
 
 ## Workflow follow-up
 
