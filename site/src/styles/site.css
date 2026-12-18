@@ -725,8 +725,9 @@ main > ul:has(a[href*="/bible/"]) + p {
 .map {
   --water: light-dark(#d3dfe5, #222d35);
   --river: light-dark(#b3c8d2, #38505e);
+  --modern: light-dark(#9a8f86, #7d756e);
   box-sizing: border-box;
-  width: min(44rem, calc(100vw - 3rem));
+  width: min(56rem, calc(100vw - 3rem));
   padding: 0;
   overflow: hidden;
   border: 1px solid var(--faint);
@@ -783,8 +784,29 @@ main > ul:has(a[href*="/bible/"]) + p {
   pointer-events: auto;
 }
 
-.map .bar .close {
+.map .bar .close,
+.map .bar .modern {
   padding: 0 0.65rem;
+}
+
+/* Today's world, while shown */
+.map .bar .modern[aria-pressed="true"] {
+  background: color-mix(
+    in srgb,
+    var(--muted) calc(3 * var(--tint)),
+    transparent
+  );
+  color: var(--ink);
+}
+
+/* The crosshair that returns to the place */
+.map .bar .centre svg {
+  width: 0.8rem;
+  height: 0.8rem;
+  vertical-align: -0.12rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
 }
 
 .map .bar button:hover {
@@ -798,13 +820,21 @@ main > ul:has(a[href*="/bible/"]) + p {
 
 /* Until the map is drawn, its place holds a line of text. */
 .map .view {
-  height: min(28rem, 70vh);
+  height: min(36rem, 75vh);
   font:
     320 0.62rem/1.8 "Inter Variable",
     system-ui,
     sans-serif;
   text-align: center;
   color: var(--muted);
+}
+
+/* The scale, muted like the credit */
+.map .view .maplibregl-ctrl-scale {
+  border-color: var(--muted);
+  background: color-mix(in srgb, var(--paper) 70%, transparent);
+  color: var(--muted);
+  font-size: 0.6rem;
 }
 
 /* The credit the map service asks for */

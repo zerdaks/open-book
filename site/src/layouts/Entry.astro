@@ -35,6 +35,25 @@ const about = [kind, certainty ? `${certainty} location` : undefined]
     <dialog class="map" aria-label={`Map of ${title}`}>
       <div class="bar">
         <span>{about}</span>
+        <button
+          type="button"
+          class="modern"
+          aria-pressed="false"
+          title="Today's borders, countries and cities"
+        >
+          Modern
+        </button>
+        <button
+          type="button"
+          class="centre"
+          aria-label={`Back to ${title}`}
+          title={`Back to ${title}`}
+        >
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <circle cx="8" cy="8" r="4.5" />
+            <path d="M8 1v3.5M8 11.5V15M1 8h3.5M11.5 8H15" />
+          </svg>
+        </button>
         <button type="button" class="out" aria-label="Zoom out">
           −
         </button>
