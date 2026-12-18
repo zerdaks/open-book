@@ -1,7 +1,12 @@
 // Opens a place's map over its page, from the page's link to OpenStreetMap,
 // which still works without this script. The map shows land, water and places
-// in the Bible only. Nothing is loaded until the reader opens it.
-import type { Map, StyleSpecification } from "maplibre-gl";
+// in the Bible, with a scale; today's borders, countries and large cities show
+// only when the reader asks. Nothing is loaded until the reader opens it.
+import type {
+  ExpressionSpecification,
+  Map,
+  StyleSpecification,
+} from "maplibre-gl";
 import type { Place } from "../lib/places";
 
 const tiles = "https://tiles.openfreemap.org";
@@ -14,8 +19,20 @@ if (dialog && link) addMap(dialog, link);
 
 function addMap(dialog: HTMLDialogElement, link: HTMLAnchorElement) {
   const view = dialog.querySelector<HTMLElement>(".view");
+  const modern = dialog.querySelector<HTMLButtonElement>(".modern");
   if (!view) return;
   let map: Map | undefined;
+  // Where the map opened, for the button that returns to it.
+  let start: { center: [number, number]; zoom: number } | undefined;
+
+  // Shows or hides today's borders, countries and cities.
+  function showModern(shown: boolean) {
+    modern?.setAttribute("aria-pressed", String(shown));
+    for (const layer of modernLayers) {
+      if (map?.getLayer(layer))
+        map.setLayoutProperty(layer, "visibility", shown ? "visible" : "none");
+    }
+  }
 
   async function draw(view: HTMLElement) {
     view.textContent = "Loading the map…";
@@ -37,11 +54,11 @@ function addMap(dialog: HTMLDialogElement, link: HTMLAnchorElement) {
       view.textContent = "";
       library.setWorkerUrl(worker);
       const [latitude, longitude] = here.coordinates;
+      start = { center: [longitude, latitude], zoom: zoom(places, here) };
       map = new library.Map({
         container: view,
         style: style(places, here),
-        center: [longitude, latitude],
-        zoom: zoom(places, here),
+        ...start,
         maxZoom: 13,
         dragRotate: false,
         pitchWithRotate: false,
@@ -50,6 +67,11 @@ function addMap(dialog: HTMLDialogElement, link: HTMLAnchorElement) {
       });
       map.touchZoomRotate.disableRotation();
       map.keyboard.disableRotation();
+      map.addControl(
+        new library.ScaleControl({ maxWidth: 120, unit: "metric" }),
+        "bottom-left",
+      );
+      showModern(modern?.getAttribute("aria-pressed") === "true");
       map.once("styledata", () =>
         map?.addImage("dot", dot(colour("--muted")), { pixelRatio: 2 }),
       );
@@ -68,6 +90,10 @@ function addMap(dialog: HTMLDialogElement, link: HTMLAnchorElement) {
 
   const on = (button: string, action: () => void) =>
     dialog.querySelector(button)?.addEventListener("click", action);
+  on(".modern", () =>
+    showModern(modern?.getAttribute("aria-pressed") !== "true"),
+  );
+  on(".centre", () => start && map?.flyTo(start));
   on(".in", () => map?.zoomIn());
   on(".out", () => map?.zoomOut());
   on(".close", () => dialog.close());
@@ -126,8 +152,20 @@ function dot(colour: string): ImageData {
   return pen.getImageData(0, 0, 12, 12);
 }
 
+// The layers of today's world, hidden until the reader asks for them.
+const modernLayers = ["borders", "countries", "cities"];
+
+// The name of a feature of the map service, in English where it has one.
+const englishName: ExpressionSpecification = [
+  "coalesce",
+  ["get", "name:en"],
+  ["get", "name_en"],
+  ["get", "name"],
+];
+
 function style(places: Place[], here: Place): StyleSpecification {
   const paper = colour("--paper");
+  const hidden = { visibility: "none" } as const;
   return {
     version: 8,
     glyphs: `${tiles}/fonts/{fontstack}/{range}.pbf`,
@@ -171,6 +209,65 @@ function style(places: Place[], here: Place): StyleSpecification {
         "source-layer": "waterway",
         filter: ["==", ["get", "class"], "river"],
         paint: { "line-color": colour("--river"), "line-width": 1.2 },
+      },
+      {
+        id: "borders",
+        type: "line",
+        source: "tiles",
+        "source-layer": "boundary",
+        filter: [
+          "all",
+          ["==", ["get", "admin_level"], 2],
+          ["!=", ["get", "maritime"], 1],
+        ],
+        layout: hidden,
+        paint: {
+          "line-color": colour("--modern"),
+          "line-width": 1,
+          "line-dasharray": [3, 2],
+        },
+      },
+      {
+        id: "countries",
+        type: "symbol",
+        source: "tiles",
+        "source-layer": "place",
+        filter: ["==", ["get", "class"], "country"],
+        layout: {
+          ...hidden,
+          "text-field": englishName,
+          "text-font": ["Noto Sans Regular"],
+          "text-size": 11,
+          "text-transform": "uppercase",
+          "text-letter-spacing": 0.2,
+        },
+        paint: {
+          "text-color": colour("--modern"),
+          "text-halo-color": paper,
+          "text-halo-width": 1.5,
+        },
+      },
+      {
+        id: "cities",
+        type: "symbol",
+        source: "tiles",
+        "source-layer": "place",
+        filter: [
+          "all",
+          ["==", ["get", "class"], "city"],
+          ["<=", ["get", "rank"], 5],
+        ],
+        layout: {
+          ...hidden,
+          "text-field": englishName,
+          "text-font": ["Noto Sans Italic"],
+          "text-size": 10.5,
+        },
+        paint: {
+          "text-color": colour("--modern"),
+          "text-halo-color": paper,
+          "text-halo-width": 1.5,
+        },
       },
       {
         id: "this-place",
