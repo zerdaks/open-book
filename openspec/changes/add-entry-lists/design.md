@@ -23,12 +23,14 @@ length.
 - An order for people and places that puts the most-named first, from a source, and does
   not change as chapters are imported.
 - Lists that work without scripts.
+- Lists that stay usable at the size of the whole Bible: about 3,068 people, 1,300 places
+  and 500 events.
 
 **Non-Goals:**
 
 - Changing the header, entry pages or chapter pages.
 - Any weighted or invented measure of significance.
-- Paging, searching or filtering the lists.
+- Paging the lists, or searching across all of them at once.
 - Choosing which timeline bars to label; that stays with `add-timeline-layer`.
 
 ## Decisions
@@ -57,13 +59,13 @@ Alternatives considered:
 ### The lists are written by `internal/site`, like every other page
 
 `Pages` adds five pages: `people/index.md`, `places/index.md`, `groups/index.md`,
-`events/index.md` and `periods/index.md`, using `Page.astro`. Each is a Markdown list of
-links, one entry a line, so it works without scripts and in the sitemap.
+`events/index.md` and `periods/index.md`, using a new layout, `List.astro`. Each is a
+Markdown list of links, one entry a line, so it works without scripts and in the sitemap.
 
 | List    | Order                                                            | Each line shows                       |
 |---------|------------------------------------------------------------------|---------------------------------------|
-| People  | `verse_count`, highest first; then by readable name              | name, "named in N verses"             |
-| Places  | `verse_count`, highest first; then by readable name              | name, "named in N verses"             |
+| People  | `verse_count`, highest first; then by readable name              | name, verse count                     |
+| Places  | `verse_count`, highest first; then by readable name              | name, verse count                     |
 | Groups  | readable name                                                    | name                                  |
 | Events  | `Timeline("event")`; an event with `part_of` under its larger one | date if known, name                   |
 | Periods | `Timeline("period")`                                             | dates if known, name                  |
@@ -76,20 +78,61 @@ chronology", as the timeline does. A list with no entries says so, as the home p
 when no chapters are imported.
 
 One page per kind, however long: at Theographic's size, 3,068 people is a page of links
-of a few hundred kilobytes, which needs no paging.
+of a few hundred kilobytes. Paging was considered and rejected: it would break the filter
+below and the browser's own find in page.
+
+The events and periods lists are divided by century, by a heading such as "20th century
+BC" before the first entry that starts in it; undated entries come last under
+"Undated". A part stays under its larger event even when it starts in another century.
+
+### Lists look like the rest of the site
+
+The first sketch, plain bullets with "named in 277 verses" or a date in italics, left the
+numbers and names ragged and out of line with the timeline. Instead:
+
+- **No bullets.** Each entry is a row, its name in the colour of its kind, as on entry
+  pages and in chapters.
+- **People and places** show the bare count, such as "277", right-aligned in a muted
+  column with tabular figures. The opening line already says what the numbers are, so
+  no row repeats "named in … verses".
+- **Events and periods** show the date in a muted column of fixed width on the left, as
+  the timeline on entry pages does, so the names line up. A part is indented under its
+  larger event.
+
+`List.astro` wraps the list in `<article class="list" data-type="people">`, taking the
+type from the address as `Entry.astro` does, so the stylesheet reuses the colours of each
+kind. The Markdown stays plain: the count or date is emphasis (`_277_`, `_1921 BC_`),
+which the stylesheet places in its column.
+
+### A filter box finds an entry in a long list
+
+`List.astro` holds a search box above the list. As the reader types, rows whose name does
+not contain the text are hidden, ignoring case and accents. A matching part keeps its
+larger events in view, so the nesting still makes sense, and a century or letter heading
+with no row left is hidden. A message says when nothing matches. Without scripts the box
+is hidden, and the whole list shows. The matching is a tested helper in `site/src/lib`;
+the script only applies it.
+
+Alternatives considered: a search across all lists, which needs an index of every entry
+and belongs with a site-wide search if one is ever wanted; and letter links (A–Z) alone,
+which do not help in a list ordered by count.
 
 ### Alphabetical order is a button, not a second page
 
 People, places, events and periods lists carry one button that re-sorts the list by name
-in the browser and back. Without scripts the button is hidden and the default order
-stands. On the events list, sorting by name flattens the parts out of their larger
-events. Alternative considered: a second page per list in alphabetical order, which
+in the browser and back. Sorted by name, the list is divided by first letter, with a
+heading for each, and the century headings are hidden. Without scripts the button is
+hidden and the default order stands. On the events list, sorting by name flattens the
+parts out of their larger events. The filter applies in either order. Alternative considered: a second page per list in alphabetical order, which
 doubles the pages for a view few readers need.
 
 ### The home page links to the lists
 
-`indexPage` adds a section below the chapters linking to the five lists by plural name:
-People, Places, Groups, Events, Periods.
+`indexPage` adds a section, "Browse", below the chapters, linking to the five lists by
+plural name: People, Places, Groups, Events, Periods. It is styled like the chapters
+above it: each name as a serif label, with how many entries its list holds in the same
+rounded chip as a chapter number, such as "People 16". The first sketch, a bold heading
+over a bulleted list, did not match the chapters.
 
 ## Risks / Trade-offs
 
