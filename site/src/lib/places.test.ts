@@ -12,6 +12,8 @@ test("lists places with coordinates, then landmarks without a page", () => {
       title: "Haran (city)",
       coordinates: [36.86, 39.03] as [number, number],
       kind: "settlement",
+      certainty: "possible" as const,
+      verse_count: 10,
     },
     "/places/egypt/": {
       title: "Egypt",
@@ -32,6 +34,8 @@ test("lists places with coordinates, then landmarks without a page", () => {
       kind: "town",
       coordinates: [36.86, 39.03],
       href: "/places/haran-city/",
+      certainty: "possible",
+      verseCount: 10,
     },
     {
       name: "Egypt",

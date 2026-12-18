@@ -20,6 +20,7 @@ if (dialog && link) addMap(dialog, link);
 function addMap(dialog: HTMLDialogElement, link: HTMLAnchorElement) {
   const view = dialog.querySelector<HTMLElement>(".view");
   const modern = dialog.querySelector<HTMLButtonElement>(".modern");
+  const legend = dialog.querySelector<HTMLElement>(".legend");
   if (!view) return;
   let map: Map | undefined;
   // Where the map opened, for the button that returns to it.
@@ -72,9 +73,16 @@ function addMap(dialog: HTMLDialogElement, link: HTMLAnchorElement) {
         "bottom-left",
       );
       showModern(modern?.getAttribute("aria-pressed") === "true");
-      map.once("styledata", () =>
-        map?.addImage("dot", dot(colour("--muted")), { pixelRatio: 2 }),
-      );
+      map.once("styledata", () => {
+        map?.addImage("dot", mark(colour("--muted"), "dot"), { pixelRatio: 2 });
+        map?.addImage("ring", mark(colour("--muted"), "ring"), {
+          pixelRatio: 2,
+        });
+      });
+      // The legend explains the ring while one is in view.
+      map.on("idle", () => {
+        if (legend) legend.hidden = !map || !ringInView(map);
+      });
     } catch {
       view.textContent = "The map could not be loaded.";
     }
@@ -101,6 +109,7 @@ function addMap(dialog: HTMLDialogElement, link: HTMLAnchorElement) {
     if (event.target === dialog) dialog.close();
   });
   dialog.addEventListener("close", () => {
+    if (legend) legend.hidden = true;
     map?.remove();
     map = undefined;
   });
@@ -141,16 +150,48 @@ function colour(name: string): string {
   return value;
 }
 
-// Draws the dot beside a name, an image so that the two are hidden together
-// where names would overlap.
-function dot(colour: string): ImageData {
+// Draws the mark beside a name: a dot, or a ring for a place whose location is
+// only possible. It is an image so that the two are hidden together where names
+// would overlap.
+function mark(colour: string, shape: "dot" | "ring"): ImageData {
   const pen = new OffscreenCanvas(12, 12).getContext("2d");
   if (!pen) return new ImageData(12, 12);
-  pen.fillStyle = colour;
-  pen.arc(6, 6, 5, 0, 2 * Math.PI);
-  pen.fill();
+  if (shape === "dot") {
+    pen.fillStyle = colour;
+    pen.arc(6, 6, 5, 0, 2 * Math.PI);
+    pen.fill();
+  } else {
+    pen.strokeStyle = colour;
+    pen.lineWidth = 2;
+    pen.arc(6, 6, 4, 0, 2 * Math.PI);
+    pen.stroke();
+  }
   return pen.getImageData(0, 0, 12, 12);
 }
+
+// Returns whether a place whose location is only possible is drawn in view.
+function ringInView(map: Map): boolean {
+  return map
+    .queryRenderedFeatures({ layers: ["this-place", "names"] })
+    .some(
+      ({ properties }) =>
+        properties.certainty === "possible" &&
+        ["town", "this town"].includes(properties.kind),
+    );
+}
+
+// How many verses name a landmark, which has no count until it is imported.
+const landmarkVerses = 50;
+
+// The count above which a place's name is larger.
+const muchNamed = 100;
+
+// The number of verses that name a place, for ranking its name.
+const verses: ExpressionSpecification = [
+  "coalesce",
+  ["get", "verseCount"],
+  landmarkVerses,
+];
 
 // The layers of today's world, hidden until the reader asks for them.
 const modernLayers = ["borders", "countries", "cities"];
@@ -184,6 +225,8 @@ function style(places: Place[], here: Place): StyleSpecification {
             properties: {
               name: place.name,
               kind: place === here ? `this ${place.kind}` : place.kind,
+              certainty: place.certainty,
+              verseCount: place.verseCount,
             },
           })),
         },
@@ -275,10 +318,26 @@ function style(places: Place[], here: Place): StyleSpecification {
         source: "places",
         filter: ["==", ["get", "kind"], "this town"],
         paint: {
-          "circle-color": colour("--places"),
+          // A ring, if its location is only possible.
+          "circle-color": [
+            "case",
+            ["==", ["get", "certainty"], "possible"],
+            paper,
+            colour("--places"),
+          ],
           "circle-radius": 6,
-          "circle-stroke-color": paper,
-          "circle-stroke-width": 1.5,
+          "circle-stroke-color": [
+            "case",
+            ["==", ["get", "certainty"], "possible"],
+            colour("--places"),
+            paper,
+          ],
+          "circle-stroke-width": [
+            "case",
+            ["==", ["get", "certainty"], "possible"],
+            2.5,
+            1.5,
+          ],
         },
       },
       {
@@ -286,19 +345,22 @@ function style(places: Place[], here: Place): StyleSpecification {
         type: "symbol",
         source: "places",
         layout: {
-          // Where names would overlap, the first of these shows.
+          // Where names would overlap, this place shows, then the place named
+          // in the most verses.
           "symbol-sort-key": [
             "match",
             ["get", "kind"],
             ["this town", "this region"],
-            0,
-            "water",
-            1,
-            "town",
-            2,
-            3,
+            -1e6,
+            ["-", verses],
           ],
-          "icon-image": ["match", ["get", "kind"], "town", "dot", ""],
+          "icon-image": [
+            "match",
+            ["get", "kind"],
+            "town",
+            ["case", ["==", ["get", "certainty"], "possible"], "ring", "dot"],
+            "",
+          ],
           "text-field": ["get", "name"],
           "text-font": [
             "match",
@@ -312,7 +374,7 @@ function style(places: Place[], here: Place): StyleSpecification {
             ["get", "kind"],
             ["this town", "this region"],
             15,
-            11.5,
+            ["case", [">=", verses, muchNamed], 13, 11.5],
           ],
           "text-letter-spacing": [
             "match",

@@ -837,6 +837,38 @@ main > ul:has(a[href*="/bible/"]) + p {
   font-size: 0.6rem;
 }
 
+/* What a ring means, beside the scale while one is in view */
+.map .legend {
+  position: absolute;
+  z-index: 3;
+  bottom: 10px;
+  left: calc(10px + 120px + 0.6rem);
+  margin: 0;
+  padding: 0 0.4rem;
+  border-radius: 0.3rem;
+  background: color-mix(in srgb, var(--paper) 70%, transparent);
+  color: var(--muted);
+  font:
+    320 0.6rem/1.2rem "Inter Variable",
+    system-ui,
+    sans-serif;
+  pointer-events: none;
+}
+
+.map .legend[hidden] {
+  display: none;
+}
+
+.map .legend svg {
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-right: 0.2rem;
+  vertical-align: -0.05rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
 /* The credit the map service asks for */
 .map .view .maplibregl-ctrl-attrib {
   background: none;

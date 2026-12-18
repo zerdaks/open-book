@@ -153,7 +153,8 @@ func kind(n vault.Note) string {
 	return ""
 }
 
-// mapFields returns what the map on a place's page needs.
+// mapFields returns what the map on a place's page needs, and what every map
+// needs to know of the place.
 func mapFields(n vault.Note) []field {
 	at, ok := coordinates(n)
 	if !ok {
@@ -168,6 +169,11 @@ func mapFields(n vault.Note) []field {
 
 	if certainty, ok := n.Properties["certainty"].(string); ok {
 		fields = append(fields, field{"certainty", certainty})
+	}
+
+	// How often the Bible names it, which ranks its name among others.
+	if count, ok := n.Properties["verse_count"].(int); ok {
+		fields = append(fields, field{"verse_count", count})
 	}
 
 	return fields
