@@ -13,6 +13,7 @@ sibling:
   - "[[abraham]]"
 date_of_birth: -1987
 date_of_death: -1860
+verse_count: 48
 chronology: traditional
 sources:
   - Theographic Bible Metadata

@@ -10,6 +10,7 @@ sibling:
   - "[[sarah]]"
 place_of_birth: "[[ur]]"
 place_of_death: "[[ur]]"
+verse_count: 5
 sources:
   - Theographic Bible Metadata
   - TIPNR

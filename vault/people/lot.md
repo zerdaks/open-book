@@ -6,6 +6,7 @@ father: "[[haran-son-of-terah]]"
 sibling:
   - "[[iscah]]"
   - "[[milcah]]"
+verse_count: 34
 sources:
   - Theographic Bible Metadata
   - TIPNR

@@ -9,6 +9,7 @@ sibling:
   - "[[ham]]"
 date_of_birth: -2446
 date_of_death: -1846
+verse_count: 17
 chronology: traditional
 sources:
   - Theographic Bible Metadata

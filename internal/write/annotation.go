@@ -110,6 +110,13 @@ func (f *facts) person() {
 	}
 
 	f.many("member_of", groups, group)
+
+	verses := make([][]string, 0, len(people))
+	for _, p := range people {
+		verses = append(verses, p.Verses)
+	}
+
+	f.verseCount(verses)
 }
 
 func (f *facts) place() {
@@ -121,6 +128,19 @@ func (f *facts) place() {
 		f.geocoded = true
 	}
 
+	f.coordinates()
+
+	verses := make([][]string, 0, len(places))
+	for _, p := range places {
+		verses = append(verses, p.Verses)
+	}
+
+	f.verseCount(verses)
+}
+
+// coordinates writes a place's location from OpenBible.info and its confidence
+// in it, unless the decisions leave it out.
+func (f *facts) coordinates() {
 	if f.omitted("coordinate_location") || f.entity.OpenBible == "" {
 		return
 	}
@@ -134,6 +154,23 @@ func (f *facts) place() {
 		f.add("coordinate_location", value)
 		f.add("coordinate_confidence", number(site.Score))
 		f.geocoded = true
+	}
+}
+
+// verseCount writes how many verses name the entity in the whole Bible: the
+// distinct verses of all its Theographic records, so that a verse two records
+// share counts once. It writes nothing when the records name no verse.
+func (f *facts) verseCount(records [][]string) {
+	seen := map[string]bool{}
+
+	for _, verses := range records {
+		for _, v := range verses {
+			seen[v] = true
+		}
+	}
+
+	if len(seen) > 0 {
+		f.add("verse_count", number(len(seen)))
 	}
 }
 

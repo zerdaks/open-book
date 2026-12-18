@@ -8,6 +8,7 @@ sibling:
   - "[[joktan]]"
 date_of_birth: -2247
 date_of_death: -2008
+verse_count: 8
 chronology: traditional
 sources:
   - Theographic Bible Metadata

@@ -66,6 +66,7 @@ const (
 	yearValue
 	coordinatesValue
 	confidenceValue
+	countValue
 	textsValue
 	textValue
 	certaintyValue
@@ -79,6 +80,7 @@ var valueForms = map[valueKind]string{
 	yearValue:        "a year, such as -2166",
 	coordinatesValue: "a latitude and a longitude, such as [36.8667, 39.0333]",
 	confidenceValue:  "a whole number from 0 to 1000",
+	countValue:       "a whole number above 0",
 	textsValue:       "a list of text",
 	textValue:        "text",
 	certaintyValue:   `"probable" or "possible"`,
@@ -103,6 +105,7 @@ var properties = map[string]property{
 	"place_type":            {types: []string{place}, value: textsValue},
 	"coordinate_location":   {types: []string{place}, value: coordinatesValue},
 	"coordinate_confidence": {types: []string{place}, value: confidenceValue},
+	"verse_count":           {types: []string{person, place}, value: countValue},
 	"participant":           {types: []string{event}, value: linksValue},
 	"location":              {types: []string{event}, value: linksValue},
 	"time_period":           {types: []string{event}, value: linkValue},
@@ -324,6 +327,10 @@ func hasForm(kind valueKind, value any) bool {
 		c, ok := value.(int)
 
 		return ok && c >= 0 && c <= 1000
+	case countValue:
+		c, ok := value.(int)
+
+		return ok && c > 0
 	case textsValue:
 		return eachItem(value, func(item any) bool { return hasForm(textValue, item) })
 	case textValue:

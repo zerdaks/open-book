@@ -9,6 +9,7 @@ spouse:
 sibling:
   - "[[iscah]]"
   - "[[lot]]"
+verse_count: 6
 sources:
   - Theographic Bible Metadata
   - TIPNR

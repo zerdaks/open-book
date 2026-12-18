@@ -11,6 +11,7 @@ sibling:
   - "[[lud]]"
 date_of_birth: -2346
 date_of_death: -1908
+verse_count: 10
 chronology: traditional
 sources:
   - Theographic Bible Metadata

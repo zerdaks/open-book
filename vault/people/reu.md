@@ -6,6 +6,7 @@ instance_of: person
 father: "[[peleg]]"
 date_of_birth: -2217
 date_of_death: -1978
+verse_count: 6
 chronology: traditional
 sources:
   - Theographic Bible Metadata

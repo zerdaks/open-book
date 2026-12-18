@@ -185,6 +185,7 @@ sibling:
   - "[[sarah]]"
 date_of_birth: -1996
 date_of_death: -1821
+verse_count: 3
 chronology: traditional
 sources:
   - Theographic Bible Metadata
@@ -207,6 +208,7 @@ place_type:
   - settlement
 coordinate_location: [36.864444, 39.032778]
 coordinate_confidence: 922
+verse_count: 3
 sources:
   - Theographic Bible Metadata
   - OpenBible.info Bible Geocoding
@@ -396,6 +398,35 @@ func TestChapter_SeveralRecords(t *testing.T) {
 		"Abraham: date_of_birth: its Theographic Bible Metadata records give different dates: choose []")
 	assert.NotContains(t, contents(r)["people/abraham.md"], "date_of_birth")
 	assert.Contains(t, contents(r)["people/abraham.md"], "father: \"[[terah]]\"")
+}
+
+// verse_count counts each verse once across an entity's Theographic records,
+// and is left out when they name no verse.
+func TestChapter_VerseCount(t *testing.T) {
+	lib := library(t)
+
+	var shared string
+
+	for _, p := range lib.TheographicPeople {
+		if p.ID == "reccdFYIq50NyxNej" {
+			require.Len(t, p.Verses, 3)
+			shared = p.Verses[0]
+		}
+	}
+
+	lib.TheographicPeople = append(lib.TheographicPeople, sources.TheographicPerson{
+		ID: "recAbram", Lookup: "abram_1", Name: "Abram", Verses: sources.IDs{shared, "recOtherVerse"},
+	})
+
+	decisions := with(t, "reccdFYIq50NyxNej", "[reccdFYIq50NyxNej, recAbram]")
+	r, err := chapter(t, lib, "genesis-12", map[string]string{"genesis-12": decisions}, nil)
+	require.NoError(t, err)
+
+	files := contents(r)
+	require.Contains(t, files, "people/sarah.md")
+	assert.Contains(t, files["people/abraham.md"], "\nverse_count: 4\n", "the shared verse counts once")
+	assert.NotContains(t, files["people/sarah.md"], "verse_count", "her record names no verse")
+	assert.Empty(t, vault.Check(read(t, files)))
 }
 
 // a fact the decisions leave out is blank too.
