@@ -916,3 +916,38 @@ main > ul:has(a[href*="/bible/"]) + p {
     padding-right: 2rem;
   }
 }
+
+/* The box that filters a list by name, and the note when nothing matches */
+.filter {
+  margin: 0 0 1.4rem;
+}
+
+.filter input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--faint);
+  border-radius: 0.4rem;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+}
+
+.filter input::placeholder {
+  color: var(--muted);
+}
+
+.filter input:focus-visible {
+  outline: 2px solid var(--muted);
+  outline-offset: 1px;
+}
+
+/* Outranks the rules that lay rows out, so that a filtered row hides. */
+.list[data-type] li[hidden],
+.list[data-type] h2[hidden] {
+  display: none;
+}
+
+.filter-none {
+  color: var(--muted);
+}
