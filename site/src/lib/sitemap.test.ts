@@ -7,6 +7,7 @@ test("lists every page at its full address", () => {
     "./credits.md",
     "./privacy.astro",
     "./bible/genesis/12.md",
+    "./people/index.md",
   ];
 
   expect(sitemap(files, new URL("https://example.com"))).toBe(
@@ -15,6 +16,7 @@ test("lists every page at its full address", () => {
   <url><loc>https://example.com/</loc></url>
   <url><loc>https://example.com/bible/genesis/12/</loc></url>
   <url><loc>https://example.com/credits/</loc></url>
+  <url><loc>https://example.com/people/</loc></url>
   <url><loc>https://example.com/privacy/</loc></url>
 </urlset>
 `,
