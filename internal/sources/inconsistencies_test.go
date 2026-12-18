@@ -1,6 +1,7 @@
 package sources
 
 import (
+	"maps"
 	"os"
 	"strings"
 	"testing"
@@ -9,24 +10,46 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-// loadWith reads the excerpts in testdata with the inconsistencies in yaml.
+// loadWith reads the excerpts in testdata with the inconsistencies in yaml,
+// and those in testdata/inconsistencies.yaml.
 func loadWith(t *testing.T, yaml string) (*Library, error) {
 	t.Helper()
 
 	inc, err := ReadInconsistencies(strings.NewReader(yaml))
 	require.NoError(t, err)
 
+	f, err := os.Open("testdata/inconsistencies.yaml")
+	require.NoError(t, err)
+
+	defer func() { _ = f.Close() }()
+
+	excerpt, err := ReadInconsistencies(f)
+	require.NoError(t, err)
+
+	if inc.Relations == nil {
+		inc.Relations = map[string]map[string]string{}
+	}
+
+	for source, relations := range excerpt.Relations {
+		if inc.Relations[source] == nil {
+			inc.Relations[source] = map[string]string{}
+		}
+
+		maps.Copy(inc.Relations[source], relations)
+	}
+
 	return Load(os.DirFS("testdata"), inc)
 }
 
 func TestReadInconsistencies_Errors(t *testing.T) {
 	for name, yaml := range map[string]string{
-		"not YAML":                "verses: [",
-		"unknown field":           "verse: {}",
-		"unknown source":          "verses:\n  bsb:\n    Gen.1.1: Gen.1.2",
-		"bad verse":               "verses:\n  tipnr:\n    Gen.1: Gen.1.2",
-		"names of another source": "names:\n  theographic:\n    (Mount )Seir: Mount Seir",
-		"name still marked up":    "names:\n  tipnr:\n    (Mount )Seir: (Mount) Seir",
+		"not YAML":                    "verses: [",
+		"unknown field":               "verse: {}",
+		"unknown source":              "verses:\n  bsb:\n    Gen.1.1: Gen.1.2",
+		"bad verse":                   "verses:\n  tipnr:\n    Gen.1: Gen.1.2",
+		"names of another source":     "names:\n  theographic:\n    (Mount )Seir: Mount Seir",
+		"name still marked up":        "names:\n  tipnr:\n    (Mount )Seir: (Mount) Seir",
+		"relations of another source": "relations:\n  theographic:\n    Terah@Gen.11.24-Luk: \"\"",
 	} {
 		t.Run(name, func(t *testing.T) {
 			_, err := ReadInconsistencies(strings.NewReader(yaml))
@@ -55,6 +78,9 @@ func TestLoad_StaleInconsistencies(t *testing.T) {
 			"verses:\n  cross-references:\n    Gen.1.1: Gen.1.2\n", "Gen.1.2 is not a verse of the Berean Standard Bible",
 		},
 		"unused name": {"names:\n  tipnr:\n    (Mount )Seir: Mount Seir\n", `no name is written "(Mount )Seir"`},
+		"relation with a record": {
+			"relations:\n  tipnr:\n    Abraham@Gen.11.26-1Pe: \"\"\n", `"Abraham@Gen.11.26-1Pe" is a record or no link names it`,
+		},
 	} {
 		t.Run(name, func(t *testing.T) {
 			_, err := loadWith(t, tc.yaml)
@@ -120,4 +146,47 @@ func TestLoad_MarkedUpNames(t *testing.T) {
 	_, err = library().apply(inc)
 	require.ErrorIs(t, err, ErrInconsistency)
 	assert.ErrorContains(t, err, `"Water (Gate)" is not listed`)
+}
+
+// a TIPNR link to no record stops the load unless listed, and a listed one is
+// pointed at the record it means, or left alone if listed as "".
+func TestLoad_BrokenRelations(t *testing.T) {
+	library := func() *Library {
+		return &Library{TIPNR: []TIPNREntity{
+			{ID: "Tehinnah@1Ch.4.12"},
+			{ID: "Ir-nahash@1Ch.4.12", Fathers: []Relation{{ID: "Tehinnah@1Ch.4.12=H8468"}}},
+			{ID: "Hodiah@1Ch.4.19", Offspring: []Relation{{ID: "Maacathites@2Sa.23.34-Jer", Marks: "?"}}},
+		}}
+	}
+
+	inc, err := ReadInconsistencies(strings.NewReader("relations:\n  tipnr:\n" +
+		"    Tehinnah@1Ch.4.12=H8468: Tehinnah@1Ch.4.12\n    Maacathites@2Sa.23.34-Jer: \"\"\n"))
+	require.NoError(t, err)
+
+	lib := library()
+	used, err := lib.apply(inc)
+	require.NoError(t, err)
+	require.NoError(t, inc.check(lib.Verses, used))
+	assert.Equal(t, []Relation{{ID: "Tehinnah@1Ch.4.12"}}, lib.TIPNR[1].Fathers)
+	assert.Equal(t, []Relation{{ID: "Maacathites@2Sa.23.34-Jer", Marks: "?"}}, lib.TIPNR[2].Offspring)
+
+	for name, tc := range map[string]struct{ yaml, want string }{
+		"unlisted": {
+			"relations:\n  tipnr:\n    Tehinnah@1Ch.4.12=H8468: Tehinnah@1Ch.4.12\n",
+			`"Maacathites@2Sa.23.34-Jer" names no record and is not listed`,
+		},
+		"no record either": {
+			"relations:\n  tipnr:\n    Tehinnah@1Ch.4.12=H8468: Tehinnah\n    Maacathites@2Sa.23.34-Jer: \"\"\n",
+			`"Tehinnah" is not a record either`,
+		},
+	} {
+		t.Run(name, func(t *testing.T) {
+			inc, err := ReadInconsistencies(strings.NewReader(tc.yaml))
+			require.NoError(t, err)
+
+			_, err = library().apply(inc)
+			require.ErrorIs(t, err, ErrInconsistency)
+			assert.ErrorContains(t, err, tc.want)
+		})
+	}
 }

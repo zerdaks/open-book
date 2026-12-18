@@ -13,14 +13,17 @@ import (
 )
 
 // Inconsistencies lists where a source's references differ from the Berean
-// Standard Bible's, and how to read the names it marks up. Nothing changes it
-// once read.
+// Standard Bible's, how to read the names it marks up, and what its links to
+// no record mean. Nothing changes it once read.
 type Inconsistencies struct {
 	// Verses maps each source's verse to the Berean Standard Bible's.
 	Verses map[string]map[string]string `yaml:"verses"`
 	// Names maps each source's marked-up name to the plain one, or to "" to
 	// leave it as it is, which no alias can be.
 	Names map[string]map[string]string `yaml:"names"`
+	// Relations maps each source's link that names no record to the record
+	// it means, or to "" to leave it as it is.
+	Relations map[string]map[string]string `yaml:"relations"`
 
 	verses map[string]map[Ref]Ref
 }
@@ -91,6 +94,12 @@ func ReadInconsistencies(r io.Reader) (*Inconsistencies, error) {
 		}
 	}
 
+	for source := range inc.Relations {
+		if source != sourceTIPNR {
+			return nil, fmt.Errorf("%w: relations: unknown source %q", ErrInconsistency, source)
+		}
+	}
+
 	return &inc, nil
 }
 
@@ -136,6 +145,15 @@ func (inc *Inconsistencies) check(verses []Verse, used map[string]bool) error {
 		}
 	}
 
+	for _, source := range slices.Sorted(maps.Keys(inc.Relations)) {
+		for _, id := range slices.Sorted(maps.Keys(inc.Relations[source])) {
+			if !used[source+" "+id] {
+				errs = append(errs, fmt.Errorf("%w: relations: %s: %q is a record or no link names it; the source may have fixed it",
+					ErrInconsistency, source, id))
+			}
+		}
+	}
+
 	return errors.Join(errs...)
 }
 
@@ -175,4 +193,28 @@ func (inc *Inconsistencies) name(source, name string, used map[string]bool) (str
 	}
 
 	return plain, nil
+}
+
+// relation returns the record a link names, as inc lists it for a link to no
+// record in records, recording the entry in used.
+func (inc *Inconsistencies) relation(source, id string, records, used map[string]bool) (string, error) {
+	if inc == nil || records[id] {
+		return id, nil
+	}
+
+	to, ok := inc.Relations[source][id]
+	if !ok {
+		return "", fmt.Errorf("%w: relations: %s: %q names no record and is not listed", ErrInconsistency, source, id)
+	}
+
+	used[source+" "+id] = true
+
+	switch {
+	case to == "":
+		return id, nil
+	case !records[to]:
+		return "", fmt.Errorf("%w: relations: %s: %q is not a record either", ErrInconsistency, source, to)
+	}
+
+	return to, nil
 }

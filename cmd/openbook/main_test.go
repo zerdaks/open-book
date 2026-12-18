@@ -27,6 +27,9 @@ func testEnv(t *testing.T) (env, *bytes.Buffer, *bytes.Buffer) {
 
 	var stdout, stderr bytes.Buffer
 
+	excerpt, err := os.ReadFile("../../internal/sources/testdata/inconsistencies.yaml")
+	require.NoError(t, err)
+
 	return env{
 		stdout: &stdout,
 		stderr: &stderr,
@@ -34,7 +37,8 @@ func testEnv(t *testing.T) (env, *bytes.Buffer, *bytes.Buffer) {
 		client: http.DefaultClient,
 		now:    func() time.Time { return time.Date(2026, 12, 11, 15, 0, 0, 0, time.UTC) },
 
-		inconsistencies: func() io.Reader { return strings.NewReader("") },
+		// The excerpts in internal/sources/testdata need their own.
+		inconsistencies: func() io.Reader { return bytes.NewReader(excerpt) },
 	}, &stdout, &stderr
 }
 

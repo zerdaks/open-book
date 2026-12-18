@@ -15,8 +15,9 @@
 // import gathers what the downloaded sources say about one chapter, such as
 // "genesis-12", into a brief at tmp/briefs/<chapter>.md, for the agent to
 // decide from. It changes nothing in the vault. It applies
-// inconsistencies.yaml, and fails on a stale entry, a marked-up name it does not
-// list, or a verse of the chapter the Berean Standard Bible lacks.
+// inconsistencies.yaml, and fails on a stale entry, a marked-up name or a TIPNR
+// link to no record it does not list, or a verse of the chapter the Berean
+// Standard Bible lacks.
 //
 // write writes one chapter's note, and the notes of the people, places, groups,
 // events and periods it involves, into the vault. It works from the downloaded

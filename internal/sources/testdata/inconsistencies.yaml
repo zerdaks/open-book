@@ -1,0 +1,17 @@
+# The links of the tipnr.txt excerpt to the records it leaves out.
+relations:
+  tipnr:
+    Hagar@Gen.16.1-Gal: ""
+    Haran@Gen.11.26-: ""
+    Isaac@Gen.17.19-Jas: ""
+    Ishbak@Gen.25.2-1Ch: ""
+    Ishmael@Gen.16.11-Psa: ""
+    Jokshan@Gen.25.2-1Ch: ""
+    Keturah@Gen.25.1-1Ch: ""
+    Medan@Gen.25.2-1Ch: ""
+    Midian@Gen.25.2-1Ch: ""
+    Nahor@Gen.11.26-: ""
+    Sarah@Gen.11.29-1Pe: ""
+    Shuah@Gen.25.2-1Ch: ""
+    Terah@Gen.11.24-Luk: ""
+    Zimran@Gen.25.2-1Ch: ""
