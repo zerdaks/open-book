@@ -1,5 +1,6 @@
 ---
 // The layout of a list of entries: every person, place, group, event or period.
+// A search box above the list filters it; without scripts it stays hidden.
 import Base from "./Base.astro";
 
 interface Props {
@@ -14,7 +15,23 @@ const type = Astro.url.pathname
 ---
 
 <Base title={frontmatter.title} description={frontmatter.description}>
+  <form class="filter" role="search" hidden>
+    <input
+      type="search"
+      placeholder="Filter by name"
+      aria-label={`Filter ${frontmatter.title.toLowerCase()} by name`}
+      autocomplete="off"
+      spellcheck="false"
+    />
+  </form>
   <article class="list" data-type={type}>
     <slot />
   </article>
+  <p class="filter-none" hidden>
+    No names match.
+  </p>
 </Base>
+
+<script>
+  import "../scripts/filter";
+</script>

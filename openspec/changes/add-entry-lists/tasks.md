@@ -26,8 +26,8 @@
 
 ## 4. Filter
 
-- [ ] 4.1 Add a tested helper in `site/src/lib` that, given the rows of a list and the text typed, returns the rows to show: a row whose name contains the text, ignoring case and accents, and the larger events of a matching part; and the headings left with no row; verify `npm test` covers case, accents, a nested match and an empty result
-- [ ] 4.2 Add a search box to `List.astro`, hidden without scripts, and a script that applies the helper as the reader types, hides empty headings and says when nothing matches; verify `npm run lint` and `npm run check` pass, and in the browser that typing "nah" on the people list leaves both Nahors, and that with scripts disabled the box does not show and the whole list does
+- [x] 4.1 Add a tested helper in `site/src/lib` that, given the rows of a list and the text typed, returns the rows to show: a row whose name contains the text, ignoring case and accents, and the larger events of a matching part; and the headings left with no row; verify `npm test` covers case, accents, a nested match and an empty result
+- [x] 4.2 Add a search box to `List.astro`, hidden without scripts, and a script that applies the helper as the reader types, hides empty headings and says when nothing matches; verify `npm run lint` and `npm run check` pass, and in the browser that typing "nah" on the people list leaves both Nahors, and that with scripts disabled the box does not show and the whole list does
 
 ## 5. Alphabetical order
 
