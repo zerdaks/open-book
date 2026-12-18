@@ -29,9 +29,10 @@ if (form && list && input && list.querySelector("li")) {
   form.addEventListener("submit", (event) => event.preventDefault());
 
   input.addEventListener("input", () => {
-    // Read the list again each time, as sorting may have rearranged it.
-    const items = [...list.querySelectorAll("li")];
-    const headings = [...list.querySelectorAll(":scope > h2")];
+    // Read the list again each time, leaving out the order not in view.
+    const inView = (element: Element) => !element.closest("[data-off]");
+    const items = [...list.querySelectorAll("li")].filter(inView);
+    const headings = [...list.querySelectorAll(":scope > h2")].filter(inView);
     const rows: Row[] = items.map((item) => {
       const larger = item.parentElement?.closest("li");
       const top = item.closest("article.list > ul");

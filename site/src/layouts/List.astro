@@ -1,6 +1,7 @@
 ---
 // The layout of a list of entries: every person, place, group, event or period.
-// A search box above the list filters it; without scripts it stays hidden.
+// A search box above the list filters it, and a button sorts it by name and
+// back; without scripts both stay hidden.
 import Base from "./Base.astro";
 
 interface Props {
@@ -23,6 +24,7 @@ const type = Astro.url.pathname
       autocomplete="off"
       spellcheck="false"
     />
+    <button type="button" class="sort" hidden></button>
   </form>
   <article class="list" data-type={type}>
     <slot />
@@ -33,5 +35,6 @@ const type = Astro.url.pathname
 </Base>
 
 <script>
+  import "../scripts/sort";
   import "../scripts/filter";
 </script>

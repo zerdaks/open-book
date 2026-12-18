@@ -31,8 +31,8 @@
 
 ## 5. Alphabetical order
 
-- [ ] 5.1 Add a script and a tested helper in `site/src/lib` that re-sort a list's items by name and back on a button press, adding a heading for each first letter when sorted by name and hiding the century headings, with the button hidden when scripts do not run, on the people, places, events and periods lists; verify `npm test`, `npm run lint` and `npm run check` pass in `site/`
-- [ ] 5.2 On the events list, check that sorting by name flattens nested events and that sorting back restores the nesting and the century headings, and that the filter works in both orders; verify in the browser with `just run`, and with scripts disabled that the default order shows and the button does not
+- [x] 5.1 Add a script and a tested helper in `site/src/lib` that re-sort a list's items by name and back on a button press, adding a heading for each first letter when sorted by name and hiding the century headings, with the button hidden when scripts do not run, on the people, places, events and periods lists; verify `npm test`, `npm run lint` and `npm run check` pass in `site/`
+- [x] 5.2 On the events list, check that sorting by name flattens nested events and that sorting back restores the nesting and the century headings, and that the filter works in both orders; verify in the browser with `just run`, and with scripts disabled that the default order shows and the button does not
 
 ## 6. Integration
 

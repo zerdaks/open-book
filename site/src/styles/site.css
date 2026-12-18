@@ -951,3 +951,39 @@ main > ul:has(a[href*="/bible/"]) + p {
 .filter-none {
   color: var(--muted);
 }
+
+/* The list's other order, while not in view */
+.list [data-off] {
+  display: none;
+}
+
+/* The search box and the sort button share a row. */
+.filter {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.filter[hidden] {
+  display: none;
+}
+
+.filter .sort {
+  flex: none;
+  padding: 0 0.8rem;
+  border: 1px solid var(--faint);
+  border-radius: 0.4rem;
+  background: none;
+  color: var(--body);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.filter .sort:hover {
+  color: var(--ink);
+}
+
+.filter .sort:focus-visible {
+  outline: 2px solid var(--muted);
+  outline-offset: 1px;
+}
