@@ -7,6 +7,7 @@ instance_of: person
 father: "[[serug]]"
 date_of_birth: -2155
 date_of_death: -2007
+verse_count: 7
 chronology: traditional
 sources:
   - Theographic Bible Metadata

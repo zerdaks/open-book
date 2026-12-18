@@ -28,6 +28,7 @@ has `instance_of` and `sources`; the rest are recorded when a source states them
 | `place_type`            | place                 | OpenBible.info's kinds, such as `region`        | none: OpenBible.info's own list                                                                                                                                                          |                                       |
 | `coordinate_location`   | place                 | latitude and longitude                          | [P625](https://www.wikidata.org/wiki/Property:P625) coordinate location                                                                                                                  |                                       |
 | `coordinate_confidence` | place                 | OpenBible.info's confidence in it, 0 to 1000    | none: OpenBible.info's own score                                                                                                                                                         |                                       |
+| `verse_count`           | person, place         | how many verses name it, in the whole Bible     | none: Theographic's own count                                                                                                                                                            |                                       |
 | `participant`           | event                 | people and groups                               | [P710](https://www.wikidata.org/wiki/Property:P710) participant                                                                                                                          | a person's or group's events          |
 | `location`              | event                 | places                                          | [P276](https://www.wikidata.org/wiki/Property:P276) location                                                                                                                             | the events at a place                 |
 | `time_period`           | event                 | a period                                        | [P2348](https://www.wikidata.org/wiki/Property:P2348) time period                                                                                                                        | a period's events                     |
@@ -46,3 +47,6 @@ has `instance_of` and `sources`; the rest are recorded when a source states them
 `member_of` is used for tribes and nations too. Wikidata would use
 [P172](https://www.wikidata.org/wiki/Property:P172) ethnic group for those, but one
 property keeps a person's groups in one place.
+
+`verse_count` counts each verse once across every Theographic record the note is built
+from, and covers the whole Bible, not only the imported chapters.

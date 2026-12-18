@@ -8,6 +8,7 @@ place_type:
   - settlement
 coordinate_location: [30.962222, 46.104444]
 coordinate_confidence: 703
+verse_count: 4
 sources:
   - Theographic Bible Metadata
   - OpenBible.info Bible Geocoding

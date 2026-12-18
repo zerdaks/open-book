@@ -6,6 +6,7 @@ aliases:
 instance_of: person
 date_of_birth: -2311
 date_of_death: -1878
+verse_count: 8
 chronology: traditional
 sources:
   - Theographic Bible Metadata

@@ -292,6 +292,26 @@ func TestCheck_PropertyValues(t *testing.T) {
 	}))
 }
 
+// verse_count is a whole number above 0, stored only in a person or place note.
+func TestCheck_VerseCount(t *testing.T) {
+	assert.Empty(t, check(t, map[string]string{
+		"people/lot.md": personNote("Lot", "verse_count: 33\n"),
+		"places/ur.md":  noteFile("aliases:\n  - Ur\ninstance_of: place\nsources:\n  - TIPNR\nverse_count: 4\n", ""),
+	}))
+
+	for _, value := range []string{"0", "-3", "many", "2.5"} {
+		assert.Equal(t, []string{
+			`people/lot.md: "verse_count" must be a whole number above 0`,
+		}, check(t, map[string]string{"people/lot.md": personNote("Lot", "verse_count: "+value+"\n")}), value)
+	}
+
+	assert.Equal(t, []string{
+		`events/flood.md: property "verse_count" is not stored in a event note`,
+	}, check(t, map[string]string{
+		"events/flood.md": noteFile("aliases:\n  - Flood\ninstance_of: event\nsources:\n  - TIPNR\nverse_count: 4\n", ""),
+	}))
+}
+
 // a highlight must be closed, hold words and take in whole links.
 func TestCheck_Highlights(t *testing.T) {
 	assert.Empty(t, check(t, map[string]string{

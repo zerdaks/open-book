@@ -15,6 +15,7 @@ sibling:
 date_of_birth: -1996
 date_of_death: -1821
 place_of_birth: "[[ur]]"
+verse_count: 277
 chronology: traditional
 sources:
   - Theographic Bible Metadata

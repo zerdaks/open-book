@@ -6,6 +6,7 @@ instance_of: person
 father: "[[reu]]"
 date_of_birth: -2185
 date_of_death: -1955
+verse_count: 6
 chronology: traditional
 sources:
   - Theographic Bible Metadata

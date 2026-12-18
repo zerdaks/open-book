@@ -6,6 +6,7 @@ instance_of: person
 father: "[[shelah]]"
 date_of_birth: -2281
 date_of_death: -1817
+verse_count: 12
 chronology: traditional
 sources:
   - Theographic Bible Metadata

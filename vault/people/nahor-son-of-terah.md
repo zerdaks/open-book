@@ -12,6 +12,7 @@ sibling:
   - "[[haran-son-of-terah]]"
   - "[[sarah]]"
 place_of_birth: "[[ur]]"
+verse_count: 10
 sources:
   - Theographic Bible Metadata
   - TIPNR
