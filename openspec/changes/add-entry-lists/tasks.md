@@ -9,12 +9,12 @@
 
 ## 2. List pages
 
-- [ ] 2.1 In `internal/site`, write `people/index.md` and `places/index.md`: one link per entry, highest `verse_count` first, then by readable name, entries without a count last; each line shows "named in N verses"; an opening line credits the counts to Theographic Bible Metadata across the whole Bible; verify with tests covering the order, ties, a missing count and an empty list
-- [ ] 2.2 Write `groups/index.md` in order of readable name; verify with a test, including an empty list
-- [ ] 2.3 Write `events/index.md` in the order of `Timeline("event")`, each event with `part_of` nested under its larger event when that is imported and at its own place otherwise, with its date when known and an opening "Traditional chronology" line; verify with tests for nesting, a missing larger event and an undated event
-- [ ] 2.4 Write `periods/index.md` in the order of `Timeline("period")`, with dates when known and the same opening line; verify with a test
-- [ ] 2.5 Add a section to the home page below the chapters linking to People, Places, Groups, Events and Periods; verify with a test on `indexPage`
-- [ ] 2.6 Run `just run`; verify that the home page links reach all five lists, that `/people/` puts Shem's count beside his name, and that `/sitemap.xml` lists the five pages
+- [x] 2.1 In `internal/site`, write `people/index.md` and `places/index.md`: one link per entry, highest `verse_count` first, then by readable name, entries without a count last; each line shows "named in N verses"; an opening line credits the counts to Theographic Bible Metadata across the whole Bible; verify with tests covering the order, ties, a missing count and an empty list
+- [x] 2.2 Write `groups/index.md` in order of readable name; verify with a test, including an empty list
+- [x] 2.3 Write `events/index.md` in the order of `Timeline("event")`, each event with `part_of` nested under its larger event when that is imported and at its own place otherwise, with its date when known and an opening "Traditional chronology" line; verify with tests for nesting, a missing larger event and an undated event
+- [x] 2.4 Write `periods/index.md` in the order of `Timeline("period")`, with dates when known and the same opening line; verify with a test
+- [x] 2.5 Add a section to the home page below the chapters linking to People, Places, Groups, Events and Periods; verify with a test on `indexPage`
+- [x] 2.6 Run `just run`; verify that the home page links reach all five lists, that `/people/` puts Shem's count beside his name, and that `/sitemap.xml` lists the five pages
 
 ## 3. Alphabetical order
 

@@ -34,7 +34,7 @@ const (
 )
 
 // Pages returns every page of the site: one per chapter and per annotation,
-// the index and the credits page, written from credits, the contents of CREDITS.md.
+// the index, the credits page and a list of each kind of entry, written from credits, the contents of CREDITS.md.
 func Pages(notes []vault.Note, credits string) ([]Page, error) {
 	s, err := newSite(notes)
 	if err != nil {
@@ -73,6 +73,7 @@ func Pages(notes []vault.Note, credits string) ([]Page, error) {
 	}
 
 	pages = append(pages, index, creditsPage(credits))
+	pages = append(pages, s.listPages()...)
 
 	return pages, nil
 }
@@ -530,7 +531,8 @@ func marker(text string, n vault.Note, kind string) string {
 }
 
 // indexPage lists the imported chapters, which are in canonical order: each
-// book's name as a heading, then its chapters' numbers.
+// book's name as a heading, then its chapters' numbers. It ends with links to
+// the lists of entries.
 func indexPage(chapters []vault.Note) (Page, error) {
 	const indexPath = "index.md"
 
@@ -562,6 +564,12 @@ func indexPage(chapters []vault.Note) (Page, error) {
 		}
 
 		fmt.Fprintf(&b, "- [%d](%s)\n", chapter, address(c))
+	}
+
+	b.WriteString("\n## Browse\n\n")
+
+	for _, l := range lists {
+		fmt.Fprintf(&b, "- [%s](/%s/)\n", l.title, l.folder)
 	}
 
 	return Page{Path: indexPath, Contents: b.String()}, nil
