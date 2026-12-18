@@ -22,8 +22,8 @@ type Library struct {
 
 // Load reads every file in Files from fsys, the download folder, and applies
 // inc, which may be nil. It fails on an unreadable Theographic or
-// OpenBible.info reference, and with ErrInconsistency on a stale entry or a
-// marked-up name that inc lacks.
+// OpenBible.info reference, and with ErrInconsistency on a stale entry, or a
+// marked-up name or a TIPNR link to no record that inc lacks.
 func Load(fsys fs.FS, inc *Inconsistencies) (*Library, error) {
 	var (
 		lib Library
@@ -80,9 +80,9 @@ func Load(fsys fs.FS, inc *Inconsistencies) (*Library, error) {
 	return &lib, nil
 }
 
-// apply moves the references and reads the names inc lists, failing on a
-// reference it cannot read or a marked-up name inc lacks, and returns the
-// entries it used.
+// apply moves the references, reads the names and points the links inc lists,
+// failing on a reference it cannot read or a marked-up name or a link to no
+// record inc lacks, and returns the entries it used.
 func (lib *Library) apply(inc *Inconsistencies) (map[string]bool, error) {
 	used := map[string]bool{}
 
@@ -100,6 +100,22 @@ func (lib *Library) apply(inc *Inconsistencies) (map[string]bool, error) {
 		for j := range lib.TIPNR[i].Forms {
 			if err := lib.TIPNR[i].Forms[j].apply(inc, used); err != nil {
 				return nil, err
+			}
+		}
+	}
+
+	records := make(map[string]bool, len(lib.TIPNR))
+	for _, e := range lib.TIPNR {
+		records[e.ID] = true
+	}
+
+	for _, e := range lib.TIPNR {
+		for _, relations := range [][]Relation{e.Fathers, e.Mothers, e.Siblings, e.Partners, e.Offspring} {
+			for i := range relations {
+				var err error
+				if relations[i].ID, err = inc.relation(sourceTIPNR, relations[i].ID, records, used); err != nil {
+					return nil, err
+				}
 			}
 		}
 	}

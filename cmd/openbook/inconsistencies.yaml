@@ -1,5 +1,6 @@
-# Where a source's references differ from the Berean Standard Bible's, and how
-# to read the names it marks up. openbook stops when an entry no longer applies.
+# Where a source's references differ from the Berean Standard Bible's, how to
+# read the names it marks up, and what its links to no record mean. openbook
+# stops when an entry no longer applies.
 #
 # verses: per source (cross-references, tipnr, theographic, geocoding), its
 # verse -> the Berean Standard Bible's.
@@ -7,6 +8,9 @@
 # names: TIPNR's capitalized names with "(", ")" or "/" -> the plain name, which
 # can be an alias, or "" for what is not a name of its entity. openbook also
 # stops on one that is not listed.
+#
+# relations: TIPNR's links to no record -> the record meant, or "" to leave the
+# link as it is. openbook also stops on one that is not listed.
 verses:
   cross-references:
     # The BSB prints verse 15 at the end of verse 14.
@@ -383,3 +387,10 @@ names:
     Zobah, in the vicinity of/ Hamath: "" # a phrase
     Zobah/ unto Hamath: "" # a phrase
     Zobah/-Hamath: Zobah-Hamath
+relations:
+  tipnr:
+    # No record has this name; TIPNR counts the Maacathites under the place
+    # Maacah@Deu.3.14-1Ch.
+    Maacathites@2Sa.23.34-Jer: ""
+    # The record's name, without the Strong's number.
+    Tehinnah@1Ch.4.12=H8468: Tehinnah@1Ch.4.12
