@@ -19,7 +19,5 @@
 
 ## Workflow follow-up
 
-- Decide the proposal's remaining stages, the Jordan, event maps, journeys and relief,
-  and add their design and tasks.
 - The requirement "A place's map" in `establish-open-book` still says the map shows
   "land, water and places in the Bible only". Amend it before that change is archived.
