@@ -36,7 +36,7 @@
 
 ## 6. Integration
 
-- [ ] 6.1 Run `just lint test` and `just build`; verify both pass and the built site holds `people/index.html`, `places/index.html`, `groups/index.html`, `events/index.html` and `periods/index.html`
+- [x] 6.1 Run `just lint test` and `just build`; verify both pass and the built site holds `people/index.html`, `places/index.html`, `groups/index.html`, `events/index.html` and `periods/index.html`
 
 ## Workflow follow-up
 
