@@ -1,6 +1,7 @@
 ---
-// The page shell every layout shares: the stylesheet, the site name and the
-// footer, with the switch for the colour scheme.
+// The page shell every layout shares: the stylesheet, the site name, followed
+// on a page within a section by the section's name, and the footer, with the
+// switch for the colour scheme.
 import "@fontsource-variable/inter";
 import "@fontsource-variable/newsreader/opsz.css";
 import "@fontsource-variable/newsreader/opsz-italic.css";
@@ -11,9 +12,11 @@ interface Props {
   description: string;
   // The title for browser tabs and search results, if not the heading's.
   headTitle?: string;
+  // The section the page is within, such as People, linked after the site name.
+  section?: { name: string; href: string };
 }
 
-const { title, description, headTitle } = Astro.props;
+const { title, description, headTitle, section } = Astro.props;
 
 const siteName = "Open Book";
 const base = import.meta.env.BASE_URL;
@@ -64,6 +67,16 @@ const website = Astro.url.pathname === base &&
   <body>
     <header>
       <a href={base}>Open Book</a>
+      {section && (
+        <>
+          <span class="separator" aria-hidden="true">
+            /
+          </span>
+          <a class="section" href={section.href}>
+            {section.name}
+          </a>
+        </>
+      )}
     </header>
     <main>
       <h1>{title}</h1>

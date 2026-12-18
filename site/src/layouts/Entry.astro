@@ -1,6 +1,7 @@
 ---
 // The layout of an entry page: one person, place, group, event or period.
 import type { PlacePage } from "../lib/places";
+import { annotationTypes } from "../lib/toggles";
 import Base from "./Base.astro";
 
 interface Props {
@@ -13,6 +14,12 @@ const { title, description, coordinates, kind, certainty } = frontmatter;
 const type = Astro.url.pathname
   .slice(import.meta.env.BASE_URL.length)
   .split("/")[0];
+// The list of its type, named in the site's header.
+const list = annotationTypes.find(({ key }) => key === type);
+const section = list && {
+  name: list.label,
+  href: `${import.meta.env.BASE_URL}${list.key}/`,
+};
 // The map's header, such as "Settlement · Probable location".
 const about = [kind, certainty ? `${certainty} location` : undefined]
   .filter((part) => part !== undefined)
@@ -20,7 +27,7 @@ const about = [kind, certainty ? `${certainty} location` : undefined]
   .join(" · ");
 ---
 
-<Base title={title} description={description}>
+<Base title={title} description={description} section={section}>
   <article class="entry" data-type={type}>
     <slot />
   </article>

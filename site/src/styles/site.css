@@ -75,6 +75,25 @@ header {
   color: var(--ink);
 }
 
+/* On an entry's page, the list it belongs to follows the site's name, on one
+   line: on a narrow screen it may run into the room kept for margin notes. */
+header {
+  white-space: nowrap;
+}
+
+header .separator {
+  margin: 0 0.4rem;
+  color: var(--muted);
+}
+
+header .section {
+  color: var(--muted);
+}
+
+header .section:hover {
+  color: var(--ink);
+}
+
 h1 {
   margin: 4rem 0 1.2rem;
   font-family: var(--serif);
