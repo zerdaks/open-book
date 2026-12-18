@@ -137,6 +137,14 @@ description: "Read the Bible with its people, places, groups, events, periods an
 ## Exodus
 
 - [1](/bible/exodus/1/)
+
+## Browse
+
+- [People](/people/)
+- [Places](/places/)
+- [Groups](/groups/)
+- [Events](/events/)
+- [Periods](/periods/)
 `, pages["index.md"])
 }
 

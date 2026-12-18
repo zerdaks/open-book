@@ -270,11 +270,11 @@ func TestSite(t *testing.T) {
 
 	assert.Equal(t, exitOK, code)
 	assert.Empty(t, stderr.String())
-	assert.Equal(t, e.pagesDir+": 14 pages from 12 notes\n", stdout.String())
+	assert.Equal(t, e.pagesDir+": 19 pages from 12 notes\n", stdout.String())
 	assert.NoFileExists(t, stale)
 	assert.FileExists(t, byHand)
 
-	for _, page := range []string{"index.md", "credits.md", "bible/genesis/12.md"} {
+	for _, page := range []string{"index.md", "credits.md", "bible/genesis/12.md", "people/index.md"} {
 		assert.FileExists(t, filepath.Join(e.pagesDir, page))
 	}
 }
