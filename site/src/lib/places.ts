@@ -6,6 +6,10 @@ export interface Place {
   coordinates: [number, number];
   // The address of its page, if it has one.
   href?: string;
+  // How sure OpenBible.info is of its location, if not known.
+  certainty?: "probable" | "possible";
+  // How many verses of the Bible name it, which ranks its name among others.
+  verseCount?: number;
 }
 
 // The front matter of a place's page, as far as the maps need it.
@@ -14,6 +18,8 @@ export interface PlacePage {
   coordinates?: [number, number];
   // What OpenBible.info calls it, such as "settlement" or "region".
   kind?: string;
+  certainty?: "probable" | "possible";
+  verse_count?: number;
 }
 
 // Returns the places to show on the maps: those with a page, by its address,
@@ -31,6 +37,8 @@ export function places(
         kind: page.kind === "region" ? "region" : "town",
         coordinates: page.coordinates,
         href,
+        ...(page.certainty && { certainty: page.certainty }),
+        ...(page.verse_count && { verseCount: page.verse_count }),
       },
     ];
   });

@@ -68,20 +68,21 @@ func TestPages_OtherEntries(t *testing.T) {
 		"- **Follows** Primeval History\n\n## Events\n\n- [Abraham's journey to Canaan](/events/abrahams-journey-to-canaan/)\n")
 }
 
-// a place's page gives the map its coordinates, its kind and its certainty.
+// a place's page gives the maps its coordinates, kind, certainty and verse count.
 func TestPages_Map(t *testing.T) {
 	place := func(types string) string {
 		return pagesOf(t, []vault.Note{note(t, "places/canaan.md", "---\naliases:\n  - Canaan\nplace_type:\n"+types+
-			"coordinate_location: [32.5, 35]\ncoordinate_confidence: 703\ncertainty: probable\n---\n")})["places/canaan.md"]
+			"coordinate_location: [32.5, 35]\ncoordinate_confidence: 703\ncertainty: probable\nverse_count: 76\n---\n")})["places/canaan.md"]
 	}
 
 	region := place("  - region\n")
-	assert.Contains(t, region, "\ncoordinates: [32.5,35]\nkind: \"region\"\ncertainty: \"probable\"\n---\n")
+	assert.Contains(t, region, "\ncoordinates: [32.5,35]\nkind: \"region\"\ncertainty: \"probable\"\nverse_count: 76\n---\n")
 	assert.Contains(t, region, "- **Confidence** 703 out of 1000 _from OpenBible.info_\n")
 	assert.Contains(t, place("  - region\n  - settlement\n"), "\nkind: \"settlement\"\n")
 	assert.Contains(t, place("  - special\n  - river\n"), "\nkind: \"river\"\n")
 	assert.NotContains(t, place("  - special\n"), "\nkind:")
 	assert.NotContains(t, fixturePages(t)["people/abraham.md"], "coordinates")
+	assert.NotContains(t, fixturePages(t)["places/haran-city.md"], "verse_count")
 }
 
 // the text of a note follows its facts, as Markdown with its links converted.
