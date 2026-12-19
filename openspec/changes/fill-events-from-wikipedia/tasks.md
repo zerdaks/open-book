@@ -13,8 +13,8 @@
 
 ## 3. Rules and report
 
-- [ ] 3.1 In `agent/conventions.md`, add the rule (an event Theographic lacks is added when Wikipedia has an article about it; verses from the article, checked against the BSB; a Theographic event covering it takes the Wikidata ID instead), with the Genesis 15:7–21 → "Covenant of the pieces" example, and add "events Theographic lacks" to Wikipedia's row in the sources table; verify the text matches the decisions schema's field names
-- [ ] 3.2 In `agent/schemas/report.md`, add an "Events from Wikipedia" section (event, passage, link to the article); verify the conventions' report section points to it
+- [x] 3.1 In `agent/conventions.md`, add the rule (an event Theographic lacks is added when Wikipedia has an article about it; verses from the article, checked against the BSB; a Theographic event covering it takes the Wikidata ID instead), with the Genesis 15:7–21 → "Covenant of the pieces" example, and add "events Theographic lacks" to Wikipedia's row in the sources table; verify the text matches the decisions schema's field names
+- [x] 3.2 In `agent/schemas/report.md`, add an "Events from Wikipedia" section (event, passage, link to the article); verify the conventions' report section points to it
 
 ## 4. Integration
 

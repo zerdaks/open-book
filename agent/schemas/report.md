@@ -32,6 +32,10 @@ SHA-256 `<checksum>`.
 
 - <note>, <verse>: settled by <link to the page>.
 
+## Events from Wikipedia
+
+- <event>, <passage>: [<article title>](<link to the article>).
+
 ## Corrections
 
 - <note>, <property>: was <old>, now <new>. Reason: <why>.

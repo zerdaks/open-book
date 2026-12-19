@@ -34,15 +34,15 @@ documentation, in `cmd/openbook/main.go`, describes each subcommand.
 
 ### Sources
 
-| Source                          | Kind          | Used for                                                                                          |
-| ------------------------------- | ------------- | ------------------------------------------------------------------------------------------------- |
-| Berean Standard Bible           | text          | the verse text of the chapter note                                                                |
-| Theographic Bible Metadata      | primary       | people, places, groups, events and periods; their relationships and dates; the verses naming them |
-| OpenBible.info Bible Geocoding  | primary       | where a place is today, its `coordinate_location` and how certain that is                         |
-| OpenBible.info Cross References | primary       | cross-references, and their scores                                                                |
-| TIPNR                           | primary       | telling apart people and places that share a name; family relations; other names                  |
-| Wikipedia                       | supplementary | checking an identification the primary sources leave unclear; what it says about a conflict       |
-| Wikidata                        | supplementary | the `wikidata` ID; checking an identification                                                     |
+| Source                          | Kind          | Used for                                                                                                              |
+| ------------------------------- | ------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Berean Standard Bible           | text          | the verse text of the chapter note                                                                                    |
+| Theographic Bible Metadata      | primary       | people, places, groups, events and periods; their relationships and dates; the verses naming them                     |
+| OpenBible.info Bible Geocoding  | primary       | where a place is today, its `coordinate_location` and how certain that is                                             |
+| OpenBible.info Cross References | primary       | cross-references, and their scores                                                                                    |
+| TIPNR                           | primary       | telling apart people and places that share a name; family relations; other names                                      |
+| Wikipedia                       | supplementary | checking an identification the primary sources leave unclear; what it says about a conflict; events Theographic lacks |
+| Wikidata                        | supplementary | the `wikidata` ID; checking an identification                                                                         |
 
 - A supplementary source never overrides a primary one. If they disagree, that is a
   conflict for the report.
@@ -160,6 +160,24 @@ sources. Leave it out when the identification is certain.
 Give the `wikidata` ID of the item for the entity itself, if there is one, after checking
 that the item describes the same entity. The Wikidata IDs in the brief are those of modern
 sites, which are often not the ancient place's own item.
+
+### Events Theographic lacks
+
+Theographic records only the events it chose for its timeline. When the chapter describes
+something happening that no Theographic event covers, add it as an event if Wikipedia has
+an article about that happening; if not, leave it out. The article decides what counts,
+not the agent.
+
+- Name the event as the article is titled, and give it `wikipedia`, `passage` and
+  `wikidata`, in the form of [decisions.yaml](../internal/write/decisions.yaml). Check the
+  passage against the Berean Standard Bible. Genesis 15:7–21 has no Theographic event;
+  Wikipedia's "Covenant of the pieces" covers it.
+- If a Theographic event already covers the happening, give it the article's `wikidata`
+  instead of adding a second event.
+- Decide the event in the first chapter of its passage that is imported; `openbook write`
+  writes it from every chapter the passage touches. It has no date, participants or
+  location, since only Theographic gives those.
+- List each one in the report under Events from Wikipedia.
 
 ## The report
 
