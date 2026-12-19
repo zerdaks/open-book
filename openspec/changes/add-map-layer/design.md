@@ -14,9 +14,9 @@ See proposal.md for why. A place's page gets its map from three parts:
 
 An event note lists its places in `location`, as links. The vault check
 (`internal/vault/check.go`) enforces the properties in `agent/schemas/notes.yaml`, the
-schema `formalize-notes-schema` introduces, and one note type per top-level folder. `just write` builds every note's front matter from
-the decisions files, so a note written by anything else must live in a folder of its
-own.
+schema `formalize-schemas` introduces, and one note type per top-level folder.
+`just write` builds every note's front matter from the decisions files, so a note
+written by anything else must live in a folder of its own.
 
 ## Goals / Non-Goals
 
