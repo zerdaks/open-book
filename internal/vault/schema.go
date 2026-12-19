@@ -11,27 +11,21 @@ import (
 	"go.yaml.in/yaml/v3"
 )
 
-// notesSchema is notes.yaml, the properties a note can have.
-//
 //go:embed notes.yaml
 var notesSchema []byte
 
 // property is one property of notes.yaml.
 type property struct {
-	// types lists the note types that may store the property.
-	types []string
-	// required is true if every note of those types must have it.
+	types    []string
 	required bool
-	// value is the form its value takes.
-	value valueKind
+	value    valueKind
 }
 
 // valueKind is a form of property value, named in notes.yaml.
 type valueKind string
 
 const (
-	// anyValue is not checked here: instance_of and chronology have their
-	// own checks.
+	// anyValue is left to the property's own check.
 	anyValue         valueKind = "any"
 	linkValue        valueKind = "link"
 	linksValue       valueKind = "links"
@@ -53,15 +47,11 @@ var valueKinds = []valueKind{
 
 // schema is notes.yaml, read into the tables the check uses.
 type schema struct {
-	// properties maps each property to its row.
 	properties map[string]property
-	// forms says what each form must be, for its problem message.
-	forms map[valueKind]string
-	// inverses maps a name that is derived, never stored, to the properties
-	// it is the inverse of, such as "father and mother".
+	forms      map[valueKind]string
+	// inverses maps a derived name to its properties, such as "father and mother".
 	inverses map[string]string
-	// dates lists the properties that hold a year.
-	dates []string
+	dates    []string
 }
 
 // schemaFile is notes.yaml as written.
@@ -70,8 +60,7 @@ type schemaFile struct {
 	Properties map[string]schemaProperty `yaml:"properties"`
 }
 
-// schemaOrder reads the order of notes.yaml's properties, which a map
-// loses, for the inverses' messages.
+// schemaOrder keeps the properties' order, which a map loses.
 type schemaOrder struct {
 	Properties yaml.Node `yaml:"properties"`
 }
@@ -88,7 +77,7 @@ type schemaProperty struct {
 
 var errSchema = errors.New("notes.yaml")
 
-// loaded is the embedded notes.yaml. It cannot fail once its test passes.
+// loaded cannot fail once its test passes.
 var loaded = mustLoadSchema(notesSchema)
 
 var (
@@ -106,8 +95,7 @@ func mustLoadSchema(data []byte) schema {
 	return s
 }
 
-// loadSchema reads notes.yaml, refusing an unknown key, note type or form,
-// and a property without its note types or form.
+// loadSchema reads notes.yaml, refusing what does not fit its form.
 func loadSchema(data []byte) (schema, error) {
 	var file schemaFile
 
@@ -181,8 +169,7 @@ func loadSchema(data []byte) (schema, error) {
 	return s, nil
 }
 
-// check reports a property that misses its note types or form, or names one
-// that does not exist.
+// check reports a missing or unknown note type or form.
 func (p schemaProperty) check() error {
 	if len(p.StoredIn) == 0 {
 		return errors.New("has no stored_in")

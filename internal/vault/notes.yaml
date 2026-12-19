@@ -1,22 +1,14 @@
-# The properties a note can have. `openbook write` writes them and `openbook check`
-# enforces them, reading this file.
+# The properties a note can have, enforced by `openbook check`. A note uses only these.
+# Those marked required are in every note of the types that store them; the rest are
+# recorded when a source states them.
 #
 # Properties are named after Wikidata properties: the English label, lowercase, with
-# spaces replaced by underscores. Where Wikidata's label is long or split across several
-# properties, we use one short name and record which Wikidata properties it stands for.
+# spaces replaced by underscores, or one short name for a long or split label.
 #
-# A note uses only the properties below. Those marked required are in every note of the
-# types that store them; the rest are recorded when a source states them.
-#
-# Each property has:
-#   stored_in    the note types that may store it
-#   required     true if every note of those types has it
-#   value        its form, one of `forms`, or `any` when it has its own check
-#   wikidata     the Wikidata properties it stands for, if any
-#   derived      the names of its inverse, which are derived and never stored
-#   description  what the form does not say
+# value is a form below, or any when the property has its own check. derived lists
+# the inverse's names, which are never stored.
 
-# Each form, as a problem describes it: "<property>" must be <form>.
+# Each form, as a problem gives it: "<property>" must be <form>.
 forms:
   link: 'a link, such as "[[terah]]"'
   links: 'a list of links, such as - "[[hebrews]]"'
