@@ -197,7 +197,7 @@ func TestWrite(t *testing.T) {
 	e.decisionsDir = t.TempDir()
 	e.vaultDir = t.TempDir()
 
-	old := filepath.Join(e.vaultDir, "people", "abram.md")
+	old := filepath.Join(e.vaultDir, "people", "abraham.md")
 	require.NoError(t, os.MkdirAll(filepath.Dir(old), 0o750))
 	require.NoError(t, os.WriteFile(old, []byte("---\ntipnr_id: Abraham@Gen.11.26-1Pe\n---\n\nBody.\n"), 0o600))
 	require.NoError(t, os.WriteFile(filepath.Join(e.decisionsDir, "genesis-12.yaml"),
@@ -209,17 +209,15 @@ func TestWrite(t *testing.T) {
 	assert.Empty(t, stderr.String())
 	assert.Contains(t, stdout.String(), "genesis-12: verse 4: TIPNR records \"Haran\", Haran@Gen.11.31-Act\n")
 	assert.Contains(t, stdout.String(), "blank: people: date_of_birth: Abraham\n")
-	assert.Contains(t, stdout.String(), e.vaultDir+": 2 notes written, 0 unchanged, 1 removed, ")
+	assert.Contains(t, stdout.String(), e.vaultDir+": 2 notes written, 0 unchanged, ")
 	assert.FileExists(t, filepath.Join(e.vaultDir, "bible", "genesis", "genesis-12.md"))
-	assert.NoFileExists(t, old)
-
 	abraham, err := fs.ReadFile(os.DirFS(e.vaultDir), "people/abraham.md")
 	require.NoError(t, err)
 	assert.True(t, strings.HasSuffix(string(abraham), "\n---\n\nBody.\n"))
 
 	stdout.Reset()
 	run(t.Context(), []string{"write", "genesis-12"}, e)
-	assert.Contains(t, stdout.String(), e.vaultDir+": 0 notes written, 2 unchanged, 0 removed, ")
+	assert.Contains(t, stdout.String(), e.vaultDir+": 0 notes written, 2 unchanged, ")
 
 	stdout.Reset()
 	assert.Equal(t, exitOK, run(t.Context(), []string{"check", e.vaultDir}, e), stdout.String())

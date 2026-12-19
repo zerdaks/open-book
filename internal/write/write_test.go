@@ -170,7 +170,6 @@ func TestChapter(t *testing.T) {
 	files := contents(r)
 
 	assert.Empty(t, r.Undecided)
-	assert.Empty(t, r.Removed)
 	assert.Empty(t, vault.Check(read(t, files)))
 
 	assert.Equal(t, `---
@@ -277,7 +276,6 @@ func TestChapter_SecondRun(t *testing.T) {
 	r := writeGenesis12(t, genesis12, files)
 
 	assert.Equal(t, files, contents(r))
-	assert.Empty(t, r.Removed)
 }
 
 // what no decision covers is listed, and left out of the notes.
@@ -524,20 +522,14 @@ func TestChapter_Sites(t *testing.T) {
 	assert.Contains(t, contents(r)["places/haran-city.md"], "coordinate_location: [2.25, 1.50]\n")
 }
 
-// an existing note is found by its source ID, whatever its name, and moves to
-// the decided name with its body; notes that link to it follow.
-func TestChapter_Rename(t *testing.T) {
+// an existing note found under another name is never renamed: write stops.
+func TestChapter_NoRename(t *testing.T) {
 	files := contents(writeGenesis12(t, genesis12, nil))
-	files["people/abram.md"] = files["people/abraham.md"] + "\nBody.\n"
+	files["people/abram.md"] = files["people/abraham.md"]
 	delete(files, "people/abraham.md")
 
-	files["bible/genesis/genesis-13.md"] = "---\naliases:\n  - Genesis 13\n---\n\n1 So [[abram|Abram]] went up ^v1\n"
-
-	r := writeGenesis12(t, genesis12, files)
-
-	assert.Equal(t, []string{"people/abram.md"}, r.Removed)
-	assert.True(t, strings.HasSuffix(contents(r)["people/abraham.md"], "---\n\nBody.\n"))
-	assert.Equal(t, []string{"genesis-13: links to abram, which is now abraham: run openbook write genesis-13"}, r.Undecided)
+	_, err := chapter(t, library(t), "genesis-12", map[string]string{"genesis-12": genesis12}, files)
+	require.ErrorContains(t, err, `genesis-12: "Abraham"'s note is people/abram.md, but the decisions name it people/abraham.md`)
 }
 
 // another chapter's decisions apply too, and bring existing notes of people's
