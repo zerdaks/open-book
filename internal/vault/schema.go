@@ -198,6 +198,13 @@ func (p schemaProperty) check() error {
 	return nil
 }
 
+// Stores reports whether a note of a type may store a property.
+func Stores(noteType, property string) bool {
+	p, ok := properties[property]
+
+	return ok && slices.Contains(p.types, noteType)
+}
+
 // IsDate reports whether a property holds a date.
 func IsDate(property string) bool {
 	return slices.Contains(loaded.dates, property)

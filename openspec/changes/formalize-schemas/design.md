@@ -113,8 +113,9 @@ tests use the same embedded file as the command. `write` reads the notes schema 
 `internal/vault`, which it already imports, to check `choose` keys. Alternative: keep
 them in `agent/schemas/`, beside what else the agent reads, rejected because a schema is
 first the code's: it would need a folder found at run time, and tests reaching out of
-their package. The agent reads them where they are; `agent/conventions.md` and the
-`/add-chapter` skill link to them, and `agent/schemas/` keeps only `report.md`.
+their package. The agent reads them where they are: `agent/conventions.md` links to
+them, as it does to every file the agent reads, and `agent/schemas/` keeps only
+`report.md`.
 
 **Messages stay.** Each problem keeps its words: the form's text comes from the file,
 such as `"father" must be a link, such as "[[terah]]"`, and the rest from the code as

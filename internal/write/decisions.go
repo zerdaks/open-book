@@ -7,7 +7,6 @@ import (
 	"io"
 	"io/fs"
 	"path"
-	"regexp"
 	"slices"
 	"strings"
 
@@ -17,35 +16,9 @@ import (
 	"github.com/zerdaks/open-book/internal/vault"
 )
 
-// file is one chapter's decisions file, agent/decisions/<book>-<chapter>.yaml:
-//
-//	people:
-//	  Abraham:                          # the note's readable name
-//	    theographic: reccdFYIq50NyxNej  # the entity's ID in each source, or a list
-//	                                    # if Theographic has several records of it
-//	    tipnr: Abraham@Gen.11.26-1Pe
-//	    wikidata: Q9181
-//	places:
-//	  Haran (city):
-//	    tipnr: Haran@Gen.11.31-Act
-//	    openbible: a6d9af3
-//	    site: mc9a69d                   # which candidate site, if there are several
-//	    certainty: probable
-//	    choose:                         # which of the sources' values to write
-//	      located_in: [Paddan-aram]     # or [] to leave the property out
-//	verses:
-//	  4:                                # each name to link, in the verse's order
-//	    - Abram: Abraham
-//	    - Haran: Haran (city)
-//	    - Israel: ~                     # left as plain text
-//	skip:
-//	  reccZB8SVU5bEMcgo: everywhere     # never named: God
-//	  recOdl9oB4UWmbiqP: [15]           # not named in this chapter's verse 15
-//
-// groups, events and periods are written like people and places. A group
-// listed in TIPNR only as a person's tribe has that tribe as its tipnr, such
-// as "Tribe of Levi". An entity is decided in one file, whichever chapter
-// that is for, and every other file refers to it by its readable name.
+// file is one chapter's decisions file, agent/decisions/<book>-<chapter>.yaml,
+// in the form of decisions.yaml. An entity is decided in one file, and every
+// other file refers to it by its readable name.
 type file struct {
 	People  map[string]entityDecision    `yaml:"people"`
 	Places  map[string]entityDecision    `yaml:"places"`
@@ -172,10 +145,7 @@ type Decisions struct {
 	everywhere map[string]string
 }
 
-var (
-	errDecision = errors.New("decision")
-	wikidataID  = regexp.MustCompile(`^Q[1-9][0-9]*$`)
-)
+var errDecision = errors.New("decision")
 
 // ReadDecisions reads every chapter's decisions file in fsys, the
 // agent/decisions folder.
@@ -347,28 +317,8 @@ func (d *Decisions) checkEntities() error {
 			return fail("shares its name with %q (%s): qualify both", other.name, other.chapter)
 		}
 
-		if len(e.Theographic) == 0 && e.TIPNR == "" {
-			return fail("has no theographic or tipnr ID")
-		}
-
-		if e.kind != place && (e.OpenBible != "" || e.Site != "") {
-			return fail("is a %s: only a place has openbible and site", e.kind)
-		}
-
-		if e.Site != "" && e.OpenBible == "" {
-			return fail("has a site but no openbible")
-		}
-
-		if (e.kind == event || e.kind == period) && e.TIPNR != "" {
-			return fail("is a %s, which TIPNR does not list", e.kind)
-		}
-
-		if e.Certainty != "" && e.Certainty != "probable" && e.Certainty != "possible" {
-			return fail("has certainty %q: use probable or possible, or leave it out when certain", e.Certainty)
-		}
-
-		if e.Wikidata != "" && !wikidataID.MatchString(e.Wikidata) {
-			return fail("has wikidata %q, which is not an item ID such as Q9181", e.Wikidata)
+		if problem := decisionsForm.check(e); problem != "" {
+			return fail("%s", problem)
 		}
 
 		for _, id := range e.ids() {

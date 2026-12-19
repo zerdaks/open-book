@@ -35,6 +35,8 @@ linters:
         linters: [tagliatelle]
       - path: internal/vault/schema.go # notes.yaml's keys are snake_case, like the properties it lists
         linters: [tagliatelle]
+      - path: internal/write/schema.go # decisions.yaml's keys are snake_case, like notes.yaml's
+        linters: [tagliatelle]
   settings:
     depguard:
       rules:
