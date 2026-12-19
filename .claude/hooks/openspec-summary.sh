@@ -12,7 +12,7 @@ not_started=' (0/[0-9]+ tasks)'          # e.g. "0/20 tasks"
 in_progress=' ([1-9][0-9]*/[0-9]+ tasks)' # e.g. "4/20 tasks"
 complete='(✓ Complete)'
 
-openspec list |
+openspec list --all |
   sed -E \
     -e "s|$not_started| ${grey}\1${reset}|" \
     -e "s|$in_progress| ${yellow}\1${reset}|" \
