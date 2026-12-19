@@ -9,14 +9,14 @@
 
 ## 2. Border notes in the vault
 
-- [ ] 2.1 Add the `borders` folder and `border` type to `internal/vault/check.go`, and the `border_of`, `border_places` and `style` properties, extending `verses` and `sources` to borders, to `agent/schemas/notes.yaml`; verify with `check_test.go` cases for a valid border note and each wrong value form
+- [ ] 2.1 Add the `borders` folder and `border` type to `internal/vault/check.go`, and the `border_of`, `border_places` and `style` properties, extending `verses` and `sources` to borders, to `internal/vault/notes.yaml`; verify with `check_test.go` cases for a valid border note and each wrong value form
 - [ ] 2.2 Add `checkBorder`: a missing region or place note, fewer than three places, and a style shared within a region; verify with a `check_test.go` case for each
 - [ ] 2.3 Run `just check` on the current vault and verify it still reports nothing
 
 ## 3. Border decisions and command
 
-- [ ] 3.1 Write `agent/schemas/borders.yaml` as a schema in the form of `formalize-schemas`' `decisions.yaml`; verify the design's example passes it and a file with a missing `places`, a verse that is not a number or an unknown field fails
-- [ ] 3.2 In `internal/borders`, read a chapter's borders file, check its shape against `agent/schemas/borders.yaml`, and resolve its names through `write.ReadDecisions`; verify with tests for a valid file, a misshapen one, an unknown name and a missing chapter
+- [ ] 3.1 Write `internal/borders/borders.yaml`, embedded in `internal/borders`, as a schema in the form of `formalize-schemas`' `decisions.yaml`; verify the design's example passes it and a file with a missing `places`, a verse that is not a number or an unknown field fails
+- [ ] 3.2 In `internal/borders`, read a chapter's borders file, check its shape against `internal/borders/borders.yaml`, and resolve its names through `write.ReadDecisions`; verify with tests for a valid file, a misshapen one, an unknown name and a missing chapter
 - [ ] 3.3 Write each description's note, keep existing styles, give new ones the lowest free number and delete notes no longer listed; verify with tests for a first write, a second description, a re-run and a removal, and that no other note changes
 - [ ] 3.4 Add `openbook borders <chapter>` to `cmd/openbook/main.go` with the same exit codes as `write`, and a `just borders` target in the `vault` group; verify with `main_test.go` cases and `just --list`
 

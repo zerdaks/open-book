@@ -106,10 +106,15 @@ a period, which entities to name though the chapter does not, and when to `skip`
 two forms that are new, `record_ids` and `tipnr_id`, are met by every decisions file
 today, so no decision changes.
 
-**Where the commands find them.** `openbook` gains a `schemasDir`, `agent/schemas`,
-beside `decisionsDir`. `check` and `write` read the file they need from it; Go cannot
-embed a file outside its package's folder. Tests read the real files at
-`../../agent/schemas`, so a schema and its code are tested together.
+**Next to the code that enforces it.** `notes.yaml` lives in `internal/vault/` and
+`decisions.yaml` in `internal/write/`, each built into `openbook` with `go:embed`, which
+reads only files in its package's folder. No command finds a schema at run time, and
+tests use the same embedded file as the command. `write` reads the notes schema through
+`internal/vault`, which it already imports, to check `choose` keys. Alternative: keep
+them in `agent/schemas/`, beside what else the agent reads, rejected because a schema is
+first the code's: it would need a folder found at run time, and tests reaching out of
+their package. The agent reads them where they are; `agent/conventions.md` and the
+`/add-chapter` skill link to them, and `agent/schemas/` keeps only `report.md`.
 
 **Messages stay.** Each problem keeps its words: the form's text comes from the file,
 such as `"father" must be a link, such as "[[terah]]"`, and the rest from the code as
