@@ -21,16 +21,16 @@ and nothing fails if one of them is forgotten.
 
 ## What Changes
 
-1. **One schema file for notes, `agent/schemas/notes.yaml`, replaces
+1. **One schema file for notes, `internal/vault/notes.yaml`, replaces
    `agent/schemas/notes.md`.** For each property it gives the note types that may store
    it, whether it is required, its value form, its Wikidata property and the inverse
    derived from it, which is never stored. The rule that every note has `aliases` and
    every annotation note `instance_of` and `sources` is stated by the required fields.
-2. **`agent/schemas/decisions.yaml` becomes a schema for the decisions file**, in place
-   of its commented sketch: the sections, each entity's fields and the types that may
-   have them (`openbible` and `site` for places only, `tipnr` not for events and
-   periods), the form of each value, a verse's links as one pair or `~` each, and
-   `skip` as `everywhere` or verse numbers.
+2. **`internal/write/decisions.yaml` becomes the schema for the decisions file**, in
+   place of the commented sketch in `agent/schemas/decisions.yaml`: the sections, each
+   entity's fields and the types that may have them (`openbible` and `site` for places
+   only, `tipnr` not for events and periods), the form of each value, a verse's links
+   as one pair or `~` each, and `skip` as `everywhere` or verse numbers.
 3. **The commands read the schemas.** `just check` reads `notes.yaml` instead of keeping
    its own copy, and `just write` checks a decisions file's shape against
    `decisions.yaml`. Both report problems as today.
@@ -70,12 +70,15 @@ None.
 
 ## Impact
 
+- Each schema sits next to the code that enforces it and is built into `openbook`, so
+  no command looks for it at run time. The agent reads it there; the conventions and
+  the `/add-chapter` skill point to it.
 - `internal/vault/check.go`: the `properties` map and its value forms come from
-  `notes.yaml`. `openbook check` reads it from `agent/schemas/`, as `openbook write`
-  reads `agent/decisions/`: Go cannot embed a file outside its package's folder.
+  `notes.yaml`.
 - `internal/write/decisions.go`: the shape checks give way to `decisions.yaml`; the
   checks against the sources and other files stay.
-- `agent/schemas/notes.md` is deleted; `agent/schemas/decisions.yaml` is rewritten.
+- `agent/schemas/notes.md` and `agent/schemas/decisions.yaml` are deleted;
+  `agent/schemas/` keeps only `report.md`, which no code reads.
 - `agent/conventions.md`: "The decisions file" shrinks to a pointer to the schema and
   its judgements.
 - Lands before `add-map-layer`, so its border notes and border decisions are written

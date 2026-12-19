@@ -13,7 +13,7 @@ See proposal.md for why. A place's page gets its map from three parts:
   finds the page's place by its address and draws every place, this one marked.
 
 An event note lists its places in `location`, as links. The vault check
-(`internal/vault/check.go`) enforces the properties in `agent/schemas/notes.yaml`, the
+(`internal/vault/check.go`) enforces the properties in `internal/vault/notes.yaml`, the
 schema `formalize-schemas` introduces, and one note type per top-level folder.
 `just write` builds every note's front matter from the decisions files, so a note
 written by anything else must live in a folder of its own.
@@ -61,7 +61,7 @@ an annotation type, so it has no entry page and no `sources` requirement beyond 
 own row. Name: `<region>-<chapter>-<first verse>`, such as `canaan-genesis-10-19`,
 unique even when one chapter describes a region twice.
 
-**Properties.** Added to `agent/schemas/notes.yaml` only; `check.go` reads them from it:
+**Properties.** Added to `internal/vault/notes.yaml` only; `check.go` reads them from it:
 
 | Property        | Value                                         | Wikidata                    |
 | --------------- | --------------------------------------------- | --------------------------- |
@@ -82,7 +82,8 @@ borders are added only after import, so every place exists.
 ### Border decisions and command
 
 **Decisions file.** `agent/borders/<chapter>.yaml`, whose shape is the schema
-`agent/schemas/borders.yaml`, written like `formalize-schemas`' `decisions.yaml`: each
+`internal/borders/borders.yaml`, beside the code that enforces it and built into
+`openbook`, written like `formalize-schemas`' `decisions.yaml`: each
 region maps to a list of descriptions, each with `verses` (verse numbers) and `places`
 (readable names), and a `description` says what is not mechanical, such as the places
 being in the order the text names them:
