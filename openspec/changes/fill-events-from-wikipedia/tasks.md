@@ -18,4 +18,4 @@
 
 ## 4. Integration
 
-- [ ] 4.1 Re-check Genesis 11 under the new rule, add any event it gains to `agent/decisions/genesis-11.yaml` and its report, run `openbook write genesis-11` and `openbook check`; verify both exit 0 and the diff holds only the new events, if any
+- [x] 4.1 Re-check Genesis 11 under the new rule, add any event it gains to `agent/decisions/genesis-11.yaml` and its report, run `openbook write genesis-11` and `openbook check`; verify both exit 0 and the diff holds only the new events, if any
