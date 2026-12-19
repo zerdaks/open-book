@@ -1,7 +1,7 @@
 # Proposal
 
 > Status: built and merged (pull requests 17 and 18). The richer map it began, with maps
-> of events and journeys, continues in `add-map-layer`.
+> of events and regions, continues in `add-map-layer`.
 
 ## Why
 
@@ -26,8 +26,7 @@ Erech in a handful.
 3. **The confidence row** on a place's page reads like the date notes: "703 out of 1000
    _from OpenBible.info_".
 
-Left out, and proposed in `add-map-layer`: the Jordan at every zoom, maps of events and
-journeys, and relief.
+Left out, and proposed in `add-map-layer`: maps of events, and outlines of regions.
 
 Left out altogether:
 
