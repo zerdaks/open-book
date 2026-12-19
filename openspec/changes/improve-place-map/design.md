@@ -28,7 +28,7 @@ the location is known. In Genesis 11, Ur and Shinar are `probable` and none is
 
 **Non-Goals:**
 
-- The Jordan, maps of events and journeys, and relief, which `add-map-layer` proposes.
+- Maps of events, and outlines of regions, which `add-map-layer` proposes.
 - Changing the site's spec. The change skips specs, and the requirement "A place's map"
   in `establish-open-book` stays as written.
 
