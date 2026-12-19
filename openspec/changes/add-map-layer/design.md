@@ -81,8 +81,11 @@ borders are added only after import, so every place exists.
 
 ### Border decisions and command
 
-**Decisions file.** `agent/borders/<chapter>.yaml`, described by
-`agent/schemas/borders.yaml`:
+**Decisions file.** `agent/borders/<chapter>.yaml`, whose shape is the schema
+`agent/schemas/borders.yaml`, written like `formalize-schemas`' `decisions.yaml`: each
+region maps to a list of descriptions, each with `verses` (verse numbers) and `places`
+(readable names), and a `description` says what is not mechanical, such as the places
+being in the order the text names them:
 
 ```yaml
 Canaan:                 # the region's readable name
@@ -97,7 +100,9 @@ file, rejected because the agent never writes note names elsewhere.
 **Command.** `openbook borders <chapter>`, run by `just borders <chapter>`. It:
 
 1. refuses the chapter if it has no chapter note or no decisions file;
-2. reads the chapter's borders file, and stops on any name no decisions file gives;
+2. checks the chapter's borders file against the schema, then stops on any name no
+   decisions file gives or a description with fewer than three places: checks that
+   need other files, which stay in code;
 3. writes each description's note, keeping an existing note's `style` and giving a new
    one the lowest number its region's other border notes do not use;
 4. deletes the chapter's border notes that are no longer in the file;
