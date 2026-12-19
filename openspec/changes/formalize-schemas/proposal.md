@@ -1,6 +1,6 @@
 # Proposal
 
-> Status: proposal only. Design and tasks follow once it is accepted.
+> Status: planned.
 
 ## Why
 
