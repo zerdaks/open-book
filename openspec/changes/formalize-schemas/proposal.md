@@ -71,8 +71,8 @@ None.
 ## Impact
 
 - Each schema sits next to the code that enforces it and is built into `openbook`, so
-  no command looks for it at run time. The agent reads it there; the conventions and
-  the `/add-chapter` skill point to it.
+  no command looks for it at run time. The agent reads it there; the conventions link
+  to it, and the `/add-chapter` skill reaches it through them.
 - `internal/vault/check.go`: the `properties` map and its value forms come from
   `notes.yaml`.
 - `internal/write/decisions.go`: the shape checks give way to `decisions.yaml`; the

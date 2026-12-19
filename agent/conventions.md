@@ -52,21 +52,15 @@ documentation, in `cmd/openbook/main.go`, describes each subcommand.
 ## The decisions file
 
 `agent/decisions/<book>-<chapter>.yaml` holds the chapter's decisions, in the form of
-[schemas/decisions.yaml](schemas/decisions.yaml). Every imported chapter has one, empty if the
+[internal/write/decisions.yaml](../internal/write/decisions.yaml), which says what each field
+holds and which `openbook write` checks. Every imported chapter has one, empty if the
 chapter names nobody.
 
 **Entities** are listed under their type by readable name.
 
 - If another chapter's file already has an entity, refer to it by its readable name, and
   correct it there.
-- `theographic` is Theographic's record ID, which starts with `rec`; the brief shows it
-  in brackets. `tipnr` is TIPNR's unique name and `openbible` is OpenBible.info's ID for
-  the place. Give every ID the sources have for the entity. If Theographic has several
-  records of one entity, list them, the main one first:
-  `theographic: [recpqKANUDcRgN4HU, recO7At5WvGRe0Xsu]` for Babylon and Babel.
-- TIPNR lists a people under its land or ancestor, with the same ID, so a group can share
-  its `tipnr` with a place or a person. A group it gives only as someone's tribe has the
-  tribe's name as its `tipnr`, such as `Tribe of Levi`.
+- Give every ID the sources have for the entity.
 - A period is a Theographic event that other events are part of, and that names a
   stretch of time rather than something that happened.
 - Name the entities that others refer to, such as a father or a birthplace, even if the
@@ -74,17 +68,14 @@ chapter names nobody.
   that mentions them is imported, and no note is created for them yet.
 
 **`choose`** settles a property when the sources disagree, are uncertain, or give a value
-that is wrong for it, such as Lot's daughters, whom TIPNR lists as his partners. It lists
-readable names among those the sources give, or is `[]` to leave the property out.
+that is wrong for it, such as Lot's daughters, whom TIPNR lists as his partners.
 
-**`verses`** lists each verse's links: the translation's words, then the entity's readable
-name. Where a word is linked once in a verse and is not a name, or not this one, elsewhere
-in it, `- Israel: ~` leaves that use plain.
+**`verses`**: where a word is linked once in a verse and is not a name, or not this one,
+elsewhere in it, leave that use plain.
 
-**`skip`** lists IDs in the brief that are not to be followed: in the verses given, where
-a source is wrong or the translation uses no name, or `everywhere`, for what never has a
-note, such as God or an unnamed wife. Do not skip an entity because its chapter is not
-imported yet: name it.
+**`skip`** a source's ID in the verses where the source is wrong or the translation uses
+no name, or `everywhere` for what never has a note, such as God or an unnamed wife. Do
+not skip an entity because its chapter is not imported yet: name it.
 
 ## Judgements
 
