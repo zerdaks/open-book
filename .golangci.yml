@@ -77,6 +77,10 @@ linters:
           msg: read the environment in cmd/ and pass the value in
         - pattern: ^os\.(Stdin|Stdout|Stderr)$
           msg: use the standard streams from cmd/, or take an io.Reader or io.Writer
+        - pattern: ^os\.Exit$
+          msg: exit from cmd/, or return the error
+        - pattern: ^os\.Args$
+          msg: read arguments in cmd/ and pass the values in
     govet:
       enable-all: true # go vet's optional checks too, such as shadow
       disable:
