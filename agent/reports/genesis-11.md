@@ -113,7 +113,13 @@ Should Abraham's page give a birth year?
 
 ## Lookups
 
-None.
+- Tower of Babel, verses 1–9: `wikidata` Q41213, the item of Wikipedia's
+  [Tower of Babel](https://en.wikipedia.org/wiki/Tower_of_Babel), the episode itself.
+
+## Events from Wikipedia
+
+None. Theographic covers every happening in the chapter but verses 28–30 (Haran's death
+and the two marriages), and Wikipedia has no article on those as events.
 
 ## Corrections
 
