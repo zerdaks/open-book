@@ -13,6 +13,7 @@ import (
 	"go.yaml.in/yaml/v3"
 
 	"github.com/zerdaks/open-book/internal/brief"
+	"github.com/zerdaks/open-book/internal/sources"
 	"github.com/zerdaks/open-book/internal/vault"
 )
 
@@ -32,21 +33,24 @@ type file struct {
 // entityDecision says which record of each source describes an entity, and
 // settles what the sources leave open.
 type entityDecision struct {
-	Theographic recordIDs           `yaml:"theographic"`
+	Theographic oneOrMore           `yaml:"theographic"`
 	TIPNR       string              `yaml:"tipnr"`
 	OpenBible   string              `yaml:"openbible"`
+	Wikipedia   string              `yaml:"wikipedia"`
+	Passage     oneOrMore           `yaml:"passage"`
 	Wikidata    string              `yaml:"wikidata"`
 	Site        string              `yaml:"site"`
 	Certainty   string              `yaml:"certainty"`
 	Choose      map[string][]string `yaml:"choose"`
 }
 
-// recordIDs lists the records a source has of one entity, its main record
-// first: Theographic has one for Babylon and another for Babel.
-type recordIDs []string
+// oneOrMore lists the values of a field that takes one or a list, such as the
+// records a source has of one entity, its main record first: Theographic has
+// one for Babylon and another for Babel.
+type oneOrMore []string
 
-// UnmarshalYAML reads one ID or a list of them.
-func (r *recordIDs) UnmarshalYAML(node *yaml.Node) error {
+// UnmarshalYAML reads one value or a list of them.
+func (r *oneOrMore) UnmarshalYAML(node *yaml.Node) error {
 	ids := []string{node.Value}
 
 	if node.Kind != yaml.ScalarNode {
@@ -112,6 +116,53 @@ type entity struct {
 	chapter string
 	// texts lists the words linked to the entity in any chapter.
 	texts []string
+	// passage holds the verse ranges of an event Theographic lacks, read from
+	// its decisions.
+	passage []verseRange
+}
+
+// verseRange is one range of verses within a book, from its first verse to its last.
+type verseRange struct{ from, to sources.Ref }
+
+var (
+	errTwoBooks  = errors.New("spans two books")
+	errBackwards = errors.New("runs backwards")
+)
+
+// parseRange reads an OSIS verse or range: "Gen.15.7", "Gen.15.7-21",
+// "Gen.15.7-16.3" or "Exod.19.1-Exod.24.11".
+func parseRange(s string) (verseRange, error) {
+	first, last, ranged := strings.Cut(s, "-")
+
+	from, err := sources.ParseOSIS(first)
+	if err != nil {
+		return verseRange{}, err
+	}
+
+	if !ranged {
+		return verseRange{from, from}, nil
+	}
+
+	// The end leaves out what it shares with the start.
+	switch strings.Count(last, ".") {
+	case 0:
+		last = fmt.Sprintf("%s.%d.%s", from.Book, from.Chapter, last)
+	case 1:
+		last = from.Book + "." + last
+	}
+
+	to, err := sources.ParseOSIS(last)
+
+	switch {
+	case err != nil:
+		return verseRange{}, err
+	case to.Book != from.Book:
+		return verseRange{}, errTwoBooks
+	case to.Chapter < from.Chapter || to.Chapter == from.Chapter && to.Verse < from.Verse:
+		return verseRange{}, errBackwards
+	}
+
+	return verseRange{from, to}, nil
 }
 
 func (e *entity) path() string {
@@ -319,6 +370,19 @@ func (d *Decisions) checkEntities() error {
 
 		if problem := decisionsForm.check(e); problem != "" {
 			return fail("%s", problem)
+		}
+
+		if e.Wikipedia != "" && len(e.Theographic) > 0 {
+			return fail("has a wikipedia and a theographic ID: an event Theographic has takes only the wikidata ID")
+		}
+
+		for _, p := range e.Passage {
+			r, err := parseRange(p)
+			if err != nil {
+				return fail("has passage %q, which %v", p, err)
+			}
+
+			e.passage = append(e.passage, r)
 		}
 
 		for _, id := range e.ids() {

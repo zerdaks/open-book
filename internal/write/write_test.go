@@ -620,7 +620,7 @@ func TestChapter_Errors(t *testing.T) {
 		{"  Lot: {theographic: recH5aFqTzpwfDSRi}", "  Lot: {theographic: recNone}", "has no person recNone"},
 		{"  Lot: {theographic: recH5aFqTzpwfDSRi}", "  Lot: {theographic: [recH5aFqTzpwfDSRi, recNone]}", "has no person recNone"},
 		{"  Lot: {theographic: recH5aFqTzpwfDSRi}", "  Lot: {theographic: [recH5aFqTzpwfDSRi, reccdFYIq50NyxNej]}", "are the same entity"},
-		{"  Lot: {theographic: recH5aFqTzpwfDSRi}", "  Lot: {wikidata: Q1}", "no theographic or tipnr ID"},
+		{"  Lot: {theographic: recH5aFqTzpwfDSRi}", "  Lot: {wikidata: Q1}", "no theographic, tipnr or wikipedia ID"},
 		{"  Lot: {theographic: recH5aFqTzpwfDSRi}", "  Lot: {theographic: reccdFYIq50NyxNej}", "are the same entity"},
 		{"  Lot: {theographic: recH5aFqTzpwfDSRi}", "  Lot: {site: m1, theographic: recH5aFqTzpwfDSRi}", "only a place"},
 		{"  Lot: {theographic: recH5aFqTzpwfDSRi}", "  Lot: {id: recH5aFqTzpwfDSRi}", "field id not found"},
@@ -641,6 +641,22 @@ func TestChapter_Errors(t *testing.T) {
 		{"reccZB8SVU5bEMcgo: everywhere", "recH5aFqTzpwfDSRi: everywhere", "also skipped everywhere"},
 		{"reccZB8SVU5bEMcgo: everywhere", "recNone: everywhere", "genesis-12: skips recNone, which no source has"},
 		{"reccZB8SVU5bEMcgo: everywhere", "recNone: [4]", "genesis-12: skips recNone, which no source has"},
+		{"  Lot: {theographic: recH5aFqTzpwfDSRi}", "  Lot: {theographic: recH5aFqTzpwfDSRi, wikipedia: Lot}",
+			"is a person: only an event Theographic lacks has wikipedia and passage"},
+		{"{theographic: rechJv1ksZ00ye38i}", "{theographic: rechJv1ksZ00ye38i, passage: Gen.12.1}",
+			"has a passage but no wikipedia"},
+		{"{theographic: rechJv1ksZ00ye38i}", "{theographic: rechJv1ksZ00ye38i, wikipedia: A, passage: Gen.12.1, wikidata: Q1}",
+			"has a wikipedia and a theographic ID"},
+		{"{theographic: rechJv1ksZ00ye38i}", "{wikipedia: Lech-Lecha, wikidata: Q1}", "has a wikipedia but no passage"},
+		{"{theographic: rechJv1ksZ00ye38i}", "{wikipedia: Lech-Lecha, passage: Gen.12.1-3}", "has a wikipedia but no wikidata"},
+		{"{theographic: rechJv1ksZ00ye38i}", "{wikipedia: Lech-Lecha, passage: Genesis 12:1, wikidata: Q1}",
+			"not an OSIS verse or range"},
+		{"{theographic: rechJv1ksZ00ye38i}", "{wikipedia: Lech-Lecha, passage: Gn.12.1, wikidata: Q1}", "unknown book"},
+		{"{theographic: rechJv1ksZ00ye38i}", "{wikipedia: Lech-Lecha, passage: Gen.12.1-Exod.1.1, wikidata: Q1}",
+			`has passage "Gen.12.1-Exod.1.1", which spans two books`},
+		{"{theographic: rechJv1ksZ00ye38i}", "{wikipedia: Lech-Lecha, passage: Gen.12.3-1, wikidata: Q1}", "runs backwards"},
+		{"{theographic: rechJv1ksZ00ye38i}", "{wikipedia: Lech-Lecha, passage: [Gen.12.1-3, Gen.12.4-99], wikidata: Q1}",
+			"the Berean Standard Bible has no verse Gen.12.99"},
 	} {
 		_, err := chapter(t, library(t), "genesis-12",
 			map[string]string{"genesis-12": with(t, test.old, test.replacement)}, nil)
@@ -674,6 +690,31 @@ func TestChapter_SharedName(t *testing.T) {
 
 	_, err = chapter(t, library(t), "genesis-12", map[string]string{"genesis-12": genesis12}, nil)
 	require.NoError(t, err, "a name no other entity has")
+}
+
+// an event Theographic lacks takes its verses from its passage: one verse, a
+// range in a chapter, or a range over several chapters.
+func TestReadDecisions_Passage(t *testing.T) {
+	d, err := decide(t, map[string]string{"exodus-24": `
+events:
+  Covenant at Sinai:
+    wikipedia: Mosaic covenant
+    passage: [Exod.19.1-24.11, Exod.34.27, Exod.34.10-Exod.34.12]
+    wikidata: Q1
+`})
+	require.NoError(t, err)
+	require.Len(t, d.entities, 1)
+
+	ref := func(chapter, verse int) sources.Ref { return sources.Ref{Book: "Exod", Chapter: chapter, Verse: verse} }
+
+	assert.Equal(t, []verseRange{
+		{ref(19, 1), ref(24, 11)}, {ref(34, 27), ref(34, 27)}, {ref(34, 10), ref(34, 12)},
+	}, d.entities[0].passage)
+
+	_, err = chapter(t, library(t), "genesis-12", map[string]string{"genesis-12": with(t,
+		"{theographic: rechJv1ksZ00ye38i}", "{theographic: rechJv1ksZ00ye38i}\n  Call of Abram: "+
+			"{wikipedia: Lech-Lecha, passage: Gen.12.1-3, wikidata: Q2}")}, nil)
+	require.NoError(t, err, "an event Theographic lacks, beside one it has")
 }
 
 // one entity is decided once, and no two notes share a name.
