@@ -5,7 +5,7 @@ instance_of: person
 father: "[[haran-son-of-terah]]"
 sibling:
   - "[[iscah]]"
-  - "[[milcah]]"
+  - "[[milcah-daughter-of-haran]]"
 verse_count: 34
 sources:
   - Theographic Bible Metadata

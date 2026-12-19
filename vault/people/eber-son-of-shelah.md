@@ -1,9 +1,10 @@
 ---
 aliases:
+  - Eber (son of Shelah)
   - Eber
   - Heber
 instance_of: person
-father: "[[shelah]]"
+father: "[[shelah-son-of-arphaxad]]"
 date_of_birth: -2281
 date_of_death: -1817
 verse_count: 12

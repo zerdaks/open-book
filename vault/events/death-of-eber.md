@@ -3,7 +3,7 @@ aliases:
   - Death of Eber
 instance_of: event
 participant:
-  - "[[eber]]"
+  - "[[eber-son-of-shelah]]"
 time_period: "[[lifetime-of-eber]]"
 follows: "[[birth-of-eber]]"
 verses:

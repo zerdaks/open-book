@@ -3,8 +3,8 @@ aliases:
   - Birth of Eber
 instance_of: event
 participant:
-  - "[[eber]]"
-  - "[[shelah]]"
+  - "[[eber-son-of-shelah]]"
+  - "[[shelah-son-of-arphaxad]]"
 time_period: "[[lifetime-of-eber]]"
 follows: "[[birth-of-salah]]"
 verses:

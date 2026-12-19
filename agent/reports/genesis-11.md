@@ -94,16 +94,18 @@ Should Abraham's page give a birth year?
   Theographic Bible Metadata, TIPNR.
 - `spouse` of the 11 people without one, besides Lot: no source states it. Checked: Theographic Bible
   Metadata, TIPNR.
-- `sibling` of `eber`, `nahor-son-of-serug`, `reu`, `serug`, `shelah` and `terah`: no source
-  states one. Checked: Theographic Bible Metadata, TIPNR.
-- `date_of_birth` and `date_of_death` of `haran-son-of-terah`, `iscah`, `lot`, `milcah` and
-  `nahor-son-of-terah`: no source states them. Checked: Theographic Bible Metadata.
+- `sibling` of `eber-son-of-shelah`, `nahor-son-of-serug`, `reu`, `serug`,
+  `shelah-son-of-arphaxad` and `terah-son-of-nahor`: no source states one. Checked:
+  Theographic Bible Metadata, TIPNR.
+- `date_of_birth` and `date_of_death` of `haran-son-of-terah`, `iscah`, `lot`,
+  `milcah-daughter-of-haran` and `nahor-son-of-terah`: no source states them. Checked:
+  Theographic Bible Metadata.
 - `place_of_birth`: stated only for `abraham`, `haran-son-of-terah` and `nahor-son-of-terah`.
   Checked: Theographic Bible Metadata.
-- `place_of_death`: stated only for `haran-son-of-terah` and `terah`. Checked: Theographic Bible
-  Metadata.
-- `located_in` of `babylon`, `canaan`, `haran-city`, `shinar` and `ur`: no source states it. Checked:
+- `place_of_death`: stated only for `haran-son-of-terah` and `terah-son-of-nahor`. Checked:
   Theographic Bible Metadata.
+- `located_in` of `babylon`, `canaan-land`, `haran-city`, `shinar` and `ur-city`: no source
+  states it. Checked: Theographic Bible Metadata.
 - `location` of the births and deaths, except those of Abraham and Terah's death: no source
   states it. Checked: Theographic Bible Metadata.
 - `wikidata` of `tower-of-babel`: the item, Q41213, describes the story rather than the event,

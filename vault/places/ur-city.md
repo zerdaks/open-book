@@ -1,5 +1,6 @@
 ---
 aliases:
+  - Ur (city)
   - Ur
   - Ur of the Chaldees
 instance_of: place

@@ -4,7 +4,7 @@ aliases:
   - Sarai
   - Sara
 instance_of: person
-father: "[[terah]]"
+father: "[[terah-son-of-nahor]]"
 spouse:
   - "[[abraham]]"
 sibling:

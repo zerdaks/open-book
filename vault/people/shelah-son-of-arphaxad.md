@@ -1,5 +1,6 @@
 ---
 aliases:
+  - Shelah (son of Arphaxad)
   - Shelah
   - Salah
   - Sala

@@ -3,7 +3,7 @@ aliases:
   - Death of Terah
 instance_of: event
 participant:
-  - "[[terah]]"
+  - "[[terah-son-of-nahor]]"
 location:
   - "[[haran-city]]"
 time_period: "[[lifetime-of-terah]]"

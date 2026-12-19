@@ -1,5 +1,6 @@
 ---
 aliases:
+  - Milcah (daughter of Haran)
   - Milcah
   - Milkah
 instance_of: person

@@ -5,9 +5,9 @@ aliases:
 instance_of: person
 father: "[[shem]]"
 sibling:
-  - "[[aram]]"
+  - "[[aram-son-of-shem]]"
   - "[[asshur]]"
-  - "[[elam]]"
+  - "[[elam-son-of-shem]]"
   - "[[lud]]"
 date_of_birth: -2346
 date_of_death: -1908

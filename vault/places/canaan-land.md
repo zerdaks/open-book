@@ -1,5 +1,6 @@
 ---
 aliases:
+  - Canaan (land)
   - Canaan
   - Promised Land
   - Canaanite
