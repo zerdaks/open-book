@@ -295,8 +295,8 @@ func writeChapter(slug string, e env) int {
 		printf(e.stdout, "blank: %s\n", b)
 	}
 
-	printf(e.stdout, "%s: %s written, %d unchanged, %d removed, %d undecided\n",
-		e.vaultDir, count(written, "note"), len(result.Files)-written, len(result.Removed), len(result.Undecided))
+	printf(e.stdout, "%s: %s written, %d unchanged, %d undecided\n",
+		e.vaultDir, count(written, "note"), len(result.Files)-written, len(result.Undecided))
 
 	if len(result.Undecided) > 0 {
 		return exitProblems
@@ -350,12 +350,6 @@ func updateNotes(e env, result write.Result) (int, error) {
 		}
 
 		written++
-	}
-
-	for _, p := range result.Removed {
-		if err := root.Remove(p); err != nil {
-			return written, err //nolint:wrapcheck // the error names the file
-		}
 	}
 
 	return written, nil

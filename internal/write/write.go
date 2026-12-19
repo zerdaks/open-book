@@ -24,8 +24,6 @@ import (
 type Result struct {
 	// Files lists every note of the chapter, changed or not.
 	Files []File
-	// Removed lists the paths of notes that now have another name.
-	Removed []string
 	// Undecided lists what the sources say that no decision covers, and so
 	// the notes leave out.
 	Undecided []string
@@ -84,6 +82,14 @@ func Chapter(lib *sources.Library, b brief.Brief, decisions *Decisions, notes []
 	w.existing = matchNotes(decisions.entities, notes)
 	w.highlighted = highlightedVerses(b.Slug, notes)
 
+	// A note is never renamed: a shared name is qualified on its first import.
+	for _, e := range decisions.entities {
+		if n, ok := w.existing[e]; ok && n.Path != e.path() {
+			return Result{}, fmt.Errorf("%w: %s: %q's note is %s, but the decisions name it %s",
+				errDecision, e.chapter, e.name, n.Path, e.path())
+		}
+	}
+
 	var result Result
 
 	chapter, err := w.chapterNote()
@@ -93,33 +99,14 @@ func Chapter(lib *sources.Library, b brief.Brief, decisions *Decisions, notes []
 
 	result.Files = append(result.Files, chapter)
 
-	renamed := map[string]*entity{}
-
-	for _, e := range decisions.entities {
-		if n, ok := w.existing[e]; ok && n.Path != e.path() {
-			renamed[n.Name] = e
-		}
-	}
-
-	written := map[string]bool{}
-
-	for _, e := range w.entitiesToWrite(renamed) {
+	for _, e := range w.entitiesToWrite() {
 		contents, err := w.annotation(e, w.existing[e].Body)
 		if err != nil {
 			return Result{}, err
 		}
 
 		result.Files = append(result.Files, File{Path: e.path(), Contents: contents})
-		written[e.path()] = true
 	}
-
-	for _, name := range sortedKeys(renamed) {
-		if old := w.existing[renamed[name]].Path; !written[old] {
-			result.Removed = append(result.Removed, old)
-		}
-	}
-
-	w.listStaleChapters(renamed, notes)
 
 	result.Undecided = w.undecided
 	result.Blank = blanks(w.written)
@@ -166,10 +153,9 @@ func matchNotes(entities []*entity, notes []vault.Note) map[*entity]vault.Note {
 
 // entitiesToWrite lists the entities the chapter involves: those its verses
 // link to, its events, and the events and periods those are part of. It adds
-// the existing notes the import requires to change: those with a new name,
-// those that link to one, and those of the people involved's spouses and
-// siblings, which name them back.
-func (w *writer) entitiesToWrite(renamed map[string]*entity) []*entity {
+// the existing notes of the people involved's spouses and siblings, which name
+// them back.
+func (w *writer) entitiesToWrite() []*entity {
 	involved := map[*entity]bool{}
 
 	for _, links := range w.decisions.verses[w.brief.Slug] {
@@ -198,14 +184,6 @@ func (w *writer) entitiesToWrite(renamed map[string]*entity) []*entity {
 		addEvents([]string{e.ID})
 	}
 
-	for e, n := range w.existing {
-		if n.Path != e.path() || slices.ContainsFunc(n.Links, func(l vault.Link) bool {
-			return l.In == vault.InProperty && renamed[l.Target] != nil
-		}) {
-			involved[e] = true
-		}
-	}
-
 	relatives := map[*entity]bool{}
 
 	for e := range involved {
@@ -224,21 +202,6 @@ func (w *writer) entitiesToWrite(renamed map[string]*entity) []*entity {
 	return slices.DeleteFunc(slices.Clone(w.decisions.entities), func(e *entity) bool {
 		return !involved[e] && !relatives[e]
 	})
-}
-
-// listStaleChapters lists the other chapters that link to a note's old name.
-func (w *writer) listStaleChapters(renamed map[string]*entity, notes []vault.Note) {
-	for _, n := range notes {
-		if !n.IsChapter() || n.Name == w.brief.Slug {
-			continue
-		}
-
-		for _, l := range n.Links {
-			if e := renamed[l.Target]; e != nil {
-				w.leavef("%s: links to %s, which is now %s: run openbook write %s", n.Name, l.Target, e.slug, n.Name)
-			}
-		}
-	}
 }
 
 // chapterNote writes the chapter's note: its verses, with the names the

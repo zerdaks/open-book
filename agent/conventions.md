@@ -118,14 +118,20 @@ For example, "the Lord Jesus Christ" becomes `the Lord [[jesus|Jesus Christ]]`.
 An entity's readable name is its common name: the one most English readers know it by,
 such as `Abraham` rather than `Abram`.
 
-When two entities share a name, both get a qualifier in brackets: the shortest
-description that tells them apart. Prefer, in order: a relation, a role, a type, a place.
+A name is shared when TIPNR gives it to another entity anywhere in the Bible, whatever
+its kind: the brief lists them under the record, as "shares its name with". An entity
+with a shared name gets a qualifier in brackets on its first import, even if the others
+are not imported yet: the shortest description that tells it apart. Prefer, in order: a
+relation, a role, a type, a place.
 
 - `Zechariah (son of Jehoiada)` and `Zechariah (prophet)`
 - `Asshur (son of Shem)` and `Asshur (city)`
+- `Noah (son of Lamech)`, though the other Noah, a daughter of Zelophehad, comes later
 
-No entity keeps the bare name once it is shared. When a second one arrives, rename the
-first in the file that decides it, and in every file whose `verses` use it.
+No entity keeps the bare name once it is shared, however well known it is:
+`openbook write` refuses one. A note is never renamed. If its name turns out wrong, such
+as after a corrected identification, `openbook write` stops; the user renames the note in
+Obsidian, which updates every link to it, and the decisions are then changed to match.
 
 ### Ambiguous names
 
