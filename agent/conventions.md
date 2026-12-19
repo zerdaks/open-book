@@ -56,7 +56,7 @@ documentation, in `cmd/openbook/main.go`, describes each subcommand.
 holds and which `openbook write` checks. Every imported chapter has one, empty if the
 chapter names nobody.
 
-**Entities** are listed under their type by readable name.
+**Entities**
 
 - If another chapter's file already has an entity, refer to it by its readable name, and
   correct it there.
@@ -74,7 +74,7 @@ that is wrong for it, such as Lot's daughters, whom TIPNR lists as his partners.
 elsewhere in it, leave that use plain.
 
 **`skip`** a source's ID in the verses where the source is wrong or the translation uses
-no name, or `everywhere` for what never has a note, such as God or an unnamed wife. Do
+no name, and everywhere for what never has a note, such as God or an unnamed wife. Do
 not skip an entity because its chapter is not imported yet: name it.
 
 ## Judgements
@@ -151,9 +151,8 @@ Differences only in spelling are not reported.
 
 ### Certainty
 
-Give `certainty: probable` or `certainty: possible` when an identification is uncertain,
-such as a disputed modern location, or when the user settled a disagreement between
-sources. Leave it out when the identification is certain.
+Give a `certainty` when an identification is uncertain, such as a disputed modern
+location, or when the user settled a disagreement between sources.
 
 ### Wikidata
 
@@ -183,8 +182,7 @@ not the agent.
 
 Every import writes a report to `agent/reports/<book>-<chapter>.md`, in the form of
 [schemas/report.md](schemas/report.md), committed with the chapter, so the reasons for its
-decisions remain on record. It is the agent's only prose. The download date and checksum come
-from `tmp/sources/manifest.json`. Each section holds `None.` when empty.
+decisions remain on record. It is the agent's only prose.
 
 Show the user each conflict in the same form, up to what wiki says. The user can overrule
 anything the agent settled.
