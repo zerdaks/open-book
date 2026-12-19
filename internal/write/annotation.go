@@ -226,7 +226,10 @@ func (f *facts) event() {
 
 	f.one("follows", claims(func(e sources.TheographicEvent) []string { return e.Predecessor }), f.entity.kind)
 
-	if f.entity.kind == event {
+	switch {
+	case len(f.entity.passage) > 0:
+		f.add("verses", list(passages(f.records.versesIn(f.entity.passage)), quoted))
+	case f.entity.kind == event:
 		f.verses(events)
 	}
 
@@ -504,6 +507,10 @@ func (f *facts) provenance() {
 		from = append(from, tipnrSource)
 	}
 
+	if e.Wikipedia != "" {
+		from = append(from, wikipediaSource)
+	}
+
 	if e.Wikidata != "" {
 		from = append(from, wikidataSource)
 	}
@@ -573,6 +580,11 @@ func (w *writer) sourceNames(e *entity) []string {
 				}
 			}
 		}
+	}
+
+	// An event Theographic lacks is called what its article is.
+	if e.Wikipedia != "" {
+		names = append(names, e.Wikipedia)
 	}
 
 	switch e.kind {

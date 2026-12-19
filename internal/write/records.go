@@ -14,6 +14,7 @@ const (
 	geocodingSource   = "OpenBible.info Bible Geocoding"
 	tipnrSource       = "TIPNR"
 	wikidataSource    = "Wikidata"
+	wikipediaSource   = "Wikipedia"
 	bsbSource         = "Berean Standard Bible"
 )
 
@@ -113,6 +114,23 @@ func index[T any](list []T, id func(T) string) map[string]T {
 	}
 
 	return m
+}
+
+// versesIn lists every verse of the Berean Standard Bible within the ranges.
+func (r records) versesIn(ranges []verseRange) []sources.Ref {
+	var refs []sources.Ref
+
+	position := func(ref sources.Ref) int { return ref.Chapter*1000 + ref.Verse }
+
+	for _, v := range r.lib.Verses {
+		if slices.ContainsFunc(ranges, func(s verseRange) bool {
+			return v.Ref.Book == s.from.Book && position(s.from) <= position(v.Ref) && position(v.Ref) <= position(s.to)
+		}) {
+			refs = append(refs, v.Ref)
+		}
+	}
+
+	return refs
 }
 
 // pick returns the records with the IDs, in their order.

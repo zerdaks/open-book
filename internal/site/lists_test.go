@@ -1,10 +1,12 @@
 package site
 
 import (
+	"os"
 	"regexp"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 
 	"github.com/zerdaks/open-book/internal/vault"
 )
@@ -180,4 +182,27 @@ func TestOrdinal(t *testing.T) {
 		21: "21st", 22: "22nd", 23: "23rd", 111: "111th", 101: "101st"} {
 		assert.Equal(t, want, ordinal(n))
 	}
+}
+
+// an event Theographic lacks, with verses but no date or other links, shows in
+// its verses' margin and among the undated events.
+func TestPages_EventFromWikipedia(t *testing.T) {
+	notes, err := vault.ReadVault(os.DirFS("../vault/testdata/vault"))
+	require.NoError(t, err)
+
+	pages := pagesOf(t, append(notes, note(t, "events/lech-lecha.md", `---
+aliases:
+  - Lech-Lecha
+instance_of: event
+verses:
+  - "[[genesis-12#^v1|Genesis 12:1–3]]"
+sources:
+  - Wikipedia
+  - Wikidata
+wikidata: Q1
+---
+`)))
+
+	assert.Contains(t, pages["bible/genesis/12.md"], `- [Lech-Lecha (1–3)](/events/lech-lecha/ "Event")`)
+	assert.Regexp(t, `## Undated\n(.*\n)*- \[Lech-Lecha\]\(/events/lech-lecha/\)\n`, pages["events/index.md"])
 }

@@ -184,6 +184,14 @@ func (w *writer) entitiesToWrite() []*entity {
 		addEvents([]string{e.ID})
 	}
 
+	// An event Theographic lacks is in every chapter its passage touches.
+	book, number, _ := brief.ParseChapter(w.brief.Slug) // ReadDecisions has read the slug
+	for _, e := range w.decisions.entities {
+		if slices.ContainsFunc(e.passage, func(r verseRange) bool { return r.touches(book.OSIS, number) }) {
+			involved[e] = true
+		}
+	}
+
 	relatives := map[*entity]bool{}
 
 	for e := range involved {

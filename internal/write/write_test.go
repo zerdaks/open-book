@@ -697,7 +697,7 @@ func TestChapter_SharedName(t *testing.T) {
 func TestReadDecisions_Passage(t *testing.T) {
 	d, err := decide(t, map[string]string{"exodus-24": `
 events:
-  Covenant at Sinai:
+  Mosaic covenant:
     wikipedia: Mosaic covenant
     passage: [Exod.19.1-24.11, Exod.34.27, Exod.34.10-Exod.34.12]
     wikidata: Q1
@@ -712,9 +712,58 @@ events:
 	}, d.entities[0].passage)
 
 	_, err = chapter(t, library(t), "genesis-12", map[string]string{"genesis-12": with(t,
-		"{theographic: rechJv1ksZ00ye38i}", "{theographic: rechJv1ksZ00ye38i}\n  Call of Abram: "+
+		"{theographic: rechJv1ksZ00ye38i}", "{theographic: rechJv1ksZ00ye38i}\n  Lech-Lecha: "+
 			"{wikipedia: Lech-Lecha, passage: Gen.12.1-3, wikidata: Q2}")}, nil)
 	require.NoError(t, err, "an event Theographic lacks, beside one it has")
+}
+
+// an event Theographic lacks is written from its decisions by every chapter its
+// passage touches, and comes out the same from each.
+func TestChapter_EventFromWikipedia(t *testing.T) {
+	lib := library(t)
+	for _, v := range []struct{ chapter, verse int }{{19, 1}, {19, 2}, {20, 1}, {24, 1}, {24, 2}, {25, 1}} {
+		lib.Verses = append(lib.Verses, sources.Verse{
+			Ref: sources.Ref{Book: "Exod", Chapter: v.chapter, Verse: v.verse}, Text: "And it came to pass.",
+		})
+	}
+
+	files := map[string]string{
+		"exodus-20": `
+events:
+  Mosaic covenant:
+    wikipedia: Mosaic covenant
+    passage: Exod.19.1-24.2
+    wikidata: Q1
+`,
+		"exodus-24": "",
+		"exodus-25": "",
+	}
+
+	written := map[string]string{}
+
+	for _, slug := range []string{"exodus-20", "exodus-24", "exodus-25"} {
+		r, err := chapter(t, lib, slug, files, nil)
+		require.NoError(t, err, slug)
+		assert.Empty(t, vault.Check(read(t, contents(r))), slug)
+		written[slug] = contents(r)["events/mosaic-covenant.md"]
+	}
+
+	assert.Equal(t, `---
+aliases:
+  - Mosaic covenant
+instance_of: event
+verses:
+  - "[[exodus-19#^v1|Exodus 19:1–2]]"
+  - "[[exodus-20#^v1|Exodus 20:1]]"
+  - "[[exodus-24#^v1|Exodus 24:1–2]]"
+sources:
+  - Wikipedia
+  - Wikidata
+wikidata: Q1
+---
+`, written["exodus-20"])
+	assert.Equal(t, written["exodus-20"], written["exodus-24"], "the same note from either chapter")
+	assert.Empty(t, written["exodus-25"], "a chapter the passage does not touch")
 }
 
 // one entity is decided once, and no two notes share a name.
