@@ -3,6 +3,7 @@ package brief
 import (
 	"fmt"
 	"os"
+	"strings"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -197,4 +198,27 @@ func TestMarkdown(t *testing.T) {
 	} {
 		assert.Contains(t, md, want)
 	}
+}
+
+// a name TIPNR gives another entity anywhere in the Bible is listed with its
+// record, and a name no other entity has is not.
+func TestGather_SharedNames(t *testing.T) {
+	lib := excerpts(t)
+	lib.TIPNR = append(lib.TIPNR, sources.TIPNREntity{
+		ID: "Haran@Gen.11.26-", Kind: "person", Description: "Man living at the time of the Patriarchs",
+	})
+
+	book, chapter, err := ParseChapter("genesis-12")
+	require.NoError(t, err)
+
+	b, err := Gather(lib, book, chapter)
+	require.NoError(t, err)
+
+	require.Len(t, b.SharedNames["Haran@Gen.11.31-Act"], 1)
+	assert.Equal(t, "Haran@Gen.11.26-", b.SharedNames["Haran@Gen.11.31-Act"][0].ID)
+	assert.NotContains(t, b.SharedNames, "Abraham@Gen.11.26-1Pe")
+
+	md := b.Markdown()
+	assert.Contains(t, md, "- shares its name with: Haran@Gen.11.26- (Man living at the time of the Patriarchs)\n")
+	assert.Equal(t, 1, strings.Count(md, "shares its name with"), "Abraham's name is not shared")
 }

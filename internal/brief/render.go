@@ -103,7 +103,25 @@ func (b Brief) tipnr(w *writer) {
 		}
 
 		w.field("forms", strings.Join(forms, ", "))
+		w.field("shares its name with", sharing(b.SharedNames[e.ID]))
 	}
+}
+
+// sharing lists the other entities that share a name, each with its
+// description, such as "Shelah@Gen.38.5-1Ch (Man living at the time of Egypt
+// and Wilderness)".
+func sharing(others []sources.TIPNREntity) string {
+	items := make([]string, 0, len(others))
+
+	for _, e := range others {
+		if e.Description == "" {
+			items = append(items, e.ID)
+		} else {
+			items = append(items, fmt.Sprintf("%s (%s)", e.ID, e.Description))
+		}
+	}
+
+	return strings.Join(items, ", ")
 }
 
 func (b Brief) theographic(w *writer) {
