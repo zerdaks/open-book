@@ -18,6 +18,11 @@
 #       certainty: probable
 #       choose:
 #         located_in: [Paddan-aram]
+#   events:
+#     Covenant of the pieces:           # an event Theographic lacks
+#       wikipedia: Covenant of the pieces
+#       passage: Gen.15.7-21
+#       wikidata: Q…                    # the article's Wikidata item
 #   verses:
 #     4:
 #       - Abram: Abraham
@@ -45,12 +50,16 @@ forms:
   item_id:
     pattern: ^Q[1-9][0-9]*$
     message: an item ID such as Q9181
+  passage:
+    pattern: ^[1-3]?[A-Z][a-z]+\.[1-9][0-9]*\.[1-9][0-9]*(-(([1-3]?[A-Z][a-z]+\.)?[1-9][0-9]*\.)?[1-9][0-9]*)?$
+    message: an OSIS verse or range, such as Gen.15.7-21, Gen.15.7-16.3 or Exod.19.1-Exod.24.11
   certainty:
     pattern: ^(probable|possible)$
     message: 'probable or possible: leave it out when certain'
 
 # Each field of an entity. in lists the sections that may have it, every one if left
-# out; refused is the problem when another section has it.
+# out; refused is the problem when another section has it; needs lists the fields it
+# needs beside it.
 fields:
   theographic:
     form: record_id
@@ -73,8 +82,24 @@ fields:
   site:
     in: [places]
     refused: only a place has openbible and site
-    needs: openbible
+    needs: [openbible]
     description: Which of the place's candidate sites, if OpenBible.info gives several.
+  wikipedia:
+    in: [events]
+    refused: only an event Theographic lacks has wikipedia and passage
+    needs: [passage, wikidata]
+    description: >-
+      The title of the Wikipedia article about an event Theographic lacks, such as
+      Covenant of the pieces. The event is written from the decisions: its verses from
+      passage, its ID from wikidata.
+  passage:
+    in: [events]
+    refused: only an event Theographic lacks has wikipedia and passage
+    form: passage
+    needs: [wikipedia]
+    description: >-
+      The verses the wikipedia article gives the event, as one OSIS verse or range or a
+      list of them, each within one book.
   wikidata:
     form: item_id
     description: The Wikidata item of the entity itself, not of a modern site.
@@ -87,7 +112,7 @@ fields:
       stores, from internal/vault/notes.yaml.
 
 # Every entity has an ID from at least one of these.
-needs_one_of: [theographic, tipnr]
+needs_one_of: [theographic, tipnr, wikipedia]
 
 # The other sections, which code reads as described.
 verses: >-

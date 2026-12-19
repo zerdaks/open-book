@@ -41,13 +41,15 @@ type fieldRule struct {
 	In          []string `yaml:"in"`
 	Refused     string   `yaml:"refused"`
 	Form        string   `yaml:"form"`
-	Needs       string   `yaml:"needs"`
+	Needs       []string `yaml:"needs"`
 	Description string   `yaml:"description"`
 }
 
 // entityFields lists the fields of entityDecision, as a decisions file names
 // them.
-var entityFields = []string{"theographic", "tipnr", "openbible", "site", "wikidata", "certainty", "choose"}
+var entityFields = []string{
+	"theographic", "tipnr", "openbible", "site", "wikipedia", "passage", "wikidata", "certainty", "choose",
+}
 
 var errSchema = errors.New("decisions.yaml")
 
@@ -136,8 +138,10 @@ func (s *schema) checkField(name string, rule fieldRule) error {
 		return fmt.Errorf("unknown form %q", rule.Form)
 	}
 
-	if rule.Needs != "" && !slices.Contains(entityFields, rule.Needs) {
-		return fmt.Errorf("needs unknown field %q", rule.Needs)
+	for _, needed := range rule.Needs {
+		if !slices.Contains(entityFields, needed) {
+			return fmt.Errorf("needs unknown field %q", needed)
+		}
 	}
 
 	return nil
@@ -151,6 +155,8 @@ func (d entityDecision) values(field string) []string {
 	switch field {
 	case "theographic":
 		return d.Theographic
+	case "passage":
+		return d.Passage
 	case "choose":
 		return sortedKeys(d.Choose)
 	case "tipnr":
@@ -159,6 +165,8 @@ func (d entityDecision) values(field string) []string {
 		one = d.OpenBible
 	case "site":
 		one = d.Site
+	case "wikipedia":
+		one = d.Wikipedia
 	case "wikidata":
 		one = d.Wikidata
 	case "certainty":
@@ -178,7 +186,10 @@ func (s *schema) check(e *entity) string {
 	section := folders[e.kind]
 
 	if !slices.ContainsFunc(s.NeedsOneOf, func(f string) bool { return len(e.values(f)) > 0 }) {
-		return fmt.Sprintf("has no %s ID", strings.Join(s.NeedsOneOf, " or "))
+		last := len(s.NeedsOneOf) - 1
+
+		return fmt.Sprintf("has no %s ID", strings.Join(append(
+			[]string{strings.Join(s.NeedsOneOf[:last], ", ")}, s.NeedsOneOf[last]), " or "))
 	}
 
 	for _, name := range sortedKeys(s.Fields) {
@@ -191,8 +202,10 @@ func (s *schema) check(e *entity) string {
 			return fmt.Sprintf("is a %s: %s", e.kind, rule.Refused)
 		}
 
-		if rule.Needs != "" && len(e.values(rule.Needs)) == 0 {
-			return fmt.Sprintf("has a %s but no %s", name, rule.Needs)
+		for _, needed := range rule.Needs {
+			if len(e.values(needed)) == 0 {
+				return fmt.Sprintf("has a %s but no %s", name, needed)
+			}
 		}
 
 		if form := s.Forms[rule.Form]; form != nil {

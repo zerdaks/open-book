@@ -14,6 +14,7 @@ const (
 	geocodingSource   = "OpenBible.info Bible Geocoding"
 	tipnrSource       = "TIPNR"
 	wikidataSource    = "Wikidata"
+	bsbSource         = "Berean Standard Bible"
 )
 
 // records looks up the sources' records by ID.
@@ -25,6 +26,7 @@ type records struct {
 	places  map[string]sources.TheographicPlace
 	events  map[string]sources.TheographicEvent
 	verses  map[string]string // each Theographic verse's reference
+	bsb     map[sources.Ref]bool
 	tipnr   map[string]sources.TIPNREntity
 	ancient map[string]sources.AncientPlace
 	tribes  map[string]bool
@@ -46,6 +48,7 @@ func newRecords(lib *sources.Library) records {
 		tipnr:   index(lib.TIPNR, func(e sources.TIPNREntity) string { return e.ID }),
 		ancient: index(lib.AncientPlaces, func(p sources.AncientPlace) string { return p.ID }),
 		verses:  make(map[string]string, len(lib.TheographicVerses)),
+		bsb:     make(map[sources.Ref]bool, len(lib.Verses)),
 		tribes:  map[string]bool{},
 		names:   sources.IndexTIPNRNames(lib.TIPNR),
 
@@ -83,6 +86,10 @@ func newRecords(lib *sources.Library) records {
 				r.mentioned[rel.ID] = true
 			}
 		}
+	}
+
+	for _, v := range lib.Verses {
+		r.bsb[v.Ref] = true
 	}
 
 	for _, v := range lib.TheographicVerses {
@@ -160,6 +167,14 @@ func (r records) check(e *entity) error {
 
 		if !ok {
 			return fail(tipnrSource, e.TIPNR)
+		}
+	}
+
+	for _, span := range e.passage {
+		for _, ref := range []sources.Ref{span.from, span.to} {
+			if !r.bsb[ref] {
+				return fmt.Errorf("%w: %s: %q: the %s has no verse %s", errDecision, e.chapter, e.name, bsbSource, ref)
+			}
 		}
 	}
 
