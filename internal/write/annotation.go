@@ -59,7 +59,7 @@ func (w *writer) annotation(e *entity, body string) (string, error) {
 }
 
 // facts collects the properties of one entity's note, in the order of the
-// property table in agent/schemas/notes.md.
+// properties in internal/vault/notes.yaml.
 type facts struct {
 	*writer
 

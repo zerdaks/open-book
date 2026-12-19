@@ -203,8 +203,9 @@ change, like a first import.
 ## The notes
 
 `openbook write` writes the notes and `openbook check` enforces their form, which the
-`vault-model` spec describes. [schemas/notes.md](schemas/notes.md) lists the properties a note
-can have, and the example notes in `internal/vault/testdata/vault/` show one of each type.
+`vault-model` spec describes. [internal/vault/notes.yaml](../internal/vault/notes.yaml)
+lists the properties a note can have, and `openbook check` reads it. The example notes in
+`internal/vault/testdata/vault/` show one of each type.
 
 The text after an annotation note's front matter is for the user's own curated prose.
 `openbook write` keeps it, and it is the only part of a note edited by hand.

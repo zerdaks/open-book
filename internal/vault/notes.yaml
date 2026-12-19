@@ -1,0 +1,188 @@
+# The properties a note can have. `openbook write` writes them and `openbook check`
+# enforces them, reading this file.
+#
+# Properties are named after Wikidata properties: the English label, lowercase, with
+# spaces replaced by underscores. Where Wikidata's label is long or split across several
+# properties, we use one short name and record which Wikidata properties it stands for.
+#
+# A note uses only the properties below. Those marked required are in every note of the
+# types that store them; the rest are recorded when a source states them.
+#
+# Each property has:
+#   stored_in    the note types that may store it
+#   required     true if every note of those types has it
+#   value        its form, one of `forms`, or `any` when it has its own check
+#   wikidata     the Wikidata properties it stands for, if any
+#   derived      the names of its inverse, which are derived and never stored
+#   description  what the form does not say
+
+# Each form, as a problem describes it: "<property>" must be <form>.
+forms:
+  link: 'a link, such as "[[terah]]"'
+  links: 'a list of links, such as - "[[hebrews]]"'
+  year: a year, such as -2166
+  coordinates: a latitude and a longitude, such as [36.8667, 39.0333]
+  confidence: a whole number from 0 to 1000
+  count: a whole number above 0
+  texts: a list of text
+  text: text
+  certainty: '"probable" or "possible"'
+  item_id: an item ID, such as Q9181
+
+properties:
+  aliases:
+    stored_in: [chapter, person, place, group, event, period]
+    required: true
+    value: texts
+    description: The note's names, its readable name first. Obsidian's own property.
+  instance_of:
+    stored_in: [person, place, group, event, period]
+    required: true
+    value: any
+    wikidata: [P31]
+    description: The note's type, person, place, group, event or period, which is also its folder's.
+  father:
+    stored_in: [person]
+    value: link
+    wikidata: [P22]
+    derived: [child, children]
+  mother:
+    stored_in: [person]
+    value: link
+    wikidata: [P25]
+    derived: [child, children]
+  spouse:
+    stored_in: [person]
+    value: links
+    wikidata: [P26]
+    description: Stored on both sides, so it has no inverse.
+  sibling:
+    stored_in: [person]
+    value: links
+    wikidata: [P3373]
+    description: Stored on both sides, so it has no inverse.
+  date_of_birth:
+    stored_in: [person]
+    value: year
+    wikidata: [P569]
+  date_of_death:
+    stored_in: [person]
+    value: year
+    wikidata: [P570]
+  place_of_birth:
+    stored_in: [person]
+    value: link
+    wikidata: [P19]
+    description: A place. The people born there are derived, never stored.
+  place_of_death:
+    stored_in: [person]
+    value: link
+    wikidata: [P20]
+    description: A place. The people who died there are derived, never stored.
+  member_of:
+    stored_in: [person]
+    value: links
+    wikidata: [P463]
+    derived: [member, members]
+    description: >-
+      Groups, tribes and nations too. Wikidata would use P172 ethnic group for those,
+      but one property keeps a person's groups in one place.
+  part_of:
+    stored_in: [group, event]
+    value: link
+    wikidata: [P361]
+    derived: [has_part, has_parts]
+    description: A group, or an event. Its inverse is a group's subgroups, a journey's legs.
+  located_in:
+    stored_in: [place]
+    value: link
+    wikidata: [P131, P706]
+    derived: [contains]
+    description: A place. Stands for both located in the administrative territorial entity and located in/on physical feature.
+  place_type:
+    stored_in: [place]
+    value: texts
+    description: OpenBible.info's kinds, such as region. OpenBible.info's own list.
+  coordinate_location:
+    stored_in: [place]
+    value: coordinates
+    wikidata: [P625]
+    description: Latitude and longitude. [] records that a place has no site.
+  coordinate_confidence:
+    stored_in: [place]
+    value: confidence
+    description: OpenBible.info's own confidence in the coordinates.
+  verse_count:
+    stored_in: [person, place]
+    value: count
+    description: >-
+      How many verses name it: each verse counted once across every Theographic record
+      the note is built from, in the whole Bible, not only the imported chapters.
+      Theographic's own count.
+  participant:
+    stored_in: [event]
+    value: links
+    wikidata: [P710]
+    derived: [participant_in, events]
+    description: People and groups.
+  location:
+    stored_in: [event]
+    value: links
+    wikidata: [P276]
+    derived: [events]
+    description: Places.
+  time_period:
+    stored_in: [event]
+    value: link
+    wikidata: [P2348]
+    description: A period. A period's events are derived, never stored.
+  follows:
+    stored_in: [event, period]
+    value: link
+    wikidata: [P155]
+    derived: [followed_by]
+    description: An event, or a period.
+  verses:
+    stored_in: [event]
+    value: links
+    wikidata: [P958]
+    description: Links to verses. A chapter's events are derived, never stored.
+  point_in_time:
+    stored_in: [event, period]
+    value: year
+    wikidata: [P585]
+  start_time:
+    stored_in: [event, period]
+    value: year
+    wikidata: [P580]
+  end_time:
+    stored_in: [event, period]
+    value: year
+    wikidata: [P582]
+  chronology:
+    stored_in: [person, event, period]
+    value: any
+    wikidata: [P459]
+    description: traditional, the chronology the note's dates follow.
+  sources:
+    stored_in: [person, place, group, event, period]
+    required: true
+    value: texts
+    wikidata: [P248]
+    description: The names of the sources the note is built from.
+  certainty:
+    stored_in: [person, place, group, event, period]
+    value: certainty
+    wikidata: [P1480]
+  wikidata:
+    stored_in: [person, place, group, event, period]
+    value: item_id
+    description: The entity's own Wikidata item.
+  theographic_id:
+    stored_in: [person, place, group, event, period]
+    value: text
+    description: The entity's ID in Theographic Bible Metadata.
+  tipnr_id:
+    stored_in: [person, place]
+    value: text
+    description: The entity's unique name in TIPNR.
