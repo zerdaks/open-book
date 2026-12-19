@@ -13,8 +13,8 @@ See proposal.md for why. A place's page gets its map from three parts:
   finds the page's place by its address and draws every place, this one marked.
 
 An event note lists its places in `location`, as links. The vault check
-(`internal/vault/check.go`) enforces the property table in `agent/schemas/notes.md` and
-one note type per top-level folder. `just write` builds every note's front matter from
+(`internal/vault/check.go`) enforces the properties in `agent/schemas/notes.yaml`, the
+schema `formalize-notes-schema` introduces, and one note type per top-level folder. `just write` builds every note's front matter from
 the decisions files, so a note written by anything else must live in a folder of its
 own.
 
@@ -61,7 +61,7 @@ an annotation type, so it has no entry page and no `sources` requirement beyond 
 own row. Name: `<region>-<chapter>-<first verse>`, such as `canaan-genesis-10-19`,
 unique even when one chapter describes a region twice.
 
-**Properties.** Rows added to `agent/schemas/notes.md` and the table in `check.go`:
+**Properties.** Added to `agent/schemas/notes.yaml` only; `check.go` reads them from it:
 
 | Property        | Value                                         | Wikidata                    |
 | --------------- | --------------------------------------------- | --------------------------- |
