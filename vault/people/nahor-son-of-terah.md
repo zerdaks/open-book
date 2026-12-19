@@ -3,15 +3,15 @@ aliases:
   - Nahor (son of Terah)
   - Nahor
 instance_of: person
-father: "[[terah]]"
+father: "[[terah-son-of-nahor]]"
 spouse:
-  - "[[milcah]]"
+  - "[[milcah-daughter-of-haran]]"
   - "[[reumah]]"
 sibling:
   - "[[abraham]]"
   - "[[haran-son-of-terah]]"
   - "[[sarah]]"
-place_of_birth: "[[ur]]"
+place_of_birth: "[[ur-city]]"
 verse_count: 10
 sources:
   - Theographic Bible Metadata

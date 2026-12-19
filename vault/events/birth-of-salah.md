@@ -3,7 +3,7 @@ aliases:
   - Birth of Salah
 instance_of: event
 participant:
-  - "[[shelah]]"
+  - "[[shelah-son-of-arphaxad]]"
   - "[[arphaxad]]"
 time_period: "[[lifetime-of-salah]]"
 follows: "[[birth-of-arphaxad]]"

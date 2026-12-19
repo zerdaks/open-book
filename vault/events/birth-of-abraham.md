@@ -4,9 +4,9 @@ aliases:
 instance_of: event
 participant:
   - "[[abraham]]"
-  - "[[terah]]"
+  - "[[terah-son-of-nahor]]"
 location:
-  - "[[ur]]"
+  - "[[ur-city]]"
 time_period: "[[lifetime-of-abraham]]"
 follows: "[[birth-of-terah]]"
 verses:

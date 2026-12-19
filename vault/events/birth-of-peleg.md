@@ -4,7 +4,7 @@ aliases:
 instance_of: event
 participant:
   - "[[peleg]]"
-  - "[[eber]]"
+  - "[[eber-son-of-shelah]]"
 time_period: "[[lifetime-of-peleg]]"
 follows: "[[birth-of-eber]]"
 verses:

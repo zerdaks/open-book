@@ -1,5 +1,6 @@
 ---
 aliases:
+  - Terah (son of Nahor)
   - Terah
   - Thara
 instance_of: person

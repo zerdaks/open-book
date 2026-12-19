@@ -3,7 +3,7 @@ aliases:
   - Peleg
   - Phalec
 instance_of: person
-father: "[[eber]]"
+father: "[[eber-son-of-shelah]]"
 sibling:
   - "[[joktan]]"
 date_of_birth: -2247

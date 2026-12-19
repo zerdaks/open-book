@@ -3,7 +3,7 @@ aliases:
   - Birth of Terah
 instance_of: event
 participant:
-  - "[[terah]]"
+  - "[[terah-son-of-nahor]]"
   - "[[nahor-son-of-serug]]"
 time_period: "[[lifetime-of-terah]]"
 follows: "[[birth-of-nahor]]"

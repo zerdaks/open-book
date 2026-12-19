@@ -7,7 +7,7 @@ people:
     theographic: recDncefA67SnXVsu
     tipnr: Arpachshad@Gen.10.22-Luk
     wikidata: Q457520
-  Eber:
+  Eber (son of Shelah):
     theographic: recRO35quNb37mHVy
     tipnr: Eber@Gen.10.21-Luk
     wikidata: Q502282
@@ -25,7 +25,7 @@ people:
     wikidata: Q40574
     choose:
       spouse: [] # TIPNR lists an unnamed wife, and his daughters as partners
-  Milcah:
+  Milcah (daughter of Haran):
     theographic: recu1NkHTdTZhdbo7
     tipnr: Milcah@Gen.11.29-
     wikidata: Q1752707
@@ -53,7 +53,7 @@ people:
     theographic: rec5I7GZ9sLwh0hI2
     tipnr: Serug@Gen.11.20-Luk
     wikidata: Q1161313
-  Shelah:
+  Shelah (son of Arphaxad):
     theographic: recMoCCDPVw5IzYq8
     tipnr: Shelah@Gen.10.24-Luk
     wikidata: Q1827950
@@ -65,12 +65,12 @@ people:
     wikidata: Q200902
     choose:
       mother: [] # TIPNR is uncertain of Naamah
-  Terah:
+  Terah (son of Nahor):
     theographic: recXBYSWubfkpqNQm
     tipnr: Terah@Gen.11.24-Luk
     wikidata: Q586541
   # Not in this chapter, but named by its people's records.
-  Aram:
+  Aram (son of Shem):
     theographic: recT8u51EoS9dm05Q
     tipnr: Aram@Gen.10.22-1Ch
     wikidata: Q625667
@@ -78,7 +78,7 @@ people:
     theographic: recSlH57E2nlC5aif
     tipnr: Asshur@Gen.10.22-1Ch
     wikidata: Q2426606
-  Elam:
+  Elam (son of Shem):
     theographic: recwvoWxx6OGXX1eK
     tipnr: Elam@Gen.10.22-1Ch
     wikidata: Q1147704
@@ -86,7 +86,7 @@ people:
     theographic: recL1zd3NT68owBAG
     tipnr: Hagar@Gen.16.1-Gal
     wikidata: Q214617
-  Ham:
+  Ham (son of Noah):
     theographic: recN6jpLG2OGhtemf
     tipnr: Ham@Gen.5.32-1Ch
     wikidata: Q229702
@@ -106,7 +106,7 @@ people:
     theographic: recFF4kBvfcodp6aG
     tipnr: Lud@Gen.10.22-Ezk
     wikidata: Q1815870
-  Noah:
+  Noah (son of Lamech):
     theographic: recVMHzYdllgvTo09
     tipnr: Noah@Gen.5.29-2Pe
     wikidata: Q81422
@@ -119,7 +119,7 @@ places:
     tipnr: Babylon@Gen.10.10-Rev
     openbible: a217d18
     wikidata: Q5684
-  Canaan:
+  Canaan (land):
     theographic: recRxBBePxyyV6TFO
     tipnr: Canaan@Gen.10.18-Act
     openbible: a581f0c
@@ -134,7 +134,7 @@ places:
     openbible: af725b1
     wikidata: Q1404297
     certainty: probable
-  Ur:
+  Ur (city):
     theographic: recgQtoCtBjbsPwAw
     tipnr: Ur@Gen.11.28-Neh
     openbible: a6cf75c
@@ -142,21 +142,21 @@ places:
     site: aa01373
     certainty: probable
   # Not in this chapter, but places of Abraham's entry into Canaan.
-  Ai:
+  Ai (Benjamin):
     theographic: recedRWoiFNdeGFm4
     tipnr: Ai@Gen.12.8-Isa
     openbible: a7e13e1
     wikidata: Q403166
     site: m902bcf
     certainty: probable
-  Bethel:
+  Bethel (Benjamin):
     theographic: recJK76HLZSOzxTWW
     tipnr: Bethel@Gen.12.8-Zec
     openbible: a64f355
     wikidata: Q3876767
     site: me58522
     certainty: probable
-  Moreh:
+  Moreh (oak):
     theographic: recyFR0y4HsEM2kds
     tipnr: Moreh@Gen.12.6-Deu
     openbible: a38ad9f
@@ -165,7 +165,7 @@ places:
     theographic: recsX4et9ux7g07Zg
     tipnr: Negeb@Gen.12.9-Zec
     openbible: a1cb244
-  Shechem:
+  Shechem (city):
     theographic: recUySlrBva4ffoVs
     tipnr: Shechem@Gen.12.6-Act
     openbible: adf74d4
@@ -222,22 +222,22 @@ verses:
     - Shem: Shem
   12:
     - Arphaxad: Arphaxad
-    - Shelah: Shelah
+    - Shelah: Shelah (son of Arphaxad)
   13:
-    - Shelah: Shelah
+    - Shelah: Shelah (son of Arphaxad)
     - Arphaxad: Arphaxad
   14:
-    - Shelah: Shelah
-    - Eber: Eber
+    - Shelah: Shelah (son of Arphaxad)
+    - Eber: Eber (son of Shelah)
   15:
-    - Eber: Eber
-    - Shelah: Shelah
+    - Eber: Eber (son of Shelah)
+    - Shelah: Shelah (son of Arphaxad)
   16:
-    - Eber: Eber
+    - Eber: Eber (son of Shelah)
     - Peleg: Peleg
   17:
     - Peleg: Peleg
-    - Eber: Eber
+    - Eber: Eber (son of Shelah)
   18:
     - Peleg: Peleg
     - Reu: Reu
@@ -258,27 +258,27 @@ verses:
     - Serug: Serug
   24:
     - Nahor: Nahor (son of Serug)
-    - Terah: Terah
+    - Terah: Terah (son of Nahor)
   25:
-    - Terah: Terah
+    - Terah: Terah (son of Nahor)
     - Nahor: Nahor (son of Serug)
   26:
-    - Terah: Terah
+    - Terah: Terah (son of Nahor)
     - Abram: Abraham
     - Nahor: Nahor (son of Terah)
     - Haran: Haran (son of Terah)
   27:
-    - Terah: Terah
-    - Terah: Terah
+    - Terah: Terah (son of Nahor)
+    - Terah: Terah (son of Nahor)
     - Abram: Abraham
     - Nahor: Nahor (son of Terah)
     - Haran: Haran (son of Terah)
     - Haran: Haran (son of Terah)
     - Lot: Lot
   28:
-    - Terah: Terah
+    - Terah: Terah (son of Nahor)
     - Haran: Haran (son of Terah)
-    - Ur: Ur
+    - Ur: Ur (city)
     - Chaldeans: Chaldeans
   29:
     - Abram: Abraham
@@ -286,25 +286,25 @@ verses:
     - Abram: Abraham
     - Sarai: Sarah
     - Nahor: Nahor (son of Terah)
-    - Milcah: Milcah
+    - Milcah: Milcah (daughter of Haran)
     - Haran: Haran (son of Terah)
-    - Milcah: Milcah
+    - Milcah: Milcah (daughter of Haran)
     - Iscah: Iscah
   30:
     - Sarai: Sarah
   31:
-    - Terah: Terah
+    - Terah: Terah (son of Nahor)
     - Abram: Abraham
     - Lot: Lot
     - Haran: Haran (son of Terah)
     - Sarai: Sarah
     - Abram: Abraham
-    - Ur: Ur
+    - Ur: Ur (city)
     - Chaldeans: Chaldeans
-    - Canaan: Canaan
+    - Canaan: Canaan (land)
     - Haran: Haran (city)
   32:
-    - Terah: Terah
+    - Terah: Terah (son of Nahor)
     - Haran: Haran (city)
 skip:
   Babylon@Gen.10.10-Rev: [2] # Shinar, which is a place of its own

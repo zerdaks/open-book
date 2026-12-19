@@ -3,10 +3,10 @@ aliases:
   - Shem
   - Sem
 instance_of: person
-father: "[[noah]]"
+father: "[[noah-son-of-lamech]]"
 sibling:
   - "[[japheth]]"
-  - "[[ham]]"
+  - "[[ham-son-of-noah]]"
 date_of_birth: -2446
 date_of_death: -1846
 verse_count: 17
