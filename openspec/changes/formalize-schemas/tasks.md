@@ -9,9 +9,11 @@
 
 ## 2. The decisions schema
 
-- [ ] 2.1 Rewrite `agent/schemas/decisions.yaml` as a schema of the decisions file: sections, fields with the sections that may have them and their forms, allowed values, the theographic-or-tipnr rule, and descriptions; verify it covers every shape check in `checkEntities` and `skipped`
+- [ ] 2.1 Rewrite `agent/schemas/decisions.yaml` as a schema of the decisions file: sections, fields with the sections that may have them and their forms, allowed values, the theographic-or-tipnr rule, and descriptions, taking every rule of form from "The decisions file" in `agent/conventions.md`; verify it covers every shape check in `checkEntities` and `skipped`, and every rule of form in that section
 - [ ] 2.2 In `internal/write`, check each decided entity against the schema in place of those shape checks, and each `choose` key against the properties `notes.yaml` gives its note type; verify every existing `TestChapter_Errors` and `TestReadDecisions_Errors` case gives the same message, with new cases for a choice its type may not store
-- [ ] 2.3 Pass the schema from `cmd/openbook/main.go` to `write`, and update the comment on `file` in `decisions.go` to point to it; verify `just write genesis-11` changes nothing and `just test` passes
+- [ ] 2.3 Check `theographic` IDs against the `record_ids` form and `tipnr` against the `tipnr_id` form; verify with `TestChapter_Errors` cases for each, and that `just write genesis-11` still passes
+- [ ] 2.4 Shrink "The decisions file" in `agent/conventions.md` to a pointer to the schema and its judgements: when to choose, what counts as a period, which entities to name and when to skip; verify each rule removed is a form or description in `decisions.yaml`
+- [ ] 2.5 Pass the schema from `cmd/openbook/main.go` to `write`, and update the comment on `file` in `decisions.go` to point to it; verify `just write genesis-11` changes nothing and `just test` passes
 
 ## Workflow follow-up
 

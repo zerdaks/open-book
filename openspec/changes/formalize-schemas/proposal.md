@@ -43,7 +43,15 @@ and nothing fails if one of them is forgotten.
    value means or why it was chosen, such as `verse_count` covering the whole Bible,
    `member_of` standing in for Wikidata's P172, or `choose: []` leaving a property out,
    and a comment at the top of `notes.yaml` says how properties are named.
-6. **References follow.** `agent/conventions.md` and the comments in `internal/write`,
+6. **The decisions file's shape leaves the conventions.** In `agent/conventions.md`,
+   "The decisions file" describes each field's form: `theographic` is a record ID
+   starting with `rec`, `tipnr` TIPNR's unique name or a tribe's name, `choose` a list
+   of readable names or `[]`, a verse's link `words: name` or `~`, `skip` `everywhere`
+   or verse numbers. These move into `decisions.yaml`, as forms `just write` checks and
+   descriptions the agent reads, and the section keeps only what is judgement: when to
+   choose, what counts as a period, which entities to name, and when to skip. Two forms
+   are checked for the first time: the `rec` prefix and the form of a `tipnr`.
+7. **References follow.** `agent/conventions.md` and the comments in `internal/write`,
    `internal/brief` and `internal/vault` point to the schemas.
 
 ## Capabilities
@@ -68,7 +76,9 @@ None.
 - `internal/write/decisions.go`: the shape checks give way to `decisions.yaml`; the
   checks against the sources and other files stay.
 - `agent/schemas/notes.md` is deleted; `agent/schemas/decisions.yaml` is rewritten.
+- `agent/conventions.md`: "The decisions file" shrinks to a pointer to the schema and
+  its judgements.
 - Lands before `add-map-layer`, so its border notes and border decisions are written
   in the new form only.
 - Nothing in `vault/` or `agent/decisions/` changes, and `just check` and `just write`
-  report the same as before.
+  report the same as before, besides the two new forms, which today's decisions meet.

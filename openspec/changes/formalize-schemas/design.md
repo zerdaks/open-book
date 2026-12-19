@@ -25,6 +25,8 @@ See proposal.md for why. Today:
 **Goals:**
 
 - One file per form, read by the agent and by the command that enforces it.
+- The conventions keep only judgement: a rule about a field's form lives in its
+  schema.
 - `just check` and `just write` report the same problems, in the same words.
 - A form named in a schema, such as `link`, is checked by one piece of code.
 
@@ -73,9 +75,13 @@ a form it does not know. `instance_of` and `chronology` keep their own checks, a
 ```yaml
 sections: [people, places, groups, events, periods, verses, skip]
 fields:
+  theographic:
+    in: [people, places, groups, events, periods]
+    value: record_ids            # one ID or a list, each starting with rec
+    description: the main record first, if there are several
   tipnr:
     in: [people, places, groups]
-    value: text
+    value: tipnr_id              # Name@Reference, or a tribe's name
   openbible:
     in: [places]
     value: text
@@ -92,6 +98,13 @@ needs_one_of: [theographic, tipnr]
 schema in place of the shape checks in `checkEntities`. `choose` keys are checked
 against `notes.yaml`: a choice must be a property its note type may store. The checks
 that span entities and the sources stay.
+
+**The conventions point to the schema.** "The decisions file" in
+`agent/conventions.md` loses each field's form, which the schema's forms and
+descriptions now give, and keeps the judgements: when `choose` is used, what counts as
+a period, which entities to name though the chapter does not, and when to `skip`. The
+two forms that are new, `record_ids` and `tipnr_id`, are met by every decisions file
+today, so no decision changes.
 
 **Where the commands find them.** `openbook` gains a `schemasDir`, `agent/schemas`,
 beside `decisionsDir`. `check` and `write` read the file they need from it; Go cannot
