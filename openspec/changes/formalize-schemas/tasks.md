@@ -2,10 +2,10 @@
 
 ## 1. The notes schema
 
-- [ ] 1.1 Write `internal/vault/notes.yaml` from `agent/schemas/notes.md` and the tables in `internal/vault/check.go`: the naming comment, the forms, and every property with its note types, requirement, form, Wikidata ID, derived names and description; verify every property of both sources is in it, with the same types and form
-- [ ] 1.2 In `internal/vault`, embed the schema and load it into the `properties` map, and build `inverses` and `dateProperties` from it, failing on an unknown form or a missing key; verify with tests for the real file and for each malformed case
-- [ ] 1.3 Make the check use the loaded schema; verify `just check` reports nothing on the vault and that every existing `check_test.go` case passes with the same messages
-- [ ] 1.4 Delete the Go tables the schema replaces and `agent/schemas/notes.md`, and point `agent/conventions.md`, the `/add-chapter` skill and the comments in `internal/write`, `internal/brief` and `internal/vault` to `internal/vault/notes.yaml`; verify `just lint` and that no file mentions `notes.md`
+- [x] 1.1 Write `internal/vault/notes.yaml` from `agent/schemas/notes.md` and the tables in `internal/vault/check.go`: the naming comment, the forms, and every property with its note types, requirement, form, Wikidata ID, derived names and description; verify every property of both sources is in it, with the same types and form
+- [x] 1.2 In `internal/vault`, embed the schema and load it into the `properties` map, and build `inverses` and `dateProperties` from it, failing on an unknown form or a missing key; verify with tests for the real file and for each malformed case
+- [x] 1.3 Make the check use the loaded schema; verify `just check` reports nothing on the vault and that every existing `check_test.go` case passes with the same messages
+- [x] 1.4 Delete the Go tables the schema replaces and `agent/schemas/notes.md`, and point `agent/conventions.md`, the `/add-chapter` skill and the comments in `internal/write`, `internal/brief` and `internal/vault` to `internal/vault/notes.yaml`; verify `just lint` and that no file mentions `notes.md`
 
 ## 2. The decisions schema
 

@@ -33,6 +33,8 @@ linters:
         linters: [forbidigo]
       - path: internal/sources/ # JSON keys are the sources' own, not ours to name
         linters: [tagliatelle]
+      - path: internal/vault/schema.go # notes.yaml's keys are snake_case, like the properties it lists
+        linters: [tagliatelle]
   settings:
     depguard:
       rules:

@@ -41,115 +41,16 @@ var noteTypes = map[string]string{
 	"periods": period,
 }
 
-var annotationTypes = []string{person, place, group, event, period}
-
-// property is one row of the property table in agent/schemas/notes.md.
-type property struct {
-	// types lists the note types that may store the property.
-	types []string
-	// required is true if every note of those types must have it.
-	required bool
-	// value is the form its value takes.
-	value valueKind
-}
-
-// valueKind is a form of property value, from the Value column of the
-// property table.
-type valueKind int
-
-const (
-	// anyValue is not checked here: instance_of and chronology have their
-	// own checks.
-	anyValue valueKind = iota
-	linkValue
-	linksValue
-	yearValue
-	coordinatesValue
-	confidenceValue
-	countValue
-	textsValue
-	textValue
-	certaintyValue
-	itemIDValue
-)
-
-// valueForms says what each kind of value must be, for its problem message.
-var valueForms = map[valueKind]string{
-	linkValue:        `a link, such as "[[terah]]"`,
-	linksValue:       `a list of links, such as - "[[hebrews]]"`,
-	yearValue:        "a year, such as -2166",
-	coordinatesValue: "a latitude and a longitude, such as [36.8667, 39.0333]",
-	confidenceValue:  "a whole number from 0 to 1000",
-	countValue:       "a whole number above 0",
-	textsValue:       "a list of text",
-	textValue:        "text",
-	certaintyValue:   `"probable" or "possible"`,
-	itemIDValue:      "an item ID, such as Q9181",
-}
-
-// properties is the property table in agent/schemas/notes.md.
-var properties = map[string]property{
-	"aliases":               {types: append([]string{chapter}, annotationTypes...), required: true, value: textsValue},
-	"instance_of":           {types: annotationTypes, required: true},
-	"father":                {types: []string{person}, value: linkValue},
-	"mother":                {types: []string{person}, value: linkValue},
-	"spouse":                {types: []string{person}, value: linksValue},
-	"sibling":               {types: []string{person}, value: linksValue},
-	"date_of_birth":         {types: []string{person}, value: yearValue},
-	"date_of_death":         {types: []string{person}, value: yearValue},
-	"place_of_birth":        {types: []string{person}, value: linkValue},
-	"place_of_death":        {types: []string{person}, value: linkValue},
-	"member_of":             {types: []string{person}, value: linksValue},
-	"part_of":               {types: []string{group, event}, value: linkValue},
-	"located_in":            {types: []string{place}, value: linkValue},
-	"place_type":            {types: []string{place}, value: textsValue},
-	"coordinate_location":   {types: []string{place}, value: coordinatesValue},
-	"coordinate_confidence": {types: []string{place}, value: confidenceValue},
-	"verse_count":           {types: []string{person, place}, value: countValue},
-	"participant":           {types: []string{event}, value: linksValue},
-	"location":              {types: []string{event}, value: linksValue},
-	"time_period":           {types: []string{event}, value: linkValue},
-	"follows":               {types: []string{event, period}, value: linkValue},
-	"verses":                {types: []string{event}, value: linksValue},
-	"point_in_time":         {types: []string{event, period}, value: yearValue},
-	"start_time":            {types: []string{event, period}, value: yearValue},
-	"end_time":              {types: []string{event, period}, value: yearValue},
-	"chronology":            {types: []string{person, event, period}},
-	"sources":               {types: annotationTypes, required: true, value: textsValue},
-	"certainty":             {types: annotationTypes, value: certaintyValue},
-	"wikidata":              {types: annotationTypes, value: itemIDValue},
-	"theographic_id":        {types: annotationTypes, value: textValue},
-	"tipnr_id":              {types: []string{person, place}, value: textValue},
-}
-
-// dateProperties lists the properties that hold a date.
-var dateProperties = []string{"date_of_birth", "date_of_death", "point_in_time", "start_time", "end_time"}
-
-// IsDate reports whether a property holds a date.
-func IsDate(property string) bool {
-	return slices.Contains(dateProperties, property)
-}
-
-// inverses maps a relationship that is derived, never stored, to the
-// property whose inverse it is.
-var inverses = map[string]string{
-	"child":          "father and mother",
-	"children":       "father and mother",
-	"member":         "member_of",
-	"members":        "member_of",
-	"has_part":       "part_of",
-	"has_parts":      "part_of",
-	"contains":       "located_in",
-	"participant_in": "participant",
-	"events":         "participant and location",
-	"followed_by":    "follows",
-}
+// allTypes lists every note type.
+var allTypes = []string{chapter, person, place, group, event, period}
 
 var (
 	slug = regexp.MustCompile(`^[a-z0-9]+(-[a-z0-9]+)*$`)
 	// oneLink matches a value that is a single wikilink and nothing else.
 	oneLink = regexp.MustCompile(`^\[\[[^\[\]]+\]\]$`)
 	itemID  = regexp.MustCompile(`^Q[0-9]+$`)
+	// wikidataProperty matches a Wikidata property ID, such as P22.
+	wikidataProperty = regexp.MustCompile(`^P[0-9]+$`)
 )
 
 // Check reports every way the notes break the conventions, sorted by path.
@@ -280,7 +181,7 @@ func checkProperties(n Note, noteType string, report reporter) {
 }
 
 // checkValues reports property values that do not have the form the property
-// table gives them. An empty value is left to checkProperties, and
+// schema gives them. An empty value is left to checkProperties, and
 // coordinate_location: [] records that a place has no site.
 func checkValues(n Note, report reporter) {
 	names := make([]string, 0, len(n.Properties))
