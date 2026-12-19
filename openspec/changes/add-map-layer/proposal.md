@@ -29,6 +29,12 @@ Each part can be released on its own, once decided.
 - **Relief**: shading that shows hills and mountains, such as the Taurus, the Zagros and
   the Jordan valley. Open question: whether it is worth a second source, since
   elevation isn't in OpenStreetMap.
+- **Regions and kingdoms as areas**, such as the Kingdom of Judah. Open question: where
+  their extent comes from. No reliable open source gives it before Persian times:
+  Wikidata and Pleiades give a single point, OpenHistoricalMap has nothing, and the maps
+  on Wikipedia are drawings. The Ancient World Mapping Center publishes areas for the
+  Persian, Hellenistic and Roman periods, which could serve the New Testament. Until a
+  source is found, a region keeps its name as a label.
 
 All new geographic data comes from OpenStreetMap, Wikidata or another reliable, citable
 source, and is credited with its licence. Nothing is drawn by hand or traced from a
@@ -36,11 +42,6 @@ picture. A feature without such a source is left out.
 
 Left out:
 
-- **Regions and kingdoms as areas**, such as the Kingdom of Judah. No reliable open
-  source gives their extent before Persian times: Wikidata and Pleiades give a single
-  point, OpenHistoricalMap has nothing, and the maps on Wikipedia are drawings. The
-  Ancient World Mapping Center publishes areas for the Persian, Hellenistic and Roman
-  periods, which could serve the New Testament later. Regions keep their names as labels.
 - **Ancient roads**, until journeys need them. The Ancient World Mapping Center has the
   Roman roads.
 - **A map of a person's life, or of a chapter's places**, until event maps show what
