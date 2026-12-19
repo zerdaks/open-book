@@ -34,6 +34,11 @@ type Brief struct {
 	AncientPlaces     []sources.AncientPlace
 	ModernPlaces      []sources.ModernPlace
 
+	// SharedNames holds, by TIPNR unique name, the other entities anywhere in
+	// the Bible that TIPNR gives the same name, so that a shared name is
+	// qualified on its first import.
+	SharedNames map[string][]sources.TIPNREntity
+
 	// labels names Theographic records by their lookup or title, and verses
 	// by their reference, so the rendered brief can show more than record ids.
 	labels map[string]string
@@ -228,6 +233,18 @@ func gatherTIPNR(b *Brief, lib *sources.Library, inChapter func(sources.Ref) boo
 
 		if named {
 			b.TIPNR = append(b.TIPNR, e)
+		}
+	}
+
+	names := sources.IndexTIPNRNames(lib.TIPNR)
+
+	for _, e := range b.TIPNR {
+		if others := names.Others(sources.UnifiedName(e.ID), e.ID); len(others) > 0 {
+			if b.SharedNames == nil {
+				b.SharedNames = map[string][]sources.TIPNREntity{}
+			}
+
+			b.SharedNames[e.ID] = others
 		}
 	}
 
