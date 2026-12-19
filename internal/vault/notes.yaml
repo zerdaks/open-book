@@ -1,4 +1,5 @@
-# The properties a note can have, enforced by `openbook check`. A note uses only these.
+# The properties a note can have. `openbook write` writes them and `openbook check`
+# enforces them. A note uses only these.
 # Those marked required are in every note of the types that store them; the rest are
 # recorded when a source states them.
 #
