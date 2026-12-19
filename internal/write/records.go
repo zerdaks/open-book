@@ -28,6 +28,9 @@ type records struct {
 	tipnr   map[string]sources.TIPNREntity
 	ancient map[string]sources.AncientPlace
 	tribes  map[string]bool
+	// names indexes TIPNR's entities by name, to find a name another entity
+	// shares.
+	names sources.TIPNRNames
 	// mentioned holds the IDs another record names, such as a relative or
 	// a location, which may have no record of their own.
 	mentioned map[string]bool
@@ -44,6 +47,7 @@ func newRecords(lib *sources.Library) records {
 		ancient: index(lib.AncientPlaces, func(p sources.AncientPlace) string { return p.ID }),
 		verses:  make(map[string]string, len(lib.TheographicVerses)),
 		tribes:  map[string]bool{},
+		names:   sources.IndexTIPNRNames(lib.TIPNR),
 
 		mentioned: map[string]bool{},
 	}
@@ -163,7 +167,29 @@ func (r records) check(e *entity) error {
 		return fail(geocodingSource, e.OpenBible)
 	}
 
-	return nil
+	return r.checkSharedName(e)
+}
+
+// checkSharedName fails if a person, place or group has no qualifier though
+// TIPNR gives its name to another entity anywhere in the Bible, so that a
+// shared name is qualified on its first import and no note is renamed later.
+func (r records) checkSharedName(e *entity) error {
+	if e.TIPNR == "" || strings.Contains(e.name, " (") || (e.kind != person && e.kind != place && e.kind != group) {
+		return nil
+	}
+
+	others := r.names.Others(e.name, e.TIPNR)
+	if len(others) == 0 {
+		return nil
+	}
+
+	ids := make([]string, 0, len(others))
+	for _, o := range others {
+		ids = append(ids, o.ID)
+	}
+
+	return fmt.Errorf("%w: %s: %q needs a qualifier: TIPNR also gives the name to %s",
+		errDecision, e.chapter, e.name, strings.Join(ids, ", "))
 }
 
 // has reports whether a Theographic record, TIPNR entity or tribe, or

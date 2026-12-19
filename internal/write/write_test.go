@@ -662,6 +662,23 @@ func TestChapter_Errors(t *testing.T) {
 	assert.ErrorContains(t, err, `no source calls "Lothar" that: they have Lot`)
 }
 
+// a name TIPNR gives another entity anywhere in the Bible needs a qualifier,
+// and one no other entity has does not.
+func TestChapter_SharedName(t *testing.T) {
+	lib := library(t)
+	lib.TIPNR = append(lib.TIPNR, sources.TIPNREntity{ID: "Terah@Num.33.27-", Kind: "place"})
+
+	_, err := chapter(t, lib, "genesis-12", map[string]string{"genesis-12": genesis12}, nil)
+	require.ErrorContains(t, err, `genesis-12: "Terah" needs a qualifier: TIPNR also gives the name to Terah@Num.33.27-`)
+
+	qualified := with(t, "  Terah: {", "  Terah (son of Nahor): {")
+	_, err = chapter(t, lib, "genesis-12", map[string]string{"genesis-12": qualified}, nil)
+	require.NoError(t, err, "a qualified name")
+
+	_, err = chapter(t, library(t), "genesis-12", map[string]string{"genesis-12": genesis12}, nil)
+	require.NoError(t, err, "a name no other entity has")
+}
+
 // one entity is decided once, and no two notes share a name.
 func TestReadDecisions_Errors(t *testing.T) {
 	lot := "people:\n  Lot: {theographic: recH5aFqTzpwfDSRi}\n"
