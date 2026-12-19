@@ -7,9 +7,9 @@
 
 ## 2. Writing the note
 
-- [ ] 2.1 In `write.go`, make `entitiesToWrite` add every decided event whose passage touches the chapter being written; verify with a test that an event over Exodus 19–24 is written by a write of Exodus 20 and comes out identical from a write of Exodus 24
-- [ ] 2.2 In `annotation.go`, write such an event's `verses` from its passage and nothing from Theographic; add a Wikipedia source constant in `records.go` and list it in `sources` when the entity has `wikipedia`; verify with a test whose expected note has `instance_of`, `verses`, `sources: [Wikipedia, Wikidata]` and `wikidata`, and no date or `chronology`
-- [ ] 2.3 Check that an undated event from a passage reaches the site: its verses' margin notes link it and the events list places it by first verse; verify with a site test or `just run` on a fixture vault
+- [x] 2.1 In `write.go`, make `entitiesToWrite` add every decided event whose passage touches the chapter being written; verify with a test that an event over Exodus 19–24 is written by a write of Exodus 20 and comes out identical from a write of Exodus 24
+- [x] 2.2 In `annotation.go`, write such an event's `verses` from its passage and nothing from Theographic; add a Wikipedia source constant in `records.go` and list it in `sources` when the entity has `wikipedia`; verify with a test whose expected note has `instance_of`, `verses`, `sources: [Wikipedia, Wikidata]` and `wikidata`, and no date or `chronology`
+- [x] 2.3 Check that an undated event from a passage reaches the site: its verses' margin notes link it and the events list shows it under Undated; verify with a site test or `just run` on a fixture vault
 
 ## 3. Rules and report
 

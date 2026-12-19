@@ -129,6 +129,11 @@ var (
 	errBackwards = errors.New("runs backwards")
 )
 
+// touches reports whether the range has a verse in a chapter of a book.
+func (r verseRange) touches(book string, chapter int) bool {
+	return r.from.Book == book && r.from.Chapter <= chapter && chapter <= r.to.Chapter
+}
+
 // parseRange reads an OSIS verse or range: "Gen.15.7", "Gen.15.7-21",
 // "Gen.15.7-16.3" or "Exod.19.1-Exod.24.11".
 func parseRange(s string) (verseRange, error) {

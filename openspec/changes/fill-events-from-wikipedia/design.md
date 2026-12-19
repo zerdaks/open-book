@@ -52,8 +52,11 @@ agent's own knowledge, still holds: the new events' facts come from a Wikipedia 
 - **The note.** `facts.event` writes `verses` from the passage instead of from the
   Theographic record; no `part_of`, `participant`, `location`, `follows` or dates.
   `provenance` lists Wikipedia (new source constant) when the entity has `wikipedia`.
-  With no date, the timeline places the event by its first verse, which `graph.order`
-  already does for undated events.
+  With no date, the events list shows it under Undated, ordered by its first verse.
+- **The note is named after the article.** The readable name must be one a source uses,
+  and for these events the source is the article, so `Covenant of the pieces` gives
+  `events/covenant-of-the-pieces.md`. Alternative considered: a name of the agent's
+  own, which the rule that names come from sources forbids.
 - **The report gains a section**, "Events from Wikipedia": each event added, its
   passage and a link to its article. A Wikidata ID added to a Theographic event goes
   under Lookups, as identifications already do.
@@ -66,8 +69,8 @@ agent's own knowledge, still holds: the new events' facts come from a Wikipedia 
   → accepted; the test is meant to keep minor happenings out.
 - [Two chapters' decisions files name the same event] → already handled: an entity is
   decided once for the whole vault and referred to by name elsewhere.
-- [An undated event sits on the timeline by verse order only, which can misplace it
-  beside dated events] → accepted; inventing a date would break the sourcing rule.
+- [An undated event is listed apart from the dated ones] → accepted; inventing a date
+  would break the sourcing rule.
 
 ## Migration Plan
 
