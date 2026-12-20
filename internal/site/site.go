@@ -263,6 +263,11 @@ func (s site) chapterPage(c vault.Note, previous, next *vault.Note) Page {
 			text = noText
 		}
 
+		// The verse's ID, such as "v12", which links to it end with.
+		if v.Number > 0 {
+			text += fmt.Sprintf(" {#v%d}", v.Number)
+		}
+
 		b.WriteString(text + "\n")
 	}
 
@@ -339,8 +344,8 @@ func (s site) link(target, fragment, display string) string {
 }
 
 // markdownSpecial lists the characters escaped in text so that Markdown
-// reads them as text, never as formatting or HTML.
-const markdownSpecial = "\\`*_[]<>&~"
+// reads them as text, never as formatting, HTML or attributes such as {#v12}.
+const markdownSpecial = "\\`*_[]<>&~{}"
 
 // escape returns text with Markdown's special characters escaped.
 func escape(text string) string {

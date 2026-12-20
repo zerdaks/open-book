@@ -51,7 +51,8 @@ func note(t *testing.T, notePath, contents string) vault.Note {
 var html = regexp.MustCompile(`<[A-Za-z/!?]`)
 
 // the fixture chapter becomes one plain Markdown page at its book and
-// number, with its verses numbered, its block IDs gone and its names linked.
+// number, with its verses numbered, each with its ID, its block IDs gone and
+// its names linked.
 func TestPages_Chapter(t *testing.T) {
 	pages := fixturePages(t)
 
@@ -68,19 +69,19 @@ description: "Genesis 12: Then the LORD said to Abram, “Leave your country, yo
   - *Acts 7:2–3* 31
   - *Hebrews 11:8* 24
 
-**1** Then the LORD said to [Abram](/people/abraham/), “Leave your country, your kindred, and your father’s household, and go to the land I will show you.
+**1** Then the LORD said to [Abram](/people/abraham/), “Leave your country, your kindred, and your father’s household, and go to the land I will show you. {#v1}
 
-**2** I will make you into a great nation, and I will bless you; I will make your name great, so that you will be a blessing.
+**2** I will make you into a great nation, and I will bless you; I will make your name great, so that you will be a blessing. {#v2}
 
 - *Galatians 3:8* (-2)
 
-**3** I will bless those who bless you and curse those who curse you; and all the families of the earth will be blessed through you.”
+**3** I will bless those who bless you and curse those who curse you; and all the families of the earth will be blessed through you.” {#v3}
 
 - [Journey from Haran to Canaan (4–5)](/events/journey-from-haran-to-canaan/ "Event")
 
-**4** So [Abram](/people/abraham/) departed, as the LORD had directed him, and Lot went with him. [Abram](/people/abraham/) was seventy-five years old when he left [Haran](/places/haran-city/).
+**4** So [Abram](/people/abraham/) departed, as the LORD had directed him, and Lot went with him. [Abram](/people/abraham/) was seventy-five years old when he left [Haran](/places/haran-city/). {#v4}
 
-**5** And [Abram](/people/abraham/) took his wife [Sarai](/people/sarah/), his nephew Lot, and all the possessions and people they had acquired in [Haran](/places/haran-city/), and set out for the land of Canaan. When they came to the land of Canaan,
+**5** And [Abram](/people/abraham/) took his wife [Sarai](/people/sarah/), his nephew Lot, and all the possessions and people they had acquired in [Haran](/places/haran-city/), and set out for the land of Canaan. When they came to the land of Canaan, {#v5}
 `, pages["bible/genesis/12.md"])
 }
 
@@ -100,7 +101,7 @@ func TestPages_VerseWithoutText(t *testing.T) {
 	})
 
 	assert.Contains(t, pages["bible/matthew/17.md"],
-		"\n**20** Before.\n\n**21** *Not in the Berean Standard Bible's text.*\n\n**22** After.\n")
+		"\n**20** Before. {#v20}\n\n**21** *Not in the Berean Standard Bible's text.* {#v21}\n\n**22** After. {#v22}\n")
 }
 
 // chapters link to the previous and next imported chapters in canonical
@@ -161,7 +162,7 @@ aliases:
 	})
 
 	assert.Contains(t, pages["bible/genesis/12.md"],
-		"\n- [Hebrews 11:8](/bible/hebrews/11/#v8) (24)\n- *Acts 7:2–3* (-2)\n\n**1** Text.\n")
+		"\n- [Hebrews 11:8](/bible/hebrews/11/#v8) (24)\n- *Acts 7:2–3* (-2)\n\n**1** Text. {#v1}\n")
 	assert.NotContains(t, pages["bible/genesis/12.md"], "Cross-references")
 }
 
@@ -192,11 +193,11 @@ aliases:
   - *Acts 7:4* 7
   - *Acts 7:5* -1
 
-**1** Text.
+**1** Text. {#v1}
 `)
 }
 
-// text that Markdown would read as formatting or HTML is escaped.
+// text that Markdown would read as formatting, HTML or attributes is escaped.
 func TestPages_Escapes(t *testing.T) {
 	pages := pagesOf(t, []vault.Note{
 		note(t, "bible/genesis/genesis-1.md", `---
@@ -204,12 +205,12 @@ aliases:
   - Genesis 1
 ---
 
-1 A <b>bold</b> *claim* & [[abraham|Abram_]]. ^v1
+1 A <b>bold</b> *claim* & [[abraham|Abram_]] {x}. ^v1
 `),
 	})
 
 	assert.Contains(t, pages["bible/genesis/1.md"],
-		`**1** A \<b\>bold\</b\> \*claim\* \& Abram\_.`)
+		`**1** A \<b\>bold\</b\> \*claim\* \& Abram\_ \{x\}. {#v1}`)
 }
 
 // a chapter of a book whose name has hyphens is at the book and its number.
@@ -284,7 +285,7 @@ func TestPages_Highlight(t *testing.T) {
 	})
 
 	assert.Contains(t, pages["bible/genesis/1.md"],
-		"**1** <mark>So [Abram](/people/abraham/)</mark> went, <mark>as told.</mark>\n")
+		"**1** <mark>So [Abram](/people/abraham/)</mark> went, <mark>as told.</mark> {#v1}\n")
 	assert.Contains(t, pages["bible/genesis/1.md"], `description: "Genesis 1: So Abram went, as told."`)
 	assert.Contains(t, pages["people/abraham.md"], " So **Abram** went, as told.\n")
 }
