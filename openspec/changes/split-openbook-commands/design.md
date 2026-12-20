@@ -10,11 +10,12 @@ See proposal.md for why. Today `cmd/openbook/main.go` holds:
 - one function per subcommand: `fetch`, `importChapter`, `writeChapter`, `check` and
   `writeSite`;
 - helpers that some subcommands share: `gather` (`import`, `write`), `count` and `printf`
-  (all), `updateNotes` (`write`), `writeIn` (`import`), `writePages` and
-  `removeMarkdown` (`site`);
+  (all), `writeIn` (`import`), `writePages`, `removeMarkdown` and `writePlaces`
+  (`site`, which writes the pages and `site/public/places.json`);
 - `inconsistencies.yaml`, embedded with `//go:embed` and read by `gather`.
 
-`main_test.go` tests every subcommand through `run`.
+`main_test.go` tests every subcommand through `run`. `write` saves notes with
+`write.Save`, in `internal/write/save.go`, which `cmd/borders` uses too.
 
 ## Goals / Non-Goals
 
@@ -41,8 +42,8 @@ rejected as noise that `just` already hides.
 
 **Each command's own `run`.** `main` calls
 `run(args, stdout, stderr, <what it uses>) int` and exits with its result. What it uses is a few plain arguments or a small struct of its own:
-folders for `import`, `write`, `check` and `site`, and the HTTP client, clock and file
-list for `fetch`. Tests call `run` with temporary folders. Alternative: keep one shared
+folders for `import`, `write` and `check`, the pages folder, credits file and places
+file for `site`, and the HTTP client, clock and file list for `fetch`. Tests call `run` with temporary folders. Alternative: keep one shared
 `env`, rejected because each command would carry fields it never reads.
 
 **Exit codes stay per command.** Each `main.go` declares the 0, 1 and 2 it uses, with a
@@ -65,16 +66,8 @@ the excerpts in `internal/sources/testdata`, and `main` passes the embedded one.
 Alternative: a `gather` in `internal/brief`, rejected because `write` needs the library
 as well as the brief, and the library belongs to `sources`.
 
-**Saving notes is `write.Save`.** `updateNotes` moves to `internal/write/save.go` as
-`Save(dir string, files []File) (int, error)`, beside the `File`s it saves, with
-`Remove(dir string, paths []string) error` for notes to delete. It works on the vault
-through `os.OpenRoot`, as now, so it cannot touch a file outside it. Any command that
-writes notes calls it rather than keeping its own copy. Alternative: keep it in
-`cmd/write`, rejected because writing notes is `internal/write`'s job and a second
-command that writes notes would copy it.
-
 **Other helpers move with their one command.** `writeIn` goes to `cmd/import`, and
-`writePages` and `removeMarkdown` to `cmd/site`.
+`writePages`, `removeMarkdown` and `writePlaces` to `cmd/site`.
 
 **Tests split with their commands.** Each test in `cmd/openbook/main_test.go` moves to
 the command it covers, and calls that command's `run`. `TestRun_Usage` becomes one
