@@ -63,7 +63,7 @@ func Pages(notes []vault.Note, credits string) ([]Page, error) {
 	}
 
 	for _, n := range notes {
-		if !n.IsChapter() {
+		if !n.IsChapter() && !isBorder(n) {
 			pages = append(pages, s.entryPage(n))
 		}
 	}

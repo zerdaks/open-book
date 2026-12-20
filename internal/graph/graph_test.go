@@ -132,3 +132,16 @@ func TestTimeline(t *testing.T) {
 		assert.False(t, ok, name)
 	}
 }
+
+// a region's border notes come in Bible order, whatever their names.
+func TestBorders(t *testing.T) {
+	g := build(t, map[string]string{
+		"borders/canaan-numbers-34-2.md":  "border_of: \"[[canaan]]\"\nverses:\n  - \"[[numbers-34#^v2|Numbers 34:2]]\"\n---\n",
+		"borders/canaan-genesis-10-19.md": "border_of: \"[[canaan]]\"\nverses:\n  - \"[[genesis-10#^v19|Genesis 10:19]]\"\n---\n",
+		"borders/canaan-exodus-23-31.md":  "border_of: \"[[canaan]]\"\nverses:\n  - \"[[exodus-23#^v31|Exodus 23:31]]\"\n---\n",
+		"borders/judah-joshua-15-1.md":    "border_of: \"[[judah]]\"\nverses:\n  - \"[[joshua-15#^v1|Joshua 15:1]]\"\n---\n",
+	})
+
+	assert.Equal(t, []string{"canaan-genesis-10-19", "canaan-exodus-23-31", "canaan-numbers-34-2"}, g.Borders("canaan"))
+	assert.Empty(t, g.Borders("egypt"))
+}

@@ -120,7 +120,7 @@ func (s site) entryPage(n vault.Note) Page {
 	front := frontMatter(entryPath, entryLayout, append([]field{
 		{"title", title(n)},
 		{"description", title(n) + ": facts, relationships and verses."},
-	}, mapFields(n)...)...)
+	}, s.mapFields(n)...)...)
 
 	return Page{Path: entryPath, Contents: front + "\n" + strings.Join(blocks, "\n\n") + "\n"}
 }
@@ -155,13 +155,17 @@ func kind(n vault.Note) string {
 
 // mapFields returns what the map on a place's page needs, and what every map
 // needs to know of the place.
-func mapFields(n vault.Note) []field {
+func (s site) mapFields(n vault.Note) []field {
 	at, ok := coordinates(n)
 	if !ok {
 		return nil
 	}
 
 	fields := []field{{"coordinates", at}}
+
+	if outlines := s.outlines(n); len(outlines) > 0 {
+		fields = append(fields, field{"outlines", outlines})
+	}
 
 	if k := kind(n); k != "" {
 		fields = append(fields, field{"kind", k})
@@ -210,6 +214,10 @@ func (s site) facts(n vault.Note) []string {
 		}
 	}
 
+	if borders := s.borderLinks(n); len(borders) > 0 {
+		row("Borders", strings.Join(borders, ", "))
+	}
+
 	if at, ok := coordinates(n); ok {
 		row("Coordinates", fmt.Sprintf("%v, %v · [View map](https://www.openstreetmap.org/?mlat=%v&mlon=%v#map=8/%v/%v)",
 			at[0], at[1], at[0], at[1], at[0], at[1]))
@@ -224,6 +232,84 @@ func (s site) facts(n vault.Note) []string {
 	}
 
 	return rows
+}
+
+// isBorder reports whether a note is a border note, which has no page of its
+// own: its region's page shows it.
+func isBorder(n vault.Note) bool {
+	return strings.HasPrefix(n.Path, "borders/")
+}
+
+// outline is one border description of a region, as its map draws it.
+type outline struct {
+	// Label names the description's verses, such as "Genesis 10:19".
+	Label string `json:"label"`
+	Style int    `json:"style"`
+	// Coordinates lists the places' latitudes and longitudes, in the order
+	// the text names them.
+	Coordinates [][]any `json:"coordinates"`
+}
+
+// outlines returns a region's border descriptions in Bible order, leaving out
+// any with a place that has no coordinates, since its outline cannot be drawn.
+func (s site) outlines(n vault.Note) []outline {
+	var outlines []outline
+
+	for _, name := range s.graph.Borders(n.Name) {
+		b := s.byName[name]
+		o := outline{Label: borderLabel(b)}
+		o.Style, _ = b.Properties["style"].(int)
+
+		for _, place := range linked(b, "border_places") {
+			at, ok := coordinates(s.byName[place])
+			if !ok {
+				o.Coordinates = nil
+
+				break
+			}
+
+			o.Coordinates = append(o.Coordinates, at)
+		}
+
+		if len(o.Coordinates) > 0 {
+			outlines = append(outlines, o)
+		}
+	}
+
+	return outlines
+}
+
+// borderLinks links each of a region's border descriptions to its first verse,
+// in Bible order.
+func (s site) borderLinks(n vault.Note) []string {
+	var links []string
+
+	for _, name := range s.graph.Borders(n.Name) {
+		b := s.byName[name]
+
+		for _, l := range b.Links {
+			if l.In == vault.InProperty && l.Property == "verses" {
+				links = append(links, s.link(l.Target, "^"+l.Block, borderLabel(b)))
+
+				break
+			}
+		}
+	}
+
+	return links
+}
+
+// borderLabel names a border note's verses, such as "Genesis 10:19–20".
+func borderLabel(b vault.Note) string {
+	var displays []string
+
+	for _, l := range b.Links {
+		if l.In == vault.InProperty && l.Property == "verses" {
+			displays = append(displays, l.Text)
+		}
+	}
+
+	return strings.Join(displays, ", ")
 }
 
 // events links the events of a person, place, group or period, in order.
