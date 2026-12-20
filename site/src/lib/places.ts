@@ -1,10 +1,15 @@
 import type { Outline } from "./outlines";
 
-// A place on the maps, at its latitude and longitude. A region or a body of
-// water is shown as a name alone, since one point can't mark it.
+// What a map draws a place as, from internal/site/kinds.yaml. A region or water
+// is shown as a name alone, since one point can't mark it; any other kind has a
+// dot.
+export type Kind =
+  "settlement" | "region" | "water" | "landform" | "structure" | "other";
+
+// A place on the maps, at its latitude and longitude.
 export interface Place {
   name: string;
-  kind: "town" | "region" | "water";
+  kind: Kind;
   coordinates: [number, number];
   // The address of its page, if it has one.
   href?: string;
@@ -26,18 +31,23 @@ export interface PlacePage {
   certainty?: "probable" | "possible";
 }
 
-// A place as the build lists it in places.json, its kind as OpenBible.info
-// calls it, such as "settlement".
-export type ListedPlace = Omit<Place, "kind"> & { kind?: string };
+// A landmark, a place typed by hand until it is imported.
+export type Landmark = Omit<Place, "kind"> & {
+  kind: "town" | "region" | "water";
+};
 
 // Returns the places to show on the maps: those the build lists, then the
-// landmarks it doesn't list yet.
-export function places(listed: ListedPlace[], landmarks: Place[]): Place[] {
-  const own = listed.map((place): Place => ({
-    ...place,
-    kind: place.kind === "region" ? "region" : "town",
-  }));
-  const names = new Set(own.map((place) => place.name));
+// landmarks it doesn't list yet, a town among them as a settlement.
+export function places(listed: Place[], landmarks: Landmark[]): Place[] {
+  const names = new Set(listed.map((place) => place.name));
 
-  return [...own, ...landmarks.filter((place) => !names.has(place.name))];
+  return [
+    ...listed,
+    ...landmarks
+      .filter((place) => !names.has(place.name))
+      .map((place): Place => ({
+        ...place,
+        kind: place.kind === "town" ? "settlement" : place.kind,
+      })),
+  ];
 }

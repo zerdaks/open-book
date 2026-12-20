@@ -1,13 +1,13 @@
 import { expect, test } from "vitest";
-import { places, type Place } from "./places";
+import { places, type Landmark, type Place } from "./places";
 
-test("lists the listed places, then landmarks the list lacks", () => {
-  const jericho: Place = {
+test("lists the listed places, then landmarks the list lacks, a town as a settlement", () => {
+  const jericho: Landmark = {
     name: "Jericho",
     kind: "town",
     coordinates: [31.87, 35.44],
   };
-  const listed = [
+  const listed: Place[] = [
     {
       name: "Haran",
       kind: "settlement",
@@ -32,7 +32,7 @@ test("lists the listed places, then landmarks the list lacks", () => {
   ).toEqual([
     {
       name: "Haran",
-      kind: "town",
+      kind: "settlement",
       coordinates: [36.86, 39.03],
       href: "/places/haran-city/",
       certainty: "possible",
@@ -44,6 +44,6 @@ test("lists the listed places, then landmarks the list lacks", () => {
       coordinates: [30.13, 31.31],
       href: "/places/egypt/",
     },
-    jericho,
+    { ...jericho, kind: "settlement" },
   ]);
 });

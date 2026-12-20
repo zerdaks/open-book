@@ -726,6 +726,12 @@ main > ul:has(a[href*="/bible/"]) + p {
   --water: light-dark(#d3dfe5, #222d35);
   --river: light-dark(#b3c8d2, #38505e);
   --modern: light-dark(#9a8f86, #7d756e);
+  /* The dots of each kind of place but a settlement, which is --muted, and a
+     region or water, which have none. Each is at least 3:1 against --paper, in
+     light and dark. */
+  --landform: light-dark(#8b6a43, #b8946a);
+  --structure: light-dark(#4d4a46, #bdb9b2);
+  --other-place: light-dark(#918d87, #6f6c67);
   box-sizing: border-box;
   width: min(56rem, calc(100vw - 3rem));
   padding: 0;
