@@ -187,7 +187,7 @@ func TestImport_BrokenInconsistencies(t *testing.T) {
 	code := run(t.Context(), []string{"import", "genesis-12"}, e)
 
 	assert.Equal(t, exitError, code)
-	assert.Contains(t, stderr.String(), "cmd/openbook/inconsistencies.yaml: inconsistencies")
+	assert.Contains(t, stderr.String(), "internal/sources/inconsistencies.yaml: inconsistencies")
 }
 
 // write writes the chapter's notes into the vault, lists what is undecided,
@@ -301,10 +301,4 @@ func TestSite_NoCredits(t *testing.T) {
 	assert.Contains(t, stderr.String(), "CREDITS.md")
 	assert.NoDirExists(t, e.pagesDir)
 	assert.NoFileExists(t, e.placesFile)
-}
-
-// the inconsistencies built into the command can be read.
-func TestInconsistenciesFile(t *testing.T) {
-	_, err := sources.ReadInconsistencies(strings.NewReader(inconsistenciesYAML))
-	assert.NoError(t, err)
 }

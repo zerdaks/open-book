@@ -40,7 +40,6 @@ package main
 
 import (
 	"context"
-	_ "embed" // for inconsistenciesYAML
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -50,7 +49,6 @@ import (
 	"os"
 	"path"
 	"path/filepath"
-	"strings"
 	"time"
 
 	"github.com/zerdaks/open-book/internal/brief"
@@ -73,12 +71,7 @@ const (
 	briefsDir    = "tmp/briefs"
 	decisionsDir = "agent/decisions"
 	vaultDir     = "vault"
-	// inconsistenciesFile is the file built into the command.
-	inconsistenciesFile = "cmd/openbook/inconsistencies.yaml"
 )
-
-//go:embed inconsistencies.yaml
-var inconsistenciesYAML string
 
 // Files site reads and writes.
 const (
@@ -131,7 +124,7 @@ func main() {
 
 		sourcesDir:      sourcesDir,
 		briefsDir:       briefsDir,
-		inconsistencies: func() io.Reader { return strings.NewReader(inconsistenciesYAML) },
+		inconsistencies: sources.BuiltInInconsistencies,
 
 		decisionsDir: decisionsDir,
 		vaultDir:     vaultDir,
@@ -229,14 +222,9 @@ func gather(slug string, e env) (*sources.Library, brief.Brief, error) {
 		return nil, brief.Brief{}, err
 	}
 
-	inc, err := sources.ReadInconsistencies(e.inconsistencies())
-	if err != nil {
-		return nil, brief.Brief{}, fmt.Errorf("%s: %w", inconsistenciesFile, err)
-	}
-
-	lib, err := sources.Load(e.open(e.sourcesDir), inc)
+	lib, err := sources.LoadChecked(e.open(e.sourcesDir), e.inconsistencies())
 	if errors.Is(err, sources.ErrInconsistency) {
-		return nil, brief.Brief{}, fmt.Errorf("%s: %w", inconsistenciesFile, err)
+		return nil, brief.Brief{}, err
 	} else if err != nil {
 		return nil, brief.Brief{}, fmt.Errorf("%s: %w", e.sourcesDir, err)
 	}

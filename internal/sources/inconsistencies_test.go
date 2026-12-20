@@ -190,3 +190,9 @@ func TestLoad_BrokenRelations(t *testing.T) {
 		})
 	}
 }
+
+// the built-in file can be read.
+func TestInconsistenciesFile(t *testing.T) {
+	_, err := ReadInconsistencies(BuiltInInconsistencies())
+	assert.NoError(t, err)
+}

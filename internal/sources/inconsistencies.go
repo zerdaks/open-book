@@ -1,6 +1,7 @@
 package sources
 
 import (
+	_ "embed" // for inconsistenciesYAML
 	"errors"
 	"fmt"
 	"io"
@@ -42,6 +43,17 @@ var ErrInconsistency = errors.New("inconsistencies")
 // nameMarks are the characters TIPNR marks up names with, such as
 // "(Mount )Seir" and "Valley of/ Salt".
 const nameMarks = "()/"
+
+// InconsistenciesFile is the built-in file's path, as errors name it.
+const InconsistenciesFile = "internal/sources/inconsistencies.yaml"
+
+//go:embed inconsistencies.yaml
+var inconsistenciesYAML string
+
+// BuiltInInconsistencies reads the built-in file.
+func BuiltInInconsistencies() io.Reader {
+	return strings.NewReader(inconsistenciesYAML)
+}
 
 // capitalized matches a name whose first letter is a capital.
 var capitalized = regexp.MustCompile(`^\P{L}*\p{Lu}`)

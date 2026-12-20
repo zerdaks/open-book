@@ -2,7 +2,7 @@
 
 ## 1. Shared code in internal
 
-- [ ] 1.1 Move `cmd/openbook/inconsistencies.yaml` to `internal/sources/`, embedded there, and add `sources.LoadChecked`, which loads the library with it and names the file in its errors; move `TestInconsistenciesFile` to `internal/sources`, point `openbook`'s `gather` at the new loader, and update the path in `internal/brief/brief.go`'s message; verify with `just test` and `just lint`
+- [x] 1.1 Move `cmd/openbook/inconsistencies.yaml` to `internal/sources/`, embedded there, and add `sources.LoadChecked`, which loads the library with it and names the file in its errors; move `TestInconsistenciesFile` to `internal/sources`, point `openbook`'s `gather` at the new loader, and update the path in `internal/brief/brief.go`'s message; verify with `just test` and `just lint`
 
 ## 2. One command per recipe
 

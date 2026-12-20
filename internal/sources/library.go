@@ -1,6 +1,7 @@
 package sources
 
 import (
+	"errors"
 	"fmt"
 	"io"
 	"io/fs"
@@ -18,6 +19,22 @@ type Library struct {
 	CrossReferences   []CrossReference
 	AncientPlaces     []AncientPlace
 	ModernPlaces      []ModernPlace
+}
+
+// LoadChecked is Load with the inconsistencies read from inc, its errors
+// naming InconsistenciesFile.
+func LoadChecked(fsys fs.FS, inc io.Reader) (*Library, error) {
+	i, err := ReadInconsistencies(inc)
+	if err != nil {
+		return nil, fmt.Errorf("%s: %w", InconsistenciesFile, err)
+	}
+
+	lib, err := Load(fsys, i)
+	if errors.Is(err, ErrInconsistency) {
+		return nil, fmt.Errorf("%s: %w", InconsistenciesFile, err)
+	}
+
+	return lib, err
 }
 
 // Load reads every file in Files from fsys, the download folder, and applies

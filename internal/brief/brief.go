@@ -99,7 +99,7 @@ func ParseChapter(slug string) (sources.Book, int, error) {
 
 var (
 	errNoVerses = errors.New("no verses in the Berean Standard Bible")
-	errNotInBSB = errors.New("not a verse of the Berean Standard Bible; list it in cmd/openbook/inconsistencies.yaml")
+	errNotInBSB = errors.New("not a verse of the Berean Standard Bible; list it in internal/sources/inconsistencies.yaml")
 )
 
 // Gather collects what lib says about one chapter of book.
