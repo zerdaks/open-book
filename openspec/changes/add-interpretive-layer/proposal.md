@@ -116,20 +116,19 @@ Soncino Zohar from 1 January 2027. The first imports go note by note through it.
 | 4  | Quran                                                | Rodwell                                                 | Gutenberg 3434                         |
 | 5  | Aquinas, Summa Theologica                            | English Dominican Fathers                               | Gutenberg 17611, 17897, 18755, 19950   |
 | 6  | Enuma Elish                                          | King (1921)                                             | Gutenberg 9914                         |
-| 7  | Twain, The Innocents Abroad                          | Original                                                | Gutenberg 3176                         |
-| 8  | Book of Enoch                                        | Charles (SPCK, 1917)                                    | Gutenberg 77935                        |
-| 9  | Talmud: Sanhedrin                                    | Rodkinson (1902)                                        | archive.org neweditionbabyl13taubgoog  |
-| 10 | Talmud: Chagigah                                     | Rodkinson (1896)                                        | archive.org babyloniantalmud06rodk     |
-| 11 | Pseudo-Dionysius, Divine Names and Mystical Theology | Parker (1897)                                           | archive.org worksofdionysius00pseu     |
-| 12 | Corpus Hermeticum                                    | Everard, The Divine Pymander (Redway, 1884)             | archive.org b2487839x                  |
-| 13 | Jubilees                                             | Charles (1902)                                          | archive.org bookofjubileesor00char     |
-| 14 | Newman, The Patristical Idea of Antichrist           | Original, in Discussions and Arguments (Longmans, 1911) | archive.org discussionsargum00newmrich |
-| 15 | Zohar: Bereshit 15a, 37b                             | Sperling and Simon (Soncino, 1931)                      | archive.org, once a free scan is up    |
-| 16 | Zohar: Introduction 2a, 5a                           | Sperling and Simon (Soncino, 1931)                      | archive.org, once a free scan is up    |
-| 17 | Talmud: Berakhot                                     | Gap                                                     | Gap                                    |
-| 18 | Talmud: Sotah                                        | Gap                                                     | Gap                                    |
-| 19 | Shaar HaGilgulim                                     | Gap                                                     | Gap                                    |
-| 20 | Philotheus of Pskov, letter to Vasili III            | Gap                                                     | Gap                                    |
+| 7  | Book of Enoch                                        | Charles (SPCK, 1917)                                    | Gutenberg 77935                        |
+| 8  | Talmud: Sanhedrin                                    | Rodkinson (1902)                                        | archive.org neweditionbabyl13taubgoog  |
+| 9  | Talmud: Chagigah                                     | Rodkinson (1896)                                        | archive.org babyloniantalmud06rodk     |
+| 10 | Pseudo-Dionysius, Divine Names and Mystical Theology | Parker (1897)                                           | archive.org worksofdionysius00pseu     |
+| 11 | Corpus Hermeticum                                    | Everard, The Divine Pymander (Redway, 1884)             | archive.org b2487839x                  |
+| 12 | Jubilees                                             | Charles (1902)                                          | archive.org bookofjubileesor00char     |
+| 13 | Newman, The Patristical Idea of Antichrist           | Original, in Discussions and Arguments (Longmans, 1911) | archive.org discussionsargum00newmrich |
+| 14 | Zohar: Bereshit 15a, 37b                             | Sperling and Simon (Soncino, 1931)                      | archive.org, once a free scan is up    |
+| 15 | Zohar: Introduction 2a, 5a                           | Sperling and Simon (Soncino, 1931)                      | archive.org, once a free scan is up    |
+| 16 | Talmud: Berakhot                                     | Gap                                                     | Gap                                    |
+| 17 | Talmud: Sotah                                        | Gap                                                     | Gap                                    |
+| 18 | Shaar HaGilgulim                                     | Gap                                                     | Gap                                    |
+| 19 | Philotheus of Pskov, letter to Vasili III            | Gap                                                     | Gap                                    |
 
 ## Capabilities
 
