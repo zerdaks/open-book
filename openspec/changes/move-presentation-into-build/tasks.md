@@ -9,9 +9,9 @@
 
 ## 2. Page type
 
-- [ ] 2.1 In `internal/site/entry.go` and `internal/site/lists.go`, write `type`, the note's folder, into the front matter; verify with cases in `entry_test.go` and `lists_test.go`
-- [ ] 2.2 In `site/src/layouts/Entry.astro` and `site/src/layouts/List.astro`, read `frontmatter.type` instead of the address; verify with `just lint`
-- [ ] 2.3 Run `just run`: a place, a person and the events list keep their colours, and an entry's header still links to its list
+- [x] 2.1 In `internal/site/entry.go` and `internal/site/lists.go`, write `type`, the note's folder, into the front matter; verify with cases in `entry_test.go` and `lists_test.go`
+- [x] 2.2 In `site/src/layouts/Entry.astro` and `site/src/layouts/List.astro`, read `frontmatter.type` instead of the address; verify with `just lint`
+- [x] 2.3 Run `just run`: a place, a person and the events list keep their colours, and an entry's header still links to its list
 
 ## 3. Undated events
 

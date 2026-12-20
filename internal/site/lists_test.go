@@ -39,6 +39,7 @@ func TestPages_PeopleList(t *testing.T) {
 layout: "../../layouts/List.astro"
 title: "People"
 description: "Every person in Open Book, the most named first."
+type: "people"
 ---
 
 Most named first, by the number of verses that name them in the whole Bible, according to [Theographic Bible Metadata](/credits/).
@@ -98,6 +99,7 @@ func TestPages_EventsList(t *testing.T) {
 layout: "../../layouts/List.astro"
 title: "Events"
 description: "Every event in Open Book, in order of date."
+type: "events"
 ---
 
 Traditional chronology
