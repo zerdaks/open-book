@@ -2,6 +2,7 @@ package vault
 
 import (
 	"os"
+	"strings"
 	"testing"
 	"testing/fstest"
 
@@ -327,7 +328,9 @@ func TestCheck_BorderProperties(t *testing.T) {
 		verses = "\n  - \"[[genesis-10#^v19|Genesis 10:19]]\""
 	)
 
-	assert.Empty(t, check(t, map[string]string{"borders/canaan-genesis-10-19.md": borderNote(region, places, "1", verses)}))
+	valid := withPlaces("canaan", "sidon", "gerar", "gaza")
+	valid["borders/canaan-genesis-10-19.md"] = borderNote(region, places, "1", verses)
+	assert.Empty(t, check(t, valid))
 
 	for _, c := range []struct{ borderOf, borderPlaces, style, verses, problem string }{
 		{"Canaan", places, "1", verses, `"border_of" must be a link, such as "[[terah]]"`},
@@ -337,9 +340,10 @@ func TestCheck_BorderProperties(t *testing.T) {
 		{region, places, "dashed", verses, `"style" must be a whole number above 0`},
 		{region, places, "1", " Genesis 10:19", `"verses" must be a list of links, such as - "[[hebrews]]"`},
 	} {
-		assert.Equal(t, []string{"borders/canaan-genesis-10-19.md: " + c.problem}, check(t, map[string]string{
-			"borders/canaan-genesis-10-19.md": borderNote(c.borderOf, c.borderPlaces, c.style, c.verses),
-		}), c.problem)
+		files := withPlaces("canaan", "sidon", "gerar", "gaza")
+		files["borders/canaan-genesis-10-19.md"] = borderNote(c.borderOf, c.borderPlaces, c.style, c.verses)
+
+		assert.Contains(t, check(t, files), "borders/canaan-genesis-10-19.md: "+c.problem, c.problem)
 	}
 
 	assert.Equal(t, []string{
@@ -355,6 +359,70 @@ func TestCheck_BorderProperties(t *testing.T) {
 	}, check(t, map[string]string{
 		"events/flood.md": noteFile("aliases:\n  - Flood\ninstance_of: event\nsources:\n  - TIPNR\nstyle: 1\n", ""),
 	}))
+}
+
+// withPlaces returns a vault holding a valid place note for each name.
+func withPlaces(names ...string) map[string]string {
+	files := map[string]string{}
+	for _, name := range names {
+		files["places/"+name+".md"] = noteFile("aliases:\n  - "+name+"\ninstance_of: place\nsources:\n  - TIPNR\n", "")
+	}
+
+	return files
+}
+
+// placeLinks returns a border_places value linking each name.
+func placeLinks(names ...string) string {
+	var value strings.Builder
+	for _, name := range names {
+		value.WriteString("\n  - \"[[" + name + "]]\"")
+	}
+
+	return value.String()
+}
+
+// a border's region and places must have notes, and it must name three places.
+func TestCheck_Border(t *testing.T) {
+	const verses = "\n  - \"[[genesis-10#^v19|Genesis 10:19]]\""
+
+	for _, c := range []struct {
+		name, region string
+		places       []string
+		problems     []string
+	}{
+		{"missing region", "lebanon", []string{"sidon", "gerar", "gaza"}, []string{`border_of "lebanon" has no note`}},
+		{"missing place", "canaan", []string{"sidon", "lasha", "gaza"}, []string{`border_places "lasha" has no note`}},
+		{"two places", "canaan", []string{"sidon", "gaza"}, []string{`border_places names 2 places: an outline needs at least 3`}},
+	} {
+		files := withPlaces("canaan", "sidon", "gerar", "gaza")
+		files["borders/canaan-genesis-10-19.md"] = borderNote(`"[[`+c.region+`]]"`, placeLinks(c.places...), "1", verses)
+
+		var want []string
+		for _, p := range c.problems {
+			want = append(want, "borders/canaan-genesis-10-19.md: "+p)
+		}
+
+		assert.Equal(t, want, check(t, files), c.name)
+	}
+}
+
+// two borders of one region cannot share a style; borders of different
+// regions can.
+func TestCheck_BorderStyles(t *testing.T) {
+	const verses = "\n  - \"[[genesis-10#^v19|Genesis 10:19]]\""
+
+	places := placeLinks("sidon", "gerar", "gaza")
+	files := withPlaces("canaan", "judah", "sidon", "gerar", "gaza")
+	files["borders/canaan-genesis-10-19.md"] = borderNote(`"[[canaan]]"`, places, "1", verses)
+	files["borders/canaan-numbers-34-2.md"] = borderNote(`"[[canaan]]"`, places, "2", verses)
+	files["borders/judah-joshua-15-1.md"] = borderNote(`"[[judah]]"`, places, "1", verses)
+	assert.Empty(t, check(t, files))
+
+	files["borders/canaan-numbers-34-2.md"] = borderNote(`"[[canaan]]"`, places, "1", verses)
+	assert.Equal(t, []string{
+		`borders/canaan-genesis-10-19.md: style 1 is also used by canaan-numbers-34-2, another border of [[canaan]]`,
+		`borders/canaan-numbers-34-2.md: style 1 is also used by canaan-genesis-10-19, another border of [[canaan]]`,
+	}, check(t, files))
 }
 
 // a highlight must be closed, hold words and take in whole links.
