@@ -11,6 +11,9 @@ export default defineConfig({
   site: "https://openbookbible.org",
   markdown: {
     processor: satteri({
+      // cmd/site ends each verse with its ID, such as {#v12}, which becomes the
+      // ID of its paragraph.
+      features: { attributes: true },
       mdastPlugins: [
         {
           // cmd/site writes links from the root, such as "/credits/".
