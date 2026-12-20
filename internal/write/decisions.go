@@ -199,6 +199,8 @@ type Decisions struct {
 	// everywhere holds the IDs skipped in every chapter, and the chapter whose
 	// file skips each.
 	everywhere map[string]string
+	// chapters holds the chapters that have a decisions file.
+	chapters map[string]bool
 }
 
 var errDecision = errors.New("decision")
@@ -216,6 +218,7 @@ func ReadDecisions(fsys fs.FS) (*Decisions, error) {
 		verses:     map[string]map[int][]link{},
 		skips:      map[string]map[string][]int{},
 		everywhere: map[string]string{},
+		chapters:   map[string]bool{},
 	}
 
 	files := make(map[string]file, len(names))
@@ -233,6 +236,7 @@ func ReadDecisions(fsys fs.FS) (*Decisions, error) {
 		}
 
 		files[slug] = f
+		d.chapters[slug] = true
 
 		if err := d.addEntities(slug, f); err != nil {
 			return nil, err
@@ -249,6 +253,23 @@ func ReadDecisions(fsys fs.FS) (*Decisions, error) {
 	slices.SortFunc(d.entities, func(x, y *entity) int { return strings.Compare(x.path(), y.path()) })
 
 	return d, d.checkEntities()
+}
+
+// HasChapter reports whether a chapter, such as genesis-10, has a decisions
+// file, as every imported chapter does.
+func (d *Decisions) HasChapter(chapter string) bool {
+	return d.chapters[chapter]
+}
+
+// Place returns the note name of the place decided under a readable name,
+// such as "haran-city" for "Haran (city)".
+func (d *Decisions) Place(name string) (string, bool) {
+	e := d.byName[name]
+	if e == nil || e.kind != place {
+		return "", false
+	}
+
+	return e.slug, true
 }
 
 func readFile(fsys fs.FS, name string) (file, error) {
