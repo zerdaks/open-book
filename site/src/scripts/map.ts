@@ -474,7 +474,7 @@ function style(
             paper,
             colour("--places"),
           ],
-          "circle-radius": 6,
+          "circle-radius": 3.5,
           "circle-stroke-color": [
             "case",
             ["==", ["get", "certainty"], "possible"],
@@ -484,8 +484,8 @@ function style(
           "circle-stroke-width": [
             "case",
             ["==", ["get", "certainty"], "possible"],
-            2.5,
             1.5,
+            1,
           ],
         },
       },
@@ -524,7 +524,7 @@ function style(
           "text-size": [
             "case",
             ["get", "here"],
-            15,
+            13.5,
             ["case", [">=", verses, muchNamed], 13, 11.5],
           ],
           "text-letter-spacing": ["match", ["get", "kind"], "region", 0.15, 0],
