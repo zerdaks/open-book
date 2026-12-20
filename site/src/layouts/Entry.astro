@@ -1,17 +1,15 @@
 ---
 // The layout of an entry page: one person, place, group, event or period.
-import { lineStyle, type Outline } from "../lib/outlines";
 import type { PlacePage } from "../lib/places";
 import { annotationTypes } from "../lib/toggles";
 import Base from "./Base.astro";
 
 interface Props {
-  frontmatter: PlacePage & { description: string; outlines?: Outline[] };
+  frontmatter: PlacePage & { description: string };
 }
 
 const { frontmatter } = Astro.props;
-const { title, description, coordinates, kind, certainty, outlines } =
-  frontmatter;
+const { title, description, coordinates, kind, certainty } = frontmatter;
 // The folder of its address, such as "places", which gives its colour.
 const type = Astro.url.pathname
   .slice(import.meta.env.BASE_URL.length)
@@ -34,11 +32,7 @@ const about = [kind, certainty ? `${certainty} location` : undefined]
     <slot />
   </article>
   {coordinates && (
-    <dialog
-      class="map"
-      aria-label={`Map of ${title}`}
-      data-outlines={outlines && JSON.stringify(outlines)}
-    >
+    <dialog class="map" aria-label={`Map of ${title}`}>
       <div class="bar">
         <span>{about}</span>
         <button
@@ -71,35 +65,6 @@ const about = [kind, certainty ? `${certainty} location` : undefined]
         </button>
       </div>
       <div class="view" />
-      {outlines && (
-        <ul class="outlines" aria-label="Borders as the text describes them">
-          {outlines.map(({ label, style }) => {
-            const { dash, width } = lineStyle(style);
-            return (
-              <li>
-                <button
-                  type="button"
-                  aria-pressed="true"
-                  data-style={style}
-                  title={`Show or hide the border of ${label}`}
-                >
-                  <svg viewBox="0 0 24 6" aria-hidden="true">
-                    <line
-                      x1="3"
-                      y1="3"
-                      x2="21"
-                      y2="3"
-                      stroke-width={width}
-                      stroke-dasharray={dash.map((d) => d * width).join(" ")}
-                    />
-                  </svg>
-                  {label}
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      )}
       <p class="legend" hidden>
         <svg viewBox="0 0 12 12" aria-hidden="true">
           <circle cx="6" cy="6" r="4" />

@@ -1,3 +1,5 @@
+import type { Outline } from "./outlines";
+
 // A place on the maps, at its latitude and longitude. A region or a body of
 // water is shown as a name alone, since one point can't mark it.
 export interface Place {
@@ -10,6 +12,8 @@ export interface Place {
   certainty?: "probable" | "possible";
   // How many verses of the Bible name it, which ranks its name among others.
   verseCount?: number;
+  // A region's borders as the text describes them.
+  outlines?: Outline[];
 }
 
 // The front matter of a place's page, as far as the maps need it.

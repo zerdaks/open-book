@@ -8,7 +8,12 @@ import type {
   Map,
   StyleSpecification,
 } from "maplibre-gl";
-import { outlineBounds, outlineFeatures, type Outline } from "../lib/outlines";
+import {
+  lineStyle,
+  outlineBounds,
+  outlineFeatures,
+  type Outline,
+} from "../lib/outlines";
 import {
   places as withLandmarks,
   type ListedPlace,
@@ -27,10 +32,10 @@ function addMap(dialog: HTMLDialogElement, link: HTMLAnchorElement) {
   const view = dialog.querySelector<HTMLElement>(".view");
   const modern = dialog.querySelector<HTMLButtonElement>(".modern");
   const legend = dialog.querySelector<HTMLElement>(".legend");
-  const outlineButtons = [
-    ...dialog.querySelectorAll<HTMLButtonElement>(".outlines button"),
-  ];
   if (!view) return;
+  // The buttons that show or hide each of the place's outlines, made when the
+  // map opens.
+  let outlineButtons: HTMLButtonElement[] = [];
   let map: Map | undefined;
   // Where the map opened, for the button that returns to it.
   let start: { center: [number, number]; zoom: number } | undefined;
@@ -78,7 +83,9 @@ function addMap(dialog: HTMLDialogElement, link: HTMLAnchorElement) {
 
       view.textContent = "";
       library.setWorkerUrl(worker);
-      const outlines: Outline[] = JSON.parse(dialog.dataset.outlines ?? "[]");
+      const outlines = here.outlines ?? [];
+      outlineButtons = outlines.map(outlineButton);
+      if (outlineButtons.length > 0) view.after(outlineList(outlineButtons));
       const [latitude, longitude] = here.coordinates;
       start = { center: [longitude, latitude], zoom: zoom(places, here) };
       // A region with outlines opens with all of them in view.
@@ -134,15 +141,15 @@ function addMap(dialog: HTMLDialogElement, link: HTMLAnchorElement) {
     showModern(modern?.getAttribute("aria-pressed") !== "true"),
   );
   on(".centre", () => start && map?.flyTo(start));
-  for (const button of outlineButtons) {
-    button.addEventListener("click", () => {
-      const shown = button.getAttribute("aria-pressed") !== "true";
-      button.setAttribute("aria-pressed", String(shown));
-      for (const layer of ["outline-fills", "outlines"]) {
-        if (map?.getLayer(layer)) map.setFilter(layer, shownOutlines());
-      }
-    });
-  }
+  dialog.addEventListener("click", (event) => {
+    const button = (event.target as Element).closest(".outlines button");
+    if (!button) return;
+    const shown = button.getAttribute("aria-pressed") !== "true";
+    button.setAttribute("aria-pressed", String(shown));
+    for (const layer of ["outline-fills", "outlines"]) {
+      if (map?.getLayer(layer)) map.setFilter(layer, shownOutlines());
+    }
+  });
   on(".in", () => map?.zoomIn());
   on(".out", () => map?.zoomOut());
   on(".close", () => dialog.close());
@@ -151,9 +158,53 @@ function addMap(dialog: HTMLDialogElement, link: HTMLAnchorElement) {
   });
   dialog.addEventListener("close", () => {
     if (legend) legend.hidden = true;
+    dialog.querySelector(".outlines")?.remove();
+    outlineButtons = [];
     map?.remove();
     map = undefined;
   });
+}
+
+// Returns the list that shows or hides each outline.
+function outlineList(buttons: HTMLButtonElement[]): HTMLUListElement {
+  const list = document.createElement("ul");
+  list.className = "outlines";
+  list.setAttribute("aria-label", "Borders as the text describes them");
+  for (const button of buttons) {
+    const item = document.createElement("li");
+    item.append(button);
+    list.append(item);
+  }
+  return list;
+}
+
+// Returns the button that shows or hides an outline, beside a sample of its
+// line.
+function outlineButton({ label, style }: Outline): HTMLButtonElement {
+  const { dash, width } = lineStyle(style);
+  const button = document.createElement("button");
+  button.type = "button";
+  button.setAttribute("aria-pressed", "true");
+  button.dataset.style = String(style);
+  button.title = `Show or hide the border of ${label}`;
+  const svg = "http://www.w3.org/2000/svg";
+  const sample = document.createElementNS(svg, "svg");
+  sample.setAttribute("viewBox", "0 0 24 6");
+  sample.setAttribute("aria-hidden", "true");
+  const line = document.createElementNS(svg, "line");
+  for (const [name, value] of Object.entries({
+    x1: "3",
+    y1: "3",
+    x2: "21",
+    y2: "3",
+    "stroke-width": String(width),
+    "stroke-dasharray": dash.map((d) => d * width).join(" "),
+  })) {
+    line.setAttribute(name, value);
+  }
+  sample.append(line);
+  button.append(sample, label);
+  return button;
 }
 
 // Adds the library's stylesheet, ahead of the site's own so that the site's
