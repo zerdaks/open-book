@@ -19,6 +19,15 @@ export interface Place {
   verseCount?: number;
   // A region's borders as the text describes them.
   outlines?: Outline[];
+  // How its own map opens, which the build gives every place it lists.
+  view?: View;
+}
+
+// How a place's map opens, centred on it: fitted to bounds, the south-west and
+// north-east corners as latitude and longitude, when it has them, else at zoom.
+export interface View {
+  zoom?: number;
+  bounds?: [[number, number], [number, number]];
 }
 
 // The front matter of a place's page, as far as its map needs it: whether it
@@ -29,25 +38,4 @@ export interface PlacePage {
   // What OpenBible.info calls it, such as "settlement" or "region".
   kind?: string;
   certainty?: "probable" | "possible";
-}
-
-// A landmark, a place typed by hand until it is imported.
-export type Landmark = Omit<Place, "kind"> & {
-  kind: "town" | "region" | "water";
-};
-
-// Returns the places to show on the maps: those the build lists, then the
-// landmarks it doesn't list yet, a town among them as a settlement.
-export function places(listed: Place[], landmarks: Landmark[]): Place[] {
-  const names = new Set(listed.map((place) => place.name));
-
-  return [
-    ...listed,
-    ...landmarks
-      .filter((place) => !names.has(place.name))
-      .map((place): Place => ({
-        ...place,
-        kind: place.kind === "town" ? "settlement" : place.kind,
-      })),
-  ];
 }

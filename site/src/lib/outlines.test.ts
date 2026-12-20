@@ -2,7 +2,6 @@ import { expect, test } from "vitest";
 import {
   lineStyle,
   lineStyles,
-  outlineBounds,
   outlineFeatures,
   type Outline,
 } from "./outlines";
@@ -49,14 +48,4 @@ test("makes closed shapes in longitude and latitude, with their style's line", (
       properties: { label: "Numbers 34:2", style: 2, ...lineStyles[1] },
     }),
   ]);
-});
-
-test("bounds every outline's places, or nothing without outlines", () => {
-  const north: Outline = { ...genesis, coordinates: [[34.1, 36.2]] };
-
-  expect(outlineBounds([genesis, north])).toEqual([
-    [34.46, 31.5],
-    [36.2, 34.1],
-  ]);
-  expect(outlineBounds([])).toBeUndefined();
 });

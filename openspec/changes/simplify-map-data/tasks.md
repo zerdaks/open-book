@@ -17,8 +17,8 @@
 ## 3. Only imported places, at their own view
 
 - [x] 3.1 Give each list entry a `view`: `bounds` around all a region's outlines, zoom 5 for a region without them, and zoom 7.3 for any other place, the constants in Go beside the kinds; verify with tests of each case
-- [ ] 3.2 Have `map.ts` open at its entry's `view`, fitting `bounds` with padding of 48, and remove `zoom()` and `outlineBounds` with its tests; verify with `npx vitest run` and that Haran's map opens at 7.3 and Canaan's fits its outline
-- [ ] 3.3 Delete `site/src/data/landmarks.json`, `landmarkVerses` and the landmark merging in `places()`, ranking names by `verseCount` alone, a place without one last; verify with `npx vitest run` and that `grep -rni landmark site/src` finds nothing
+- [x] 3.2 Have `map.ts` open at its entry's `view`, fitting `bounds` with padding of 48, and remove `zoom()` and `outlineBounds` with its tests; verify with `npx vitest run` and that Haran's map opens at 7.3 and Canaan's fits its outline
+- [x] 3.3 Delete `site/src/data/landmarks.json`, `landmarkVerses` and the landmark merging in `places()`, ranking names by `verseCount` alone, a place without one last; verify with `npx vitest run` and that `grep -rni landmark site/src` finds nothing
 
 ## 4. Integration
 

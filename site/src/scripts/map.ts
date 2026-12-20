@@ -8,18 +8,8 @@ import type {
   Map,
   StyleSpecification,
 } from "maplibre-gl";
-import {
-  lineStyle,
-  outlineBounds,
-  outlineFeatures,
-  type Outline,
-} from "../lib/outlines";
-import {
-  places as withLandmarks,
-  type Kind,
-  type Landmark,
-  type Place,
-} from "../lib/places";
+import { lineStyle, outlineFeatures, type Outline } from "../lib/outlines";
+import type { Kind, Place } from "../lib/places";
 
 const tiles = "https://tiles.openfreemap.org";
 
@@ -61,21 +51,14 @@ function addMap(dialog: HTMLDialogElement, link: HTMLAnchorElement) {
   async function draw(view: HTMLElement) {
     view.textContent = "Loading the map…";
     try {
-      const [
-        library,
-        { default: worker },
-        { default: css },
-        { default: landmarks },
-        response,
-      ] = await Promise.all([
-        import("maplibre-gl"),
-        import("maplibre-gl/dist/maplibre-gl-worker.mjs?url"),
-        import("maplibre-gl/dist/maplibre-gl.css?url"),
-        import("../data/landmarks.json"),
-        fetch(`${import.meta.env.BASE_URL}places.json`),
-      ]);
-      const listed: Place[] = await response.json();
-      const places = withLandmarks(listed, landmarks as Landmark[]);
+      const [library, { default: worker }, { default: css }, response] =
+        await Promise.all([
+          import("maplibre-gl"),
+          import("maplibre-gl/dist/maplibre-gl-worker.mjs?url"),
+          import("maplibre-gl/dist/maplibre-gl.css?url"),
+          fetch(`${import.meta.env.BASE_URL}places.json`),
+        ]);
+      const places: Place[] = await response.json();
       await addStylesheet(css);
       const here = places.find((place) => place.href === location.pathname);
       if (!here) throw new Error("this place is not on the map");
@@ -87,25 +70,31 @@ function addMap(dialog: HTMLDialogElement, link: HTMLAnchorElement) {
       const outlines = here.outlines ?? [];
       outlineButtons = outlines.map(outlineButton);
       if (outlineButtons.length > 0) view.after(outlineList(outlineButtons));
+      // It opens centred on the place, at the zoom the build gave it, or
+      // fitted to the corners it gave, which the map takes as longitude and
+      // latitude.
       const [latitude, longitude] = here.coordinates;
-      start = { center: [longitude, latitude], zoom: zoom(places, here) };
-      // A region with outlines opens with all of them in view.
-      const bounds = outlineBounds(outlines);
+      const corners = here.view?.bounds;
       map = new library.Map({
         container: view,
         style: style(places, here, outlines, shownOutlines()),
-        ...start,
-        ...(bounds && { bounds, fitBoundsOptions: { padding: 48 } }),
+        center: [longitude, latitude],
+        zoom: here.view?.zoom,
+        ...(corners && {
+          bounds: [
+            [corners[0][1], corners[0][0]],
+            [corners[1][1], corners[1][0]],
+          ],
+          fitBoundsOptions: { padding: 48 },
+        }),
         maxZoom: 13,
         dragRotate: false,
         pitchWithRotate: false,
         touchPitch: false,
         attributionControl: { compact: false },
       });
-      if (bounds) {
-        const { lng, lat } = map.getCenter();
-        start = { center: [lng, lat], zoom: map.getZoom() };
-      }
+      const { lng, lat } = map.getCenter();
+      start = { center: [lng, lat], zoom: map.getZoom() };
       map.touchZoomRotate.disableRotation();
       map.keyboard.disableRotation();
       map.addControl(
@@ -226,17 +215,6 @@ async function addStylesheet(href: string) {
   });
 }
 
-// Returns a closer view of a town with others near it, and a wider one of a
-// region or a remote town.
-function zoom(places: Place[], here: Place): number {
-  const near = places.filter(
-    ({ coordinates: [latitude, longitude] }) =>
-      Math.abs(latitude - here.coordinates[0]) < 1 &&
-      Math.abs(longitude - here.coordinates[1]) < 1.5,
-  );
-  return here.kind !== "region" && near.length > 4 ? 7.3 : 5;
-}
-
 // Returns one of the stylesheet's colours, as the chosen scheme has it now.
 function colour(name: string): string {
   const probe = document.createElement("i");
@@ -297,18 +275,12 @@ function ringInView(map: Map): boolean {
     );
 }
 
-// How many verses name a landmark, which has no count until it is imported.
-const landmarkVerses = 50;
-
 // The count above which a place's name is larger.
 const muchNamed = 100;
 
-// The number of verses that name a place, for ranking its name.
-const verses: ExpressionSpecification = [
-  "coalesce",
-  ["get", "verseCount"],
-  landmarkVerses,
-];
+// The number of verses that name a place, for ranking its name: none ranks
+// last.
+const verses: ExpressionSpecification = ["coalesce", ["get", "verseCount"], 0];
 
 // The layers of today's world, hidden until the reader asks for them.
 const modernLayers = ["borders", "countries", "cities"];
