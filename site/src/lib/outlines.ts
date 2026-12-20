@@ -17,10 +17,10 @@ export interface LineStyle {
 
 // The line of each style, the first for style 1. Past the end, they repeat.
 export const lineStyles: LineStyle[] = [
-  { dash: [1, 0], width: 0.8, fill: 0.14 },
-  { dash: [6, 4], width: 0.8, fill: 0.08 },
-  { dash: [0.1, 3], width: 1.2, fill: 0.11 },
-  { dash: [10, 4, 0.1, 4], width: 0.8, fill: 0.05 },
+  { dash: [1, 0], width: 0.5, fill: 0.14 },
+  { dash: [10, 6], width: 0.5, fill: 0.08 },
+  { dash: [0.1, 4.5], width: 0.8, fill: 0.11 },
+  { dash: [16, 6, 0.1, 6], width: 0.5, fill: 0.05 },
 ];
 
 // Returns the line of a style, a whole number from 1.
