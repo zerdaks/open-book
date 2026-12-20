@@ -25,12 +25,12 @@ The agent imports one chapter at a time. For Genesis 12, from the repository roo
    leave everything uncommitted for review.
 
 The agent writes the decisions and the report, and never a note. Every fact comes from
-the sources below, through `openbook write`: the agent never adds one from its own
+the sources below, through `just write`: the agent never adds one from its own
 knowledge, even one it is sure of.
 
-`openbook write` and `openbook check` exit with 1 when they list something, and with 2
-when they could not run; `write` then changes nothing. The `openbook` command's own
-documentation, in `cmd/openbook/main.go`, describes each subcommand.
+`just write` and `just check` exit with 1 when they list something, and with 2 when they
+could not run; `write` then changes nothing. Each command's own documentation, in
+`cmd/<recipe>/main.go`, describes it.
 
 ### Sources
 
@@ -53,7 +53,7 @@ documentation, in `cmd/openbook/main.go`, describes each subcommand.
 
 `agent/decisions/<book>-<chapter>.yaml` holds the chapter's decisions, in the form of
 [internal/write/decisions.yaml](../internal/write/decisions.yaml), which says what each field
-holds and which `openbook write` checks. Every imported chapter has one, empty if the
+holds and which `just write` checks. Every imported chapter has one, empty if the
 chapter names nobody.
 
 **Entities**
@@ -120,8 +120,8 @@ relation, a role, a type, a place.
 - `Noah (son of Lamech)`, though the other Noah, a daughter of Zelophehad, comes later
 
 No entity keeps the bare name once it is shared, however well known it is:
-`openbook write` refuses one. A note is never renamed. If its name turns out wrong, such
-as after a corrected identification, `openbook write` stops; the user renames the note in
+`just write` refuses one. A note is never renamed. If its name turns out wrong, such
+as after a corrected identification, `just write` stops; the user renames the note in
 Obsidian, which updates every link to it, and the decisions are then changed to match.
 
 ### Ambiguous names
@@ -136,7 +136,7 @@ different people, leave the name out of `verses` and report a conflict.
 Everything the sources do not simply agree on goes in the report:
 
 - **The user decides a conflict**: the sources disagree with each other or with the Bible
-  text, or one marks a value as uncertain. Leave the fact undecided, so that `openbook write`
+  text, or one marks a value as uncertain. Leave the fact undecided, so that `just write`
   leaves it out of the notes and goes on listing it. If the notes hold it all the same, the
   report says so. Check Wikipedia and report what it says, with a link: it informs the
   decision and never settles it.
@@ -173,7 +173,7 @@ not the agent.
   Wikipedia's "Covenant of the pieces" covers it.
 - If a Theographic event already covers the happening, give it the article's `wikidata`
   instead of adding a second event.
-- Decide the event in the first chapter of its passage that is imported; `openbook write`
+- Decide the event in the first chapter of its passage that is imported; `just write`
   writes it from every chapter the passage touches. It has no date, participants or
   location, since only Theographic gives those.
 - List each one in the report under Events from Wikipedia.
@@ -193,8 +193,8 @@ An import is reviewed as one change: the notes, the decisions file and the repor
 together, uncommitted, or on a branch if the user asks. The agent commits nothing itself.
 
 A correction is a changed decision, never an edit to a note's properties or verses, which
-the next `openbook write` would undo. The user corrects the decisions file, or asks the
-agent to, runs `openbook write` again, and the report records the correction or the
+the next `just write` would undo. The user corrects the decisions file, or asks the
+agent to, runs `just write` again, and the report records the correction or the
 conflict's decision with its reason. The user's commit accepts the chapter; only committed
 content is part of the vault.
 
@@ -202,17 +202,17 @@ content is part of the vault.
 
 Import a chapter again to bring it up to date with the sources or this document. Start
 from its decisions file and report, not from nothing: every decision in them stays as it
-is, corrections above all, until the user changes it. `openbook write` finds each note by
+is, corrections above all, until the user changes it. `just write` finds each note by
 its source IDs, so it makes no duplicates, and lists what is new in the sources. Decide
 that, list the gaps afresh, and add new conflicts to the report. It is reviewed as one
 change, like a first import.
 
 ## The notes
 
-`openbook write` writes the notes and `openbook check` enforces their form, which the
+`just write` writes the notes and `just check` enforces their form, which the
 `vault-model` spec describes. [internal/vault/notes.yaml](../internal/vault/notes.yaml)
-lists the properties a note can have, and `openbook check` reads it. The example notes in
+lists the properties a note can have, and `just check` reads it. The example notes in
 `internal/vault/testdata/vault/` show one of each type.
 
 The text after an annotation note's front matter is for the user's own curated prose.
-`openbook write` keeps it, and it is the only part of a note edited by hand.
+`just write` keeps it, and it is the only part of a note edited by hand.

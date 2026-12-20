@@ -1,6 +1,6 @@
 # Test fixtures
 
-Short excerpts of each source file, cut from the copies `openbook fetch` downloaded on
+Short excerpts of each source file, cut from the copies `just fetch` downloaded on
 2026-12-11, so the readers are tested against the real formats. Records are kept whole
 but long lists are shortened. Each source's author and licence are in `CREDITS.md`.
 

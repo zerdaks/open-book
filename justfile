@@ -54,33 +54,33 @@ lint:
 [group('dev')]
 run:
     @echo "{{RED}}{{BOLD}}Writing the site's pages...{{RESET}}"
-    @go run ./cmd/openbook site
+    @go run ./cmd/site
     @cd site && ASTRO_TELEMETRY_DISABLED=1 npm run start
 
 # Write the site's pages from the vault, then build the site into site/dist
 [group('dev')]
 build:
     @echo "{{RED}}{{BOLD}}Writing the site's pages...{{RESET}}"
-    @go run ./cmd/openbook site
+    @go run ./cmd/site
     @cd site && ASTRO_TELEMETRY_DISABLED=1 npm run build
 
 # Download every source into tmp/sources
 [group('vault')]
 fetch:
     @echo "{{RED}}{{BOLD}}Fetching sources...{{RESET}}"
-    @go run ./cmd/openbook fetch
+    @go run ./cmd/fetch
 
 # Gather what the sources say about one chapter, such as genesis-12, into tmp/briefs
 [group('vault')]
 import chapter:
     @echo "{{RED}}{{BOLD}}Gathering {{chapter}}...{{RESET}}"
-    @go run ./cmd/openbook import {{chapter}}
+    @go run ./cmd/import {{chapter}}
 
 # Write one chapter's notes, such as genesis-12, from the sources and agent/decisions
 [group('vault')]
 write chapter:
     @echo "{{RED}}{{BOLD}}Writing {{chapter}}...{{RESET}}"
-    @go run ./cmd/openbook write {{chapter}}
+    @go run ./cmd/write {{chapter}}
 
 # Write one imported chapter's border notes, such as genesis-10, from agent/borders
 [group('vault')]
@@ -92,4 +92,4 @@ borders chapter:
 [group('vault')]
 check:
     @echo "{{RED}}{{BOLD}}Checking the vault...{{RESET}}"
-    @go run ./cmd/openbook check
+    @go run ./cmd/check

@@ -17,7 +17,7 @@ func (b Brief) Markdown() string {
 
 	w.linef("# %s", b.Name)
 	w.linef("")
-	w.linef("What the sources say about %s, gathered by `openbook import %s`. Nothing here is chosen: "+
+	w.linef("What the sources say about %s, gathered by `just import %s`. Nothing here is chosen: "+
 		"where sources differ, each is listed.", b.Name, b.Slug)
 
 	w.linef("")

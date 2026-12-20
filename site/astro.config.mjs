@@ -13,7 +13,7 @@ export default defineConfig({
     processor: satteri({
       mdastPlugins: [
         {
-          // openbook site writes links from the root, such as "/credits/".
+          // cmd/site writes links from the root, such as "/credits/".
           name: "add-base",
           link(node, ctx) {
             if (node.url.startsWith("/")) {
