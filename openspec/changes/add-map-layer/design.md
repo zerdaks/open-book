@@ -67,7 +67,7 @@ unique even when one chapter describes a region twice.
 | --------------- | --------------------------------------------- | --------------------------- |
 | `instance_of`   | `border` (row extended to `border`)           | P31, Q133346 border         |
 | `border_of`     | a place                                       | none: the project's own     |
-| `border_places` | places, in the order the text names them      | none: the project's own     |
+| `border_places` | places, in the order the outline joins them   | none: the project's own     |
 | `verses`        | verse links (row extended to `border`)        | P958                        |
 | `style`         | a whole number above 0                        | none: the project's own     |
 | `sources`       | `Berean Standard Bible` (row extended)        | P248                        |
@@ -87,7 +87,7 @@ borders are added only after import, so every place exists.
 `openbook`, written like `formalize-schemas`' `decisions.yaml`: each
 region maps to a list of descriptions, each with `verses` (verse numbers) and `places`
 (readable names), and a `description` says what is not mechanical, such as the places
-being in the order the text names them:
+being in the order the outline joins them:
 
 ```yaml
 Canaan:                 # the region's readable name

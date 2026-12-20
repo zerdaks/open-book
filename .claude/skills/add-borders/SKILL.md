@@ -25,11 +25,10 @@ verses and places.
 - A border description is a passage that traces where a region ends by naming places
   along its edge, such as Genesis 10:19 for Canaan or Joshua 15:1–12 for Judah. A list of
   a region's towns, a journey, or the land "from Dan to Beersheba" is not one.
-- Each description is one entry under its region: its verses, and the places it names on
-  the border, in the order the text names them. The outline joins them in that order and
-  closes back to the first.
-- Leave out a place the passage names that is not on the border, such as a town said to
-  lie within it.
+- Each description is one entry under its region: its verses, and the places the
+  passage names along the border, in the order the border runs, so that the outline
+  follows the text as closely as the named places allow. The outline closes back to the
+  first.
 - Name the region and its places by their readable names, as the decisions files give
   them. A place no decisions file gives is not yet imported: tell the user, and leave the
   description out until it is.
