@@ -120,15 +120,16 @@ helpers and decisions reader rather than copying them.
 ```
 add-borders <book>-<chapter>
 
-1. read      agent/conventions.md, the chapter note
+1. read      the rules below, the chapter note
 2. decide    agent/borders/<chapter>.yaml   Claude
 3. write     just borders <chapter>         tool
 4. check     just check                     tool
 ```
 
-The judgement goes in a new "Borders" section of `agent/conventions.md`: what counts as
-a border description, which places it includes, in what order, and that a passage
-naming fewer than three places is left out.
+The judgement goes in a "Rules" section of the skill itself, not in
+`agent/conventions.md`, which stays the chapter import's alone: what counts as a border
+description, which places it includes, in what order, and that a passage naming fewer
+than three places is left out.
 
 ### Outlines on the site
 
