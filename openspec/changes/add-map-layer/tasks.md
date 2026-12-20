@@ -22,8 +22,8 @@
 
 ## 4. Skill
 
-- [ ] 4.1 Write `.claude/skills/add-borders/SKILL.md`, user-invoked only, with the four steps of the design; verify it appears in the skill list and refuses an unimported chapter
-- [ ] 4.2 Add a "Rules" section to the skill, not to `agent/conventions.md`: what counts as a description, its places and their order, and the three-place minimum; verify every rule in it is checked by `just borders` or `just check`, or is a judgement
+- [x] 4.1 Write `.claude/skills/add-borders/SKILL.md`, user-invoked only, with the four steps of the design; verify it appears in the skill list and refuses an unimported chapter
+- [x] 4.2 Add a "Rules" section to the skill, not to `agent/conventions.md`: what counts as a description, its places and their order, and the three-place minimum; verify every rule in it is checked by `just borders` or `just check`, or is a judgement
 
 ## 5. Outlines on the site
 
