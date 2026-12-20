@@ -13,6 +13,7 @@ site/dist/
 site/.astro/
 # written by openbook site
 site/src/pages/**/*.md
+site/public/places.json
 
 # Obsidian: share only vault-wide settings
 vault/.obsidian/*

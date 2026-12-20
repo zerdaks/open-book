@@ -17,6 +17,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
+	"github.com/zerdaks/open-book/internal/site"
 	"github.com/zerdaks/open-book/internal/sources"
 )
 
@@ -251,11 +252,12 @@ func TestRun_Usage(t *testing.T) {
 }
 
 // site replaces the Markdown in the pages folder with the pages generated from
-// the vault, and keeps files written by hand.
+// the vault, keeps files written by hand, and writes the list of places.
 func TestSite(t *testing.T) {
 	e, stdout, stderr := testEnv(t)
 	e.creditsFile = "../../CREDITS.md"
 	e.pagesDir = filepath.Join(t.TempDir(), "pages")
+	e.placesFile = filepath.Join(t.TempDir(), "public", "places.json")
 
 	stale := filepath.Join(e.pagesDir, "people", "old.md")
 	require.NoError(t, os.MkdirAll(filepath.Dir(stale), 0o750))
@@ -268,13 +270,21 @@ func TestSite(t *testing.T) {
 
 	assert.Equal(t, exitOK, code)
 	assert.Empty(t, stderr.String())
-	assert.Equal(t, e.pagesDir+": 19 pages from 12 notes\n", stdout.String())
+	assert.Equal(t, e.pagesDir+": 19 pages from 12 notes\n"+e.placesFile+": 1 place\n", stdout.String())
 	assert.NoFileExists(t, stale)
 	assert.FileExists(t, byHand)
 
 	for _, page := range []string{"index.md", "credits.md", "bible/genesis/12.md", "people/index.md"} {
 		assert.FileExists(t, filepath.Join(e.pagesDir, page))
 	}
+
+	data, err := os.ReadFile(e.placesFile)
+	require.NoError(t, err)
+
+	var places []site.Place
+	require.NoError(t, json.Unmarshal(data, &places))
+	require.Len(t, places, 1)
+	assert.Equal(t, "/places/haran-city/", places[0].Href)
 }
 
 // site stops with an error when it cannot read the credits.
@@ -282,6 +292,7 @@ func TestSite_NoCredits(t *testing.T) {
 	e, stdout, stderr := testEnv(t)
 	e.creditsFile = filepath.Join(t.TempDir(), "CREDITS.md")
 	e.pagesDir = filepath.Join(t.TempDir(), "pages")
+	e.placesFile = filepath.Join(t.TempDir(), "places.json")
 
 	code := run(t.Context(), []string{"site", "../../internal/vault/testdata/vault"}, e)
 
@@ -289,6 +300,7 @@ func TestSite_NoCredits(t *testing.T) {
 	assert.Empty(t, stdout.String())
 	assert.Contains(t, stderr.String(), "CREDITS.md")
 	assert.NoDirExists(t, e.pagesDir)
+	assert.NoFileExists(t, e.placesFile)
 }
 
 // the inconsistencies built into the command can be read.
