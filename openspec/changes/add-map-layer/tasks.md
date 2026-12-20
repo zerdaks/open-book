@@ -33,7 +33,7 @@
 
 ## 6. Integration
 
-- [ ] 6.1 With a test vault holding Canaan and the places of Genesis 10:19 with coordinates, run `just borders`, `just check` and `just build`, and verify Canaan's map draws the outline from Sidon to Lasha and back, and that a second description keeps the first's style
+- [x] 6.1 With a test vault holding Canaan and the places of Genesis 10:19 with coordinates, run `just borders`, `just check` and `just build`, and verify Canaan's map draws the outline from Sidon to Lasha and back, and that a second description keeps the first's style
 
 ## Workflow follow-up
 
