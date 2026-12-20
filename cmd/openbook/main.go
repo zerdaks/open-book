@@ -34,12 +34,14 @@
 // site writes the reading site's pages from vault, which defaults to "vault",
 // and from CREDITS.md, into site/src/pages as plain Markdown. It first removes
 // every Markdown file in that folder, since they are all generated, and leaves
-// other files alone.
+// other files alone. It also writes site/public/places.json, the places the
+// site's maps draw.
 package main
 
 import (
 	"context"
 	_ "embed" // for inconsistenciesYAML
+	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
@@ -82,6 +84,8 @@ var inconsistenciesYAML string
 const (
 	creditsFile = "CREDITS.md"
 	pagesDir    = "site/src/pages"
+	// placesFile is served as is, as /places.json.
+	placesFile = "site/public/places.json"
 )
 
 // Exit codes: problems found or decisions missing, or the command could not run.
@@ -111,8 +115,9 @@ type env struct {
 	// decisionsDir and vaultDir are the folders write reads the decisions from
 	// and writes notes to.
 	decisionsDir, vaultDir string
-	// creditsFile and pagesDir are the file and folder site reads and writes.
-	creditsFile, pagesDir string
+	// creditsFile, pagesDir and placesFile are the files and folder site
+	// reads and writes.
+	creditsFile, pagesDir, placesFile string
 }
 
 func main() {
@@ -133,6 +138,7 @@ func main() {
 
 		creditsFile: creditsFile,
 		pagesDir:    pagesDir,
+		placesFile:  placesFile,
 	}))
 }
 
@@ -378,7 +384,7 @@ func check(dir string, e env) int {
 }
 
 // writeSite replaces the site's pages with those generated from the vault and
-// the credits.
+// the credits, and the list of places its maps draw.
 func writeSite(dir string, e env) int {
 	notes, err := vault.ReadVault(e.open(dir))
 	if err != nil {
@@ -401,13 +407,27 @@ func writeSite(dir string, e env) int {
 		return exitError
 	}
 
+	places, err := site.Places(notes)
+	if err != nil {
+		printf(e.stderr, "openbook: %v\n", err)
+
+		return exitError
+	}
+
 	if err := writePages(e.pagesDir, pages); err != nil {
 		printf(e.stderr, "openbook: %v\n", err)
 
 		return exitError
 	}
 
+	if err := writePlaces(e.placesFile, places); err != nil {
+		printf(e.stderr, "openbook: %v\n", err)
+
+		return exitError
+	}
+
 	printf(e.stdout, "%s: %s from %s\n", e.pagesDir, count(len(pages), "page"), count(len(notes), "note"))
+	printf(e.stdout, "%s: %s\n", e.placesFile, count(len(places), "place"))
 
 	return exitOK
 }
@@ -440,6 +460,20 @@ func writePages(dir string, pages []site.Page) error {
 	}
 
 	return nil
+}
+
+// writePlaces writes the places as JSON to file, making its folder if need be.
+func writePlaces(file string, places []site.Place) error {
+	data, err := json.Marshal(places)
+	if err != nil {
+		return fmt.Errorf("places: %w", err)
+	}
+
+	if err := os.MkdirAll(filepath.Dir(file), 0o750); err != nil {
+		return err //nolint:wrapcheck // the error names the folder
+	}
+
+	return os.WriteFile(file, append(data, '\n'), 0o600) //nolint:wrapcheck // the error names the file
 }
 
 // removeMarkdown removes every Markdown file under root.
