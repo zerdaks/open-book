@@ -9,7 +9,7 @@ interface Props {
 }
 
 const { frontmatter } = Astro.props;
-const { title, description, coordinates, kind, certainty } = frontmatter;
+const { title, description, map, kind, certainty } = frontmatter;
 // The folder of its address, such as "places", which gives its colour.
 const type = Astro.url.pathname
   .slice(import.meta.env.BASE_URL.length)
@@ -31,7 +31,7 @@ const about = [kind, certainty ? `${certainty} location` : undefined]
   <article class="entry" data-type={type}>
     <slot />
   </article>
-  {coordinates && (
+  {map && (
     <dialog class="map" aria-label={`Map of ${title}`}>
       <div class="bar">
         <span>{about}</span>

@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 
 	"github.com/zerdaks/open-book/internal/vault"
 )
@@ -71,7 +72,8 @@ func TestPages_OtherEntries(t *testing.T) {
 		"- **Follows** Primeval History\n\n## Events\n\n- [Abraham's journey to Canaan](/events/abrahams-journey-to-canaan/)\n")
 }
 
-// a place's page gives the maps its coordinates, kind, certainty and verse count.
+// a place's page says it has a map, with the type and certainty words for its
+// bar, and leaves what the map draws to places.json.
 func TestPages_Map(t *testing.T) {
 	place := func(types string) string {
 		return pagesOf(t, []vault.Note{note(t, "places/canaan.md", "---\naliases:\n  - Canaan\nplace_type:\n"+types+
@@ -79,13 +81,13 @@ func TestPages_Map(t *testing.T) {
 	}
 
 	region := place("  - region\n")
-	assert.Contains(t, region, "\ncoordinates: [32.5,35]\nkind: \"region\"\ncertainty: \"probable\"\nverse_count: 76\n---\n")
+	assert.Contains(t, region, "\nmap: true\nkind: \"region\"\ncertainty: \"probable\"\n---\n")
 	assert.Contains(t, region, "- **Confidence** 703 out of 1000 _from OpenBible.info_\n")
 	assert.Contains(t, place("  - region\n  - settlement\n"), "\nkind: \"settlement\"\n")
 	assert.Contains(t, place("  - special\n  - river\n"), "\nkind: \"river\"\n")
 	assert.NotContains(t, place("  - special\n"), "\nkind:")
-	assert.NotContains(t, fixturePages(t)["people/abraham.md"], "coordinates")
-	assert.NotContains(t, fixturePages(t)["places/haran-city.md"], "verse_count")
+	assert.NotContains(t, fixturePages(t)["people/abraham.md"], "\nmap:")
+	assert.Contains(t, fixturePages(t)["places/haran-city.md"], "\nmap: true\n")
 }
 
 // the text of a note follows its facts, as Markdown with its links converted.
@@ -133,8 +135,24 @@ func borderPlace(t *testing.T, name, at string) vault.Note {
 	return note(t, "places/"+name+".md", "---\naliases:\n  - "+name+"\n"+location+"---\n")
 }
 
-// a region's page gives its map each outline in Bible order, leaves out one
-// with a place lacking coordinates, and links every description's verses.
+// outlinesOf returns the outlines places.json gives the place at href.
+func outlinesOf(t *testing.T, notes []vault.Note, href string) []outline {
+	t.Helper()
+
+	places, err := Places(notes)
+	require.NoError(t, err)
+
+	for _, p := range places {
+		if p.Href == href {
+			return p.Outlines
+		}
+	}
+
+	return nil
+}
+
+// a region's map gets each outline in Bible order, leaving out one with a place
+// lacking coordinates, and its page links every description's verses.
 func TestPages_Outlines(t *testing.T) {
 	places := []vault.Note{
 		borderPlace(t, "canaan", "[32.5, 35]"),
@@ -145,27 +163,30 @@ func TestPages_Outlines(t *testing.T) {
 		note(t, "bible/genesis/genesis-10.md", "---\naliases:\n  - Genesis 10\n---\n19 Canaan. ^v19\n"),
 	}
 
-	one := pagesOf(t, append(slices.Clone(places), borderNote(t, "canaan-genesis-10-19", "genesis-10", 19, 1, "sidon", "gaza", "lasha")))
+	genesis := [][]any{{33.56, 35.37}, {31.5, 34.46}, {31.6, 35.5}}
 
-	assert.Contains(t, one["places/canaan.md"],
-		"\ncoordinates: [32.5,35]\noutlines: [{\"label\":\"Genesis 10:19\",\"style\":1,"+
-			"\"coordinates\":[[33.56,35.37],[31.5,34.46],[31.6,35.5]]}]\n")
-	assert.Contains(t, one["places/canaan.md"], "- **Borders** [Genesis 10:19](/bible/genesis/10/#v19)\n")
-	assert.NotContains(t, one, "borders/canaan-genesis-10-19.md")
-	assert.NotContains(t, one["places/sidon.md"], "outlines")
+	one := append(slices.Clone(places), borderNote(t, "canaan-genesis-10-19", "genesis-10", 19, 1, "sidon", "gaza", "lasha"))
+	onePages := pagesOf(t, one)
 
-	two := pagesOf(t, append(slices.Clone(places),
+	assert.Equal(t, []outline{{Label: "Genesis 10:19", Style: 1, Coordinates: genesis}}, outlinesOf(t, one, "/places/canaan/"))
+	assert.Contains(t, onePages["places/canaan.md"], "- **Borders** [Genesis 10:19](/bible/genesis/10/#v19)\n")
+	assert.NotContains(t, onePages, "borders/canaan-genesis-10-19.md")
+	assert.Empty(t, outlinesOf(t, one, "/places/sidon/"))
+
+	two := append(slices.Clone(places),
 		borderNote(t, "canaan-numbers-34-2", "numbers-34", 2, 2, "lasha", "gaza", "sidon"),
-		borderNote(t, "canaan-genesis-10-19", "genesis-10", 19, 1, "sidon", "gaza", "lasha")))
+		borderNote(t, "canaan-genesis-10-19", "genesis-10", 19, 1, "sidon", "gaza", "lasha"))
 
-	assert.Contains(t, two["places/canaan.md"],
-		"\noutlines: [{\"label\":\"Genesis 10:19\",\"style\":1,\"coordinates\":[[33.56,35.37],[31.5,34.46],[31.6,35.5]]},"+
-			"{\"label\":\"Numbers 34:2\",\"style\":2,\"coordinates\":[[31.6,35.5],[31.5,34.46],[33.56,35.37]]}]\n")
-	assert.Contains(t, two["places/canaan.md"], "- **Borders** [Genesis 10:19](/bible/genesis/10/#v19), Numbers 34:2\n")
+	assert.Equal(t, []outline{
+		{Label: "Genesis 10:19", Style: 1, Coordinates: genesis},
+		{Label: "Numbers 34:2", Style: 2, Coordinates: [][]any{{31.6, 35.5}, {31.5, 34.46}, {33.56, 35.37}}},
+	}, outlinesOf(t, two, "/places/canaan/"))
+	assert.Contains(t, pagesOf(t, two)["places/canaan.md"], "- **Borders** [Genesis 10:19](/bible/genesis/10/#v19), Numbers 34:2\n")
 
-	incomplete := pagesOf(t, append(slices.Clone(places),
-		borderNote(t, "canaan-numbers-34-7", "numbers-34", 7, 1, "sidon", "zedad", "gaza")))
+	incomplete := append(slices.Clone(places),
+		borderNote(t, "canaan-numbers-34-7", "numbers-34", 7, 1, "sidon", "zedad", "gaza"))
 
-	assert.NotContains(t, incomplete["places/canaan.md"], "outlines")
-	assert.Contains(t, incomplete["places/canaan.md"], "- **Borders** Numbers 34:7\n")
+	assert.Empty(t, outlinesOf(t, incomplete, "/places/canaan/"))
+	assert.Contains(t, pagesOf(t, incomplete)["places/canaan.md"], "- **Borders** Numbers 34:7\n")
+	assert.NotContains(t, pagesOf(t, incomplete)["places/canaan.md"], "outlines")
 }
