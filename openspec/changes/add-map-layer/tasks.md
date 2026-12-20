@@ -9,7 +9,7 @@
 
 ## 2. Border notes in the vault
 
-- [ ] 2.1 Add the `borders` folder and `border` type to `internal/vault/check.go`, and the `border_of`, `border_places` and `style` properties, extending `verses` and `sources` to borders, to `internal/vault/notes.yaml`; verify with `check_test.go` cases for a valid border note and each wrong value form
+- [x] 2.1 Add the `borders` folder and `border` type to `internal/vault/check.go`, and the `border_of`, `border_places` and `style` properties, extending `verses` and `sources` to borders, to `internal/vault/notes.yaml`; verify with `check_test.go` cases for a valid border note and each wrong value form
 - [ ] 2.2 Add `checkBorder`: a missing region or place note, fewer than three places, and a style shared within a region; verify with a `check_test.go` case for each
 - [ ] 2.3 Run `just check` on the current vault and verify it still reports nothing
 

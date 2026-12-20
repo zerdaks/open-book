@@ -13,7 +13,7 @@ func TestLoadSchema_NotesYAML(t *testing.T) {
 	s, err := loadSchema(notesSchema)
 	require.NoError(t, err)
 
-	assert.Len(t, s.properties, 31)
+	assert.Len(t, s.properties, 34)
 	assert.Equal(t, property{types: []string{person}, value: linkValue}, s.properties["father"])
 	assert.Equal(t, "father and mother", s.inverses["children"])
 	assert.Equal(t, "participant and location", s.inverses["events"])

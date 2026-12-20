@@ -147,7 +147,7 @@ func TestCheck_NamesAndFolders(t *testing.T) {
 	assert.Equal(t, []string{
 		`bible/Genesis/Genesis 1.md: "Genesis" is not a slug: use lowercase letters, digits and single hyphens`,
 		`bible/Genesis/Genesis 1.md: "Genesis 1" is not a slug: use lowercase letters, digits and single hyphens`,
-		`notes/lot.md: is outside the vault's folders (bible/, events/, groups/, people/, periods/, places/)`,
+		`notes/lot.md: is outside the vault's folders (bible/, borders/, events/, groups/, people/, periods/, places/)`,
 	}, check(t, map[string]string{
 		"bible/Genesis/Genesis 1.md": chapterNote("1 In the beginning ^v1\n"),
 		"notes/lot.md":               personNote("Lot", ""),
@@ -309,6 +309,51 @@ func TestCheck_VerseCount(t *testing.T) {
 		`events/flood.md: property "verse_count" is not stored in a event note`,
 	}, check(t, map[string]string{
 		"events/flood.md": noteFile("aliases:\n  - Flood\ninstance_of: event\nsources:\n  - TIPNR\nverse_count: 4\n", ""),
+	}))
+}
+
+// borderNote returns a border note of Canaan with the given properties in
+// place of its own.
+func borderNote(borderOf, borderPlaces, style, verses string) string {
+	return noteFile("aliases:\n  - Canaan (Genesis 10:19)\nborder_of: "+borderOf+"\nborder_places:"+borderPlaces+
+		"\nstyle: "+style+"\nverses:"+verses+"\nsources:\n  - Berean Standard Bible\n", "")
+}
+
+// a border note stores its region, places, style and verses in their forms.
+func TestCheck_BorderProperties(t *testing.T) {
+	const (
+		region = `"[[canaan]]"`
+		places = "\n  - \"[[sidon]]\"\n  - \"[[gerar]]\"\n  - \"[[gaza]]\""
+		verses = "\n  - \"[[genesis-10#^v19|Genesis 10:19]]\""
+	)
+
+	assert.Empty(t, check(t, map[string]string{"borders/canaan-genesis-10-19.md": borderNote(region, places, "1", verses)}))
+
+	for _, c := range []struct{ borderOf, borderPlaces, style, verses, problem string }{
+		{"Canaan", places, "1", verses, `"border_of" must be a link, such as "[[terah]]"`},
+		{region, ` "[[sidon]]"`, "1", verses, `"border_places" must be a list of links, such as - "[[hebrews]]"`},
+		{region, "\n  - Sidon", "1", verses, `"border_places" must be a list of links, such as - "[[hebrews]]"`},
+		{region, places, "0", verses, `"style" must be a whole number above 0`},
+		{region, places, "dashed", verses, `"style" must be a whole number above 0`},
+		{region, places, "1", " Genesis 10:19", `"verses" must be a list of links, such as - "[[hebrews]]"`},
+	} {
+		assert.Equal(t, []string{"borders/canaan-genesis-10-19.md: " + c.problem}, check(t, map[string]string{
+			"borders/canaan-genesis-10-19.md": borderNote(c.borderOf, c.borderPlaces, c.style, c.verses),
+		}), c.problem)
+	}
+
+	assert.Equal(t, []string{
+		`borders/canaan-genesis-10-19.md: missing required property "border_of"`,
+		`borders/canaan-genesis-10-19.md: missing required property "border_places"`,
+		`borders/canaan-genesis-10-19.md: missing required property "style"`,
+	}, check(t, map[string]string{
+		"borders/canaan-genesis-10-19.md": noteFile("aliases:\n  - Canaan (Genesis 10:19)\nsources:\n  - Berean Standard Bible\n", ""),
+	}))
+
+	assert.Equal(t, []string{
+		`events/flood.md: property "style" is not stored in a event note`,
+	}, check(t, map[string]string{
+		"events/flood.md": noteFile("aliases:\n  - Flood\ninstance_of: event\nsources:\n  - TIPNR\nstyle: 1\n", ""),
 	}))
 }
 
