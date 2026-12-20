@@ -19,7 +19,7 @@ type Border struct {
 	Region, RegionName string
 	// Verses lists the chapter's verses that give the description.
 	Verses []int
-	// Places lists the places' note names, in the order the text names them.
+	// Places lists the places' note names, in the order the outline joins them.
 	Places []string
 }
 

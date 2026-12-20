@@ -19,7 +19,7 @@ Today the site lists those places, but cannot show how far apart they are.
 2. **Regions as the text describes them.** Some passages trace a border by naming
    places: Genesis 10:19 runs Canaan's from Sidon toward Gerar and Gaza, then toward
    Sodom and Gomorrah, as far as Lasha; Joshua 15 traces Judah's. Each such description
-   becomes one outline: its places, in the order the text names them, joined by
+   becomes one outline: the places Claude reads as its corners, in order, joined by
    straight lines. Each outline cites its verses and keeps one style for good. A region
    described more than once has one outline per description, drawn over one another,
    and the reader can show or hide each. A region the text never describes keeps its

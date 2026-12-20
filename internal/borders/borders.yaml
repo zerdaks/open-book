@@ -31,6 +31,5 @@ fields:
   places:
     form: name
     description: >-
-      The places the description names, by their readable names as a decisions file
-      gives them, in the order the text names them. The outline joins them in this
-      order and closes back to the first.
+      The places the outline joins, by their readable names as a decisions file gives
+      them, in order. The outline closes back to the first.
