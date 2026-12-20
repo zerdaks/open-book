@@ -26,19 +26,21 @@ test("gives each style its line, and repeats the table past its end", () => {
   );
 });
 
-test("makes closed lines in longitude and latitude, with their style's line", () => {
+test("makes closed shapes in longitude and latitude, with their style's line", () => {
   const second = { ...genesis, label: "Numbers 34:2", style: 2 };
 
   expect(outlineFeatures([genesis, second]).features).toEqual([
     {
       type: "Feature",
       geometry: {
-        type: "LineString",
+        type: "Polygon",
         coordinates: [
-          [35.37, 33.56],
-          [34.46, 31.5],
-          [35.5, 31.6],
-          [35.37, 33.56],
+          [
+            [35.37, 33.56],
+            [34.46, 31.5],
+            [35.5, 31.6],
+            [35.37, 33.56],
+          ],
         ],
       },
       properties: { label: "Genesis 10:19", style: 1, ...lineStyles[0] },

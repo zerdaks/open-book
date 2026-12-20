@@ -127,7 +127,9 @@ function addMap(dialog: HTMLDialogElement, link: HTMLAnchorElement) {
     button.addEventListener("click", () => {
       const shown = button.getAttribute("aria-pressed") !== "true";
       button.setAttribute("aria-pressed", String(shown));
-      if (map?.getLayer("outlines")) map.setFilter("outlines", shownOutlines());
+      for (const layer of ["outline-fills", "outlines"]) {
+        if (map?.getLayer(layer)) map.setFilter(layer, shownOutlines());
+      }
     });
   }
   on(".in", () => map?.zoomIn());
@@ -344,6 +346,18 @@ function style(
           "text-color": colour("--modern"),
           "text-halo-color": paper,
           "text-halo-width": 1.5,
+        },
+      },
+      {
+        // The land within a region's borders as the text describes them, a
+        // light wash under their edges.
+        id: "outline-fills",
+        type: "fill",
+        source: "outlines",
+        filter: shown,
+        paint: {
+          "fill-color": colour("--places"),
+          "fill-opacity": ["get", "fill"],
         },
       },
       {
