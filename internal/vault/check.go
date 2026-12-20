@@ -70,6 +70,7 @@ func Check(notes []Note) []Problem {
 	}
 
 	checkDuplicateNames(notes, report)
+	checkBorderStyles(notes, report)
 
 	for _, n := range notes {
 		checkName(n, report)
@@ -92,6 +93,10 @@ func Check(notes []Note) []Problem {
 			checkVerses(n, report)
 			checkHighlights(n, report)
 			checkScores(n, report)
+		}
+
+		if noteType == border {
+			checkBorder(n, byName, report)
 		}
 
 		if noteType == person {
@@ -448,6 +453,66 @@ func checkBothSides(n Note, property string, byName map[string]Note, report repo
 		})
 		if !listsBack {
 			report(n, "%s %q does not list %q as %s", property, link.Target, n.Name, property)
+		}
+	}
+}
+
+// minBorderPlaces is the fewest places that make an outline.
+const minBorderPlaces = 3
+
+// checkBorder reports a border whose region or places have no note, or that
+// names too few places for an outline. Unlike other links, these may not
+// dangle: borders are added after their chapter is imported.
+func checkBorder(n Note, byName map[string]Note, report reporter) {
+	places := 0
+
+	for _, link := range n.Links {
+		if link.In != InProperty || (link.Property != "border_of" && link.Property != "border_places") {
+			continue
+		}
+
+		if link.Property == "border_places" {
+			places++
+		}
+
+		if _, ok := byName[link.Target]; !ok {
+			report(n, "%s %q has no note", link.Property, link.Target)
+		}
+	}
+
+	if places < minBorderPlaces && !isEmpty(n.Properties["border_places"]) {
+		report(n, "border_places names %d places: an outline needs at least %d", places, minBorderPlaces)
+	}
+}
+
+// checkBorderStyles reports border notes of one region that share a style,
+// so their outlines would look alike on its map.
+func checkBorderStyles(notes []Note, report reporter) {
+	type key struct {
+		region string
+		style  int
+	}
+
+	sharing := map[key][]string{}
+
+	for _, n := range notes {
+		region, regionOK := n.Properties["border_of"].(string)
+		style, styleOK := n.Properties["style"].(int)
+
+		if regionOK && styleOK {
+			k := key{region, style}
+			sharing[k] = append(sharing[k], n.Name)
+		}
+	}
+
+	for _, n := range notes {
+		region, _ := n.Properties["border_of"].(string)
+		style, _ := n.Properties["style"].(int)
+
+		others := slices.DeleteFunc(slices.Clone(sharing[key{region, style}]), func(name string) bool { return name == n.Name })
+		if len(others) > 0 {
+			sort.Strings(others)
+			report(n, "style %d is also used by %s, another border of %s", style, strings.Join(others, ", "), region)
 		}
 	}
 }
