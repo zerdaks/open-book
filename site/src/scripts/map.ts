@@ -16,7 +16,8 @@ import {
 } from "../lib/outlines";
 import {
   places as withLandmarks,
-  type ListedPlace,
+  type Kind,
+  type Landmark,
   type Place,
 } from "../lib/places";
 
@@ -73,8 +74,8 @@ function addMap(dialog: HTMLDialogElement, link: HTMLAnchorElement) {
         import("../data/landmarks.json"),
         fetch(`${import.meta.env.BASE_URL}places.json`),
       ]);
-      const listed: ListedPlace[] = await response.json();
-      const places = withLandmarks(listed, landmarks as Place[]);
+      const listed: Place[] = await response.json();
+      const places = withLandmarks(listed, landmarks as Landmark[]);
       await addStylesheet(css);
       const here = places.find((place) => place.href === location.pathname);
       if (!here) throw new Error("this place is not on the map");
@@ -113,10 +114,14 @@ function addMap(dialog: HTMLDialogElement, link: HTMLAnchorElement) {
       );
       showModern(modern?.getAttribute("aria-pressed") === "true");
       map.once("styledata", () => {
-        map?.addImage("dot", mark(colour("--muted"), "dot"), { pixelRatio: 2 });
-        map?.addImage("ring", mark(colour("--muted"), "ring"), {
-          pixelRatio: 2,
-        });
+        for (const [kind, name] of Object.entries(dotColours)) {
+          const size = kind === "other" ? 3.5 : 5;
+          for (const shape of ["dot", "ring"] as const) {
+            map?.addImage(`${shape}-${kind}`, mark(colour(name), shape, size), {
+              pixelRatio: 2,
+            });
+          }
+        }
       });
       // The legend explains the ring while one is in view.
       map.on("idle", () => {
@@ -229,7 +234,7 @@ function zoom(places: Place[], here: Place): number {
       Math.abs(latitude - here.coordinates[0]) < 1 &&
       Math.abs(longitude - here.coordinates[1]) < 1.5,
   );
-  return here.kind === "town" && near.length > 4 ? 7.3 : 5;
+  return here.kind !== "region" && near.length > 4 ? 7.3 : 5;
 }
 
 // Returns one of the stylesheet's colours, as the chosen scheme has it now.
@@ -242,20 +247,40 @@ function colour(name: string): string {
   return value;
 }
 
-// Draws the mark beside a name: a dot, or a ring for a place whose location is
-// only possible. It is an image so that the two are hidden together where names
-// would overlap.
-function mark(colour: string, shape: "dot" | "ring"): ImageData {
+// The kinds shown as a name alone, since one point can't mark them.
+const unmarked: Kind[] = ["region", "water"];
+const isUnmarked: ExpressionSpecification = [
+  "in",
+  ["get", "kind"],
+  ["literal", unmarked],
+];
+
+// The colour of each other kind's dot.
+const dotColours: Record<Exclude<Kind, "region" | "water">, string> = {
+  settlement: "--muted",
+  landform: "--landform",
+  structure: "--structure",
+  other: "--other-place",
+};
+
+// Draws the mark beside a name: a dot of the given radius, or a ring for a
+// place whose location is only possible. It is an image so that the two are
+// hidden together where names would overlap.
+function mark(
+  colour: string,
+  shape: "dot" | "ring",
+  radius: number,
+): ImageData {
   const pen = new OffscreenCanvas(12, 12).getContext("2d");
   if (!pen) return new ImageData(12, 12);
   if (shape === "dot") {
     pen.fillStyle = colour;
-    pen.arc(6, 6, 5, 0, 2 * Math.PI);
+    pen.arc(6, 6, radius, 0, 2 * Math.PI);
     pen.fill();
   } else {
     pen.strokeStyle = colour;
     pen.lineWidth = 2;
-    pen.arc(6, 6, 4, 0, 2 * Math.PI);
+    pen.arc(6, 6, radius - 1, 0, 2 * Math.PI);
     pen.stroke();
   }
   return pen.getImageData(0, 0, 12, 12);
@@ -268,7 +293,7 @@ function ringInView(map: Map): boolean {
     .some(
       ({ properties }) =>
         properties.certainty === "possible" &&
-        ["town", "this town"].includes(properties.kind),
+        !unmarked.includes(properties.kind),
     );
 }
 
@@ -321,7 +346,8 @@ function style(
             },
             properties: {
               name: place.name,
-              kind: place === here ? `this ${place.kind}` : place.kind,
+              kind: place.kind,
+              here: place === here,
               certainty: place.certainty,
               verseCount: place.verseCount,
             },
@@ -439,7 +465,7 @@ function style(
         id: "this-place",
         type: "circle",
         source: "places",
-        filter: ["==", ["get", "kind"], "this town"],
+        filter: ["all", ["get", "here"], ["!", isUnmarked]],
         paint: {
           // A ring, if its location is only possible.
           "circle-color": [
@@ -470,19 +496,22 @@ function style(
         layout: {
           // Where names would overlap, this place shows, then the place named
           // in the most verses.
-          "symbol-sort-key": [
-            "match",
-            ["get", "kind"],
-            ["this town", "this region"],
-            -1e6,
-            ["-", verses],
-          ],
+          "symbol-sort-key": ["case", ["get", "here"], -1e6, ["-", verses]],
+          // This place's mark is the circle below; a region has none.
           "icon-image": [
-            "match",
-            ["get", "kind"],
-            "town",
-            ["case", ["==", ["get", "certainty"], "possible"], "ring", "dot"],
+            "case",
+            ["any", ["get", "here"], isUnmarked],
             "",
+            [
+              "concat",
+              [
+                "case",
+                ["==", ["get", "certainty"], "possible"],
+                "ring-",
+                "dot-",
+              ],
+              ["get", "kind"],
+            ],
           ],
           "text-field": ["get", "name"],
           "text-font": [
@@ -493,39 +522,31 @@ function style(
             ["literal", ["Noto Sans Regular"]],
           ],
           "text-size": [
-            "match",
-            ["get", "kind"],
-            ["this town", "this region"],
+            "case",
+            ["get", "here"],
             15,
             ["case", [">=", verses, muchNamed], 13, 11.5],
           ],
-          "text-letter-spacing": [
-            "match",
-            ["get", "kind"],
-            ["region", "this region"],
-            0.15,
-            0,
-          ],
+          "text-letter-spacing": ["match", ["get", "kind"], "region", 0.15, 0],
           "text-variable-anchor-offset": [
             "match",
             ["get", "kind"],
-            ["town", "this town"],
+            ["region", "water"],
+            ["literal", ["center", [0, 0]]],
             [
               "literal",
               ["left", [0.8, 0], "right", [-0.8, 0], "top", [0, 0.7]],
             ],
-            ["literal", ["center", [0, 0]]],
           ],
         },
         paint: {
           "text-color": [
-            "match",
-            ["get", "kind"],
-            ["this town", "this region"],
+            "case",
+            ["get", "here"],
             colour("--ink"),
-            "town",
-            colour("--body"),
+            ["==", ["get", "kind"], "region"],
             colour("--muted"),
+            colour("--body"),
           ],
           "text-halo-color": paper,
           "text-halo-width": 1.5,

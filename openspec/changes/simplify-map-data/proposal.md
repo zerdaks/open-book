@@ -21,8 +21,8 @@ break the rule that map data comes from OpenStreetMap or Wikidata, never by hand
 2. **Dots vary by kind.** A YAML table beside the build code groups OpenBible.info's
    place types into five kinds, following Wikidata's classes: settlement, water,
    landform, structure and region. A place with no type the table lists is "other". The
-   map draws each kind's dot in its own colour, a region as its name alone, and a place
-   whose location is only possible as a hollow circle in its kind's colour.
+   map draws each kind's dot in its own colour, a region or water as its name alone,
+   and a place whose location is only possible as a hollow circle in its kind's colour.
 3. **The landmarks go.** `site/src/data/landmarks.json`, the stand-in verse count and
    `zoom()` are removed. The map shows only imported places, ranked by their real verse
    counts. A place opens at the view the build gives it: any place but a region at one

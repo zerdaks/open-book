@@ -90,20 +90,21 @@ room and natural area, about 50 places. "special", which OpenBible.info adds to 
 handles differently, is no kind: every such place has another type. The page's type
 word stays `kind()`'s pick, so a mountain's bar still reads "Mountain".
 
-**The map styles each kind.** Each kind but region has a dot in its own colour, a
-`light-dark()` property beside `--water` and `--river` in `site.css`:
+**The map styles each kind.** Each kind but region and water has a dot in its own
+colour, a `light-dark()` property beside `--water` and `--river` in `site.css`:
 
-| Kind       | Mark                                      |
-| ---------- | ----------------------------------------- |
-| settlement | today's dot, in `--muted`                 |
-| water      | a blue dot; its name in italics, as today |
-| landform   | a brown dot                               |
-| structure  | a dark grey dot                           |
-| other      | a smaller light grey dot                  |
-| region     | its name alone, spaced as today           |
+| Kind       | Mark                                 |
+| ---------- | ------------------------------------ |
+| settlement | today's dot, in `--muted`            |
+| water      | its name alone, in italics, as today |
+| landform   | a brown dot                          |
+| structure  | a dark grey dot                      |
+| other      | a smaller light grey dot             |
+| region     | its name alone, spaced as today      |
 
 A place whose location is only possible has a hollow circle in its kind's colour in
-place of the dot, so the hollow circle means only "possible". The legend that explains
+place of the dot, so the hollow circle means only "possible". A region or water has no
+mark to change: one point cannot mark a sea or a land, so neither has a dot. The legend that explains
 it shows whenever any possible place is in view. Each colour is checked against the
 paper in light and dark.
 
