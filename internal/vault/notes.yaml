@@ -24,7 +24,7 @@ forms:
 
 properties:
   aliases:
-    stored_in: [chapter, person, place, group, event, period]
+    stored_in: [chapter, person, place, group, event, period, border]
     required: true
     value: texts
     description: The note's names, its readable name first. Obsidian's own property.
@@ -136,10 +136,10 @@ properties:
     derived: [followed_by]
     description: An event, or a period.
   verses:
-    stored_in: [event]
+    stored_in: [event, border]
     value: links
     wikidata: [P958]
-    description: Links to verses. A chapter's events are derived, never stored.
+    description: Links to verses. A chapter's events and borders are derived, never stored.
   point_in_time:
     stored_in: [event, period]
     value: year
@@ -157,8 +157,27 @@ properties:
     value: any
     wikidata: [P459]
     description: traditional, the chronology the note's dates follow.
+  border_of:
+    stored_in: [border]
+    required: true
+    value: link
+    description: The region whose border the note traces, a place. The project's own.
+  border_places:
+    stored_in: [border]
+    required: true
+    value: links
+    description: >-
+      The places the border passes, in the order the text names them. Not location,
+      since a border is no event. The project's own.
+  style:
+    stored_in: [border]
+    required: true
+    value: count
+    description: >-
+      The border's line on the map, kept for good and not shared with another border of
+      its region. The project's own.
   sources:
-    stored_in: [person, place, group, event, period]
+    stored_in: [person, place, group, event, period, border]
     required: true
     value: texts
     wikidata: [P248]

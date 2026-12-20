@@ -28,6 +28,7 @@ const (
 	group   = "group"
 	event   = "event"
 	period  = "period"
+	border  = "border"
 )
 
 // noteTypes maps each top-level folder of the vault to the type of note it
@@ -39,10 +40,11 @@ var noteTypes = map[string]string{
 	"groups":  group,
 	"events":  event,
 	"periods": period,
+	"borders": border,
 }
 
 // allTypes lists every note type.
-var allTypes = []string{chapter, person, place, group, event, period}
+var allTypes = []string{chapter, person, place, group, event, period, border}
 
 var (
 	slug = regexp.MustCompile(`^[a-z0-9]+(-[a-z0-9]+)*$`)
