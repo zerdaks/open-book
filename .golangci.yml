@@ -27,10 +27,12 @@ linters:
     - wsl_v5 # whitespace and blank-line rules
   exclusions:
     rules:
-      - path: cmd/ # forbidigo rules do not apply in cmd/
+      - path: cmd/ # forbidigo rules that name cmd/ do not apply in cmd/
         linters: [forbidigo]
+        text: cmd/
       - path: _test\.go # or in tests
         linters: [forbidigo]
+        text: cmd/
       - path: internal/sources/ # JSON keys are the sources' own, not ours to name
         linters: [tagliatelle]
       - path: internal/vault/schema.go # notes.yaml's keys are snake_case, like the properties it lists
@@ -63,6 +65,8 @@ linters:
           deny:
             - pkg: os/exec
               desc: run programs from bash, not Go
+            - pkg: syscall
+              desc: run programs from bash, not Go
     errchkjson:
       check-error-free-encoding: true # don't ask to check marshals that can't fail
     exhaustive:
@@ -85,6 +89,8 @@ linters:
           msg: exit from cmd/, or return the error
         - pattern: ^os\.Args$
           msg: read arguments in cmd/ and pass the values in
+        - pattern: ^os\.StartProcess$ # applies everywhere, cmd/ and tests too
+          msg: run programs from bash, not Go
     govet:
       enable-all: true # go vet's optional checks too, such as shadow
       disable:
