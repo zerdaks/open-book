@@ -10,7 +10,7 @@
 
 ## 2. Dots by kind
 
-- [ ] 2.1 Add `internal/site/kinds.yaml`, as in the design, embedded beside the code that reads it, with a depguard rule for its YAML import; give each list entry the first kind whose types it has, else `other`; verify with tests of a settlement on a hill, a well, a mountain, a place with only types the table lacks, and a place whose types include "special"
+- [x] 2.1 Add `internal/site/kinds.yaml`, as in the design, embedded beside the code that reads it, with a depguard rule for its YAML import; give each list entry the first kind whose types it has, else `other`; verify with tests of a settlement on a hill, a well, a mountain, a place with only types the table lacks, and a place whose types include "special"
 - [ ] 2.2 Add the dot colours for water, landform, structure and other to `site/src/styles/site.css` as `light-dark()` properties beside `--water`, each checked against `--paper` in light and dark; verify with `just lint`
 - [ ] 2.3 In `site/src/scripts/map.ts`, draw each kind's dot in its colour, a smaller dot for other, a hollow circle in its kind's colour for a possible location, and a region's name alone; show the ring legend for any possible place in view; update `Place` in `site/src/lib/places.ts` to the six kinds; verify with `npx astro check`, `npx vitest run` and on a test vault holding a settlement, a spring, a mountain and a possible place
 

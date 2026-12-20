@@ -17,8 +17,8 @@ type Place struct {
 	Coordinates []any `json:"coordinates"`
 	// Href is the address of its page, by which its own map finds it.
 	Href string `json:"href"`
-	// Kind is what the map draws it as, such as "settlement".
-	Kind string `json:"kind,omitempty"`
+	// Kind is what the map draws it as: one of kinds.yaml's kinds, or "other".
+	Kind string `json:"kind"`
 	// Certainty is how sure OpenBible.info is of its location, if not known.
 	Certainty string `json:"certainty,omitempty"`
 	// VerseCount is how many verses name it, which ranks its name among others.
@@ -46,7 +46,7 @@ func Places(notes []vault.Note) ([]Place, error) {
 			Name:        shortName(title(n)),
 			Coordinates: at,
 			Href:        address(n),
-			Kind:        kind(n),
+			Kind:        kindOf(s.kinds, texts(n, "place_type")),
 			Outlines:    s.outlines(n),
 		}
 		p.Certainty, _ = n.Properties["certainty"].(string)
