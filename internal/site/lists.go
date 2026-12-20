@@ -177,7 +177,7 @@ func (s site) timelineList(entries []vault.Note) []string {
 	}
 
 	for _, name := range top {
-		if h := s.century(name); h != heading {
+		if h := s.century(name, heading); h != heading {
 			if len(items) > 0 {
 				blocks = append(blocks, strings.Join(items, "\n"))
 				items = nil
@@ -193,12 +193,16 @@ func (s site) timelineList(entries []vault.Note) []string {
 	return append(blocks, strings.Join(items, "\n"))
 }
 
-// century names the century an event or period is placed in, such as
-// "20th century BC", or "Undated".
-func (s site) century(name string) string {
+// century names the heading a note comes under, such as "20th century BC" or
+// "Undated". An undated note that follows another keeps the current heading.
+func (s site) century(name, heading string) string {
 	year, ok := s.graph.Year(name)
 	if !ok {
-		return "Undated"
+		if s.graph.Undated(name) {
+			return "Undated"
+		}
+
+		return heading
 	}
 
 	if year < 0 {

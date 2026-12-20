@@ -23,8 +23,8 @@ type Graph struct {
 	appearances map[string][]Appearance
 	// position is each note's place in the order.
 	position map[string]int
-	// year is the year each note is placed at, if any.
-	year map[string]int
+	// undated holds the notes without a year that follow no note.
+	undated map[string]bool
 }
 
 // link is one property's link to a note.
@@ -149,13 +149,14 @@ func (g *Graph) Timeline(noteType string) []string {
 	return g.sorted(names)
 }
 
-// Year returns the year a note is placed at in the order: its own, or that of
-// the event it follows or that follows it. It is false for a note placed at no
-// year, which comes last.
+// Year returns a note's own year. It is false for a note without one.
 func (g *Graph) Year(name string) (int, bool) {
-	year, ok := g.year[name]
+	return g.notes[name].Year()
+}
 
-	return year, ok
+// Undated reports whether a note has no year and follows no note.
+func (g *Graph) Undated(name string) bool {
+	return g.undated[name]
 }
 
 // addAppearances records each note a chapter's verses name, once a verse.
@@ -209,38 +210,50 @@ func (g *Graph) sorted(names []string) []string {
 	return slices.Compact(names)
 }
 
-// order places every note. An undated event takes the year of the one it
-// follows, or else of the one that follows it, and comes after or before it.
+// order places every note: dated ones by year, each undated one right after
+// the note it follows, and undated ones that follow no note last.
 func (g *Graph) order() {
 	type item struct {
 		name  string
-		year  int
 		verse []int
 	}
 
-	years := g.years()
-	g.year = years
-	items := make([]item, 0, len(g.notes))
+	var dated, undated []item
+
+	// followers holds the undated notes that follow each note.
+	followers := map[string][]string{}
 
 	for name, n := range g.notes {
-		i := item{name: name, year: math.MaxInt, verse: firstVerse(n)}
-		if year, ok := years[name]; ok {
-			i.year = year
+		i := item{name: name, verse: firstVerse(n)}
+		if _, ok := n.Year(); ok {
+			dated = append(dated, i)
+
+			continue
 		}
 
-		items = append(items, i)
+		undated = append(undated, i)
 	}
 
-	slices.SortFunc(items, func(x, y item) int {
-		return cmp.Or(cmp.Compare(x.year, y.year), slices.Compare(x.verse, y.verse), cmp.Compare(x.name, y.name))
+	byVerse := func(x, y item) int {
+		return cmp.Or(slices.Compare(x.verse, y.verse), cmp.Compare(x.name, y.name))
+	}
+
+	slices.SortFunc(dated, func(x, y item) int {
+		xYear, _ := g.notes[x.name].Year()
+		yYear, _ := g.notes[y.name].Year()
+
+		return cmp.Or(cmp.Compare(xYear, yYear), byVerse(x, y))
 	})
+	slices.SortFunc(undated, byVerse)
 
-	years = make(map[string]int, len(items))
-	for _, i := range items {
-		years[i.name] = i.year
+	for _, i := range undated {
+		for _, before := range g.links(i.name, "follows") {
+			followers[before] = append(followers[before], i.name)
+		}
 	}
 
-	g.position = make(map[string]int, len(items))
+	g.position = make(map[string]int, len(g.notes))
+	g.undated = map[string]bool{}
 	visited := map[string]bool{}
 
 	var place func(name string)
@@ -252,55 +265,47 @@ func (g *Graph) order() {
 
 		visited[name] = true
 
-		for _, before := range g.links(name, "follows") {
-			if year, ok := years[before]; ok && year == years[name] {
-				place(before)
-			}
-		}
-
-		g.position[name] = len(g.position)
-	}
-
-	for _, i := range items {
-		place(i.name)
-	}
-}
-
-// years returns the year each note is placed at: its own, or that of the
-// nearest dated event before or after it.
-func (g *Graph) years() map[string]int {
-	years := map[string]int{}
-
-	var dated []string
-
-	for name, n := range g.notes {
-		if year, ok := n.Year(); ok {
-			years[name] = year
-			dated = append(dated, name)
-		}
-	}
-
-	spread := func(from []string, next func(string) []string) []string {
-		slices.SortFunc(from, func(x, y string) int {
-			return cmp.Or(cmp.Compare(years[x], years[y]), cmp.Compare(x, y))
-		})
-
-		for i := 0; i < len(from); i++ {
-			for _, name := range next(from[i]) {
-				if _, known := years[name]; !known {
-					years[name] = years[from[i]]
-					from = append(from, name)
+		if year, ok := g.notes[name].Year(); ok {
+			for _, before := range g.links(name, "follows") {
+				if other, ok := g.notes[before].Year(); ok && other == year {
+					place(before)
 				}
 			}
 		}
 
-		return from
+		g.position[name] = len(g.position)
+
+		for _, after := range followers[name] {
+			place(after)
+		}
 	}
 
-	dated = spread(dated, func(name string) []string { return g.linkedBy[link{name, "follows"}] })
-	spread(dated, func(name string) []string { return g.links(name, "follows") })
+	for _, i := range dated {
+		place(i.name)
+	}
 
-	return years
+	// Undated notes that follow no note, then any loops.
+	placed := len(g.position)
+
+	for _, i := range undated {
+		if !slices.ContainsFunc(g.links(i.name, "follows"), func(before string) bool {
+			_, ok := g.notes[before]
+
+			return ok
+		}) {
+			place(i.name)
+		}
+	}
+
+	for _, i := range undated {
+		place(i.name)
+	}
+
+	for name, p := range g.position {
+		if p >= placed {
+			g.undated[name] = true
+		}
+	}
 }
 
 // firstVerse returns the position in the Bible of the first verse an event's

@@ -52,17 +52,26 @@ reading `Astro.url`. `Entry.astro` still finds its section's label in
 
 ### Undated events
 
+The rules:
+
+1. Dated events are sorted by date.
+2. An undated event goes right after the event it follows, under that event's century,
+   with no date shown.
+3. An undated event that follows nothing goes under "Undated", at the end.
+
 `years()` goes. `order()` places notes in three steps:
 
-1. Dated notes, by year, then first verse, then name, as today.
+1. Dated notes, by year, then first verse, then name, as today, a note after the one it
+   follows in the same year.
 2. After each placed note, the undated notes that follow it, by first verse then name,
    each followed in turn by its own undated followers.
-3. The undated notes still unplaced, which follow nothing dated, by first verse then
-   name, each followed by its undated followers. A loop of `follows` links is placed at
-   its member with the earliest verse, then name.
+3. The undated notes that follow no note, by first verse then name, each followed by
+   its undated followers. Then any loop of `follows` links, from its member with the
+   earliest verse, then name.
 
-`Graph.Year` returns only a note's own year, so `century()` files every undated note
-under "Undated". The "Undated" heading comes last because step 3 does.
+`Graph.Year` returns only a note's own year. `Graph.Undated` reports the notes placed in
+step 3. `century()` files a note with a year under its century, an undated one under
+"Undated", and any other under the heading before it, the one of the event it follows.
 
 `Graph.Year`'s only caller is `century()`; `vault/check.go` reads `Note.Year` and is not
 affected.
