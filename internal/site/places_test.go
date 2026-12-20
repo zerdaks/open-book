@@ -36,13 +36,27 @@ func TestPlaces(t *testing.T) {
 	assert.Equal(t, []string{"/places/canaan/", "/places/gaza/", "/places/haran-city/", "/places/lasha/", "/places/sidon/"}, hrefs)
 	assert.Equal(t, Place{
 		Name: "Haran", Coordinates: []any{36.86, 39.03}, Href: "/places/haran-city/",
-		Kind: "settlement", Certainty: "probable", VerseCount: 10,
+		Kind: "settlement", Certainty: "probable", VerseCount: 10, View: view{Zoom: placeZoom},
 	}, places[2])
 	assert.Equal(t, []outline{{
 		Label: "Genesis 10:19", Style: 1,
 		Coordinates: [][]any{{33.56, 35.37}, {31.5, 34.46}, {31.6, 35.5}},
 	}}, places[0].Outlines)
 	assert.Empty(t, places[1].Outlines)
+}
+
+// a region with outlines opens fitted to all of them, one without at a wide
+// zoom, and any other place close.
+func TestPlaceView(t *testing.T) {
+	outlines := []outline{
+		{Coordinates: [][]any{{33.56, 35.37}, {31.5, 34.46}}},
+		{Coordinates: [][]any{{31.6, 36}, {32, 35}}},
+	}
+
+	assert.Equal(t, view{Bounds: [][2]float64{{31.5, 34.46}, {33.56, 36}}}, placeView("region", outlines))
+	assert.Equal(t, view{Zoom: regionZoom}, placeView("region", nil))
+	assert.Equal(t, view{Zoom: placeZoom}, placeView("settlement", nil))
+	assert.Equal(t, view{Zoom: placeZoom}, placeView("water", nil))
 }
 
 // a title without a qualifier keeps its name whole.
