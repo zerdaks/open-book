@@ -25,7 +25,7 @@ import (
 	"github.com/zerdaks/open-book/internal/write"
 )
 
-// Exit codes, as openbook write gives them.
+// Exit codes, as just write gives them.
 const (
 	exitOK       = 0
 	exitProblems = 1

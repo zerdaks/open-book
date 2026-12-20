@@ -1,5 +1,5 @@
 # The form of a chapter's decisions file, agent/decisions/<book>-<chapter>.yaml, which
-# `openbook write` reads and checks against this file. What to decide is in
+# `just write` reads and checks against this file. What to decide is in
 # agent/conventions.md. Every section can be left out, and the file is empty if the
 # chapter names nobody.
 #

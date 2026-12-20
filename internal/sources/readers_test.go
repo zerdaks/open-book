@@ -344,5 +344,5 @@ func TestLoad(t *testing.T) {
 
 	_, err = Load(os.DirFS(t.TempDir()), nil)
 	require.ErrorContains(t, err, "bsb.txt")
-	assert.ErrorContains(t, err, "run openbook fetch")
+	assert.ErrorContains(t, err, "run just fetch")
 }

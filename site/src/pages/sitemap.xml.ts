@@ -1,4 +1,4 @@
-// Serves /sitemap.xml, listing every page: those openbook site writes, which
+// Serves /sitemap.xml, listing every page: those cmd/site writes, which
 // are Markdown, and those written by hand, which are Astro.
 import type { APIRoute } from "astro";
 import { sitemap } from "../lib/sitemap";

@@ -11,7 +11,7 @@ tmp
 site/node_modules/
 site/dist/
 site/.astro/
-# written by openbook site
+# written by just build
 site/src/pages/**/*.md
 site/public/places.json
 

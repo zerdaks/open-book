@@ -54,7 +54,7 @@ func Load(fsys fs.FS, inc *Inconsistencies) (*Library, error) {
 
 		var f fs.File
 		if f, err = fsys.Open(name); err != nil {
-			err = fmt.Errorf("%w; run openbook fetch", err)
+			err = fmt.Errorf("%w; run just fetch", err)
 
 			return
 		}
