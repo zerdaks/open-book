@@ -276,7 +276,7 @@ func writeChapter(slug string, e env) int {
 		return exitError
 	}
 
-	written, err := updateNotes(e, result)
+	written, err := write.Save(e.vaultDir, result.Files)
 	if err != nil {
 		printf(e.stderr, "openbook: %v\n", err)
 
@@ -323,36 +323,6 @@ func chapterNotes(slug string, e env) (write.Result, error) {
 	}
 
 	return write.Chapter(lib, b, decisions, notes)
-}
-
-// updateNotes writes the notes that changed, removes those with a new name,
-// and returns how many it wrote. It cannot change a file outside the vault.
-func updateNotes(e env, result write.Result) (int, error) {
-	root, err := os.OpenRoot(e.vaultDir)
-	if err != nil {
-		return 0, err //nolint:wrapcheck // the error names the folder
-	}
-	defer func() { _ = root.Close() }()
-
-	written := 0
-
-	for _, f := range result.Files {
-		if old, err := root.ReadFile(f.Path); err == nil && string(old) == f.Contents {
-			continue
-		}
-
-		if err := root.MkdirAll(path.Dir(f.Path), 0o755); err != nil {
-			return written, err //nolint:wrapcheck // the error names the folder
-		}
-
-		if err := root.WriteFile(f.Path, []byte(f.Contents), 0o644); err != nil {
-			return written, err //nolint:wrapcheck // the error names the file
-		}
-
-		written++
-	}
-
-	return written, nil
 }
 
 // writeIn writes a file in dir, creating dir if needed. The file cannot be
