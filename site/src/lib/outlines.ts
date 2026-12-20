@@ -6,20 +6,21 @@ export interface Outline {
   coordinates: [number, number][];
 }
 
-// How an outline's line is drawn: its dashes and gaps, in line widths, and its
-// width in pixels. Every style is in the places' colour, so it reads in light
-// and dark alike.
+// How an outline is drawn: its line's dashes and gaps, in line widths, its
+// line's width in pixels, and how strongly it is filled. Every style is in the
+// places' colour, so it reads in light and dark alike.
 export interface LineStyle {
   dash: number[];
   width: number;
+  fill: number;
 }
 
 // The line of each style, the first for style 1. Past the end, they repeat.
 export const lineStyles: LineStyle[] = [
-  { dash: [1, 0], width: 2 },
-  { dash: [4, 2], width: 2 },
-  { dash: [0.5, 1.5], width: 2.5 },
-  { dash: [6, 2, 1, 2], width: 1.5 },
+  { dash: [1, 0], width: 0.8, fill: 0.14 },
+  { dash: [6, 4], width: 0.8, fill: 0.08 },
+  { dash: [0.1, 3], width: 1.2, fill: 0.11 },
+  { dash: [10, 4, 0.1, 4], width: 0.8, fill: 0.05 },
 ];
 
 // Returns the line of a style, a whole number from 1.
@@ -33,13 +34,14 @@ export interface OutlineFeatures {
   type: "FeatureCollection";
   features: {
     type: "Feature";
-    geometry: { type: "LineString"; coordinates: [number, number][] };
+    geometry: { type: "Polygon"; coordinates: [number, number][][] };
     properties: { label: string; style: number } & LineStyle;
   }[];
 }
 
-// Returns the outlines as closed lines, in longitude and latitude as the map
-// takes them, each with its style's line.
+// Returns the outlines as closed shapes, in longitude and latitude as the map
+// takes them, each with its style's line. The map fills them and draws their
+// edges.
 export function outlineFeatures(outlines: Outline[]): OutlineFeatures {
   return {
     type: "FeatureCollection",
@@ -50,8 +52,8 @@ export function outlineFeatures(outlines: Outline[]): OutlineFeatures {
       return {
         type: "Feature" as const,
         geometry: {
-          type: "LineString" as const,
-          coordinates: [...points, points[0]],
+          type: "Polygon" as const,
+          coordinates: [[...points, points[0]]],
         },
         properties: { label, style, ...lineStyle(style) },
       };

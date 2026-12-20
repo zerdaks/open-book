@@ -28,7 +28,7 @@ written by anything else must live in a folder of its own.
 
 **Non-Goals:**
 
-- Fills, labels inside outlines, or any shape not given by a description.
+- Labels inside outlines, or any shape not given by a description.
 - Borders of chapters not yet imported.
 
 ## Decisions
@@ -139,12 +139,13 @@ note in Bible order, its verses' label, its style and its places' coordinates in
 A note with a place lacking coordinates is left out. The page's facts gain a "Borders"
 row linking each label to its verses.
 
-**Drawing.** `map.ts` adds one GeoJSON source of closed `LineString`s and one `line`
-layer, below the places' names. A style table maps `style` to a dash pattern and line
-weight in the places' colour, so outlines read in light and dark alike; past the
-table's end it repeats. The legend lists each outline's verses beside a sample of its
-line; selecting one toggles its visibility through a filter on its style. The map opens
-fitted to the outlines when it has any.
+**Drawing.** `map.ts` adds one GeoJSON source of polygons, a `fill` layer and a `line`
+layer, below the places' names. A style table maps `style` to a dash pattern, a line
+weight and a fill strength, all in the places' colour, so outlines read in light and
+dark alike and overlapping fills stay apart; past the table's end it repeats. A second
+hue was rejected: colour marks an entry's type across the site. The legend lists each
+outline's verses beside a sample of its line; selecting one toggles its visibility
+through a filter on its style. The map opens fitted to the outlines when it has any.
 
 ## Risks / Trade-offs
 
