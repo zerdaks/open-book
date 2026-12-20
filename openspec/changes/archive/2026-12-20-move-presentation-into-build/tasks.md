@@ -5,7 +5,7 @@
 - [x] 1.1 In `internal/site/site.go`, write ` {#vN}` after each numbered verse and add `{` and `}` to `markdownSpecial`; verify with `site_test.go` cases for a verse, a verse with a highlight, an unnumbered verse and text with braces
 - [x] 1.2 In `site/astro.config.mjs`, pass `features: { attributes: true }` to `satteri`
 - [x] 1.3 Delete `site/src/scripts/verses.ts`, `site/src/lib/verse.ts` and `site/src/lib/verse.test.ts`, and the import in `site/src/layouts/Chapter.astro`; verify with `just lint` and `just test`
-- [ ] 1.4 Run `just run` with scripts off and open `/bible/genesis/11/#v12`: the page opens on verse 12, and every verse paragraph has its ID
+- [x] 1.4 Run `just run` with scripts off and open `/bible/genesis/11/#v12`: the page opens on verse 12, and every verse paragraph has its ID
 
 ## 2. Page type
 
