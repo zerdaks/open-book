@@ -96,6 +96,17 @@ func TestNotes_SecondDescription(t *testing.T) {
 	assert.Equal(t, canaan19, result.Files[1].Contents)
 }
 
+// a region's qualifier is left out of the alias, so its brackets do not double.
+func TestNotes_QualifiedRegion(t *testing.T) {
+	b := genesis19
+	b.RegionName = "Canaan (land)"
+
+	result := writeNotes(t, places(), b)
+
+	require.Len(t, result.Files, 1)
+	assert.Contains(t, result.Files[0].Contents, "  - Canaan (Genesis 10:19)\n")
+}
+
 // a re-run changes nothing, and keeps a style and body edited in the vault.
 func TestNotes_Rerun(t *testing.T) {
 	files := places()
