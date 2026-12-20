@@ -99,7 +99,8 @@ Readable names are resolved to note names through `write.ReadDecisions`, the rea
 `just write` uses, so the two never disagree on a name. Alternative: note names in the
 file, rejected because the agent never writes note names elsewhere.
 
-**Command.** `openbook borders <chapter>`, run by `just borders <chapter>`. It:
+**Command.** `cmd/borders`, a small program of its own rather than a subcommand of
+`openbook`, run by `just borders <chapter>`. It:
 
 1. refuses the chapter if it has no chapter note or no decisions file;
 2. checks the chapter's borders file against the schema, then stops on any name no

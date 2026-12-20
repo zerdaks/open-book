@@ -18,7 +18,7 @@
 - [x] 3.1 Write `internal/borders/borders.yaml`, embedded in `internal/borders`, as a schema in the form of `formalize-schemas`' `decisions.yaml`; verify the design's example passes it and a file with a missing `places`, a verse that is not a number or an unknown field fails
 - [x] 3.2 In `internal/borders`, read a chapter's borders file, check its shape against `internal/borders/borders.yaml`, and resolve its names through `write.ReadDecisions`; verify with tests for a valid file, a misshapen one, an unknown name and a missing chapter
 - [x] 3.3 Write each description's note, keep existing styles, give new ones the lowest free number and delete notes no longer listed; verify with tests for a first write, a second description, a re-run and a removal, and that no other note changes
-- [ ] 3.4 Add `openbook borders <chapter>` to `cmd/openbook/main.go` with the same exit codes as `write`, and a `just borders` target in the `vault` group; verify with `main_test.go` cases and `just --list`
+- [x] 3.4 Add `cmd/borders/main.go`, its own small program rather than an `openbook` subcommand, with the same exit codes as `write`, and a `just borders` target in the `vault` group; verify with `main_test.go` cases and `just --list`
 
 ## 4. Skill
 

@@ -1,5 +1,5 @@
 # The form of a chapter's borders file, agent/borders/<book>-<chapter>.yaml, which
-# `openbook borders` reads and checks against this file. What counts as a border
+# `just borders` reads and checks against this file. What counts as a border
 # description is in the rules of .claude/skills/add-borders/SKILL.md. A chapter that
 # describes no border has no borders file.
 #
