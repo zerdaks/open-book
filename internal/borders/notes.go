@@ -159,7 +159,9 @@ func borderNote(b Border, book sources.Book, chapter, style int, body string) (s
 
 	var f write.FrontMatter
 
-	f.Texts("aliases", b.RegionName+" ("+strings.Join(displays, ", ")+")")
+	// "Canaan (land)" reads "Canaan (Genesis 10:19)", not "Canaan (land) (Genesis 10:19)".
+	name, _, _ := strings.Cut(b.RegionName, " (")
+	f.Texts("aliases", name+" ("+strings.Join(displays, ", ")+")")
 	f.Text("instance_of", "border")
 	f.Link("border_of", "[["+b.Region+"]]")
 	f.Links("border_places", places...)
