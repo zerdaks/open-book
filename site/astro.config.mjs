@@ -2,15 +2,13 @@
 import { satteri } from "@astrojs/markdown-satteri";
 import { defineConfig } from "astro/config";
 
-// The path GitHub Pages serves the site under.
-const base = "/open-book/";
+// The path the site is served under: its domain's root.
+const base = "/";
 
 export default defineConfig({
   base,
-  // The public address, without the base. If the site gets its own domain, set
-  // it here, change base to "/" and add the sitemap to public/robots.txt, which
-  // crawlers only read at a domain's root.
-  site: "https://zerdaks.github.io",
+  // The public address, without the base.
+  site: "https://openbookbible.org",
   markdown: {
     processor: satteri({
       mdastPlugins: [
