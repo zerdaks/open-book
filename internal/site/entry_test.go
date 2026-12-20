@@ -20,6 +20,7 @@ func TestPages_Person(t *testing.T) {
 layout: "../../layouts/Entry.astro"
 title: "Abraham"
 description: "Abraham: facts, relationships and verses."
+type: "people"
 ---
 
 **Person** Also called Abram

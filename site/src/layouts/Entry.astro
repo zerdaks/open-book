@@ -5,15 +5,12 @@ import { annotationTypes } from "../lib/toggles";
 import Base from "./Base.astro";
 
 interface Props {
-  frontmatter: PlacePage & { description: string };
+  // Its type, such as "places", gives its colour.
+  frontmatter: PlacePage & { description: string; type: string };
 }
 
 const { frontmatter } = Astro.props;
-const { title, description, map, kind, certainty } = frontmatter;
-// The folder of its address, such as "places", which gives its colour.
-const type = Astro.url.pathname
-  .slice(import.meta.env.BASE_URL.length)
-  .split("/")[0];
+const { title, description, type, map, kind, certainty } = frontmatter;
 // The list of its type, named in the site's header.
 const list = annotationTypes.find(({ key }) => key === type);
 const section = list && {

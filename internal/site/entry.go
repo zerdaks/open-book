@@ -120,6 +120,8 @@ func (s site) entryPage(n vault.Note) Page {
 	front := frontMatter(entryPath, entryLayout, append([]field{
 		{"title", title(n)},
 		{"description", title(n) + ": facts, relationships and verses."},
+		// Its kind, such as "places", which gives its colour and its list.
+		{"type", folder},
 	}, mapFields(n)...)...)
 
 	return Page{Path: entryPath, Contents: front + "\n" + strings.Join(blocks, "\n\n") + "\n"}

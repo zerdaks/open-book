@@ -59,7 +59,9 @@ func (s site) listPages() []Page {
 
 	for _, l := range lists {
 		listPath := l.folder + "/index.md"
-		front := frontMatter(listPath, listLayout, field{"title", l.title}, field{"description", l.description})
+		// Its kind, such as "people", which gives its colour and its order.
+		front := frontMatter(listPath, listLayout,
+			field{"title", l.title}, field{"description", l.description}, field{"type", l.folder})
 
 		entries := byFolder[l.folder]
 		if len(entries) == 0 {
