@@ -4,9 +4,11 @@
 // only when the reader asks. Nothing is loaded until the reader opens it.
 import type {
   ExpressionSpecification,
+  FilterSpecification,
   Map,
   StyleSpecification,
 } from "maplibre-gl";
+import { outlineBounds, outlineFeatures, type Outline } from "../lib/outlines";
 import type { Place } from "../lib/places";
 
 const tiles = "https://tiles.openfreemap.org";
@@ -21,6 +23,9 @@ function addMap(dialog: HTMLDialogElement, link: HTMLAnchorElement) {
   const view = dialog.querySelector<HTMLElement>(".view");
   const modern = dialog.querySelector<HTMLButtonElement>(".modern");
   const legend = dialog.querySelector<HTMLElement>(".legend");
+  const outlineButtons = [
+    ...dialog.querySelectorAll<HTMLButtonElement>(".outlines button"),
+  ];
   if (!view) return;
   let map: Map | undefined;
   // Where the map opened, for the button that returns to it.
@@ -33,6 +38,14 @@ function addMap(dialog: HTMLDialogElement, link: HTMLAnchorElement) {
       if (map?.getLayer(layer))
         map.setLayoutProperty(layer, "visibility", shown ? "visible" : "none");
     }
+  }
+
+  // Draws only the outlines whose buttons are pressed.
+  function shownOutlines(): FilterSpecification {
+    const styles = outlineButtons
+      .filter((button) => button.getAttribute("aria-pressed") === "true")
+      .map((button) => Number(button.dataset.style));
+    return ["in", ["get", "style"], ["literal", styles]];
   }
 
   async function draw(view: HTMLElement) {
@@ -54,18 +67,26 @@ function addMap(dialog: HTMLDialogElement, link: HTMLAnchorElement) {
 
       view.textContent = "";
       library.setWorkerUrl(worker);
+      const outlines: Outline[] = JSON.parse(dialog.dataset.outlines ?? "[]");
       const [latitude, longitude] = here.coordinates;
       start = { center: [longitude, latitude], zoom: zoom(places, here) };
+      // A region with outlines opens with all of them in view.
+      const bounds = outlineBounds(outlines);
       map = new library.Map({
         container: view,
-        style: style(places, here),
+        style: style(places, here, outlines, shownOutlines()),
         ...start,
+        ...(bounds && { bounds, fitBoundsOptions: { padding: 48 } }),
         maxZoom: 13,
         dragRotate: false,
         pitchWithRotate: false,
         touchPitch: false,
         attributionControl: { compact: false },
       });
+      if (bounds) {
+        const { lng, lat } = map.getCenter();
+        start = { center: [lng, lat], zoom: map.getZoom() };
+      }
       map.touchZoomRotate.disableRotation();
       map.keyboard.disableRotation();
       map.addControl(
@@ -102,6 +123,13 @@ function addMap(dialog: HTMLDialogElement, link: HTMLAnchorElement) {
     showModern(modern?.getAttribute("aria-pressed") !== "true"),
   );
   on(".centre", () => start && map?.flyTo(start));
+  for (const button of outlineButtons) {
+    button.addEventListener("click", () => {
+      const shown = button.getAttribute("aria-pressed") !== "true";
+      button.setAttribute("aria-pressed", String(shown));
+      if (map?.getLayer("outlines")) map.setFilter("outlines", shownOutlines());
+    });
+  }
   on(".in", () => map?.zoomIn());
   on(".out", () => map?.zoomOut());
   on(".close", () => dialog.close());
@@ -204,7 +232,12 @@ const englishName: ExpressionSpecification = [
   ["get", "name"],
 ];
 
-function style(places: Place[], here: Place): StyleSpecification {
+function style(
+  places: Place[],
+  here: Place,
+  outlines: Outline[],
+  shown: FilterSpecification,
+): StyleSpecification {
   const paper = colour("--paper");
   const hidden = { visibility: "none" } as const;
   return {
@@ -231,6 +264,7 @@ function style(places: Place[], here: Place): StyleSpecification {
           })),
         },
       },
+      outlines: { type: "geojson", data: outlineFeatures(outlines) },
     },
     layers: [
       {
@@ -310,6 +344,19 @@ function style(places: Place[], here: Place): StyleSpecification {
           "text-color": colour("--modern"),
           "text-halo-color": paper,
           "text-halo-width": 1.5,
+        },
+      },
+      {
+        // A region's borders as the text describes them, below the names.
+        id: "outlines",
+        type: "line",
+        source: "outlines",
+        filter: shown,
+        layout: { "line-join": "round", "line-cap": "round" },
+        paint: {
+          "line-color": colour("--places"),
+          "line-width": ["get", "width"],
+          "line-dasharray": ["array", "number", ["get", "dash"]],
         },
       },
       {

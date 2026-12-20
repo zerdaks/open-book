@@ -869,6 +869,58 @@ main > ul:has(a[href*="/bible/"]) + p {
   stroke-width: 2;
 }
 
+/* Each border the text describes, below the bar: a sample of its line and its
+   verses, which shows or hides it */
+.map .outlines {
+  position: absolute;
+  z-index: 3;
+  top: calc(0.8rem + 1.5rem + 0.4rem);
+  left: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.7rem;
+  line-height: 1.4rem;
+}
+
+.map .outlines button {
+  padding: 0 0.6rem 0 0.4rem;
+  border: 0;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--paper) 70%, transparent);
+  backdrop-filter: blur(4px);
+  color: var(--body);
+  font: inherit;
+  cursor: pointer;
+}
+
+.map .outlines button[aria-pressed="false"] {
+  color: var(--muted);
+  opacity: 0.6;
+}
+
+.map .outlines button:hover {
+  color: var(--ink);
+}
+
+.map .outlines button:focus-visible {
+  outline: 2px solid var(--muted);
+  outline-offset: 2px;
+}
+
+.map .outlines svg {
+  width: 1.5rem;
+  height: 0.4rem;
+  margin-right: 0.35rem;
+  vertical-align: 0.05rem;
+  stroke: var(--places);
+  stroke-linecap: round;
+}
+
 /* The credit the map service asks for */
 .map .view .maplibregl-ctrl-attrib {
   background: none;
