@@ -254,8 +254,9 @@ func (s site) chapterPage(c vault.Note, previous, next *vault.Note) Page {
 
 		b.WriteString("\n")
 
+		// The verse number links to the verse, so a reader can copy its link.
 		if v.Number > 0 {
-			fmt.Fprintf(&b, "**%d** ", v.Number)
+			fmt.Fprintf(&b, "[**%d**](#v%d) ", v.Number, v.Number)
 		}
 
 		text := s.verseText(v.Text)

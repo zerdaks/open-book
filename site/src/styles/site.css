@@ -333,8 +333,8 @@ main > ul:has(a[href*="/bible/"]) + p {
   scroll-margin-top: 2rem;
 }
 
-/* The verse number. */
-.chapter p > strong:first-child {
+/* The verse number, a link to its verse. */
+.chapter p > a[href^="#v"]:first-child {
   font-family: var(--serif);
   font-size: 0.85em;
   font-style: italic;
@@ -342,6 +342,14 @@ main > ul:has(a[href*="/bible/"]) + p {
   color: var(--muted);
   margin-right: 0.2em;
   vertical-align: 0.3em;
+}
+
+.chapter p > a[href^="#v"]:first-child strong {
+  font-weight: inherit;
+}
+
+.chapter p > a[href^="#v"]:first-child:hover {
+  color: var(--ink);
 }
 
 /* Names: underlined in their type's colour. */
