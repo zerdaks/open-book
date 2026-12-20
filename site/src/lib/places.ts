@@ -22,26 +22,17 @@ export interface PlacePage {
   verse_count?: number;
 }
 
-// Returns the places to show on the maps: those with a page, by its address,
-// then the landmarks that don't have one yet.
-export function places(
-  pages: Record<string, PlacePage>,
-  landmarks: Place[],
-): Place[] {
-  const own = Object.entries(pages).flatMap(([href, page]): Place[] => {
-    if (!page.coordinates) return [];
-    return [
-      {
-        // A map has no need of what tells two names apart, as in "Haran (city)".
-        name: page.title.replace(/ \(.*\)$/, ""),
-        kind: page.kind === "region" ? "region" : "town",
-        coordinates: page.coordinates,
-        href,
-        ...(page.certainty && { certainty: page.certainty }),
-        ...(page.verse_count && { verseCount: page.verse_count }),
-      },
-    ];
-  });
+// A place as the build lists it in places.json, its kind as OpenBible.info
+// calls it, such as "settlement".
+export type ListedPlace = Omit<Place, "kind"> & { kind?: string };
+
+// Returns the places to show on the maps: those the build lists, then the
+// landmarks it doesn't list yet.
+export function places(listed: ListedPlace[], landmarks: Place[]): Place[] {
+  const own = listed.map((place): Place => ({
+    ...place,
+    kind: place.kind === "region" ? "region" : "town",
+  }));
   const names = new Set(own.map((place) => place.name));
 
   return [...own, ...landmarks.filter((place) => !names.has(place.name))];
