@@ -22,4 +22,4 @@
 
 ## 4. Integration
 
-- [ ] 4.1 Run `just check`, `just lint`, `just test` and `just build` on the vault, and in the dev server open Haran's map: it shows only Genesis 11's places, ranked by verse count, each kind in its colour, and opens at its view
+- [x] 4.1 Run `just check`, `just lint`, `just test` and `just build` on the vault, and in the dev server open Haran's map: it shows only Genesis 11's places, ranked by verse count, each kind in its colour, and opens at its view
