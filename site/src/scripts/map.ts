@@ -9,7 +9,11 @@ import type {
   StyleSpecification,
 } from "maplibre-gl";
 import { outlineBounds, outlineFeatures, type Outline } from "../lib/outlines";
-import type { Place } from "../lib/places";
+import {
+  places as withLandmarks,
+  type ListedPlace,
+  type Place,
+} from "../lib/places";
 
 const tiles = "https://tiles.openfreemap.org";
 
@@ -51,14 +55,21 @@ function addMap(dialog: HTMLDialogElement, link: HTMLAnchorElement) {
   async function draw(view: HTMLElement) {
     view.textContent = "Loading the map…";
     try {
-      const [library, { default: worker }, { default: css }, response] =
-        await Promise.all([
-          import("maplibre-gl"),
-          import("maplibre-gl/dist/maplibre-gl-worker.mjs?url"),
-          import("maplibre-gl/dist/maplibre-gl.css?url"),
-          fetch(`${import.meta.env.BASE_URL}places.json`),
-        ]);
-      const places: Place[] = await response.json();
+      const [
+        library,
+        { default: worker },
+        { default: css },
+        { default: landmarks },
+        response,
+      ] = await Promise.all([
+        import("maplibre-gl"),
+        import("maplibre-gl/dist/maplibre-gl-worker.mjs?url"),
+        import("maplibre-gl/dist/maplibre-gl.css?url"),
+        import("../data/landmarks.json"),
+        fetch(`${import.meta.env.BASE_URL}places.json`),
+      ]);
+      const listed: ListedPlace[] = await response.json();
+      const places = withLandmarks(listed, landmarks as Place[]);
       await addStylesheet(css);
       const here = places.find((place) => place.href === location.pathname);
       if (!here) throw new Error("this place is not on the map");
