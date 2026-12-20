@@ -20,10 +20,10 @@
 - [ ] 3.3 Write each description's note, keep existing styles, give new ones the lowest free number and delete notes no longer listed; verify with tests for a first write, a second description, a re-run and a removal, and that no other note changes
 - [ ] 3.4 Add `openbook borders <chapter>` to `cmd/openbook/main.go` with the same exit codes as `write`, and a `just borders` target in the `vault` group; verify with `main_test.go` cases and `just --list`
 
-## 4. Conventions and skill
+## 4. Skill
 
-- [ ] 4.1 Add a "Borders" section to `agent/conventions.md`: what counts as a description, its places and their order, and the three-place minimum; verify every rule in it is checked by `just borders` or `just check`, or is a judgement
-- [ ] 4.2 Write `.claude/skills/add-borders/SKILL.md`, user-invoked only, with the four steps of the design; verify it appears in the skill list and refuses an unimported chapter
+- [ ] 4.1 Write `.claude/skills/add-borders/SKILL.md`, user-invoked only, with the four steps of the design; verify it appears in the skill list and refuses an unimported chapter
+- [ ] 4.2 Add a "Rules" section to the skill, not to `agent/conventions.md`: what counts as a description, its places and their order, and the three-place minimum; verify every rule in it is checked by `just borders` or `just check`, or is a judgement
 
 ## 5. Outlines on the site
 
