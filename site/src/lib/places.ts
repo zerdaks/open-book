@@ -16,14 +16,14 @@ export interface Place {
   outlines?: Outline[];
 }
 
-// The front matter of a place's page, as far as the maps need it.
+// The front matter of a place's page, as far as its map needs it: whether it
+// has one, and the words of the map's bar.
 export interface PlacePage {
   title: string;
-  coordinates?: [number, number];
+  map?: boolean;
   // What OpenBible.info calls it, such as "settlement" or "region".
   kind?: string;
   certainty?: "probable" | "possible";
-  verse_count?: number;
 }
 
 // A place as the build lists it in places.json, its kind as OpenBible.info

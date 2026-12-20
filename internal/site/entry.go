@@ -120,7 +120,7 @@ func (s site) entryPage(n vault.Note) Page {
 	front := frontMatter(entryPath, entryLayout, append([]field{
 		{"title", title(n)},
 		{"description", title(n) + ": facts, relationships and verses."},
-	}, s.mapFields(n)...)...)
+	}, mapFields(n)...)...)
 
 	return Page{Path: entryPath, Contents: front + "\n" + strings.Join(blocks, "\n\n") + "\n"}
 }
@@ -153,19 +153,15 @@ func kind(n vault.Note) string {
 	return ""
 }
 
-// mapFields returns what the map on a place's page needs, and what every map
-// needs to know of the place.
-func (s site) mapFields(n vault.Note) []field {
-	at, ok := coordinates(n)
-	if !ok {
+// mapFields returns what a place's page shows of its map: that it has one, and
+// the type and certainty words in the map's bar. Everything the map draws is
+// in places.json.
+func mapFields(n vault.Note) []field {
+	if _, ok := coordinates(n); !ok {
 		return nil
 	}
 
-	fields := []field{{"coordinates", at}}
-
-	if outlines := s.outlines(n); len(outlines) > 0 {
-		fields = append(fields, field{"outlines", outlines})
-	}
+	fields := []field{{"map", true}}
 
 	if k := kind(n); k != "" {
 		fields = append(fields, field{"kind", k})
@@ -173,11 +169,6 @@ func (s site) mapFields(n vault.Note) []field {
 
 	if certainty, ok := n.Properties["certainty"].(string); ok {
 		fields = append(fields, field{"certainty", certainty})
-	}
-
-	// How often the Bible names it, which ranks its name among others.
-	if count, ok := n.Properties["verse_count"].(int); ok {
-		fields = append(fields, field{"verse_count", count})
 	}
 
 	return fields
