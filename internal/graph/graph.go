@@ -91,6 +91,18 @@ func (g *Graph) LinkedBy(name string, properties ...string) []string {
 	return g.sorted(names)
 }
 
+// Borders returns a region's border notes in Bible order, by the first verse
+// each cites.
+func (g *Graph) Borders(region string) []string {
+	names := slices.Clone(g.linkedBy[link{region, "border_of"}])
+
+	slices.SortStableFunc(names, func(x, y string) int {
+		return slices.Compare(firstVerse(g.notes[x]), firstVerse(g.notes[y]))
+	})
+
+	return names
+}
+
 // Children returns a person's children.
 func (g *Graph) Children(name string) []string {
 	return g.LinkedBy(name, "father", "mother")

@@ -27,7 +27,7 @@
 
 ## 5. Outlines on the site
 
-- [ ] 5.1 In `internal/site/entry.go`, give a region with border notes `outlines` front matter in Bible order, leaving out any with a place lacking coordinates, and a "Borders" row linking each to its verses; verify with `entry_test.go` cases for one outline, two, and one incomplete
+- [x] 5.1 In `internal/site/entry.go`, give a region with border notes `outlines` front matter in Bible order, leaving out any with a place lacking coordinates, and a "Borders" row linking each to its verses; verify with `entry_test.go` cases for one outline, two, and one incomplete
 - [ ] 5.2 In `site/src/scripts/map.ts`, draw the outlines as closed lines with the style table, below the names, and open fitted to them; put the style table and outline building in `site/src/lib/` with Vitest cases, and verify with `just test`
 - [ ] 5.3 In `Entry.astro` and `map.ts`, list each outline's verses in the legend with a sample of its line, and toggle it on selection; verify with `just lint`
 
