@@ -1,4 +1,4 @@
-// One border description of a region, as its page's front matter gives it: its
+// One border description of a region, as places.json gives it: its
 // places' latitudes and longitudes, in the order the text names them.
 export interface Outline {
   label: string;
@@ -59,19 +59,4 @@ export function outlineFeatures(outlines: Outline[]): OutlineFeatures {
       };
     }),
   };
-}
-
-// Returns the south-west and north-east corners that hold every outline, in
-// longitude and latitude, or nothing if there are none.
-export function outlineBounds(
-  outlines: Outline[],
-): [[number, number], [number, number]] | undefined {
-  const points = outlines.flatMap((outline) => outline.coordinates);
-  if (points.length === 0) return undefined;
-  const latitudes = points.map(([latitude]) => latitude);
-  const longitudes = points.map(([, longitude]) => longitude);
-  return [
-    [Math.min(...longitudes), Math.min(...latitudes)],
-    [Math.max(...longitudes), Math.max(...latitudes)],
-  ];
 }
