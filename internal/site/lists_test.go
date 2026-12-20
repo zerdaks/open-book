@@ -150,7 +150,8 @@ func TestPages_PeriodsList(t *testing.T) {
 }
 
 // a century heading names the century an entry starts in, and a part stays
-// under its larger event across centuries.
+// under its larger event across centuries, and an undated event under the one
+// it follows.
 func TestPages_CenturyHeadings(t *testing.T) {
 	event := func(name, extra string) vault.Note {
 		return note(t, "events/"+name+".md", "---\naliases:\n  - "+name+"\ninstance_of: event\n"+extra+"---\n")
@@ -166,17 +167,20 @@ func TestPages_CenturyHeadings(t *testing.T) {
 		event("a1011", "point_in_time: 1011\n"),
 		event("a2022", "point_in_time: 2022\n"),
 		event("after", "follows: \"[[a101]]\"\n"),
+		event("lone", ""),
 		event("part", "part_of: \"[[e2001]]\"\npoint_in_time: 1050\n"),
 	})
 
 	headings := regexp.MustCompile(`(?m)^## .*$`).FindAllString(pages["events/index.md"], -1)
 	assert.Equal(t, []string{
 		"## 21st century BC", "## 20th century BC", "## 1st century BC", "## 1st century AD",
-		"## 2nd century AD", "## 11th century AD", "## 21st century AD",
-	}, headings, "an undated event takes the century of the one it follows")
+		"## 2nd century AD", "## 11th century AD", "## 21st century AD", "## Undated",
+	}, headings)
 	assert.Contains(t, pages["events/index.md"], "## 21st century BC\n\n- _2001 BC_ [e2001](/events/e2001/)\n"+
 		"  - _AD 1050_ [part](/events/part/)\n\n")
-	assert.Contains(t, pages["events/index.md"], "- _AD 101_ [a101](/events/a101/)\n- [after](/events/after/)\n")
+	assert.Contains(t, pages["events/index.md"], "## 2nd century AD\n\n- _AD 101_ [a101](/events/a101/)\n"+
+		"- [after](/events/after/)\n\n## 11th century AD")
+	assert.Contains(t, pages["events/index.md"], "## Undated\n\n- [lone](/events/lone/)\n")
 }
 
 func TestOrdinal(t *testing.T) {

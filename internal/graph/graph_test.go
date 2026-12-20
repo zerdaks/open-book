@@ -115,21 +115,30 @@ func TestTimeline(t *testing.T) {
 	})
 
 	assert.Equal(t, []string{
-		"flood", "after", "later", // each undated one after the one it follows
-		"same-year", "before", "birth", // one year, by verse; "before" precedes the one that follows it
-		"b-undated", "a-undated", "circle-2", "circle-1",
+		"flood", "after", "later", // undated, after the one followed
+		"same-year", "birth", // one year, by verse
+		"b-undated", "a-undated", "before", // following nothing, by verse
+		"circle-1", "circle-2", // a loop
 	}, g.Timeline("event"))
 	assert.Equal(t, []string{"lifetime"}, g.Timeline("period"))
 
-	for name, want := range map[string]int{"flood": -2348, "later": -2348, "before": -2346, "lifetime": -2400} {
+	for name, want := range map[string]int{"flood": -2348, "birth": -2346, "lifetime": -2400} {
 		year, ok := g.Year(name)
 		assert.True(t, ok, name)
 		assert.Equal(t, want, year, name)
 	}
 
-	for _, name := range []string{"a-undated", "circle-1", "nowhere"} {
+	for _, name := range []string{"after", "later", "before", "a-undated", "circle-1", "nowhere"} {
 		_, ok := g.Year(name)
 		assert.False(t, ok, name)
+	}
+
+	for _, name := range []string{"flood", "after", "later", "birth"} {
+		assert.False(t, g.Undated(name), name)
+	}
+
+	for _, name := range []string{"before", "a-undated", "b-undated", "circle-1", "circle-2"} {
+		assert.True(t, g.Undated(name), name)
 	}
 }
 

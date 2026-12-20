@@ -15,6 +15,6 @@
 
 ## 3. Undated events
 
-- [ ] 3.1 In `internal/graph/graph.go`, remove `years()` and place notes as the design's three steps; make `Year` return only a note's own year; update `TestTimeline` so "before" moves under the undated notes, and add a case for a chain of undated notes after a dated one
-- [ ] 3.2 Verify `internal/site/lists_test.go` files an undated event after the one it follows under that event's century only when it follows it, and one that follows nothing under "Undated"
-- [ ] 3.3 Run `just build`, and verify the events and periods lists are unchanged
+- [x] 3.1 In `internal/graph/graph.go`, remove `years()` and place notes as the design's three steps; make `Year` return only a note's own year and add `Undated`; update `TestTimeline` so "before" moves under the undated notes
+- [x] 3.2 In `internal/site/lists.go`, keep an undated event that follows another under the heading before it, and put one that follows nothing under "Undated"; verify with `TestPages_CenturyHeadings`
+- [x] 3.3 Run `just build`, and verify the events and periods lists are unchanged
