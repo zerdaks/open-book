@@ -79,11 +79,13 @@ func Pages(notes []vault.Note, credits string) ([]Page, error) {
 	return pages, nil
 }
 
-// site holds the vault's notes, looked up by name.
+// site holds the vault's notes, looked up by name, and the kinds its maps
+// draw places as.
 type site struct {
 	notes  []vault.Note
 	byName map[string]vault.Note
 	graph  *graph.Graph
+	kinds  []placeKind
 }
 
 func newSite(notes []vault.Note) (site, error) {
@@ -97,7 +99,12 @@ func newSite(notes []vault.Note) (site, error) {
 		return site{}, fmt.Errorf("site: %w", err)
 	}
 
-	return site{notes: notes, byName: byName, graph: g}, nil
+	kinds, err := loadKinds(kindsYAML)
+	if err != nil {
+		return site{}, fmt.Errorf("site: %w", err)
+	}
+
+	return site{notes: notes, byName: byName, graph: g, kinds: kinds}, nil
 }
 
 // chapters returns the chapter notes in canonical order.

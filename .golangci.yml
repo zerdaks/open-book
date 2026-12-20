@@ -43,8 +43,11 @@ linters:
     depguard:
       rules:
         base: # standard library, and the module's own internal packages
-          files: ["$all", "!**/internal/vault/*.go", "!**/internal/write/*.go", "!**/internal/borders/*.go", "!**/internal/sources/inconsistencies.go", "!**/cmd/**/*.go", "!$test"]
+          files: ["$all", "!**/internal/vault/*.go", "!**/internal/write/*.go", "!**/internal/borders/*.go", "!**/internal/sources/inconsistencies.go", "!**/internal/site/kinds.go", "!**/cmd/**/*.go", "!$test"]
           allow: [$gostd, github.com/zerdaks/open-book/internal]
+        kinds: # reads kinds.yaml
+          files: ["**/internal/site/kinds.go"]
+          allow: [$gostd, go.yaml.in/yaml/v3]
         inconsistencies: # reads inconsistencies.yaml
           files: ["**/internal/sources/inconsistencies.go"]
           allow: [$gostd, go.yaml.in/yaml/v3]
