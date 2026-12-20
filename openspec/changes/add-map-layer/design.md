@@ -65,6 +65,7 @@ unique even when one chapter describes a region twice.
 
 | Property        | Value                                         | Wikidata                    |
 | --------------- | --------------------------------------------- | --------------------------- |
+| `instance_of`   | `border` (row extended to `border`)           | P31, Q133346 border         |
 | `border_of`     | a place                                       | none: the project's own     |
 | `border_places` | places, in the order the text names them      | none: the project's own     |
 | `verses`        | verse links (row extended to `border`)        | P958                        |

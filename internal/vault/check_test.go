@@ -316,7 +316,7 @@ func TestCheck_VerseCount(t *testing.T) {
 // borderNote returns a border note of Canaan with the given properties in
 // place of its own.
 func borderNote(borderOf, borderPlaces, style, verses string) string {
-	return noteFile("aliases:\n  - Canaan (Genesis 10:19)\nborder_of: "+borderOf+"\nborder_places:"+borderPlaces+
+	return noteFile("aliases:\n  - Canaan (Genesis 10:19)\ninstance_of: border\nborder_of: "+borderOf+"\nborder_places:"+borderPlaces+
 		"\nstyle: "+style+"\nverses:"+verses+"\nsources:\n  - Berean Standard Bible\n", "")
 }
 
@@ -349,10 +349,18 @@ func TestCheck_BorderProperties(t *testing.T) {
 	assert.Equal(t, []string{
 		`borders/canaan-genesis-10-19.md: missing required property "border_of"`,
 		`borders/canaan-genesis-10-19.md: missing required property "border_places"`,
+		`borders/canaan-genesis-10-19.md: missing required property "instance_of"`,
 		`borders/canaan-genesis-10-19.md: missing required property "style"`,
 	}, check(t, map[string]string{
 		"borders/canaan-genesis-10-19.md": noteFile("aliases:\n  - Canaan (Genesis 10:19)\nsources:\n  - Berean Standard Bible\n", ""),
 	}))
+
+	wrongType := withPlaces("canaan", "sidon", "gerar", "gaza")
+	wrongType["borders/canaan-genesis-10-19.md"] = strings.Replace(
+		borderNote(region, places, "1", verses), "instance_of: border", "instance_of: event", 1)
+	assert.Equal(t, []string{
+		`borders/canaan-genesis-10-19.md: instance_of is "event", but the note is in the folder for border notes`,
+	}, check(t, wrongType))
 
 	assert.Equal(t, []string{
 		`events/flood.md: property "style" is not stored in a event note`,

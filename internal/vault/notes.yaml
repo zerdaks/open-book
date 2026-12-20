@@ -29,11 +29,11 @@ properties:
     value: texts
     description: The note's names, its readable name first. Obsidian's own property.
   instance_of:
-    stored_in: [person, place, group, event, period]
+    stored_in: [person, place, group, event, period, border]
     required: true
     value: any
     wikidata: [P31]
-    description: The note's type, person, place, group, event or period, which is also its folder's.
+    description: The note's type, person, place, group, event, period or border, which is also its folder's.
   father:
     stored_in: [person]
     value: link
