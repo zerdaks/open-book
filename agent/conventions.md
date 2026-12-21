@@ -60,7 +60,11 @@ chapter names nobody.
 
 - If another chapter's file already has an entity, refer to it by its readable name, and
   correct it there.
-- Give every ID the sources have for the entity.
+- Give every ID the sources have for the entity, except what their links give. For a
+  place, `just write` follows Theographic's record to OpenBible.info, and OpenBible.info's
+  to TIPNR and Wikidata. Give `openbible`, `tipnr` or `wikidata` only where the links give
+  none, several, or a wrong one, and report each override under Settled. `just write`
+  lists each one a decision repeats or overrides.
 - A period is a Theographic event that other events are part of, and that names a
   stretch of time rather than something that happened.
 - Name the entities that others refer to, such as a father or a birthplace, even if the
@@ -157,8 +161,9 @@ location, or when the user settled a disagreement between sources.
 ### Wikidata
 
 Give the `wikidata` ID of the item for the entity itself, if there is one, after checking
-that the item describes the same entity. The Wikidata IDs in the brief are those of modern
-sites, which are often not the ancient place's own item.
+that the item describes the same entity. The Wikidata IDs of a modern site in the brief
+are often not the ancient place's own item, and a place's linked one can also be the
+modern town's: Haran's links give Harran, Q199547, not Carrhae, Q3660711.
 
 ### Events Theographic lacks
 
