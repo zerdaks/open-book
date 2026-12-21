@@ -183,7 +183,14 @@ func (s site) facts(n vault.Note) []string {
 
 	row := func(label, value string) { rows = append(rows, "- **"+label+"** "+value) }
 
-	dated := func(label, date string) { row(label, date+" _traditional chronology_") }
+	// A date is in the note's chronology, such as "traditional".
+	dated := func(label, date string) {
+		if chronology, ok := n.Properties["chronology"].(string); ok {
+			date += " _" + chronology + " chronology_"
+		}
+
+		row(label, date)
+	}
 
 	if born, ok := n.Properties["date_of_birth"].(int); ok {
 		dated("Born", year(born))

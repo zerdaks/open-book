@@ -94,7 +94,7 @@ func TestPages_Map(t *testing.T) {
 // the text of a note follows its facts, as Markdown with its links converted.
 func TestPages_EntryText(t *testing.T) {
 	pages := pagesOf(t, []vault.Note{
-		note(t, "people/shelah.md", "---\naliases:\n  - Shelah\ndate_of_birth: 5\nsources:\n  - TIPNR\n---\n\n"+
+		note(t, "people/shelah.md", "---\naliases:\n  - Shelah\ndate_of_birth: 5\nchronology: traditional\nsources:\n  - TIPNR\n---\n\n"+
 			"*See* [[arphaxad|Arphaxad]] and [[luke-3#^v36|Luke 3:36]].\n"),
 		note(t, "people/arphaxad.md", "---\naliases:\n  - Arphaxad\n---\n"),
 	})
