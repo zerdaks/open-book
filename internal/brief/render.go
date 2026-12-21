@@ -175,6 +175,7 @@ func (b Brief) theographic(w *writer) {
 		w.field("other names", b.list(p.OtherNames))
 		w.field("feature type", p.FeatureType)
 		w.field("part of", b.list(p.PartOf))
+		w.field("OpenBible.info place", p.OpenBibleID())
 
 		if p.Latitude != "" {
 			w.field("coordinates", p.Latitude+", "+p.Longitude)
@@ -214,6 +215,8 @@ func (b Brief) geocoding(w *writer) {
 		w.linef("### %s (%s)", p.Name, p.ID)
 		w.linef("")
 		w.field("types", strings.Join(p.Types, ", "))
+		w.field("TIPNR", strings.Join(p.TIPNR, ", "))
+		w.field("Wikidata", strings.Join(p.Wikidata, ", "))
 
 		if len(p.Identifications) > 0 {
 			w.linef("- candidate sites, most likely first:")
