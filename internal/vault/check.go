@@ -48,11 +48,6 @@ var allTypes = []string{chapter, person, place, group, event, period, border}
 
 var (
 	slug = regexp.MustCompile(`^[a-z0-9]+(-[a-z0-9]+)*$`)
-	// oneLink matches a value that is a single wikilink and nothing else.
-	oneLink = regexp.MustCompile(`^\[\[[^\[\]]+\]\]$`)
-	itemID  = regexp.MustCompile(`^Q[0-9]+$`)
-	// wikidataProperty matches a Wikidata property ID, such as P22.
-	wikidataProperty = regexp.MustCompile(`^P[0-9]+$`)
 )
 
 // Check reports every way the notes break the conventions, sorted by path.
@@ -82,8 +77,7 @@ func Check(notes []Note) []Problem {
 			continue
 		}
 
-		checkProperties(n, noteType, report)
-		checkValues(n, report)
+		checkSchema(n, noteType, report)
 		checkChronology(n, report)
 		checkLinkForms(n, report)
 		checkVerseLinks(n, byName, report)
@@ -136,142 +130,10 @@ func checkName(n Note, report reporter) {
 	}
 }
 
-// checkProperties reports required properties that are missing, properties
-// that are unknown or stored in the wrong type of note, and inverses.
-func checkProperties(n Note, noteType string, report reporter) {
-	names := make([]string, 0, len(n.Properties))
-	for name := range n.Properties {
-		names = append(names, name)
-	}
-
-	sort.Strings(names)
-
-	for _, name := range names {
-		if of, ok := inverses[name]; ok {
-			report(n, "%q is the inverse of %s: it is derived, never stored", name, of)
-
-			continue
-		}
-
-		p, ok := properties[name]
-		if !ok {
-			report(n, "unknown property %q", name)
-
-			continue
-		}
-
-		if !slices.Contains(p.types, noteType) {
-			report(n, "property %q is not stored in a %s note", name, noteType)
-		}
-	}
-
-	required := make([]string, 0, len(properties))
-	for name, p := range properties {
-		if p.required && slices.Contains(p.types, noteType) {
-			required = append(required, name)
-		}
-	}
-
-	sort.Strings(required)
-
-	for _, name := range required {
-		if isEmpty(n.Properties[name]) {
-			report(n, "missing required property %q", name)
-		}
-	}
-
-	if noteType != chapter {
-		if got, ok := n.Properties["instance_of"].(string); ok && got != noteType {
-			report(n, "instance_of is %q, but the note is in the folder for %s notes", got, noteType)
-		}
-	}
-}
-
-// checkValues reports property values that do not have the form the property
-// schema gives them. An empty value is left to checkProperties, and
-// coordinate_location: [] records that a place has no site.
-func checkValues(n Note, report reporter) {
-	names := make([]string, 0, len(n.Properties))
-	for name := range n.Properties {
-		names = append(names, name)
-	}
-
-	sort.Strings(names)
-
-	for _, name := range names {
-		value := n.Properties[name]
-		kind := properties[name].value
-
-		if kind != anyValue && !isEmpty(value) && !hasForm(kind, value) {
-			report(n, "%q must be %s", name, valueForms[kind])
-		}
-	}
-}
-
-// hasForm reports whether a value, which is not empty, has the form kind.
-func hasForm(kind valueKind, value any) bool {
-	switch kind {
-	case linkValue:
-		s, ok := value.(string)
-
-		return ok && oneLink.MatchString(s)
-	case linksValue:
-		return eachItem(value, func(item any) bool { return hasForm(linkValue, item) })
-	case yearValue:
-		_, ok := value.(int)
-
-		return ok
-	case coordinatesValue:
-		at, ok := value.([]any)
-		if !ok || len(at) != 2 {
-			return false
-		}
-
-		lat, latOK := number(at[0])
-		lon, lonOK := number(at[1])
-
-		return latOK && lonOK && lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180
-	case confidenceValue:
-		c, ok := value.(int)
-
-		return ok && c >= 0 && c <= 1000
-	case countValue:
-		c, ok := value.(int)
-
-		return ok && c > 0
-	case textsValue:
-		return eachItem(value, func(item any) bool { return hasForm(textValue, item) })
-	case textValue:
-		s, ok := value.(string)
-
-		return ok && s != ""
-	case certaintyValue:
-		return value == "probable" || value == "possible"
-	case itemIDValue:
-		s, ok := value.(string)
-
-		return ok && itemID.MatchString(s)
-	default:
-		return true
-	}
-}
-
-// eachItem reports whether value is a list whose every item passes ok.
-func eachItem(value any, ok func(any) bool) bool {
-	items, isList := value.([]any)
-
-	return isList && !slices.ContainsFunc(items, func(item any) bool { return !ok(item) })
-}
-
-// number returns a YAML number, whole or not, as a float.
-func number(value any) (float64, bool) {
-	switch v := value.(type) {
-	case int:
-		return float64(v), true
-	case float64:
-		return v, true
-	default:
-		return 0, false
+// checkSchema reports how a note's properties break its type's schema.
+func checkSchema(n Note, noteType string, report reporter) {
+	for _, message := range loaded.problems(noteType, n.Properties) {
+		report(n, "%s", message)
 	}
 }
 

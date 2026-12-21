@@ -26,22 +26,19 @@ properties:
     x-wikidata: P625
   coordinate_confidence:
     description: OpenBible.info's own confidence in the coordinates.
-    type: integer
-    minimum: 0
-    maximum: 1000
+    $ref: common.schema.yaml#/$defs/confidence
   verse_count:
     description: >-
       How many verses name it: each verse counted once across every Theographic record
       the note is built from, in the whole Bible, not only the imported chapters.
       Theographic's own count.
-    type: integer
-    minimum: 1
+    $ref: common.schema.yaml#/$defs/count
   sources:
     description: The names of the sources the note is built from.
     $ref: common.schema.yaml#/$defs/strings
     x-wikidata: P248
   certainty:
-    enum: [probable, possible]
+    $ref: common.schema.yaml#/$defs/certainty
     x-wikidata: P1480
   wikidata:
     description: The entity's own Wikidata item.

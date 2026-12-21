@@ -295,7 +295,7 @@ func TestCheck_PropertyValues(t *testing.T) {
 
 	assert.Equal(t, []string{
 		`places/haran.md: "coordinate_confidence" must be a whole number from 0 to 1000`,
-		`places/haran.md: "coordinate_location" must be a latitude and a longitude, such as [36.8667, 39.0333]`,
+		`places/haran.md: "coordinate_location" must be a latitude and a longitude, such as [36.8667, 39.0333], or [] for a place with no site`,
 		`places/haran.md: "place_type" must be a list of text`,
 		`places/haran.md: "sources" must be a list of text`,
 	}, check(t, map[string]string{

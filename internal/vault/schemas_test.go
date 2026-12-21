@@ -43,6 +43,9 @@ func TestCommonSchema(t *testing.T) {
 		{"string", []string{`Theographic Bible Metadata`}, []string{`""`, `3`, `[a]`}},
 		{"strings", []string{`[region, city]`}, []string{`[]`, `[""]`, `region`}},
 		{"item-id", []string{`Q9181`}, []string{`9181`, `P22`, `""`}},
+		{"count", []string{`1`, `277`}, []string{`0`, `-3`, `many`, `1.5`}},
+		{"confidence", []string{`0`, `1000`}, []string{`-1`, `1001`, `high`}},
+		{"certainty", []string{`probable`, `possible`}, []string{`likely`, `""`}},
 	}
 
 	for _, tt := range tests {
@@ -110,7 +113,7 @@ func TestTypeSchemas_Agree(t *testing.T) {
 
 			if id, ok := d["x-wikidata"]; ok {
 				s, _ := id.(string)
-				assert.Regexp(t, wikidataProperty, s, "%s: %s", file, name)
+				assert.Regexp(t, `^P[0-9]+$`, s, "%s: %s", file, name)
 			}
 
 			if names, ok := d["x-derived"].([]any); ok {

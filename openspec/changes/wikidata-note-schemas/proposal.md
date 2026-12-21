@@ -61,6 +61,5 @@ None. The change skips specs.
   `internal/write/annotation.go` and `internal/brief/render.go`; a description in
   `internal/write/decisions.yaml`; and the lint exceptions in `.golangci.yml`.
 - New dependency: a Go JSON Schema library, such as `santhosh-tekuri/jsonschema`.
-- Messages: `just check` reports the library's errors in place of today's worded forms,
-  and `check_test.go` changes with them.
+- Messages: `just check` keeps today's wording, taken from the schemas' descriptions.
 - Vault: no note changes; `just check` passes.

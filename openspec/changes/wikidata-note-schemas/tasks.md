@@ -8,9 +8,9 @@
 
 ## 2. The check reads the schemas
 
-- [ ] 2.1 Replace the `notes.yaml` loader in `internal/vault/schema.go` with one that embeds and compiles the schemas once, and derives `Stores`, `IsDate` and the derived names, in file order, from them; verify with `schema_test.go` rewritten for the schemas: `Stores("person", "father")`, `IsDate("start_time")`, not `IsDate("father")`, and "father and mother" for `children`
-- [ ] 2.2 Replace `checkProperties` and `checkValues` with `checkSchema`, which validates a note's front matter against its folder's schema and reports each failing property as `"<property>": <message>`, with today's message for a stored derived name; verify with `check_test.go`'s cases for unknown, misplaced, derived, missing and wrongly formed properties and a wrong `instance_of`, updated to the new messages
-- [ ] 2.3 Delete `internal/vault/notes.yaml`, `valueKinds`, `forms` and the code only they used; verify with `just lint` and `just test`
+- [x] 2.1 Replace the `notes.yaml` loader in `internal/vault/schema.go` with one that embeds and compiles the schemas once, and derives `Stores`, `IsDate` and the derived names, in file order, from them; verify with `schema_test.go` rewritten for the schemas: `Stores("person", "father")`, `IsDate("start_time")`, not `IsDate("father")`, and "father and mother" for `children`
+- [x] 2.2 Replace `checkProperties` and `checkValues` with `checkSchema`, which validates a note's front matter against its folder's schema and reports each failing property in today's wording, a wrong value as `"<property>" must be <its value type's description>`; verify with `check_test.go`'s cases for unknown, misplaced, derived, missing and wrongly formed properties and a wrong `instance_of`
+- [x] 2.3 Delete `internal/vault/notes.yaml`, `valueKinds`, `forms` and the code only they used; verify with `just lint` and `just test`
 
 ## 3. References
 

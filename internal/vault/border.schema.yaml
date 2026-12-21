@@ -29,8 +29,7 @@ properties:
     description: >-
       The border's line on the map, kept for good and not shared with another border of
       its region. The project's own.
-    type: integer
-    minimum: 1
+    $ref: common.schema.yaml#/$defs/count
   sources:
     description: The names of the sources the note is built from.
     $ref: common.schema.yaml#/$defs/strings

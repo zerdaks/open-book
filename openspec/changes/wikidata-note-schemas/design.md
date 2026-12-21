@@ -42,13 +42,13 @@ schema is chosen by its folder, through the existing `noteTypes` table. Compilin
 package load, as `mustLoadSchema` does today, keeps a broken schema a test failure
 rather than a run-time one.
 
-**`common.schema.yaml` holds the value types, named after Wikidata's datatypes where
+**`common.schema.yaml` holds every value type, named after Wikidata's datatypes where
 they match.** `item` (a link such as `"[[terah]]"`), `items`, `time` (a whole year),
 `globe-coordinate` (a latitude and a longitude in range, or `[]`), `string` (not
-empty), `strings` and `item-id` (`Q` and digits). Today's `confidence`, `count` and
-`certainty` forms are used by one property each, so they sit inline in its schema as
-`minimum`/`maximum` or `enum`. A list type sets `minItems: 1`, so an empty value fails
-as it does today for required properties; no note has one.
+empty), `strings` and `item-id` (`Q` and digits), and the project's own `count`,
+`confidence` and `certainty`. Each has a `description` worded as the form a wrong value
+must take. A list type sets `minItems: 1`, so an empty value fails as it does today for
+required properties; no note has one.
 
 **One property, one block, repeated per type.** A property stored in several types,
 such as `sources`, is written in each type's schema rather than shared through `$ref`
@@ -69,12 +69,14 @@ today, and that no derived name is also a property.
 `time`", and the derived names come from `x-derived`, kept in file order so a message
 still reads "father and mother".
 
-**Problems are the library's, one per failing property.** `checkProperties` and
-`checkValues` become one `checkSchema`, which validates the front matter and reports
-each leaf error as `"<property>": <message>`. An extra property that is a derived name
-keeps today's message, that it is derived and never stored, in place of the
-library's. `checkChronology` stays in Go: it ties the dates to `chronology`, and the
-first follow-up replaces it by nesting.
+**Problems keep today's wording, one per failing property.** `checkProperties` and
+`checkValues` become one `checkSchema`. Unknown, misplaced, derived and missing
+properties and a wrong `instance_of` are worded from the schemas' tables, as today. The
+library then validates the front matter, and each property it refuses is reported once
+as `"<property>" must be <its value type's description>`, such as `"father" must be a
+link, such as "[[terah]]"`; a property without a shared value type would get
+`"<property>": <the library's message>`. `checkChronology` stays in Go: it ties the
+dates to `chronology`, and the first follow-up replaces it by nesting.
 
 **yaml/v3 values go to the validator as they are.** `int`, `float64`, `string`,
 `[]any` and `map[string]any` are what the library accepts. A test with a year and
@@ -83,9 +85,6 @@ coordinates confirms it; if it does not, the front matter is passed through
 
 ## Risks / Trade-offs
 
-- [Messages lose their examples: `must be a link, such as "[[terah]]"` becomes the
-  library's pattern error] -> the property name leads each message, and the `$defs`
-  carry a `description` the message can quote if it proves unclear in use.
 - [A schema mistake passes notes it should not] -> `check_test.go` keeps its cases
   for every form and placement, run against the schemas, and the real vault must pass.
 - [A new dependency] -> one library, no transitive network or cgo.

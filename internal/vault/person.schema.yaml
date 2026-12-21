@@ -54,8 +54,7 @@ properties:
       How many verses name it: each verse counted once across every Theographic record
       the note is built from, in the whole Bible, not only the imported chapters.
       Theographic's own count.
-    type: integer
-    minimum: 1
+    $ref: common.schema.yaml#/$defs/count
   chronology:
     description: traditional, the chronology the note's dates follow.
     $ref: common.schema.yaml#/$defs/string
@@ -65,7 +64,7 @@ properties:
     $ref: common.schema.yaml#/$defs/strings
     x-wikidata: P248
   certainty:
-    enum: [probable, possible]
+    $ref: common.schema.yaml#/$defs/certainty
     x-wikidata: P1480
   wikidata:
     description: The entity's own Wikidata item.
