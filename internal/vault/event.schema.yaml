@@ -52,6 +52,7 @@ properties:
     x-wikidata: P2348
     x-gap:
       - "One value, where P2348 takes several."
+    x-derived: [events]
   follows:
     description: An event, or a period.
     $ref: common.schema.yaml#/$defs/item
@@ -67,6 +68,7 @@ properties:
     x-wikidata: P958
     x-gap:
       - "Links, where P958 takes text."
+    x-derived: [events, borders]
   point_in_time:
     $ref: common.schema.yaml#/$defs/time
     x-wikidata: P585

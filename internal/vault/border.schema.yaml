@@ -21,9 +21,11 @@ properties:
     x-wikidata: P958
     x-gap:
       - "Links, where P958 takes text."
+    x-derived: [events, borders]
   border_of:
     description: The region whose border the note traces, a place. The project's own.
     $ref: common.schema.yaml#/$defs/item
+    x-derived: [borders]
   border_places:
     description: >-
       The places the border passes, in the order the text names them. Not location,

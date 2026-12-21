@@ -53,10 +53,12 @@ properties:
     description: A place. The people born there are derived, never stored.
     $ref: common.schema.yaml#/$defs/item
     x-wikidata: P19
+    x-derived: [born_here]
   place_of_death:
     description: A place. The people who died there are derived, never stored.
     $ref: common.schema.yaml#/$defs/item
     x-wikidata: P20
+    x-derived: [died_here]
   member_of:
     description: Groups, tribes and nations.
     $ref: common.schema.yaml#/$defs/items

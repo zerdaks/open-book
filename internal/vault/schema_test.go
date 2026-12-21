@@ -18,7 +18,9 @@ func TestLoadSchema(t *testing.T) {
 	assert.True(t, IsDate("start_time"))
 	assert.False(t, IsDate("father"))
 	assert.Equal(t, "father and mother", s.inverses["children"])
-	assert.Equal(t, "participant and location", s.inverses["events"])
+	assert.Equal(t, "participant, location, time_period and verses", s.inverses["events"])
+	assert.Equal(t, "place_of_birth", s.inverses["born_here"])
+	assert.Equal(t, "verses and border_of", s.inverses["borders"])
 	assert.Equal(t, `a link, such as "[[terah]]"`, s.types[person].properties["father"])
 	assert.Equal(t, "a whole number from 0 to 1000", s.types[place].properties["coordinate_confidence"])
 }
