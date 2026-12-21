@@ -56,6 +56,11 @@ and `borders.yaml` are independent and come at the end.
 
 Each fix's decision is recorded here as its first task settles it.
 
+**Nesting (fix 2): won't fix.** Obsidian does not support nested properties: its
+Properties panel shows them as raw text, Bases cannot use them, and a link inside one
+is not a property link. So `certainty`, `chronology` and `sources` stay at the top of
+the note, and their scope `x-gap`s stay as accepted gaps.
+
 ## Risks / Trade-offs
 
 - [Every note is rewritten many times] -> each fix rewrites through `just write` and is

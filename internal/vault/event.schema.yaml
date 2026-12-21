@@ -71,20 +71,26 @@ properties:
     x-wikidata: P459
     x-gap:
       - "A word, where P459 takes an item."
-      - "On the note, where P459 is a qualifier."
+      - >-
+        On the note, where P459 is a qualifier. Won't fix: Obsidian does not support
+        nested properties.
   sources:
     description: The names of the sources the note is built from.
     $ref: common.schema.yaml#/$defs/strings
     x-wikidata: P248
     x-gap:
       - "Names, where P248 takes items."
-      - "On the note, where P248 is a reference."
+      - >-
+        On the note, where P248 is a reference. Won't fix: Obsidian does not support
+        nested properties.
   certainty:
     $ref: common.schema.yaml#/$defs/certainty
     x-wikidata: P1480
     x-gap:
       - "A word, where P1480 takes an item."
-      - "On the note, where P1480 is a qualifier."
+      - >-
+        On the note, where P1480 is a qualifier. Won't fix: Obsidian does not support
+        nested properties.
   wikidata:
     description: The entity's own Wikidata item.
     $ref: common.schema.yaml#/$defs/item-id
