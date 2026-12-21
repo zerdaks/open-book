@@ -35,9 +35,9 @@ linters:
         text: cmd/
       - path: internal/sources/ # JSON keys are the sources' own, not ours to name
         linters: [tagliatelle]
-      - path: internal/vault/schema.go # notes.yaml's keys are snake_case, like the properties it lists
+      - path: internal/vault/schema.go # the schemas' keys, such as x-derived, follow JSON Schema's
         linters: [tagliatelle]
-      - path: internal/write/schema.go # decisions.yaml's keys are snake_case, like notes.yaml's
+      - path: internal/write/schema.go # decisions.yaml's keys are snake_case, like the note properties it names
         linters: [tagliatelle]
   settings:
     depguard:

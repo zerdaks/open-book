@@ -10,7 +10,7 @@ import (
 // Markdown renders the brief for the agent to read: the verses, each with the
 // names and cross-references the sources record in it, then the record of
 // every entity involved, grouped by source. A record shows the fields that
-// fill a property in internal/vault/notes.yaml, with its names, IDs and
+// fill a property in the note schemas of internal/vault, with its names, IDs and
 // short descriptions; nothing else reaches the vault, so nothing else is shown.
 func (b Brief) Markdown() string {
 	var w writer

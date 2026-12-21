@@ -14,8 +14,8 @@
 
 ## 3. References
 
-- [ ] 3.1 Point the references to `notes.yaml` at the schemas: `agent/conventions.md`, the comments in `internal/write/annotation.go` and `internal/brief/render.go`, the description in `internal/write/decisions.yaml`, and the `tagliatelle` exclusions in `.golangci.yml`, dropping the one for `internal/vault/schema.go` if no struct tag needs it; verify that `grep -r notes.yaml` finds it only in archived changes and `just lint` passes
+- [x] 3.1 Point the references to `notes.yaml` at the schemas: `agent/conventions.md`, the comments in `internal/write/annotation.go` and `internal/brief/render.go`, the description in `internal/write/decisions.yaml`, and the `tagliatelle` exclusions in `.golangci.yml`, dropping the one for `internal/vault/schema.go` if no struct tag needs it; verify that `grep -r notes.yaml` finds it only in archived changes and `just lint` passes
 
 ## 4. The vault passes
 
-- [ ] 4.1 Run `just check` on the real vault and `just write genesis-11`: no problem is reported and no note changes; verify with `git status`
+- [x] 4.1 Run `just check` on the real vault and `just write genesis-11`: no problem is reported and no note changes; verify with `git status`

@@ -113,7 +113,7 @@ fields:
     description: >-
       Each property the decisions settle, with readable names among those the sources
       give, or [] to leave the property out. Its keys are properties the note type
-      stores, from internal/vault/notes.yaml.
+      stores, from its schema in internal/vault, such as person.schema.yaml.
 
 # Every entity has an ID from at least one of these.
 needs_one_of: [theographic, tipnr, wikipedia]
