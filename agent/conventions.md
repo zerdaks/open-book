@@ -217,8 +217,10 @@ change, like a first import.
 ## The notes
 
 `just write` writes the notes and `just check` enforces their form, which the
-`vault-model` spec describes. [internal/vault/notes.yaml](../internal/vault/notes.yaml)
-lists the properties a note can have, and `just check` reads it. The example notes in
+`vault-model` spec describes. Each note type has a JSON Schema in
+[internal/vault](../internal/vault), such as `person.schema.yaml`, that lists every
+property its notes can have, with its Wikidata property; `just check` validates each
+note against it. The example notes in
 `internal/vault/testdata/vault/` show one of each type.
 
 The text after an annotation note's front matter is for the user's own curated prose.
