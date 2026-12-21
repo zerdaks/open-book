@@ -21,12 +21,23 @@ $defs:
     minItems: 1
     items:
       $ref: "#/$defs/item"
+  outline:
+    description: Three or more links, such as - "[[sidon]]".
+    x-datatype: wikibase-item
+    x-gap:
+      - "Links to notes, where Wikidata links items."
+    type: array
+    minItems: 3
+    items:
+      $ref: "#/$defs/item"
   time:
-    description: A year, such as -2166.
+    description: A year other than 0, such as -2166.
     x-datatype: time
     x-gap:
       - "A bare year, where Wikidata's time has a precision and a calendar."
     type: integer
+    not:
+      const: 0
   globe-coordinate:
     description: >-
       A latitude and a longitude, such as [36.8667, 39.0333], or [] for a place with

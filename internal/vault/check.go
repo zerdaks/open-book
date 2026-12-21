@@ -304,31 +304,18 @@ func checkBothSides(n Note, property string, byName map[string]Note, report repo
 	}
 }
 
-// minBorderPlaces is the fewest places that make an outline.
-const minBorderPlaces = 3
-
-// checkBorder reports a border whose region or places have no note, or that
-// names too few places for an outline. Unlike other links, these may not
-// dangle: borders are added after their chapter is imported.
+// checkBorder reports a border whose region or places have no note. Unlike
+// other links, these may not dangle: borders are added after their chapter is
+// imported.
 func checkBorder(n Note, byName map[string]Note, report reporter) {
-	places := 0
-
 	for _, link := range n.Links {
 		if link.In != InProperty || (link.Property != "border_of" && link.Property != "border_places") {
 			continue
 		}
 
-		if link.Property == "border_places" {
-			places++
-		}
-
 		if _, ok := byName[link.Target]; !ok {
 			report(n, "%s %q has no note", link.Property, link.Target)
 		}
-	}
-
-	if places < minBorderPlaces && !isEmpty(n.Properties["border_places"]) {
-		report(n, "border_places names %d places: an outline needs at least %d", places, minBorderPlaces)
 	}
 }
 

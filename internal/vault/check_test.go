@@ -230,6 +230,46 @@ func TestCheck_LinkAndTagForms(t *testing.T) {
 	}))
 }
 
+// an event has a point_in_time, or a start_time and an end_time; a place has
+// coordinates and their confidence together.
+func TestCheck_Pairs(t *testing.T) {
+	event := func(extra string) string {
+		return noteFile("aliases:\n  - Flood\ninstance_of: event\nsources:\n  - TIPNR\n"+extra+"chronology: traditional\n", "")
+	}
+	place := func(extra string) string {
+		return noteFile("aliases:\n  - Ur\ninstance_of: place\n"+extra+"sources:\n  - TIPNR\n", "")
+	}
+
+	for file, want := range map[string]map[string]string{
+		"events/flood.md": {
+			"point_in_time: -2348\n":                  "",
+			"start_time: -2348\nend_time: -2347\n":    "",
+			"start_time: -2348\n":                     "has start_time, so it needs end_time",
+			"point_in_time: -2348\nend_time: -2347\n": "has point_in_time, so it cannot have start_time or end_time",
+		},
+		"places/ur.md": {
+			"coordinate_location: [30.96, 46.1]\ncoordinate_confidence: 500\n": "",
+			"coordinate_location: []\n":                                        "",
+			"coordinate_location: [30.96, 46.1]\n":                             "has coordinate_location, so it needs coordinate_confidence",
+			"coordinate_confidence: 500\n":                                     "has coordinate_confidence, so it needs coordinate_location",
+		},
+	} {
+		for extra, problem := range want {
+			content := place(extra)
+			if file == "events/flood.md" {
+				content = event(extra)
+			}
+
+			got := check(t, map[string]string{file: content})
+			if problem == "" {
+				assert.Empty(t, got, extra)
+			} else {
+				assert.Contains(t, got, file+": "+problem, extra)
+			}
+		}
+	}
+}
+
 // a date must be labelled with its chronology, and only a date.
 func TestCheck_Chronology(t *testing.T) {
 	assert.Empty(t, check(t, map[string]string{
@@ -300,7 +340,7 @@ func TestCheck_PropertyValues(t *testing.T) {
 
 	assert.Equal(t, []string{
 		`people/abraham.md: "certainty" must be "probable" or "possible"`,
-		`people/abraham.md: "date_of_birth" must be a year, such as -2166`,
+		`people/abraham.md: "date_of_birth" must be a year other than 0, such as -2166`,
 		`people/abraham.md: "father" must be a link, such as "[[terah]]"`,
 		`people/abraham.md: "member_of" must be a list of links, such as - "[[hebrews]]"`,
 		`people/abraham.md: "spouse" must be a list of links, such as - "[[hebrews]]"`,
@@ -362,8 +402,8 @@ func TestCheck_BorderProperties(t *testing.T) {
 
 	for _, c := range []struct{ borderOf, borderPlaces, style, verses, problem string }{
 		{"Canaan", places, "1", verses, `"border_of" must be a link, such as "[[terah]]"`},
-		{region, ` "[[sidon]]"`, "1", verses, `"border_places" must be a list of links, such as - "[[hebrews]]"`},
-		{region, "\n  - Sidon", "1", verses, `"border_places" must be a list of links, such as - "[[hebrews]]"`},
+		{region, ` "[[sidon]]"`, "1", verses, `"border_places" must be three or more links, such as - "[[sidon]]"`},
+		{region, "\n  - Sidon", "1", verses, `"border_places" must be three or more links, such as - "[[sidon]]"`},
 		{region, places, "0", verses, `"style" must be a whole number above 0`},
 		{region, places, "dashed", verses, `"style" must be a whole number above 0`},
 		{region, places, "1", " Genesis 10:19", `"verses" must be a list of links, such as - "[[hebrews]]"`},
@@ -428,7 +468,7 @@ func TestCheck_Border(t *testing.T) {
 	}{
 		{"missing region", "lebanon", []string{"sidon", "gerar", "gaza"}, []string{`border_of "lebanon" has no note`}},
 		{"missing place", "canaan", []string{"sidon", "lasha", "gaza"}, []string{`border_places "lasha" has no note`}},
-		{"two places", "canaan", []string{"sidon", "gaza"}, []string{`border_places names 2 places: an outline needs at least 3`}},
+		{"two places", "canaan", []string{"sidon", "gaza"}, []string{`"border_places" must be three or more links, such as - "[[sidon]]"`}},
 	} {
 		files := withPlaces("canaan", "sidon", "gerar", "gaza")
 		files["borders/canaan-genesis-10-19.md"] = borderNote(`"[[`+c.region+`]]"`, placeLinks(c.places...), "1", verses)

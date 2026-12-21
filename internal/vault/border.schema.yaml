@@ -23,14 +23,15 @@ properties:
       - "Links, where P958 takes text."
     x-derived: [events, borders]
   border_of:
-    description: The region whose border the note traces, a place. The project's own.
+    description: >-
+      The region whose border the note traces, a place with a note. The project's own.
     $ref: common.schema.yaml#/$defs/item
     x-derived: [borders]
   border_places:
     description: >-
-      The places the border passes, in the order the text names them. Not location,
-      since a border is no event. The project's own.
-    $ref: common.schema.yaml#/$defs/items
+      The places the border passes, each with a note, in the order the text names them.
+      Not location, since a border is no event. The project's own.
+    $ref: common.schema.yaml#/$defs/outline
   style:
     description: >-
       The border's line on the map, kept for good and not shared with another border of

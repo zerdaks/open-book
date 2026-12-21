@@ -40,7 +40,8 @@ func TestCommonSchema(t *testing.T) {
 	}{
 		{"item", []string{`"[[terah]]"`, `"[[haran-city|Haran]]"`}, []string{`terah`, `"[[terah]] and [[sarah]]"`, `""`, `["[[terah]]"]`}},
 		{"items", []string{`["[[terah]]", "[[sarah]]"]`}, []string{`[]`, `"[[terah]]"`, `[terah]`}},
-		{"time", []string{`-2166`, `0`}, []string{`-2166.5`, `"-2166"`, `[]`}},
+		{"time", []string{`-2166`, `1`}, []string{`0`, `-2166.5`, `"-2166"`, `[]`}},
+		{"outline", []string{`["[[a]]", "[[b]]", "[[c]]"]`}, []string{`["[[a]]", "[[b]]"]`, `["a", "b", "c"]`}},
 		{"globe-coordinate", []string{`[36.8667, 39.0333]`, `[32, 44]`, `[]`}, []string{`[36.8667]`, `[91, 0]`, `[0, 181]`, `[1, 2, 3]`, `["a", "b"]`, `36.8667`}},
 		{"string", []string{`Theographic Bible Metadata`}, []string{`""`, `3`, `[a]`}},
 		{"strings", []string{`[region, city]`}, []string{`[]`, `[""]`, `region`}},
