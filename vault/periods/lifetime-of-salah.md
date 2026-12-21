@@ -2,6 +2,8 @@
 aliases:
   - Lifetime of Salah
 instance_of: period
+participant:
+  - "[[shelah-son-of-arphaxad]]"
 start_time: -2311
 end_time: -1878
 chronology: traditional

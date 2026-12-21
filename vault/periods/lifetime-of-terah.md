@@ -2,6 +2,8 @@
 aliases:
   - Lifetime of Terah
 instance_of: period
+participant:
+  - "[[terah-son-of-nahor]]"
 start_time: -2126
 end_time: -1921
 chronology: traditional

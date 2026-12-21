@@ -2,6 +2,8 @@
 aliases:
   - Lifetime of Reu
 instance_of: period
+participant:
+  - "[[reu]]"
 start_time: -2217
 end_time: -1978
 chronology: traditional
