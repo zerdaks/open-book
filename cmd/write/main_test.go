@@ -61,6 +61,21 @@ func TestWrite(t *testing.T) {
 }
 
 // write changes nothing when a decision cannot be followed.
+// write lists a place ID a decision repeats, without changing the exit code.
+func TestWrite_Linked(t *testing.T) {
+	var stdout, stderr bytes.Buffer
+	d := dirs{sources: testdata, decisions: t.TempDir(), vault: t.TempDir()}
+
+	require.NoError(t, os.WriteFile(filepath.Join(d.decisions, "genesis-12.yaml"),
+		[]byte("places:\n  Haran (city): {theographic: recyuzIRhPm1IFEu0, openbible: a6d9af3}\n"), 0o600))
+
+	code := run([]string{"genesis-12"}, &stdout, &stderr, d, excerpt(t))
+
+	assert.Equal(t, exitProblems, code, "what no decision covers is still listed")
+	assert.Empty(t, stderr.String())
+	assert.Contains(t, stdout.String(), "linked: Haran (city): openbible: a6d9af3 is linked already: remove it\n")
+}
+
 func TestWrite_Error(t *testing.T) {
 	var stdout, stderr bytes.Buffer
 	d := dirs{sources: testdata, decisions: t.TempDir(), vault: t.TempDir()}

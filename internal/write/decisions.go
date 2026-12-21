@@ -119,6 +119,8 @@ type entity struct {
 	// passage holds the verse ranges of an event Theographic lacks, read from
 	// its decisions.
 	passage []verseRange
+	// given holds a place's IDs as its decision gives them.
+	given placeIDs
 }
 
 // verseRange is one range of verses within a book, from its first verse to its last.
@@ -306,6 +308,7 @@ func (d *Decisions) addEntities(chapter string, f file) error {
 				entityDecision: section.entities[name],
 				kind:           section.kind, name: name, slug: vault.Slug(name), chapter: chapter,
 			}
+			e.given = placeIDs{e.OpenBible, e.TIPNR, e.Wikidata}
 			d.byName[name] = e
 			d.entities = append(d.entities, e)
 		}

@@ -212,7 +212,9 @@ sources:
   - Theographic Bible Metadata
   - OpenBible.info Bible Geocoding
   - TIPNR
+  - Wikidata
 certainty: probable
+wikidata: Q199547
 theographic_id: recyuzIRhPm1IFEu0
 tipnr_id: Haran@Gen.11.31-Act
 ---
@@ -821,4 +823,58 @@ func TestChapter_OtherSpellings(t *testing.T) {
 
 	assert.Contains(t, contents(r)["people/abraham.md"], "  - Avraham\n")
 	assert.NotContains(t, contents(r)["people/abraham.md"], "his father")
+}
+
+// a place's IDs come from the links where its decision leaves them out.
+func TestChapter_PlaceLinks(t *testing.T) {
+	decisions := strings.Replace(genesis12, "    tipnr: Haran@Gen.11.31-Act\n    openbible: a6d9af3\n", "", 1)
+
+	r, err := chapter(t, library(t), "genesis-12", map[string]string{"genesis-12": decisions}, nil)
+	require.NoError(t, err)
+	assert.Empty(t, r.Undecided)
+	assert.Empty(t, r.Linked)
+
+	haran := contents(r)["places/haran-city.md"]
+	assert.Contains(t, haran, "coordinate_location:")
+	assert.Contains(t, haran, "wikidata: Q199547\n")
+	assert.Contains(t, haran, "tipnr_id: Haran@Gen.11.31-Act\n")
+}
+
+// a decision that repeats or overrides a link is listed.
+func TestChapter_PlaceLinksDecided(t *testing.T) {
+	decisions := strings.Replace(genesis12, "    certainty: probable\n", "    certainty: probable\n    wikidata: Q3660711\n", 1)
+
+	r, err := chapter(t, library(t), "genesis-12", map[string]string{"genesis-12": decisions}, nil)
+	require.NoError(t, err)
+	assert.Empty(t, r.Undecided)
+	assert.Equal(t, []string{
+		"Haran (city): openbible: a6d9af3 is linked already: remove it",
+		"Haran (city): tipnr: Haran@Gen.11.31-Act is linked already: remove it",
+		"Haran (city): wikidata: Q3660711 overrides the linked Q199547",
+	}, r.Linked)
+	assert.Contains(t, contents(r)["places/haran-city.md"], "wikidata: Q3660711\n")
+}
+
+// several linked values leave a place undecided; no link leaves it as decided.
+func TestChapter_PlaceLinksSeveralOrNone(t *testing.T) {
+	decisions := strings.Replace(genesis12, "    tipnr: Haran@Gen.11.31-Act\n    openbible: a6d9af3\n", "", 1)
+
+	lib := library(t)
+	lib.TheographicPlaces[0].OpenBibleURI = ""
+
+	r, err := chapter(t, lib, "genesis-12", map[string]string{"genesis-12": decisions}, nil)
+	require.NoError(t, err)
+	assert.Empty(t, r.Linked)
+	assert.NotContains(t, contents(r)["places/haran-city.md"], "wikidata:")
+
+	lib = library(t)
+	lib.TheographicPlaces = append(lib.TheographicPlaces, sources.TheographicPlace{
+		ID: "recHarran", OpenBibleURI: "https://www.openbible.info/geo/ancient/a6d9af4",
+	})
+	lib.AncientPlaces = append(lib.AncientPlaces, sources.AncientPlace{ID: "a6d9af4", Name: "Harran"})
+	decisions = strings.Replace(decisions, "theographic: recyuzIRhPm1IFEu0", "theographic: [recyuzIRhPm1IFEu0, recHarran]", 1)
+
+	r, err = chapter(t, lib, "genesis-12", map[string]string{"genesis-12": decisions}, nil)
+	require.NoError(t, err)
+	assert.Contains(t, r.Undecided, "Haran (city): openbible: the links give a6d9af3 and a6d9af4: choose one")
 }
