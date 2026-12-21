@@ -13,7 +13,7 @@ export interface Place {
   coordinate_location: [number, number];
   // The address of its page, if it has one.
   href?: string;
-  // How sure OpenBible.info is of its location, if not known.
+  // How sure the decisions are of its identification, if not certain.
   certainty?: "probable" | "possible";
   // How many verses of the Bible name it, which ranks its name among others.
   verse_count?: number;

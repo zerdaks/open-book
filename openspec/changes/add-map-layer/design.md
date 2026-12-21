@@ -38,7 +38,7 @@ written by anything else must live in a folder of its own.
 **One map for places and events.** `mapFields` gains an event branch: an event whose
 `location` has at least one place with coordinates gets `marked`, the addresses of
 those places' pages, in its front matter. `Entry.astro` shows the dialog when the page
-has `coordinates` or `marked`, and passes `marked` to the script as a data attribute.
+has `map` or `marked`, and passes `marked` to the script as a data attribute.
 `map.ts` marks the page's own place for a place page, and the `marked` places for an
 event page. Alternative: a second layout and script for events, rejected as a copy of
 the first.

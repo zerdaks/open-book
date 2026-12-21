@@ -202,9 +202,10 @@ $defs:
     $ref: common.schema.yaml#/$defs/certainty
   choose:
     $comment: >-
-      Each property the decisions settle, with readable names among those the sources
-      give, or [] to leave the property out. Its keys are properties the note type
-      stores, from its schema in internal/vault, such as person.schema.yaml.
+      Each property the decisions settle among what the sources give, such as
+      located_in, with readable names among those the sources give, or [] to leave the
+      property out. A date or coordinate_location, which one source gives, can only be
+      left out. A property the writer works out, such as verse_count, cannot be chosen.
     type: object
     additionalProperties:
       type: array

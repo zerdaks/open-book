@@ -19,7 +19,8 @@ type Place struct {
 	Href string `json:"href"`
 	// Kind is what the map draws it as: one of kinds.yaml's kinds, or "other".
 	Kind string `json:"kind"`
-	// Certainty is how sure OpenBible.info is of its location, if not known.
+	// Certainty is how sure the decisions are of the place's identification, if
+	// not certain: its certainty property.
 	Certainty string `json:"certainty,omitempty"`
 	// VerseCount is how many verses name it, which ranks its name among others.
 	VerseCount int `json:"verse_count,omitempty"`
