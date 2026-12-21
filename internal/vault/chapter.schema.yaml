@@ -1,0 +1,10 @@
+# A chapter note, in bible/: the chapter's verses, with its name in its front matter.
+# Every property it can have; any other fails. Value types are in common.schema.yaml.
+$schema: https://json-schema.org/draft/2020-12/schema
+type: object
+additionalProperties: false
+required: [aliases]
+properties:
+  aliases:
+    description: The note's names, its readable name first. Obsidian's own property.
+    $ref: common.schema.yaml#/$defs/strings

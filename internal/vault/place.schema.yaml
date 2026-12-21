@@ -1,0 +1,54 @@
+# A place note, in places/.
+# Every property it can have; any other fails. Value types are in common.schema.yaml.
+$schema: https://json-schema.org/draft/2020-12/schema
+type: object
+additionalProperties: false
+required: [aliases, instance_of, sources]
+properties:
+  aliases:
+    description: The note's names, its readable name first. Obsidian's own property.
+    $ref: common.schema.yaml#/$defs/strings
+  instance_of:
+    description: The note's type, which is also its folder's.
+    const: place
+    x-wikidata: P31
+  located_in:
+    description: A place, the region or city it is in, from Theographic's partOf.
+    $ref: common.schema.yaml#/$defs/item
+    x-wikidata: P131
+    x-derived: [contains]
+  place_type:
+    description: OpenBible.info's kinds, such as region. OpenBible.info's own list.
+    $ref: common.schema.yaml#/$defs/strings
+  coordinate_location:
+    description: Latitude and longitude. [] records that a place has no site.
+    $ref: common.schema.yaml#/$defs/globe-coordinate
+    x-wikidata: P625
+  coordinate_confidence:
+    description: OpenBible.info's own confidence in the coordinates.
+    type: integer
+    minimum: 0
+    maximum: 1000
+  verse_count:
+    description: >-
+      How many verses name it: each verse counted once across every Theographic record
+      the note is built from, in the whole Bible, not only the imported chapters.
+      Theographic's own count.
+    type: integer
+    minimum: 1
+  sources:
+    description: The names of the sources the note is built from.
+    $ref: common.schema.yaml#/$defs/strings
+    x-wikidata: P248
+  certainty:
+    enum: [probable, possible]
+    x-wikidata: P1480
+  wikidata:
+    description: The entity's own Wikidata item.
+    $ref: common.schema.yaml#/$defs/item-id
+  theographic_id:
+    description: The entity's ID in Theographic Bible Metadata.
+    $ref: common.schema.yaml#/$defs/string
+  tipnr_id:
+    description: The entity's unique name in TIPNR.
+    $ref: common.schema.yaml#/$defs/string

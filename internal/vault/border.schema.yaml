@@ -1,0 +1,37 @@
+# A border note, in borders/: the border of a region, as the text traces it.
+# Every property it can have; any other fails. Value types are in common.schema.yaml.
+$schema: https://json-schema.org/draft/2020-12/schema
+type: object
+additionalProperties: false
+required: [aliases, instance_of, border_of, border_places, style, sources]
+properties:
+  aliases:
+    description: The note's names, its readable name first. Obsidian's own property.
+    $ref: common.schema.yaml#/$defs/strings
+  instance_of:
+    description: The note's type, which is also its folder's.
+    const: border
+    x-wikidata: P31
+  verses:
+    description: >-
+      Links to verses. A chapter's events and borders are derived, never stored.
+    $ref: common.schema.yaml#/$defs/items
+    x-wikidata: P958
+  border_of:
+    description: The region whose border the note traces, a place. The project's own.
+    $ref: common.schema.yaml#/$defs/item
+  border_places:
+    description: >-
+      The places the border passes, in the order the text names them. Not location,
+      since a border is no event. The project's own.
+    $ref: common.schema.yaml#/$defs/items
+  style:
+    description: >-
+      The border's line on the map, kept for good and not shared with another border of
+      its region. The project's own.
+    type: integer
+    minimum: 1
+  sources:
+    description: The names of the sources the note is built from.
+    $ref: common.schema.yaml#/$defs/strings
+    x-wikidata: P248
