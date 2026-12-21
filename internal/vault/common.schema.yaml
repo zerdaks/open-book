@@ -72,6 +72,9 @@ $defs:
   certainty:
     description: '"probable" or "possible".'
     enum: [probable, possible]
+  chronology:
+    description: '"traditional".'
+    const: traditional
   item-id:
     description: An item ID, such as Q9181.
     x-datatype: external-id

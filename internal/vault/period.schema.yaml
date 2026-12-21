@@ -3,6 +3,17 @@ $schema: https://json-schema.org/draft/2020-12/schema
 type: object
 additionalProperties: false
 required: [aliases, instance_of, sources]
+# A date needs its chronology, and a chronology needs a date.
+dependentRequired:
+  point_in_time: [chronology]
+  start_time: [chronology]
+  end_time: [chronology]
+dependentSchemas:
+  chronology:
+    anyOf:
+      - required: [point_in_time]
+      - required: [start_time]
+      - required: [end_time]
 properties:
   aliases:
     description: The note's names, its readable name first. Obsidian's own property.
@@ -40,8 +51,8 @@ properties:
     $ref: common.schema.yaml#/$defs/time
     x-wikidata: P582
   chronology:
-    description: traditional, the chronology the note's dates follow.
-    $ref: common.schema.yaml#/$defs/string
+    description: The chronology the note's dates follow.
+    $ref: common.schema.yaml#/$defs/chronology
     x-wikidata: P459
     x-gap:
       - "A word, where P459 takes an item."

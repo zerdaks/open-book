@@ -48,6 +48,7 @@ func TestCommonSchema(t *testing.T) {
 		{"count", []string{`1`, `277`}, []string{`0`, `-3`, `many`, `1.5`}},
 		{"confidence", []string{`0`, `1000`}, []string{`-1`, `1001`, `high`}},
 		{"certainty", []string{`probable`, `possible`}, []string{`likely`, `""`}},
+		{"chronology", []string{`traditional`}, []string{`modern`, `""`}},
 	}
 
 	for _, tt := range tests {

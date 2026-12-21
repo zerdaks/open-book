@@ -78,7 +78,6 @@ func Check(notes []Note) []Problem {
 		}
 
 		checkSchema(n, noteType, report)
-		checkChronology(n, report)
 		checkLinkForms(n, report)
 		checkVerseLinks(n, byName, report)
 		checkFollows(n, byName, report)
@@ -138,24 +137,6 @@ func checkName(n Note, report reporter) {
 func checkSchema(n Note, noteType string, report reporter) {
 	for _, message := range loaded.problems(noteType, n.Properties) {
 		report(n, "%s", message)
-	}
-}
-
-// checkChronology reports dates without the label that says which chronology
-// they follow, and the label without a date.
-func checkChronology(n Note, report reporter) {
-	dated := false
-	for name := range n.Properties {
-		dated = dated || IsDate(name)
-	}
-
-	label, labelled := n.Properties["chronology"]
-
-	switch {
-	case dated && label != "traditional":
-		report(n, `has a date, so "chronology" must be "traditional"`)
-	case labelled && !dated:
-		report(n, `has "chronology" but no date`)
 	}
 }
 
