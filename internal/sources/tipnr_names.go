@@ -42,3 +42,46 @@ func (n TIPNRNames) Others(name, id string) []TIPNREntity {
 
 	return others
 }
+
+// TIPNRIDs finds TIPNR's unique name for a name another source links to.
+type TIPNRIDs struct {
+	ids    map[string]bool
+	starts map[string][]string
+}
+
+// IndexTIPNRIDs indexes entities by unique name, and by its start: the unified
+// name and the first verse, without the hyphen and last book TIPNR adds when
+// the entity occurs again, such as "Haran@Gen.11.31" for "Haran@Gen.11.31-Act".
+func IndexTIPNRIDs(entities []TIPNREntity) TIPNRIDs {
+	index := TIPNRIDs{ids: map[string]bool{}, starts: map[string][]string{}}
+
+	for _, e := range entities {
+		index.ids[e.ID] = true
+		start := idStart(e.ID)
+		index.starts[start] = append(index.starts[start], e.ID)
+	}
+
+	return index
+}
+
+// Match returns the unique name equal to linked, or else the one unique name
+// whose start equals linked's. It reports false if none or several do.
+func (i TIPNRIDs) Match(linked string) (string, bool) {
+	if i.ids[linked] {
+		return linked, true
+	}
+
+	if ids := i.starts[idStart(linked)]; len(ids) == 1 {
+		return ids[0], true
+	}
+
+	return "", false
+}
+
+// idStart returns a unique name's unified name and first verse.
+func idStart(id string) string {
+	_, ref, _ := strings.Cut(id, "@")
+	first, _, _ := strings.Cut(ref, "-")
+
+	return UnifiedName(id) + "@" + first
+}

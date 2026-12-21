@@ -39,3 +39,28 @@ func TestTIPNRNames(t *testing.T) {
 	assert.Empty(t, names.Others("Abraham", "Abram|Abraham@Gen.11.26-1Pe"), "one entity, under its unified name")
 	assert.Empty(t, names.Others("Isaac", ""))
 }
+
+// a linked name matches TIPNR's unique name equal to it, or else the one that
+// is equal without its ending.
+func TestTIPNRIDs_Match(t *testing.T) {
+	ids := IndexTIPNRIDs([]TIPNREntity{
+		{ID: "Haran@Gen.11.31-Act"},
+		{ID: "Babylon@Gen.10.10"},
+		{ID: "Abram|Abraham@Gen.11.26-1Pe"},
+		{ID: "Gog@Ezk.38.2-Rev"},
+		{ID: "Gog@Ezk.38.2-"},
+	})
+
+	for linked, want := range map[string]string{
+		"Haran@Gen.11.31-Act": "Haran@Gen.11.31-Act",
+		"Haran@Gen.11.31":     "Haran@Gen.11.31-Act",
+		"Babylon@Gen.10.10":   "Babylon@Gen.10.10",
+		"Abraham@Gen.11.26":   "Abram|Abraham@Gen.11.26-1Pe",
+		"Gog@Ezk.38.2":        "",
+		"Shinar@Gen.10.10":    "",
+	} {
+		got, ok := ids.Match(linked)
+		assert.Equal(t, want, got, linked)
+		assert.Equal(t, want != "", ok, linked)
+	}
+}
