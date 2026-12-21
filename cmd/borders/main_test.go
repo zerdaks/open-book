@@ -36,7 +36,7 @@ func imported(t *testing.T) dirs {
 
 	for _, place := range []string{"Canaan", "Sidon", "Gerar", "Gaza"} {
 		files["places/"+strings.ToLower(place)+".md"] = "---\naliases:\n  - " + place + "\ninstance_of: place\nsources:\n  - TIPNR\n---\n"
-		decisions.WriteString("  " + place + ": {tipnr: " + place + "@Gen.10.19-Act}\n")
+		decisions.WriteString("  " + place + ": {tipnr_id: " + place + "@Gen.10.19-Act}\n")
 	}
 
 	for name, contents := range files {
@@ -69,7 +69,7 @@ func runOn(d dirs) (int, string, string) {
 // a re-run, and removes one the file no longer lists.
 func TestRun(t *testing.T) {
 	d := imported(t)
-	writeFile(t, d, "Canaan:\n  - verses: [19]\n    places: [Sidon, Gerar, Gaza]\n")
+	writeFile(t, d, "Canaan:\n  - verses: [19]\n    border_places: [Sidon, Gerar, Gaza]\n")
 
 	code, stdout, stderr := runOn(d)
 	assert.Equal(t, exitOK, code, stderr)
@@ -82,7 +82,7 @@ func TestRun(t *testing.T) {
 	_, stdout, _ = runOn(d)
 	assert.Equal(t, d.vault+": 0 written, 1 unchanged, 0 removed\n", stdout)
 
-	writeFile(t, d, "Canaan:\n  - verses: [20]\n    places: [Gaza, Gerar, Sidon]\n")
+	writeFile(t, d, "Canaan:\n  - verses: [20]\n    border_places: [Gaza, Gerar, Sidon]\n")
 
 	_, stdout, _ = runOn(d)
 	assert.Equal(t, d.vault+": 1 written, 0 unchanged, 1 removed\n", stdout)
@@ -93,7 +93,7 @@ func TestRun(t *testing.T) {
 // it lists the problems in a borders file, exits 1 and writes nothing.
 func TestRun_Problems(t *testing.T) {
 	d := imported(t)
-	writeFile(t, d, "Canaan:\n  - verses: [19]\n    places: [Sidon, Lasha]\n")
+	writeFile(t, d, "Canaan:\n  - verses: [19]\n    border_places: [Sidon, Lasha]\n")
 
 	code, stdout, stderr := runOn(d)
 	assert.Equal(t, exitProblems, code)
@@ -114,7 +114,7 @@ func TestRun_Errors(t *testing.T) {
 	assert.Equal(t, exitError, code)
 	assert.Contains(t, stderr, "genesis-10.yaml")
 
-	writeFile(t, d, "Canaan:\n  - verses: [19]\n    places: [Sidon, Gerar, Gaza]\n")
+	writeFile(t, d, "Canaan:\n  - verses: [19]\n    border_places: [Sidon, Gerar, Gaza]\n")
 	require.NoError(t, os.Remove(filepath.Join(d.vault, "bible", "genesis", "genesis-10.md")))
 
 	code, stdout, stderr := runOn(d)

@@ -62,7 +62,7 @@ chapter names nobody.
   correct it there.
 - Give every ID the sources have for the entity, except what their links give. For a
   place, `just write` follows Theographic's record to OpenBible.info, and OpenBible.info's
-  to TIPNR and Wikidata. Give `openbible`, `tipnr` or `wikidata` only where the links give
+  to TIPNR and Wikidata. Give `openbible`, `tipnr_id` or `wikidata` only where the links give
   none, several, or a wrong one, and report each override under Settled. `just write`
   lists each one a decision repeats or overrides.
 - A period is a Theographic event that other events are part of, and that names a
@@ -74,7 +74,7 @@ chapter names nobody.
 **`choose`** settles a property when the sources disagree, are uncertain, or give a value
 that is wrong for it, such as Lot's daughters, whom TIPNR lists as his partners.
 
-**`verses`**: where a word is linked once in a verse and is not a name, or not this one,
+**`links`**: where a word is linked once in a verse and is not a name, or not this one,
 elsewhere in it, leave that use plain.
 
 **`skip`** a source's ID in the verses where the source is wrong or the translation uses
@@ -133,7 +133,7 @@ Obsidian, which updates every link to it, and the decisions are then changed to 
 Two sources' records are the same entity only if their facts and verses agree. If the
 brief leaves it unclear who a name refers to, the supplementary sources can settle it:
 list it in the report under Lookups. If they do not, or two primary sources identify
-different people, leave the name out of `verses` and report a conflict.
+different people, leave the name out of `links` and report a conflict.
 
 ### Conflicts and gaps
 
@@ -158,7 +158,7 @@ Differences only in spelling are not reported.
 Give a `certainty` when an identification is uncertain, such as a disputed modern
 location, or when the user settled a disagreement between sources. When a source makes
 a place another name for a different one, as TIPNR makes Shinar another name for
-Babylon, give `same_as` with that place in place of a `certainty`.
+Babylon, give `said_to_be_the_same_as` with that place in place of a `certainty`.
 
 ### Wikidata
 
@@ -174,7 +174,7 @@ something happening that no Theographic event covers, add it as an event if Wiki
 an article about that happening; if not, leave it out. The article decides what counts,
 not the agent.
 
-- Name the event as the article is titled, and give it `wikipedia`, `passage` and
+- Name the event as the article is titled, and give it `wikipedia`, `verses` and
   `wikidata`, in the form of [decisions.yaml](../internal/write/decisions.yaml). Check the
   passage against the Berean Standard Bible. Genesis 15:7–21 has no Theographic event;
   Wikipedia's "Covenant of the pieces" covers it.

@@ -73,7 +73,7 @@ function addMap(dialog: HTMLDialogElement, link: HTMLAnchorElement) {
       // It opens centred on the place, at the zoom the build gave it, or
       // fitted to the corners it gave, which the map takes as longitude and
       // latitude.
-      const [latitude, longitude] = here.coordinates;
+      const [latitude, longitude] = here.coordinate_location;
       const corners = here.view?.bounds;
       map = new library.Map({
         container: view,
@@ -280,7 +280,7 @@ const muchNamed = 100;
 
 // The number of verses that name a place, for ranking its name: none ranks
 // last.
-const verses: ExpressionSpecification = ["coalesce", ["get", "verseCount"], 0];
+const verses: ExpressionSpecification = ["coalesce", ["get", "verse_count"], 0];
 
 // The layers of today's world, hidden until the reader asks for them.
 const modernLayers = ["borders", "countries", "cities"];
@@ -314,14 +314,17 @@ function style(
             type: "Feature",
             geometry: {
               type: "Point",
-              coordinates: [place.coordinates[1], place.coordinates[0]],
+              coordinates: [
+                place.coordinate_location[1],
+                place.coordinate_location[0],
+              ],
             },
             properties: {
               name: place.name,
               kind: place.kind,
               here: place === here,
               certainty: place.certainty,
-              verseCount: place.verseCount,
+              verse_count: place.verse_count,
             },
           })),
         },

@@ -86,13 +86,13 @@ Should Abraham's page give a birth year?
   southern Iraq, as `probable`.
 - `member_of`: TIPNR's "Early Patriarch" and Theographic's "Genealogy of Jesus" are not
   followed. They are labels, not peoples.
-- Places, `openbible`, `tipnr` and `wikidata`: taken from the sources' links, which agree
+- Places, `openbible`, `tipnr_id` and `wikidata`: taken from the sources' links, which agree
   with every ID decided before, except the two below.
 - Babylon, `openbible`: its records for Babylon and Babel link to two OpenBible.info
   places. Kept Babylon's, `a217d18`.
 - Haran (city), `wikidata`: OpenBible.info links Q199547, Harran, an item for the modern
   town as well as the ancient city. Kept Q3660711, Carrhae, the ancient city's own item.
-- Shinar, `tipnr`: OpenBible.info links `Shinar@Gen.10.10`, which TIPNR does not list; it
+- Shinar, `tipnr_id`: OpenBible.info links `Shinar@Gen.10.10`, which TIPNR does not list; it
   makes Shinar another name for Babylon. Left out.
 - Sojourn in Canaan and Egypt, `participant`: Theographic gives the Pharaoh of Genesis 12,
   whom the chapter does not name. Named him `Pharaoh (time of Abraham)`, with TIPNR's

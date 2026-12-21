@@ -23,7 +23,7 @@ type schema struct {
 	Forms      map[string]*valueForm `yaml:"forms"`
 	Fields     map[string]fieldRule  `yaml:"fields"`
 	NeedsOneOf []string              `yaml:"needs_one_of"`
-	Verses     string                `yaml:"verses"`
+	Verses     string                `yaml:"links"`
 	Skip       string                `yaml:"skip"`
 }
 
@@ -48,7 +48,8 @@ type fieldRule struct {
 // entityFields lists the fields of entityDecision, as a decisions file names
 // them.
 var entityFields = []string{
-	"theographic", "tipnr", "openbible", "site", "wikipedia", "passage", "wikidata", "certainty", "same_as", "choose",
+	"theographic_id", "tipnr_id", "openbible", "site", "wikipedia", "verses", "wikidata", "certainty",
+	"said_to_be_the_same_as", "choose",
 }
 
 var errSchema = errors.New("decisions.yaml")
@@ -153,15 +154,15 @@ func (d entityDecision) values(field string) []string {
 	var one string
 
 	switch field {
-	case "theographic":
+	case "theographic_id":
 		return d.Theographic
-	case "passage":
+	case "verses":
 		return d.Passage
 	case "choose":
 		return sortedKeys(d.Choose)
-	case "same_as":
+	case "said_to_be_the_same_as":
 		return d.SameAs
-	case "tipnr":
+	case "tipnr_id":
 		one = d.TIPNR
 	case "openbible":
 		one = d.OpenBible
@@ -190,8 +191,8 @@ func (s *schema) check(e *entity) string {
 	if !slices.ContainsFunc(s.NeedsOneOf, func(f string) bool { return len(e.values(f)) > 0 }) {
 		last := len(s.NeedsOneOf) - 1
 
-		return fmt.Sprintf("has no %s ID", strings.Join(append(
-			[]string{strings.Join(s.NeedsOneOf[:last], ", ")}, s.NeedsOneOf[last]), " or "))
+		return "has no " + strings.Join(append(
+			[]string{strings.Join(s.NeedsOneOf[:last], ", ")}, s.NeedsOneOf[last]), " or ")
 	}
 
 	for _, name := range sortedKeys(s.Fields) {
@@ -206,7 +207,7 @@ func (s *schema) check(e *entity) string {
 
 		for _, needed := range rule.Needs {
 			if len(e.values(needed)) == 0 {
-				return fmt.Sprintf("has a %s but no %s", name, needed)
+				return fmt.Sprintf("has %s but no %s", name, needed)
 			}
 		}
 

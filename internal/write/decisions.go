@@ -26,22 +26,22 @@ type file struct {
 	Groups  map[string]entityDecision    `yaml:"groups"`
 	Events  map[string]entityDecision    `yaml:"events"`
 	Periods map[string]entityDecision    `yaml:"periods"`
-	Verses  map[int][]map[string]*string `yaml:"verses"`
+	Verses  map[int][]map[string]*string `yaml:"links"`
 	Skip    map[string]skipped           `yaml:"skip"`
 }
 
 // entityDecision says which record of each source describes an entity, and
 // settles what the sources leave open.
 type entityDecision struct {
-	Theographic oneOrMore           `yaml:"theographic"`
-	TIPNR       string              `yaml:"tipnr"`
+	Theographic oneOrMore           `yaml:"theographic_id"`
+	TIPNR       string              `yaml:"tipnr_id"`
 	OpenBible   string              `yaml:"openbible"`
 	Wikipedia   string              `yaml:"wikipedia"`
-	Passage     oneOrMore           `yaml:"passage"`
+	Passage     oneOrMore           `yaml:"verses"`
 	Wikidata    string              `yaml:"wikidata"`
 	Site        string              `yaml:"site"`
 	Certainty   string              `yaml:"certainty"`
-	SameAs      []string            `yaml:"same_as"` //nolint:tagliatelle // snake_case, like the note properties
+	SameAs      []string            `yaml:"said_to_be_the_same_as"`
 	Choose      map[string][]string `yaml:"choose"`
 }
 
@@ -403,13 +403,13 @@ func (d *Decisions) checkEntities() error {
 		}
 
 		if e.Wikipedia != "" && len(e.Theographic) > 0 {
-			return fail("has a wikipedia and a theographic ID: an event Theographic has takes only the wikidata ID")
+			return fail("has wikipedia and theographic_id: an event Theographic has takes only the wikidata ID")
 		}
 
 		for _, p := range e.Passage {
 			r, err := parseRange(p)
 			if err != nil {
-				return fail("has passage %q, which %v", p, err)
+				return fail("has verses %q, which %v", p, err)
 			}
 
 			e.passage = append(e.passage, r)

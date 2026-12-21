@@ -10,13 +10,13 @@ export type Kind =
 export interface Place {
   name: string;
   kind: Kind;
-  coordinates: [number, number];
+  coordinate_location: [number, number];
   // The address of its page, if it has one.
   href?: string;
   // How sure OpenBible.info is of its location, if not known.
   certainty?: "probable" | "possible";
   // How many verses of the Bible name it, which ranks its name among others.
-  verseCount?: number;
+  verse_count?: number;
   // A region's borders as the text describes them.
   outlines?: Outline[];
   // How its own map opens, which the build gives every place it lists.

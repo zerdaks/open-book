@@ -7,12 +7,12 @@
 #
 #   people:
 #     Abraham:                          # the note's readable name
-#       theographic: reccdFYIq50NyxNej
-#       tipnr: Abraham@Gen.11.26-1Pe
+#       theographic_id: reccdFYIq50NyxNej
+#       tipnr_id: Abraham@Gen.11.26-1Pe
 #       wikidata: Q9181
 #   places:
 #     Haran (city):
-#       tipnr: Haran@Gen.11.31-Act
+#       tipnr_id: Haran@Gen.11.31-Act
 #       openbible: a6d9af3
 #       site: mc9a69d
 #       certainty: probable
@@ -21,9 +21,9 @@
 #   events:
 #     Covenant of the pieces:           # an event Theographic lacks
 #       wikipedia: Covenant of the pieces
-#       passage: Gen.15.7-21
+#       verses: Gen.15.7-21
 #       wikidata: Q…                    # the article's Wikidata item
-#   verses:
+#   links:
 #     4:
 #       - Abram: Abraham
 #       - Israel: ~
@@ -61,19 +61,19 @@ forms:
 # out; refused is the problem when another section has it; needs lists the fields it
 # needs beside it.
 fields:
-  theographic:
+  theographic_id:
     form: record_id
     description: >-
       Theographic's record ID, which the brief shows in brackets, or a list of them if
       Theographic has several records of one entity, the main one first:
       [recpqKANUDcRgN4HU, recO7At5WvGRe0Xsu] for Babylon and Babel.
-  tipnr:
+  tipnr_id:
     in: [people, places, groups]
     refused: TIPNR does not list it
     form: tipnr_id
     description: >-
       TIPNR's unique name. TIPNR lists a people under its land or ancestor, with the
-      same ID, so a group can share its tipnr with a place or a person. A group TIPNR
+      same ID, so a group can share its tipnr_id with a place or a person. A group TIPNR
       gives only as someone's tribe has the tribe's name, such as Tribe of Levi. For a
       place, only where OpenBible.info's link gives none, several or a wrong one.
   openbible:
@@ -88,15 +88,15 @@ fields:
     description: Which of the place's candidate sites, if OpenBible.info gives several.
   wikipedia:
     in: [events]
-    refused: only an event Theographic lacks has wikipedia and passage
-    needs: [passage, wikidata]
+    refused: only an event Theographic lacks has wikipedia and verses
+    needs: [verses, wikidata]
     description: >-
       The title of the Wikipedia article about an event Theographic lacks, such as
       Covenant of the pieces. The event is written from the decisions: its verses from
-      passage, its ID from wikidata.
-  passage:
+      verses, its ID from wikidata.
+  verses:
     in: [events]
-    refused: only an event Theographic lacks has wikipedia and passage
+    refused: only an event Theographic lacks has wikipedia and verses
     form: passage
     needs: [wikipedia]
     description: >-
@@ -109,12 +109,12 @@ fields:
       where OpenBible.info's link gives none, several or a wrong one.
   certainty:
     form: certainty
-  same_as:
+  said_to_be_the_same_as:
     in: [places]
-    refused: only a place has same_as
+    refused: only a place has said_to_be_the_same_as
     description: >-
       Readable names of other places a source says this one may be, as TIPNR makes
-      Shinar another name for Babylon. Written on both notes as said_to_be_the_same_as.
+      Shinar another name for Babylon. Written on both notes.
   choose:
     description: >-
       Each property the decisions settle, with readable names among those the sources
@@ -122,10 +122,10 @@ fields:
       stores, from its schema in internal/vault, such as person.schema.yaml.
 
 # Every entity has an ID from at least one of these.
-needs_one_of: [theographic, tipnr, wikipedia]
+needs_one_of: [theographic_id, tipnr_id, wikipedia]
 
 # The other sections, which code reads as described.
-verses: >-
+links: >-
   Each verse's links, by verse number, in the verse's order: one item per link, the
   translation's words then the entity's readable name, or ~ to leave the words plain.
 skip: >-

@@ -49,21 +49,21 @@ func library(t *testing.T) *sources.Library {
 const genesis12 = `
 people:
   Abraham:
-    theographic: reccdFYIq50NyxNej
-    tipnr: Abraham@Gen.11.26-1Pe
+    theographic_id: reccdFYIq50NyxNej
+    tipnr_id: Abraham@Gen.11.26-1Pe
     wikidata: Q9181
-  Sarah: {theographic: rechda7WMDuW1jBTq, tipnr: Sarah@Gen.11.29-1Pe}
-  Terah: {theographic: recXBYSWubfkpqNQm, tipnr: Terah@Gen.11.24-Luk}
-  Lot: {theographic: recH5aFqTzpwfDSRi}
+  Sarah: {theographic_id: rechda7WMDuW1jBTq, tipnr_id: Sarah@Gen.11.29-1Pe}
+  Terah: {theographic_id: recXBYSWubfkpqNQm, tipnr_id: Terah@Gen.11.24-Luk}
+  Lot: {theographic_id: recH5aFqTzpwfDSRi}
 places:
   Haran (city):
-    theographic: recyuzIRhPm1IFEu0
-    tipnr: Haran@Gen.11.31-Act
+    theographic_id: recyuzIRhPm1IFEu0
+    tipnr_id: Haran@Gen.11.31-Act
     openbible: a6d9af3
     certainty: probable
 events:
-  Abraham enters Canaan: {theographic: rechJv1ksZ00ye38i}
-verses:
+  Abraham enters Canaan: {theographic_id: rechJv1ksZ00ye38i}
+links:
   1:
     - Abram: Abraham
   4:
@@ -284,9 +284,9 @@ func TestChapter_SecondRun(t *testing.T) {
 func TestChapter_Undecided(t *testing.T) {
 	r := writeGenesis12(t, `
 people:
-  Abraham: {theographic: reccdFYIq50NyxNej, tipnr: Abraham@Gen.11.26-1Pe}
-  Terah: {theographic: recXBYSWubfkpqNQm}
-verses:
+  Abraham: {theographic_id: reccdFYIq50NyxNej, tipnr_id: Abraham@Gen.11.26-1Pe}
+  Terah: {theographic_id: recXBYSWubfkpqNQm}
+links:
   4: [Abram: Abraham]
 skip:
   recH5aFqTzpwfDSRi: [4]
@@ -335,7 +335,7 @@ func TestChapter_Conflict(t *testing.T) {
 		}
 	}
 
-	decisions := with(t, "people:\n", "people:\n  Nahor: {tipnr: Nahor@Gen.11.22-Luk}\n")
+	decisions := with(t, "people:\n", "people:\n  Nahor: {tipnr_id: Nahor@Gen.11.22-Luk}\n")
 
 	r, err := chapter(t, lib, "genesis-12", map[string]string{"genesis-12": decisions}, nil)
 	require.NoError(t, err)
@@ -538,7 +538,7 @@ func TestChapter_NoRename(t *testing.T) {
 // spouses and siblings up to date, so both sides agree.
 func TestChapter_OtherChapters(t *testing.T) {
 	sarah := "---\naliases:\n  - Sarah\ninstance_of: person\nsources:\n  - TIPNR\ntipnr_id: Sarah@Gen.11.29-1Pe\n---\n"
-	people := "  Sarah: {theographic: rechda7WMDuW1jBTq, tipnr: Sarah@Gen.11.29-1Pe}\n"
+	people := "  Sarah: {theographic_id: rechda7WMDuW1jBTq, tipnr_id: Sarah@Gen.11.29-1Pe}\n"
 	decisions := strings.Replace(with(t, people, ""), "    - Sarai: Sarah\n", "", 1)
 
 	r, err := chapter(t, library(t), "genesis-12",
@@ -562,7 +562,7 @@ func TestChapter_LargerEventAndPeriod(t *testing.T) {
 		"events":  `part_of: "[[sojourn-in-canaan-and-egypt]]"`,
 		"periods": `time_period: "[[sojourn-in-canaan-and-egypt]]"`,
 	} {
-		sojourn := "  Sojourn in Canaan and Egypt: {theographic: recc78JIsfuTy7cNu}\n"
+		sojourn := "  Sojourn in Canaan and Egypt: {theographic_id: recc78JIsfuTy7cNu}\n"
 		decisions := strings.Replace(genesis12, "  recc78JIsfuTy7cNu: everywhere\n", "", 1)
 
 		if section == "events" {
@@ -592,7 +592,7 @@ func TestChapter_PeriodParticipants(t *testing.T) {
 	})
 
 	decisions := strings.Replace(genesis12, "  recc78JIsfuTy7cNu: everywhere\n", "", 1) +
-		"periods:\n  Sojourn in Canaan and Egypt: {theographic: recc78JIsfuTy7cNu}\n"
+		"periods:\n  Sojourn in Canaan and Egypt: {theographic_id: recc78JIsfuTy7cNu}\n"
 
 	r, err := chapter(t, lib, "genesis-12", map[string]string{"genesis-12": decisions}, nil)
 	require.NoError(t, err)
@@ -611,7 +611,7 @@ func TestChapter_GroupListedUnderPlace(t *testing.T) {
 		}
 	}
 
-	decisions := genesis12 + "groups:\n  Haranite: {tipnr: Haran@Gen.11.31-Act}\n"
+	decisions := genesis12 + "groups:\n  Haranite: {tipnr_id: Haran@Gen.11.31-Act}\n"
 	decisions = strings.Replace(decisions, "    - Lot: Lot\n    - Haran: Haran (city)\n", "    - Haran: Haranite\n", 1)
 
 	r, err := chapter(t, lib, "genesis-12", map[string]string{"genesis-12": decisions}, nil)
@@ -638,23 +638,23 @@ func TestChapter_Errors(t *testing.T) {
 		{"- Lot: Lot", "- Lo: Lot", `verse 4 has no "Lo" after`},
 		{"- Lot: Lot", "- Lot: Lott", `"Lot" links to "Lott", which no decision names`},
 		{"  5:\n", "  6:\n", "has no verse 6"},
-		{"  Lot: {theographic: recH5aFqTzpwfDSRi}", "  Lot: {theographic: recNone}", "has no person recNone"},
-		{"  Lot: {theographic: recH5aFqTzpwfDSRi}", "  Lot: {theographic: [recH5aFqTzpwfDSRi, recNone]}", "has no person recNone"},
-		{"  Lot: {theographic: recH5aFqTzpwfDSRi}", "  Lot: {theographic: [recH5aFqTzpwfDSRi, reccdFYIq50NyxNej]}", "are the same entity"},
-		{"  Lot: {theographic: recH5aFqTzpwfDSRi}", "  Lot: {wikidata: Q1}", "no theographic, tipnr or wikipedia ID"},
-		{"  Lot: {theographic: recH5aFqTzpwfDSRi}", "  Lot: {theographic: reccdFYIq50NyxNej}", "are the same entity"},
-		{"  Lot: {theographic: recH5aFqTzpwfDSRi}", "  Lot: {site: m1, theographic: recH5aFqTzpwfDSRi}", "only a place"},
-		{"  Lot: {theographic: recH5aFqTzpwfDSRi}", "  Lot: {id: recH5aFqTzpwfDSRi}", "field id not found"},
+		{"  Lot: {theographic_id: recH5aFqTzpwfDSRi}", "  Lot: {theographic_id: recNone}", "has no person recNone"},
+		{"  Lot: {theographic_id: recH5aFqTzpwfDSRi}", "  Lot: {theographic_id: [recH5aFqTzpwfDSRi, recNone]}", "has no person recNone"},
+		{"  Lot: {theographic_id: recH5aFqTzpwfDSRi}", "  Lot: {theographic_id: [recH5aFqTzpwfDSRi, reccdFYIq50NyxNej]}", "are the same entity"},
+		{"  Lot: {theographic_id: recH5aFqTzpwfDSRi}", "  Lot: {wikidata: Q1}", "no theographic_id, tipnr_id or wikipedia"},
+		{"  Lot: {theographic_id: recH5aFqTzpwfDSRi}", "  Lot: {theographic_id: reccdFYIq50NyxNej}", "are the same entity"},
+		{"  Lot: {theographic_id: recH5aFqTzpwfDSRi}", "  Lot: {site: m1, theographic_id: recH5aFqTzpwfDSRi}", "only a place"},
+		{"  Lot: {theographic_id: recH5aFqTzpwfDSRi}", "  Lot: {id: recH5aFqTzpwfDSRi}", "field id not found"},
 		{"openbible: a6d9af3", "openbible: a6d9af3\n    site: m1", "has the site m1, which"},
 		{"openbible: a6d9af3", "openbible: none", "has no place none"},
 		{"openbible: a6d9af3", "site: m1", "has the site m1, which"},
 		{"certainty: probable", "certainty: sure", "not probable or possible"},
 		{"wikidata: Q9181", "wikidata: Abraham", "not an item ID"},
-		{"  Lot: {theographic: recH5aFqTzpwfDSRi}", "  Lot: {theographic: H5aFqTzpwfDSRi}", "not a Theographic record ID"},
-		{"tipnr: Abraham@Gen.11.26-1Pe", "tipnr: Abraham@Gen", "not a TIPNR unique name"},
-		{"tipnr: Abraham@Gen.11.26-1Pe", "tipnr: Abraham@Genesis 11", "not a TIPNR unique name"},
+		{"  Lot: {theographic_id: recH5aFqTzpwfDSRi}", "  Lot: {theographic_id: H5aFqTzpwfDSRi}", "not a Theographic record ID"},
+		{"tipnr_id: Abraham@Gen.11.26-1Pe", "tipnr_id: Abraham@Gen", "not a TIPNR unique name"},
+		{"tipnr_id: Abraham@Gen.11.26-1Pe", "tipnr_id: Abraham@Genesis 11", "not a TIPNR unique name"},
 		{"wikidata: Q9181", "choose: {colour: []}", "chooses colour, which is not a choice for a person"},
-		{"{theographic: rechJv1ksZ00ye38i}", "{theographic: rechJv1ksZ00ye38i, tipnr: Abraham@Gen.11.26-1Pe}", "is a event: TIPNR does not list it"},
+		{"{theographic_id: rechJv1ksZ00ye38i}", "{theographic_id: rechJv1ksZ00ye38i, tipnr_id: Abraham@Gen.11.26-1Pe}", "is a event: TIPNR does not list it"},
 		{"wikidata: Q9181", "choose: {father: [Lot]}", `chooses "Lot" for father, which no source gives`},
 		{"wikidata: Q9181", "choose: {date_of_birth: [Lot]}", "can only be left out"},
 		{"wikidata: Q9181", "choose: {location: []}", "not a choice for a person"},
@@ -662,21 +662,21 @@ func TestChapter_Errors(t *testing.T) {
 		{"reccZB8SVU5bEMcgo: everywhere", "recH5aFqTzpwfDSRi: everywhere", "also skipped everywhere"},
 		{"reccZB8SVU5bEMcgo: everywhere", "recNone: everywhere", "genesis-12: skips recNone, which no source has"},
 		{"reccZB8SVU5bEMcgo: everywhere", "recNone: [4]", "genesis-12: skips recNone, which no source has"},
-		{"  Lot: {theographic: recH5aFqTzpwfDSRi}", "  Lot: {theographic: recH5aFqTzpwfDSRi, wikipedia: Lot}",
-			"is a person: only an event Theographic lacks has wikipedia and passage"},
-		{"{theographic: rechJv1ksZ00ye38i}", "{theographic: rechJv1ksZ00ye38i, passage: Gen.12.1}",
-			"has a passage but no wikipedia"},
-		{"{theographic: rechJv1ksZ00ye38i}", "{theographic: rechJv1ksZ00ye38i, wikipedia: A, passage: Gen.12.1, wikidata: Q1}",
-			"has a wikipedia and a theographic ID"},
-		{"{theographic: rechJv1ksZ00ye38i}", "{wikipedia: Lech-Lecha, wikidata: Q1}", "has a wikipedia but no passage"},
-		{"{theographic: rechJv1ksZ00ye38i}", "{wikipedia: Lech-Lecha, passage: Gen.12.1-3}", "has a wikipedia but no wikidata"},
-		{"{theographic: rechJv1ksZ00ye38i}", "{wikipedia: Lech-Lecha, passage: Genesis 12:1, wikidata: Q1}",
+		{"  Lot: {theographic_id: recH5aFqTzpwfDSRi}", "  Lot: {theographic_id: recH5aFqTzpwfDSRi, wikipedia: Lot}",
+			"is a person: only an event Theographic lacks has wikipedia and verses"},
+		{"{theographic_id: rechJv1ksZ00ye38i}", "{theographic_id: rechJv1ksZ00ye38i, verses: Gen.12.1}",
+			"has verses but no wikipedia"},
+		{"{theographic_id: rechJv1ksZ00ye38i}", "{theographic_id: rechJv1ksZ00ye38i, wikipedia: A, verses: Gen.12.1, wikidata: Q1}",
+			"has wikipedia and theographic_id"},
+		{"{theographic_id: rechJv1ksZ00ye38i}", "{wikipedia: Lech-Lecha, wikidata: Q1}", "has wikipedia but no verses"},
+		{"{theographic_id: rechJv1ksZ00ye38i}", "{wikipedia: Lech-Lecha, verses: Gen.12.1-3}", "has wikipedia but no wikidata"},
+		{"{theographic_id: rechJv1ksZ00ye38i}", "{wikipedia: Lech-Lecha, verses: Genesis 12:1, wikidata: Q1}",
 			"not an OSIS verse or range"},
-		{"{theographic: rechJv1ksZ00ye38i}", "{wikipedia: Lech-Lecha, passage: Gn.12.1, wikidata: Q1}", "unknown book"},
-		{"{theographic: rechJv1ksZ00ye38i}", "{wikipedia: Lech-Lecha, passage: Gen.12.1-Exod.1.1, wikidata: Q1}",
-			`has passage "Gen.12.1-Exod.1.1", which spans two books`},
-		{"{theographic: rechJv1ksZ00ye38i}", "{wikipedia: Lech-Lecha, passage: Gen.12.3-1, wikidata: Q1}", "runs backwards"},
-		{"{theographic: rechJv1ksZ00ye38i}", "{wikipedia: Lech-Lecha, passage: [Gen.12.1-3, Gen.12.4-99], wikidata: Q1}",
+		{"{theographic_id: rechJv1ksZ00ye38i}", "{wikipedia: Lech-Lecha, verses: Gn.12.1, wikidata: Q1}", "unknown book"},
+		{"{theographic_id: rechJv1ksZ00ye38i}", "{wikipedia: Lech-Lecha, verses: Gen.12.1-Exod.1.1, wikidata: Q1}",
+			`has verses "Gen.12.1-Exod.1.1", which spans two books`},
+		{"{theographic_id: rechJv1ksZ00ye38i}", "{wikipedia: Lech-Lecha, verses: Gen.12.3-1, wikidata: Q1}", "runs backwards"},
+		{"{theographic_id: rechJv1ksZ00ye38i}", "{wikipedia: Lech-Lecha, verses: [Gen.12.1-3, Gen.12.4-99], wikidata: Q1}",
 			"the Berean Standard Bible has no verse Gen.12.99"},
 	} {
 		_, err := chapter(t, library(t), "genesis-12",
@@ -713,14 +713,14 @@ func TestChapter_SharedName(t *testing.T) {
 	require.NoError(t, err, "a name no other entity has")
 }
 
-// an event Theographic lacks takes its verses from its passage: one verse, a
+// an event Theographic lacks takes its verses from its verses: one verse, a
 // range in a chapter, or a range over several chapters.
 func TestReadDecisions_Passage(t *testing.T) {
 	d, err := decide(t, map[string]string{"exodus-24": `
 events:
   Mosaic covenant:
     wikipedia: Mosaic covenant
-    passage: [Exod.19.1-24.11, Exod.34.27, Exod.34.10-Exod.34.12]
+    verses: [Exod.19.1-24.11, Exod.34.27, Exod.34.10-Exod.34.12]
     wikidata: Q1
 `})
 	require.NoError(t, err)
@@ -733,8 +733,8 @@ events:
 	}, d.entities[0].passage)
 
 	_, err = chapter(t, library(t), "genesis-12", map[string]string{"genesis-12": with(t,
-		"{theographic: rechJv1ksZ00ye38i}", "{theographic: rechJv1ksZ00ye38i}\n  Lech-Lecha: "+
-			"{wikipedia: Lech-Lecha, passage: Gen.12.1-3, wikidata: Q2}")}, nil)
+		"{theographic_id: rechJv1ksZ00ye38i}", "{theographic_id: rechJv1ksZ00ye38i}\n  Lech-Lecha: "+
+			"{wikipedia: Lech-Lecha, verses: Gen.12.1-3, wikidata: Q2}")}, nil)
 	require.NoError(t, err, "an event Theographic lacks, beside one it has")
 }
 
@@ -753,7 +753,7 @@ func TestChapter_EventFromWikipedia(t *testing.T) {
 events:
   Mosaic covenant:
     wikipedia: Mosaic covenant
-    passage: Exod.19.1-24.2
+    verses: Exod.19.1-24.2
     wikidata: Q1
 `,
 		"exodus-24": "",
@@ -789,15 +789,15 @@ wikidata: Q1
 
 // one entity is decided once, and no two notes share a name.
 func TestReadDecisions_Errors(t *testing.T) {
-	lot := "people:\n  Lot: {theographic: recH5aFqTzpwfDSRi}\n"
+	lot := "people:\n  Lot: {theographic_id: recH5aFqTzpwfDSRi}\n"
 
 	_, err := decide(t, map[string]string{"genesis-11": lot, "genesis-12": lot})
 	require.ErrorContains(t, err, `"Lot" is already decided in genesis-11`)
 
-	_, err = decide(t, map[string]string{"genesis-11": lot, "genesis-12": "places:\n  lot: {theographic: rec1}\n"})
+	_, err = decide(t, map[string]string{"genesis-11": lot, "genesis-12": "places:\n  lot: {theographic_id: rec1}\n"})
 	require.ErrorContains(t, err, `share the note name "lot"`)
 
-	_, err = decide(t, map[string]string{"genesis-11": lot, "genesis-12": "places:\n  Lot (city): {theographic: rec1}\n"})
+	_, err = decide(t, map[string]string{"genesis-11": lot, "genesis-12": "places:\n  Lot (city): {theographic_id: rec1}\n"})
 	require.ErrorContains(t, err, `"Lot" shares its name with "Lot (city)" (genesis-12): qualify both`)
 
 	_, err = decide(t, map[string]string{"abraham": lot})
@@ -827,7 +827,7 @@ func TestChapter_OtherSpellings(t *testing.T) {
 
 // a place's IDs come from the links where its decision leaves them out.
 func TestChapter_PlaceLinks(t *testing.T) {
-	decisions := strings.Replace(genesis12, "    tipnr: Haran@Gen.11.31-Act\n    openbible: a6d9af3\n", "", 1)
+	decisions := strings.Replace(genesis12, "    tipnr_id: Haran@Gen.11.31-Act\n    openbible: a6d9af3\n", "", 1)
 
 	r, err := chapter(t, library(t), "genesis-12", map[string]string{"genesis-12": decisions}, nil)
 	require.NoError(t, err)
@@ -849,7 +849,7 @@ func TestChapter_PlaceLinksDecided(t *testing.T) {
 	assert.Empty(t, r.Undecided)
 	assert.Equal(t, []string{
 		"Haran (city): openbible: a6d9af3 is linked already: remove it",
-		"Haran (city): tipnr: Haran@Gen.11.31-Act is linked already: remove it",
+		"Haran (city): tipnr_id: Haran@Gen.11.31-Act is linked already: remove it",
 		"Haran (city): wikidata: Q3660711 overrides the linked Q199547",
 	}, r.Linked)
 	assert.Contains(t, contents(r)["places/haran-city.md"], "wikidata: Q3660711\n")
@@ -857,7 +857,7 @@ func TestChapter_PlaceLinksDecided(t *testing.T) {
 
 // several linked values leave a place undecided; no link leaves it as decided.
 func TestChapter_PlaceLinksSeveralOrNone(t *testing.T) {
-	decisions := strings.Replace(genesis12, "    tipnr: Haran@Gen.11.31-Act\n    openbible: a6d9af3\n", "", 1)
+	decisions := strings.Replace(genesis12, "    tipnr_id: Haran@Gen.11.31-Act\n    openbible: a6d9af3\n", "", 1)
 
 	lib := library(t)
 	lib.TheographicPlaces[0].OpenBibleURI = ""
@@ -877,7 +877,7 @@ func TestChapter_PlaceLinksSeveralOrNone(t *testing.T) {
 		ID: "recHarran", OpenBibleURI: "https://www.openbible.info/geo/ancient/a6d9af4",
 	})
 	lib.AncientPlaces = append(lib.AncientPlaces, sources.AncientPlace{ID: "a6d9af4", Name: "Harran"})
-	decisions = strings.Replace(decisions, "theographic: recyuzIRhPm1IFEu0", "theographic: [recyuzIRhPm1IFEu0, recHarran]", 1)
+	decisions = strings.Replace(decisions, "theographic_id: recyuzIRhPm1IFEu0", "theographic_id: [recyuzIRhPm1IFEu0, recHarran]", 1)
 
 	r, err = chapter(t, lib, "genesis-12", map[string]string{"genesis-12": decisions}, nil)
 	require.NoError(t, err)

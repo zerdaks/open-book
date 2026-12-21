@@ -7,7 +7,7 @@
 #
 #   Canaan:                 # the region's readable name
 #     - verses: [19]
-#       places: [Sidon, Gerar, Gaza, Sodom, Gomorrah, Admah, Zeboiim, Lasha]
+#       border_places: [Sidon, Gerar, Gaza, Sodom, Gomorrah, Admah, Zeboiim, Lasha]
 
 regions: >-
   Each key is a region's readable name, as a decisions file gives it, and holds the
@@ -28,7 +28,7 @@ fields:
   verses:
     form: verse
     description: The numbers of the verses that give the description, in this chapter.
-  places:
+  border_places:
     form: name
     description: >-
       The places the outline joins, by their readable names as a decisions file gives
