@@ -4,17 +4,17 @@
 
 See proposal.md for why. A place's page gets its map from three parts:
 
-- `internal/site/entry.go` writes the page. `mapFields` puts `coordinates`, `kind`,
-  `certainty` and `verse_count` in its front matter, and `facts` writes a "Coordinates"
+- `internal/site/entry.go` writes the page. `mapFields` puts `map`, `kind` and
+  `certainty` in its front matter, and `facts` writes a "Coordinates"
   row whose "View map" link goes to OpenStreetMap.
 - `site/src/layouts/Entry.astro` adds the map's dialog when the front matter has
-  `coordinates`.
+  `map`.
 - `site/src/scripts/map.ts` takes over the OpenStreetMap link, fetches `/places.json`,
   finds the page's place by its address and draws every place, this one marked.
 
 An event note lists its places in `location`, as links. The vault check
-(`internal/vault/check.go`) enforces the properties in `internal/vault/notes.yaml`, the
-schema `formalize-schemas` introduces, and one note type per top-level folder.
+(`internal/vault/check.go`) enforces the note schemas in `internal/vault`, such as
+`place.schema.yaml`, and one note type per top-level folder.
 `just write` builds every note's front matter from the decisions files, so a note
 written by anything else must live in a folder of its own.
 
@@ -61,7 +61,7 @@ an annotation type, so it has no entry page and no `sources` requirement beyond 
 own row. Name: `<region>-<chapter>-<first verse>`, such as `canaan-genesis-10-19`,
 unique even when one chapter describes a region twice.
 
-**Properties.** Added to `internal/vault/notes.yaml` only; `check.go` reads them from it:
+**Properties.** In `internal/vault/border.schema.yaml`, which `check.go` validates notes against:
 
 | Property        | Value                                         | Wikidata                    |
 | --------------- | --------------------------------------------- | --------------------------- |
@@ -134,7 +134,7 @@ than three places is left out.
 
 ### Outlines on the site
 
-**Front matter.** For a region with border notes, `mapFields` adds `outlines`: for each
+**places.json.** For a region with border notes, its place gains `outlines`: for each
 note in Bible order, its verses' label, its style and its places' coordinates in order.
 A note with a place lacking coordinates is left out. The page's facts gain a "Borders"
 row linking each label to its verses.

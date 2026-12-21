@@ -120,8 +120,7 @@ Should Abraham's page give a birth year?
   states it. Checked: Theographic Bible Metadata.
 - `location` of the births and deaths, except those of Abraham and Terah's death: no source
   states it. Checked: Theographic Bible Metadata.
-- `wikidata` of `tower-of-babel`: the item, Q41213, describes the story rather than the event,
-  so it is left out. The other events and the periods were not looked up.
+- `wikidata` of the events but `tower-of-babel`, and of the periods: not looked up.
 
 ## Lookups
 
@@ -135,4 +134,8 @@ and the two marriages), and Wikipedia has no article on those as events.
 
 ## Corrections
 
-None.
+- shinar, certainty: was probable, now `said_to_be_the_same_as` babylon. Reason: the doubt is
+  whether Shinar is a place of its own, as TIPNR makes it another name for Babylon, not
+  where it is.
+- tower-of-babel, wikidata: was none, now Q41213. Reason: the item is the episode itself, as
+  Lookups gives.

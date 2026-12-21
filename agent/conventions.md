@@ -1,10 +1,9 @@
 # Conventions
 
-How to import a chapter into the Open Book vault, and what its notes contain. The
-`openbook` command does everything that needs no judgement: it gathers what the sources
-say, writes the notes and checks them. This document covers the rest, which the agent
-decides and the user reviews. It carries out the `vault-model` and `chapter-import`
-specs in `openspec/changes/establish-open-book/specs/`.
+How to import a chapter into the Open Book vault, and what its notes contain. The `just`
+recipes do everything that needs no judgement: they gather what the sources say, write
+the notes and check them. This document covers the rest, which the agent decides and the
+user reviews.
 
 ## Importing a chapter
 
@@ -218,12 +217,11 @@ change, like a first import.
 
 ## The notes
 
-`just write` writes the notes and `just check` enforces their form, which the
-`vault-model` spec describes. Each note type has a JSON Schema in
+`just write` writes the notes and `just check` enforces their form. Each note type has a JSON Schema in
 [internal/vault](../internal/vault), such as `person.schema.yaml`, that lists every
 property its notes can have, with its Wikidata property; `just check` validates each
 note against it. The example notes in
-`internal/vault/testdata/vault/` show one of each type.
+`internal/vault/testdata/vault/` show one of each type but a border.
 
 The text after an annotation note's front matter is for the user's own curated prose.
 `just write` keeps it, and it is the only part of a note edited by hand.

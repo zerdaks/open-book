@@ -7,8 +7,8 @@ Wikidata as `x-gap`, on a property or on a value type in `common.schema.yaml`, a
 `TestTypeSchemas_AlignWithWikidata` fails a datatype or scope gap that has none. The
 writer (`internal/write`) produces every note from the sources and the decisions files,
 so a note changes by changing the schema and the writer, then running `just write` for
-each imported chapter. `internal/site`, `internal/graph` and `internal/brief` read the
-notes' properties by name.
+each imported chapter. `internal/site` and `internal/graph` read the notes' properties by
+name.
 
 ## Goals / Non-Goals
 
