@@ -156,7 +156,9 @@ Differences only in spelling are not reported.
 ### Certainty
 
 Give a `certainty` when an identification is uncertain, such as a disputed modern
-location, or when the user settled a disagreement between sources.
+location, or when the user settled a disagreement between sources. When a source makes
+a place another name for a different one, as TIPNR makes Shinar another name for
+Babylon, give `same_as` with that place in place of a `certainty`.
 
 ### Wikidata
 

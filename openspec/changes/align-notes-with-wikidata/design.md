@@ -61,6 +61,12 @@ Properties panel shows them as raw text, Bases cannot use them, and a link insid
 is not a property link. So `certainty`, `chronology` and `sources` stay at the top of
 the note, and their scope `x-gap`s stay as accepted gaps.
 
+**Shinar (1.5).** Its doubt, whether Shinar is a place of its own, is stated as
+`said_to_be_the_same_as` (P460) Babylon in place of `certainty`, as Wikidata states
+such a doubt. A decisions file gives it as `same_as` on a place; the writer writes it on
+both notes, since P460 holds both ways, and adds TIPNR, which gives it, to their
+sources; `just check` checks both sides, as for `spouse`.
+
 ## Risks / Trade-offs
 
 - [Every note is rewritten many times] -> each fix rewrites through `just write` and is

@@ -56,6 +56,7 @@ var facts = []fact{
 	derived("Members", "member_of"),
 	stored("Located in", "located_in"),
 	derived("Contains", "located_in"),
+	stored("Same as", "said_to_be_the_same_as"),
 	derived("Born here", "place_of_birth"),
 	derived("Died here", "place_of_death"),
 	stored("Participants", "participant"),

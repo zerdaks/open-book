@@ -10,7 +10,7 @@ before the tasks after it start. Each fix's last task verifies with `just lint`,
 - Won't fix: 1.2 Teach the schemas, the loader and `just check` nested qualifiers and references; verify with `schemas_test.go` and `check_test.go` cases for a nested `certainty`, `chronology` and `sources`
 - Won't fix: 1.3 Have the writer nest `certainty`, `chronology` and `sources` as decided, state Shinar's doubt as decided, and run `just write` for each imported chapter; verify with `write_test.go` and the vault's diff
 - Won't fix: 1.4 Update the readers of the moved properties in `internal/site`, `internal/graph` and `internal/brief`, and `agent/conventions.md`; remove the scope `x-gap`s of `certainty`, `chronology` and `sources`; verify as above and that the site shows certainty and sources as before
-- [ ] 1.5 Decide how Shinar's doubt is stated as a flat property, record it in design.md, and build it: schema, writer, `just write`, readers; verify with `just lint`, `just test` and `just check`
+- [x] 1.5 Decide how Shinar's doubt is stated as a flat property, record it in design.md, and build it: schema, writer, `just write`, readers; verify with `just lint`, `just test` and `just check`
 
 ## 2. Items for words
 

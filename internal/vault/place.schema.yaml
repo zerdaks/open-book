@@ -24,6 +24,10 @@ properties:
         Its inverse, P150 contains the administrative territorial entity, is derived,
         where Wikidata states it.
     x-derived: [contains]
+  said_to_be_the_same_as:
+    description: Places a source says this one may be. Stored on both sides.
+    $ref: common.schema.yaml#/$defs/items
+    x-wikidata: P460
   place_type:
     description: OpenBible.info's kinds, such as region. OpenBible.info's own list.
     $ref: common.schema.yaml#/$defs/strings

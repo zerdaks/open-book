@@ -41,6 +41,7 @@ type entityDecision struct {
 	Wikidata    string              `yaml:"wikidata"`
 	Site        string              `yaml:"site"`
 	Certainty   string              `yaml:"certainty"`
+	SameAs      []string            `yaml:"same_as"` //nolint:tagliatelle // snake_case, like the note properties
 	Choose      map[string][]string `yaml:"choose"`
 }
 

@@ -97,6 +97,10 @@ func Check(notes []Note) []Problem {
 			checkBothSides(n, "spouse", byName, report)
 			checkBothSides(n, "sibling", byName, report)
 		}
+
+		if noteType == place {
+			checkBothSides(n, "said_to_be_the_same_as", byName, report)
+		}
 	}
 
 	sort.SliceStable(problems, func(i, j int) bool { return problems[i].Path < problems[j].Path })
@@ -296,9 +300,9 @@ func blockIDText(id string) string {
 	return "^" + id
 }
 
-// checkBothSides reports a person named in property, such as a spouse or a
-// sibling, whose note does not list this person back. A person whose note
-// does not exist yet is not checked.
+// checkBothSides reports a note named in property, such as a spouse or a
+// sibling, whose note does not list this one back. A note that does not exist
+// yet is not checked.
 func checkBothSides(n Note, property string, byName map[string]Note, report reporter) {
 	for _, link := range n.Links {
 		if link.Property != property {

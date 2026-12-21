@@ -99,6 +99,25 @@ func TestCheck_StoredInverses(t *testing.T) {
 }
 
 // spouses must list each other; a spouse not yet imported is not checked.
+// a place said to be the same as another must be listed back.
+func TestCheck_SameAs(t *testing.T) {
+	place := func(name, extra string) string {
+		return noteFile("aliases:\n  - "+name+"\ninstance_of: place\nsources:\n  - TIPNR\n"+extra, "")
+	}
+
+	assert.Empty(t, check(t, map[string]string{
+		"places/shinar.md":  place("Shinar", "said_to_be_the_same_as:\n  - \"[[babylon]]\"\n"),
+		"places/babylon.md": place("Babylon", "said_to_be_the_same_as:\n  - \"[[shinar]]\"\n"),
+	}))
+
+	assert.Equal(t, []string{
+		`places/shinar.md: said_to_be_the_same_as "babylon" does not list "shinar" as said_to_be_the_same_as`,
+	}, check(t, map[string]string{
+		"places/shinar.md":  place("Shinar", "said_to_be_the_same_as:\n  - \"[[babylon]]\"\n"),
+		"places/babylon.md": place("Babylon", ""),
+	}))
+}
+
 func TestCheck_Spouses(t *testing.T) {
 	assert.Empty(t, check(t, map[string]string{
 		"people/abraham.md": personNote("Abraham", "spouse:\n  - \"[[sarah]]\"\n"),

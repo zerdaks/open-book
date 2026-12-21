@@ -48,7 +48,7 @@ type fieldRule struct {
 // entityFields lists the fields of entityDecision, as a decisions file names
 // them.
 var entityFields = []string{
-	"theographic", "tipnr", "openbible", "site", "wikipedia", "passage", "wikidata", "certainty", "choose",
+	"theographic", "tipnr", "openbible", "site", "wikipedia", "passage", "wikidata", "certainty", "same_as", "choose",
 }
 
 var errSchema = errors.New("decisions.yaml")
@@ -159,6 +159,8 @@ func (d entityDecision) values(field string) []string {
 		return d.Passage
 	case "choose":
 		return sortedKeys(d.Choose)
+	case "same_as":
+		return d.SameAs
 	case "tipnr":
 		one = d.TIPNR
 	case "openbible":
