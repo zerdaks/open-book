@@ -461,6 +461,10 @@ func (s site) marginNotes(c vault.Note) map[int]marginNote {
 	periodAt := map[string]int{}
 
 	for _, n := range s.notes {
+		if isBorder(n) {
+			continue // a region's page shows its borders
+		}
+
 		for _, l := range n.Links {
 			if l.In != vault.InProperty || l.Property != "verses" || l.Target != c.Name {
 				continue
