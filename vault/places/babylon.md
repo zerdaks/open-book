@@ -10,6 +10,8 @@ aliases:
   - Sheshak
   - Sheshach
 instance_of: place
+said_to_be_the_same_as:
+  - "[[shinar]]"
 place_type:
   - settlement
 coordinate_location: [32.543333, 44.422222]

@@ -125,9 +125,9 @@ places:
   Haran (city):
     theographic: recyuzIRhPm1IFEu0
     wikidata: Q3660711 # Carrhae; the link gives Harran, Q199547
-  Shinar: # TIPNR makes it another name for Babylon
+  Shinar:
     theographic: rechl3VIoaKFb2C9f
-    certainty: probable
+    same_as: [Babylon] # TIPNR makes it another name for Babylon
   Ur (city):
     theographic: recgQtoCtBjbsPwAw
     site: aa01373

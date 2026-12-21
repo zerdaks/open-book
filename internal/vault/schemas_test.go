@@ -175,6 +175,7 @@ var wikidataProperties = map[string]wikidataProperty{
 	"P276":  {"wikibase-item", true},  // location
 	"P361":  {"wikibase-item", true},  // part of
 	"P459":  {"wikibase-item", false}, // determination method or standard
+	"P460":  {"wikibase-item", true},  // said to be the same as
 	"P463":  {"wikibase-item", true},  // member of
 	"P569":  {"time", true},           // date of birth
 	"P570":  {"time", true},           // date of death

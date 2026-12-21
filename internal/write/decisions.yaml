@@ -109,6 +109,12 @@ fields:
       where OpenBible.info's link gives none, several or a wrong one.
   certainty:
     form: certainty
+  same_as:
+    in: [places]
+    refused: only a place has same_as
+    description: >-
+      Readable names of other places a source says this one may be, as TIPNR makes
+      Shinar another name for Babylon. Written on both notes as said_to_be_the_same_as.
   choose:
     description: >-
       Each property the decisions settle, with readable names among those the sources

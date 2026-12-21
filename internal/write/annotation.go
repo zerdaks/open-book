@@ -67,6 +67,9 @@ type facts struct {
 	properties []property
 	// geocoded is true once a fact from OpenBible.info was written.
 	geocoded bool
+	// sameAsSource is true once said_to_be_the_same_as was written, which TIPNR
+	// gives.
+	sameAsSource bool
 	// settled holds the properties the entity's choices can settle.
 	settled map[string]bool
 	err     error
@@ -122,6 +125,7 @@ func (f *facts) person() {
 func (f *facts) place() {
 	places := pick(f.records.places, f.entity.Theographic)
 	f.one("located_in", claimsOf(places, func(p sources.TheographicPlace) []string { return p.PartOf }), place)
+	f.sameAs()
 
 	if types := f.records.ancient[f.entity.OpenBible].Types; len(types) > 0 {
 		f.add("place_type", list(types, text))
@@ -140,6 +144,35 @@ func (f *facts) place() {
 
 // coordinates writes a place's location from OpenBible.info and its confidence
 // in it, unless the decisions leave it out.
+// sameAs writes the places a decision says this one may be, from either side,
+// since the relation holds both ways.
+func (f *facts) sameAs() {
+	var links []string
+
+	for _, name := range f.entity.SameAs {
+		other := f.decisions.byName[name]
+		if other == nil || other.kind != place {
+			f.err = f.fail("is said to be the same as %q, which is no place", name)
+
+			return
+		}
+
+		links = appendNew(links, noteLink(other))
+	}
+
+	for _, other := range f.decisions.entities {
+		if other.kind == place && slices.Contains(other.SameAs, f.entity.name) {
+			links = appendNew(links, noteLink(other))
+		}
+	}
+
+	if len(links) > 0 {
+		slices.Sort(links)
+		f.add("said_to_be_the_same_as", list(links, quoted))
+		f.sameAsSource = true
+	}
+}
+
 func (f *facts) coordinates() {
 	if f.entity.OpenBible == "" && f.entity.Site != "" {
 		f.err = f.fail("has a site but no openbible, given or linked")
@@ -510,7 +543,7 @@ func (f *facts) provenance() {
 		from = append(from, geocodingSource)
 	}
 
-	if e.TIPNR != "" {
+	if e.TIPNR != "" || f.sameAsSource {
 		from = append(from, tipnrSource)
 	}
 
