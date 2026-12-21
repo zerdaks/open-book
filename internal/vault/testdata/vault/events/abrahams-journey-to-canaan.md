@@ -12,5 +12,5 @@ verses:
   - "[[genesis-12#^v1|Genesis 12:1–5]]"
 sources:
   - Theographic Bible Metadata
-theographic_id: test-journey
+theographic_id: recTestJourney
 ---

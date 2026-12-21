@@ -86,8 +86,20 @@ $defs:
   chronology:
     description: '"traditional".'
     const: traditional
+  theographic-id:
+    description: A Theographic record ID, such as recH5aFqTzpwfDSRi.
+    x-datatype: external-id
+    type: string
+    pattern: ^rec[0-9A-Za-z]+$
+  tipnr-id:
+    description: >-
+      A TIPNR unique name, such as Abraham@Gen.11.26-1Pe, or a tribe, such as Tribe of
+      Levi.
+    x-datatype: external-id
+    type: string
+    pattern: ^([^@\s]+@[1-3]?[A-Z][a-z]{1,2}\.[0-9]+\.[0-9]+[a-z]?(-([1-3]?[A-Z][a-z]{1,2})?)?|[A-Z][A-Za-z ]*)$
   item-id:
     description: An item ID, such as Q9181.
     x-datatype: external-id
     type: string
-    pattern: ^Q[0-9]+$
+    pattern: ^Q[1-9][0-9]*$
