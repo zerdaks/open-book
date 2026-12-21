@@ -2,6 +2,7 @@
 aliases:
   - Journey from Haran to Canaan
 instance_of: event
+part_of: "[[abrahams-journey-to-canaan]]"
 participant:
   - "[[abraham]]"
   - "[[sarah]]"
@@ -9,7 +10,6 @@ participant:
 location:
   - "[[haran-city]]"
   - "[[canaan]]"
-part_of: "[[abrahams-journey-to-canaan]]"
 follows: "[[journey-from-ur-to-haran]]"
 verses:
   - "[[genesis-12#^v4|Genesis 12:4–5]]"
