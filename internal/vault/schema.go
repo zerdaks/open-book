@@ -147,7 +147,11 @@ func loadSchema() (schema, error) {
 			return schema{}, fmt.Errorf("%w: %q is a property, so it cannot be derived", errSchema, d)
 		}
 
-		s.inverses[d] = strings.Join(derivedFrom[d], " and ")
+		from := derivedFrom[d]
+		last := len(from) - 1
+
+		s.inverses[d] = strings.Join(slices.DeleteFunc([]string{strings.Join(from[:last], ", "), from[last]},
+			func(part string) bool { return part == "" }), " and ")
 	}
 
 	return s, nil
