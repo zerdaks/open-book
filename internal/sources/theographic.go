@@ -50,20 +50,16 @@ type TheographicPlace struct {
 	OtherNames  IDs    `json:"otherNames"`
 	FeatureType string `json:"featureType"`
 	// PartOf lists the places it lies in.
-	PartOf    IDs    `json:"partOf"`
-	Latitude  string `json:"latitude"`
-	Longitude string `json:"longitude"`
-	// OpenBibleURI is the address of its OpenBible.info place, such as
-	// "https://www.openbible.info/geo/ancient/a6d9af3".
+	PartOf       IDs    `json:"partOf"`
+	Latitude     string `json:"latitude"`
+	Longitude    string `json:"longitude"`
 	OpenBibleURI string `json:"openBibleUri"`
 	Verses       IDs    `json:"verses"`
 }
 
-// openBibleAncient begins the address of every OpenBible.info place.
 const openBibleAncient = "https://www.openbible.info/geo/ancient/"
 
-// OpenBibleID returns the OpenBible.info ID its OpenBibleURI links to, such as
-// "a6d9af3", or "" if it links to none.
+// OpenBibleID returns the OpenBible.info ID OpenBibleURI links to, or "".
 func (p TheographicPlace) OpenBibleID() string {
 	id, ok := strings.CutPrefix(p.OpenBibleURI, openBibleAncient)
 	if !ok || strings.Contains(id, "/") {
