@@ -3,6 +3,17 @@ $schema: https://json-schema.org/draft/2020-12/schema
 type: object
 additionalProperties: false
 required: [aliases, instance_of, sources]
+# Coordinates come with their confidence, and a confidence with coordinates.
+dependentRequired:
+  coordinate_confidence: [coordinate_location]
+dependentSchemas:
+  coordinate_location:
+    if:
+      properties:
+        coordinate_location:
+          minItems: 1
+    then:
+      required: [coordinate_confidence]
 properties:
   aliases:
     description: The note's names, its readable name first. Obsidian's own property.

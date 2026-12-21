@@ -266,13 +266,13 @@ func (s schema) valueProblems(noteType string, properties map[string]any, done m
 		messages = append(messages, found[name])
 	}
 
-	return append(messages, dependencyProblems(invalid)...)
+	return append(messages, dependencyProblems(invalid, s.compiled[noteType])...)
 }
 
-// dependencyProblems reports a property that needs another, as a schema's
-// dependentRequired and dependentSchemas give it: a date its chronology, and a
-// chronology a date.
-func dependencyProblems(err *jsonschema.ValidationError) []string {
+// dependencyProblems reports a property that needs another, or excludes it, as
+// a schema's dependentRequired and dependentSchemas give it: a date needs its
+// chronology, and a point_in_time excludes a start_time.
+func dependencyProblems(err *jsonschema.ValidationError, sch *jsonschema.Schema) []string {
 	var messages []string
 
 	if k, ok := err.ErrorKind.(*kind.DependentRequired); ok {
@@ -282,14 +282,29 @@ func dependencyProblems(err *jsonschema.ValidationError) []string {
 	if _, property, ok := strings.Cut(err.SchemaURL, "#/dependentSchemas/"); ok {
 		property, _, _ = strings.Cut(property, "/")
 
+		if _, ok := err.ErrorKind.(*kind.Not); ok {
+			return []string{fmt.Sprintf("has %s, so it cannot have %s", property,
+				strings.Join(required(sch.DependentSchemas[property].Not), " or "))}
+		}
+
 		return []string{fmt.Sprintf("has %s, so it needs %s", property, strings.Join(missing(err), " or "))}
 	}
 
 	for _, cause := range err.Causes {
-		messages = append(messages, dependencyProblems(cause)...)
+		messages = append(messages, dependencyProblems(cause, sch)...)
 	}
 
 	return messages
+}
+
+// required lists the properties a schema, or any of its anyOf, requires.
+func required(sch *jsonschema.Schema) []string {
+	names := slices.Clone(sch.Required)
+	for _, branch := range sch.AnyOf {
+		names = append(names, required(branch)...)
+	}
+
+	return names
 }
 
 // missing lists the properties an error and its causes find missing.

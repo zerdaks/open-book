@@ -3,17 +3,23 @@ $schema: https://json-schema.org/draft/2020-12/schema
 type: object
 additionalProperties: false
 required: [aliases, instance_of, sources]
-# A date needs its chronology, and a chronology needs a date.
+# A date needs its chronology, and a chronology needs a date. A note has a
+# point_in_time, or a start_time and an end_time.
 dependentRequired:
   point_in_time: [chronology]
-  start_time: [chronology]
-  end_time: [chronology]
+  start_time: [chronology, end_time]
+  end_time: [chronology, start_time]
 dependentSchemas:
   chronology:
     anyOf:
       - required: [point_in_time]
       - required: [start_time]
       - required: [end_time]
+  point_in_time:
+    not:
+      anyOf:
+        - required: [start_time]
+        - required: [end_time]
 properties:
   aliases:
     description: The note's names, its readable name first. Obsidian's own property.
@@ -54,7 +60,8 @@ properties:
       - "One value, where P2348 takes several."
     x-derived: [events]
   follows:
-    description: An event, or a period.
+    description: >-
+      An event, or a period. The note is not dated before the one it follows.
     $ref: common.schema.yaml#/$defs/item
     x-wikidata: P155
     x-gap:

@@ -63,7 +63,7 @@ func TestPages_OtherEntries(t *testing.T) {
 	assert.Contains(t, pages["places/haran-city.md"], "**Place** Also called Haran\n\n"+
 		"- **Located in** Paddan Aram\n- **Coordinates** 36.8667, 39.0333 · "+
 		"[View map](https://www.openstreetmap.org/?mlat=36.8667&mlon=39.0333#map=8/36.8667/39.0333)\n"+
-		"- **Certainty** probable\n\n## Events\n")
+		"- **Confidence** 922 out of 1000 _from OpenBible.info_\n- **Certainty** probable\n\n## Events\n")
 	assert.Contains(t, pages["groups/hebrews.md"], "**Group**\n\n- **Members** [Abraham](/people/abraham/)\n- **Part of** Semites\n")
 	assert.Contains(t, pages["events/journey-from-ur-to-haran.md"], "- **Date** 2092 BC _traditional chronology_\n")
 	assert.Contains(t, pages["events/journey-from-ur-to-haran.md"],
