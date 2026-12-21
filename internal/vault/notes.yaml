@@ -89,9 +89,9 @@ properties:
   located_in:
     stored_in: [place]
     value: link
-    wikidata: [P131, P706]
+    wikidata: [P131]
     derived: [contains]
-    description: A place. Stands for both located in the administrative territorial entity and located in/on physical feature.
+    description: A place, the region or city it is in, from Theographic's partOf.
   place_type:
     stored_in: [place]
     value: texts
