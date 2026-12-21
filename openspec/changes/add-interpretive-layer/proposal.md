@@ -40,8 +40,8 @@ and not the claim that links them.
 
    ```yaml
    # claims/works/3-enoch/enoch-is-metatron-3-enoch.md
-   stated_in: "[[3-enoch]]"                     # P248
-   section_verse_paragraph_or_clause: "4:2"     # P958, in the work's own system
+   sources: "[[3-enoch]]"                       # P248
+   verses: "4:2"                                # P958, in the work's own system
    main_subject:                                # P921
      - "[[genesis-5#^v24]]"
      - "[[enoch]]"
@@ -56,7 +56,7 @@ and not the claim that links them.
    Claims never link to each other: claims about the same verse or entry are shown side
    by side, and that is how they relate.
 4. **Tags.** Tags group related claims and come from a whitelist, which grows on
-   review. `openbook check` enforces it, so it sits beside that code. Tradition tags
+   review. `just check` enforces it, so it sits beside that code. Tradition tags
    start with `tradition/`, can nest, such as `tradition/christian/reformed`, and go on
    the work, not the claim. A work's claims take its traditions.
 5. **When a claim can be added.** Once at least one chapter it points to is imported.
@@ -150,6 +150,6 @@ yet archived into `openspec/specs/`. The change skips specs.
 ## Impact
 
 - The Bible side, `/add-chapter`, `just import` and `just write` are unchanged.
-- `openbook check` learns the claim, work and item notes and the tag whitelist.
+- `just check` learns the claim, work and item notes and the tag whitelist.
 - `CREDITS.md` gains a table for works. CC BY-SA texts are compatible with the vault's
   CC BY-SA 4.0.

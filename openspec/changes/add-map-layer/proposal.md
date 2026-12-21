@@ -63,6 +63,6 @@ yet archived into `openspec/specs/`. The change skips specs.
 - No imported chapter describes a border yet. The first would be Genesis 10 (Canaan);
   Joshua 15 (Judah) is the fullest.
 - `/add-chapter`, `just import` and `just write` are unchanged.
-- Builds on `formalize-schemas`: border notes' properties are added to its
-  `internal/vault/notes.yaml` only, and `internal/borders/borders.yaml` follows the form
-  of its `decisions.yaml`, so that change lands first.
+- Builds on `formalize-schemas`: border notes' properties are in
+  `internal/vault/border.schema.yaml`, and `internal/borders/borders.yaml` follows the
+  form of its `decisions.yaml`, so that change lands first.
