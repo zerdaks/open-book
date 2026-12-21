@@ -12,13 +12,11 @@ import (
 	"go.yaml.in/yaml/v3"
 )
 
-// schema is the note schemas, compiled once, and what the code asks of them.
+// schema is the compiled note schemas and what the code asks of them.
 type schema struct {
-	// compiled holds each note type's schema.
 	compiled map[string]*jsonschema.Schema
 	types    map[string]typeSchema
-	// stored holds every property some note type stores.
-	stored map[string]bool
+	stored   map[string]bool
 	// inverses maps a derived name to its properties, such as "father and mother".
 	inverses map[string]string
 	dates    []string
@@ -26,27 +24,24 @@ type schema struct {
 
 // typeSchema is what one note type's schema lists.
 type typeSchema struct {
-	// properties maps each property to the form a wrong value is told to take,
-	// the description of its value type in common.schema.yaml, or "" for a
-	// property whose value type is its own.
+	// properties maps each property to the form a wrong value must take.
 	properties map[string]string
 	required   []string
 }
 
-// schemaFile is the part of a note type's schema the loader reads by name;
-// properties is read as a node to keep its order, which a map loses.
+// schemaFile is a note type's schema; properties is a node to keep its order.
 type schemaFile struct {
 	Required   []string  `yaml:"required"`
 	Properties yaml.Node `yaml:"properties"`
 }
 
-// schemaProperty is the part of one property's schema the loader reads.
+// schemaProperty is one property's schema.
 type schemaProperty struct {
 	Ref     string   `yaml:"$ref"`
 	Derived []string `yaml:"x-derived"`
 }
 
-// commonFile is the part of common.schema.yaml the loader reads.
+// commonFile is common.schema.yaml.
 type commonFile struct {
 	Defs map[string]struct {
 		Description string `yaml:"description"`
@@ -157,8 +152,8 @@ func loadSchema() (schema, error) {
 	return s, nil
 }
 
-// readForms maps each value type's $ref to the form a wrong value is told to
-// take: its description, such as `a link, such as "[[terah]]"`.
+// readForms maps each value type's $ref to its description, as a form such as
+// `a link, such as "[[terah]]"`.
 func readForms() (map[string]string, error) {
 	data, err := schemaFiles.ReadFile(commonSchema)
 	if err != nil {
@@ -184,8 +179,7 @@ func readForms() (map[string]string, error) {
 	return forms, nil
 }
 
-// problems reports how a note's properties break its type's schema: unknown,
-// misplaced, derived and missing properties, and values of the wrong form.
+// problems reports how a note's properties break its type's schema.
 func (s schema) problems(noteType string, properties map[string]any) []string {
 	t := s.types[noteType]
 
@@ -235,8 +229,8 @@ func (s schema) problems(noteType string, properties map[string]any) []string {
 	return append(messages, s.valueProblems(noteType, properties, done)...)
 }
 
-// valueProblems reports each property whose value the schema refuses, once,
-// sorted, leaving out the properties already reported.
+// valueProblems reports, sorted, each property not yet done whose value the
+// schema refuses.
 func (s schema) valueProblems(noteType string, properties map[string]any, done map[string]bool) []string {
 	var invalid *jsonschema.ValidationError
 	if !errors.As(s.compiled[noteType].Validate(properties), &invalid) {

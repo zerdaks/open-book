@@ -28,8 +28,7 @@ func decode(t *testing.T, value string) any {
 	return n.Properties["value"]
 }
 
-// each value type of common.schema.yaml takes its form and refuses others,
-// given as yaml/v3 decodes a note.
+// each value type takes its form and refuses others.
 func TestCommonSchema(t *testing.T) {
 	tests := []struct {
 		def  string
@@ -74,8 +73,8 @@ func noteTypeSchemas() []string {
 	return files
 }
 
-// every note type's schema compiles, refuses properties it does not list, and
-// fixes instance_of to its type.
+// every note type's schema compiles, refuses unlisted properties and fixes
+// instance_of.
 func TestTypeSchemas_Compile(t *testing.T) {
 	for _, file := range noteTypeSchemas() {
 		t.Run(file, func(t *testing.T) {
@@ -95,9 +94,8 @@ func TestTypeSchemas_Compile(t *testing.T) {
 	}
 }
 
-// a property means the same in every schema that has it, its Wikidata ID is a
-// property ID, and no derived name is also a property. instance_of differs only
-// in its const.
+// a property is alike in every schema but for instance_of's const, its Wikidata
+// ID is a property ID, and no derived name is a property.
 func TestTypeSchemas_Agree(t *testing.T) {
 	docs := mustSchemaDocs(t)
 	seen := map[string]map[string]any{}

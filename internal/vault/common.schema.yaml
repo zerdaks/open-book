@@ -1,8 +1,7 @@
-# The value types the note schemas share, named after Wikidata's datatypes where they
-# match. Each description is also what just check tells a wrong value to be.
-# A note schema gives a property one of these with $ref, its Wikidata property with
-# x-wikidata, and the names of its inverse, which are derived and never stored, with
-# x-derived. A property without x-wikidata is the project's own.
+# The value types the note schemas share, named after Wikidata's datatypes. A
+# description is what just check tells a wrong value to be. In a note schema,
+# x-wikidata gives a property's Wikidata ID (none: the project's own) and x-derived
+# its inverse's names, never stored.
 $schema: https://json-schema.org/draft/2020-12/schema
 $defs:
   item:

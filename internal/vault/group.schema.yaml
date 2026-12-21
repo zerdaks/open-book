@@ -1,5 +1,4 @@
-# A group note, in groups/: a group, tribe or nation.
-# Every property it can have; any other fails. Value types are in common.schema.yaml.
+# A group note, in groups/.
 $schema: https://json-schema.org/draft/2020-12/schema
 type: object
 additionalProperties: false
