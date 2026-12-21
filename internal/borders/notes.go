@@ -163,10 +163,10 @@ func borderNote(b Border, book sources.Book, chapter, style int, body string) (s
 	name, _, _ := strings.Cut(b.RegionName, " (")
 	f.Texts("aliases", name+" ("+strings.Join(displays, ", ")+")")
 	f.Text("instance_of", "border")
+	f.Links("verses", verses...)
 	f.Link("border_of", "[["+b.Region+"]]")
 	f.Links("border_places", places...)
 	f.Number("style", style)
-	f.Links("verses", verses...)
 	f.Texts("sources", write.BSB)
 
 	contents, err := f.Note(body)

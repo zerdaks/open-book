@@ -21,14 +21,14 @@ const canaan19 = `---
 aliases:
   - Canaan (Genesis 10:19)
 instance_of: border
+verses:
+  - "[[genesis-10#^v19|Genesis 10:19]]"
 border_of: "[[canaan]]"
 border_places:
   - "[[sidon]]"
   - "[[gerar]]"
   - "[[gaza]]"
 style: 1
-verses:
-  - "[[genesis-10#^v19|Genesis 10:19]]"
 sources:
   - Berean Standard Bible
 ---

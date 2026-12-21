@@ -252,14 +252,16 @@ func (f *facts) event() {
 	events := pick(f.records.events, f.entity.Theographic)
 	claims := func(property func(sources.TheographicEvent) []string) []claim { return claimsOf(events, property) }
 
+	// An event is part of a larger event, or lies in a period.
+	larger := claims(func(e sources.TheographicEvent) []string { return e.PartOf })
+	if f.entity.kind == event {
+		f.one("part_of", larger, event)
+	}
+
 	people := claims(func(e sources.TheographicEvent) []string { return slices.Concat(e.Participants, e.Groups) })
 	f.many("participant", people, person, group)
 
 	if f.entity.kind == event {
-		larger := claims(func(e sources.TheographicEvent) []string { return e.PartOf })
-
-		// An event is part of a larger event, or lies in a period.
-		f.one("part_of", larger, event)
 		f.many("location", claims(func(e sources.TheographicEvent) []string { return e.Locations }), place)
 		f.one("time_period", larger, period)
 	}

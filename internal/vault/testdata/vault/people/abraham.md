@@ -14,7 +14,7 @@ sources:
   - Theographic Bible Metadata
   - TIPNR
   - Wikidata
+wikidata: Q9181
 theographic_id: test-abraham
 tipnr_id: test-abraham
-wikidata: Q9181
 ---
