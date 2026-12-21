@@ -1,5 +1,4 @@
-# A border note, in borders/: the border of a region, as the text traces it.
-# Every property it can have; any other fails. Value types are in common.schema.yaml.
+# A border note, in borders/.
 $schema: https://json-schema.org/draft/2020-12/schema
 type: object
 additionalProperties: false

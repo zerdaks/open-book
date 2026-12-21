@@ -7,8 +7,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-// the schemas load, with what each type stores, the dates and the inverses in
-// file order.
+// the schemas load, with each type's properties, the dates and the inverses.
 func TestLoadSchema(t *testing.T) {
 	s, err := loadSchema()
 	require.NoError(t, err)

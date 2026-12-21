@@ -9,8 +9,7 @@ import (
 	"go.yaml.in/yaml/v3"
 )
 
-// schemaFiles holds common.schema.yaml and one schema per note type, named after
-// the type, such as person.schema.yaml.
+// schemaFiles holds common.schema.yaml and one schema per note type.
 //
 //go:embed *.schema.yaml
 var schemaFiles embed.FS
@@ -41,7 +40,7 @@ func schemaDocs() (map[string]map[string]any, error) {
 	return docs, nil
 }
 
-// newCompiler holds every schema file, ready to compile one with its $refs.
+// newCompiler returns a compiler holding every schema file.
 func newCompiler() (*jsonschema.Compiler, error) {
 	docs, err := schemaDocs()
 	if err != nil {
@@ -59,8 +58,7 @@ func newCompiler() (*jsonschema.Compiler, error) {
 	return compiler, nil
 }
 
-// compileSchema compiles a schema file, or a part of one given by a fragment,
-// such as common.schema.yaml#/$defs/item.
+// compileSchema compiles a schema, such as common.schema.yaml#/$defs/item.
 func compileSchema(ref string) (*jsonschema.Schema, error) {
 	compiler, err := newCompiler()
 	if err != nil {

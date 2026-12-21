@@ -1,5 +1,4 @@
 # A period note, in periods/.
-# Every property it can have; any other fails. Value types are in common.schema.yaml.
 $schema: https://json-schema.org/draft/2020-12/schema
 type: object
 additionalProperties: false

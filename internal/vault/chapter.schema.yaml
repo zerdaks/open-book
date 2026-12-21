@@ -1,5 +1,4 @@
-# A chapter note, in bible/: the chapter's verses, with its name in its front matter.
-# Every property it can have; any other fails. Value types are in common.schema.yaml.
+# A chapter note, in bible/.
 $schema: https://json-schema.org/draft/2020-12/schema
 type: object
 additionalProperties: false
