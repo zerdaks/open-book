@@ -40,8 +40,7 @@ func TestTIPNRNames(t *testing.T) {
 	assert.Empty(t, names.Others("Isaac", ""))
 }
 
-// a linked name matches TIPNR's unique name equal to it, or else the one that
-// is equal without its ending.
+// a linked name matches TIPNR's unique name, with or without its ending.
 func TestTIPNRIDs_Match(t *testing.T) {
 	ids := IndexTIPNRIDs([]TIPNREntity{
 		{ID: "Haran@Gen.11.31-Act"},

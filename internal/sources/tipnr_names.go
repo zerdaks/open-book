@@ -49,9 +49,8 @@ type TIPNRIDs struct {
 	starts map[string][]string
 }
 
-// IndexTIPNRIDs indexes entities by unique name, and by its start: the unified
-// name and the first verse, without the hyphen and last book TIPNR adds when
-// the entity occurs again, such as "Haran@Gen.11.31" for "Haran@Gen.11.31-Act".
+// IndexTIPNRIDs indexes entities by unique name, and by its start, such as
+// "Haran@Gen.11.31" for "Haran@Gen.11.31-Act".
 func IndexTIPNRIDs(entities []TIPNREntity) TIPNRIDs {
 	index := TIPNRIDs{ids: map[string]bool{}, starts: map[string][]string{}}
 
@@ -64,8 +63,8 @@ func IndexTIPNRIDs(entities []TIPNREntity) TIPNRIDs {
 	return index
 }
 
-// Match returns the unique name equal to linked, or else the one unique name
-// whose start equals linked's. It reports false if none or several do.
+// Match returns the unique name equal to linked, or else the only one that
+// starts the same.
 func (i TIPNRIDs) Match(linked string) (string, bool) {
 	if i.ids[linked] {
 		return linked, true

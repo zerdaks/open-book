@@ -336,7 +336,6 @@ func TestReadGeocoding_LinkedData(t *testing.T) {
 	assert.Empty(t, ancient[1].TIPNR)
 }
 
-// a Theographic place's OpenBible.info ID is the end of its openBibleUri.
 func TestTheographicPlace_OpenBibleID(t *testing.T) {
 	assert.Empty(t, TheographicPlace{}.OpenBibleID())
 	assert.Equal(t, "aea17b7", TheographicPlace{OpenBibleURI: "https://www.openbible.info/geo/ancient/aea17b7"}.OpenBibleID())

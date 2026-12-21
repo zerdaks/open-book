@@ -20,20 +20,18 @@ type AncientPlace struct {
 	Verses []string
 	// Identifications lists the proposed sites, most likely first.
 	Identifications []Identification
-	// TIPNR and Wikidata list the TIPNR names, such as "Haran@Gen.11.31", and
-	// the Wikidata items, such as "Q199547", that OpenBible.info links the
-	// place to. OpenBible.info's TIPNR names lack TIPNR's own ending, the
-	// hyphen and last book.
+	// TIPNR and Wikidata list the IDs OpenBible.info links the place to, such
+	// as "Haran@Gen.11.31", which lacks TIPNR's ending, and "Q199547".
 	TIPNR, Wikidata []string
 }
 
-// The keys under which OpenBible.info's linked_data holds each source.
+// The keys of each source in OpenBible.info's linked_data.
 const (
 	linkedTIPNR    = "s3b25cf"
 	linkedWikidata = "s7cc8b2"
 )
 
-// linkedIDs is one source's entry in linked_data: one ID, or several.
+// linkedIDs is one source's entry in linked_data.
 type linkedIDs struct {
 	ID  string   `json:"id"`
 	IDs []string `json:"ids"`
