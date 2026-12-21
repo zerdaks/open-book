@@ -194,6 +194,8 @@ func TestMarkdown(t *testing.T) {
 		"### Person abraham_58\n",
 		"### Event Abraham enters Canaan\n",
 		"### Haran (a6d9af3)\n",
+		"- OpenBible.info place: a6d9af3\n",
+		"- TIPNR: Haran@Gen.11.31\n- Wikidata: Q199547\n",
 		"  - Harran (mc9a69d), Wikidata Q199547: confidence 922, longitude and latitude 39.032778,36.864444\n",
 	} {
 		assert.Contains(t, md, want)

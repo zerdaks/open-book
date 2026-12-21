@@ -7,9 +7,9 @@
 
 ## 2. Fill a place's IDs
 
-- [ ] 2.1 In `internal/write`, fill a place's `openbible`, `tipnr` and `wikidata` from the links when its decision leaves them out, and mark the place undecided when the links give several values; verify with `write_test.go` cases for one link, two links and none
-- [ ] 2.2 List a decision that equals its linked value as redundant, and one that differs as an override, in `just write`'s output; verify with tests of each, and that the exit code follows today's rules
-- [ ] 2.3 Show each place's linked IDs in the brief from `internal/brief`; verify with `brief_test.go`
+- [x] 2.1 In `internal/write`, fill a place's `openbible`, `tipnr` and `wikidata` from the links when its decision leaves them out, and mark the place undecided when the links give several values; verify with `write_test.go` cases for one link, two links and none
+- [x] 2.2 List a decision that equals its linked value as redundant, and one that differs as an override, in `just write`'s output; verify with tests of each, and that the exit code follows today's rules
+- [x] 2.3 Show each place's linked IDs in the brief from `internal/brief`; verify with `brief_test.go`
 
 ## 3. The agent
 
