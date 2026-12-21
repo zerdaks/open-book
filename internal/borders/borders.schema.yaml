@@ -1,0 +1,58 @@
+# The form of a chapter's borders file, agent/borders/<book>-<chapter>.yaml, which
+# `just borders` checks each file against. What counts as a border description is in
+# the rules of .claude/skills/add-borders/SKILL.md. A chapter that describes no border
+# has no borders file.
+#
+# A borders file looks like this:
+#
+#   Canaan:                 # the region's readable name
+#     - verses: [19]
+#       border_places: [Sidon, Gerar, Gaza, Sodom, Gomorrah, Admah, Zeboiim, Lasha]
+$schema: https://json-schema.org/draft/2020-12/schema
+$ref: "#/$defs/regions"
+$defs:
+  regions:
+    description: >-
+      A map of each region's readable name to its descriptions, not empty: a chapter
+      that describes no border has no borders file.
+    $comment: >-
+      Each key is a region's readable name, as a decisions file gives it, and holds the
+      chapter's descriptions of its border, in the order the chapter gives them.
+    type: object
+    minProperties: 1
+    additionalProperties:
+      $ref: "#/$defs/descriptions"
+  descriptions:
+    description: A list of one or more descriptions.
+    type: array
+    minItems: 1
+    items:
+      $ref: "#/$defs/description"
+  description:
+    description: A description, with verses and border_places.
+    type: object
+    additionalProperties: false
+    required: [verses, border_places]
+    properties:
+      verses:
+        $comment: The numbers of the verses that give the description, in this chapter.
+        type: array
+        minItems: 1
+        items:
+          $ref: "#/$defs/verse"
+      border_places:
+        $comment: >-
+          The places the outline joins, by their readable names as a decisions file gives
+          them, in order. The outline closes back to the first.
+        $ref: "#/$defs/places"
+  verse:
+    description: A verse number, such as 19.
+    type: integer
+    minimum: 1
+  places:
+    description: A list of three or more readable names, such as [Sidon, Gerar, Gaza].
+    type: array
+    minItems: 3
+    items:
+      type: string
+      pattern: ^\S(.*\S)?$

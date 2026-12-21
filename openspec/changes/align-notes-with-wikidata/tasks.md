@@ -59,8 +59,8 @@ before the tasks after it start. Each fix's last task verifies with `just lint`,
 
 ## 11. `decisions.yaml` and `borders.yaml` as JSON Schema
 
-- [ ] 11.1 Replace `internal/write/decisions.yaml` with a JSON Schema in YAML, and have `just write` validate each decisions file against it with the same library; verify with `internal/write` tests and that every file in `agent/decisions` passes
-- [ ] 11.2 Replace `internal/borders/borders.yaml` the same way for `just borders`; verify with `internal/borders` tests and that every file in `agent/borders` passes
+- [x] 11.1 Replace `internal/write/decisions.yaml` with a JSON Schema in YAML, and have `just write` validate each decisions file against it with the same library; verify with `internal/write` tests and that every file in `agent/decisions` passes
+- [x] 11.2 Replace `internal/borders/borders.yaml` the same way for `just borders`; verify with `internal/borders` tests and that every file in `agent/borders` passes
 
 ## 12. No gap left
 
