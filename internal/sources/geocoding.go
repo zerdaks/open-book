@@ -20,6 +20,31 @@ type AncientPlace struct {
 	Verses []string
 	// Identifications lists the proposed sites, most likely first.
 	Identifications []Identification
+	// TIPNR and Wikidata list the TIPNR names, such as "Haran@Gen.11.31", and
+	// the Wikidata items, such as "Q199547", that OpenBible.info links the
+	// place to. OpenBible.info's TIPNR names lack TIPNR's own ending, the
+	// hyphen and last book.
+	TIPNR, Wikidata []string
+}
+
+// The keys under which OpenBible.info's linked_data holds each source.
+const (
+	linkedTIPNR    = "s3b25cf"
+	linkedWikidata = "s7cc8b2"
+)
+
+// linkedIDs is one source's entry in linked_data: one ID, or several.
+type linkedIDs struct {
+	ID  string   `json:"id"`
+	IDs []string `json:"ids"`
+}
+
+func (l linkedIDs) list() []string {
+	if l.ID != "" {
+		return append([]string{l.ID}, l.IDs...)
+	}
+
+	return l.IDs
 }
 
 // Identification is one proposed site for an ancient place.
@@ -64,10 +89,14 @@ func ReadAncientPlaces(r io.Reader) ([]AncientPlace, error) {
 				LonLat string `json:"lonlat"`
 			} `json:"resolutions"`
 		} `json:"identifications"`
+		LinkedData map[string]linkedIDs `json:"linked_data"`
 	}
 
 	return readJSONLines(r, "ancient.jsonl", func(rec record) AncientPlace {
-		place := AncientPlace{ID: rec.ID, Name: rec.FriendlyID, Types: rec.Types}
+		place := AncientPlace{
+			ID: rec.ID, Name: rec.FriendlyID, Types: rec.Types,
+			TIPNR: rec.LinkedData[linkedTIPNR].list(), Wikidata: rec.LinkedData[linkedWikidata].list(),
+		}
 
 		for _, v := range rec.Verses {
 			place.Verses = append(place.Verses, v.OSIS)

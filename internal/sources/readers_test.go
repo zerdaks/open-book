@@ -213,6 +213,7 @@ func TestReadTheographic(t *testing.T) {
 	require.NoError(t, err)
 	require.Len(t, places, 1)
 	assert.Equal(t, "haran_527", places[0].Lookup)
+	assert.Equal(t, "a6d9af3", places[0].OpenBibleID())
 	assert.Equal(t, "Haran", places[0].ESVName)
 	assert.NotEmpty(t, places[0].Latitude)
 
@@ -311,6 +312,8 @@ func TestReadGeocoding(t *testing.T) {
 	assert.Equal(t, Identification{
 		ID: "mc9a69d", Source: "modern", Score: 922, LonLat: "39.032778,36.864444",
 	}, haran.Identifications[0])
+	assert.Equal(t, []string{"Haran@Gen.11.31"}, haran.TIPNR)
+	assert.Equal(t, []string{"Q199547"}, haran.Wikidata)
 
 	modern, err := ReadModernPlaces(openTestdata(t, "geocoding-modern.jsonl"))
 	require.NoError(t, err)
@@ -318,6 +321,25 @@ func TestReadGeocoding(t *testing.T) {
 	assert.Equal(t, "mc9a69d", modern[0].ID)
 	assert.Equal(t, "Harran", modern[0].Name)
 	assert.NotEmpty(t, modern[0].LonLat)
+}
+
+// a linked source can give several IDs, and an ancient place none.
+func TestReadGeocoding_LinkedData(t *testing.T) {
+	ancient, err := ReadAncientPlaces(strings.NewReader(
+		`{"id": "a1", "linked_data": {"s3b25cf": {"ids": ["Bethel@Gen.12.8", "Bethel@Jos.12.16"]}}}` + "\n" +
+			`{"id": "a2"}` + "\n"))
+	require.NoError(t, err)
+	require.Len(t, ancient, 2)
+
+	assert.Equal(t, []string{"Bethel@Gen.12.8", "Bethel@Jos.12.16"}, ancient[0].TIPNR)
+	assert.Empty(t, ancient[0].Wikidata)
+	assert.Empty(t, ancient[1].TIPNR)
+}
+
+// a Theographic place's OpenBible.info ID is the end of its openBibleUri.
+func TestTheographicPlace_OpenBibleID(t *testing.T) {
+	assert.Empty(t, TheographicPlace{}.OpenBibleID())
+	assert.Equal(t, "aea17b7", TheographicPlace{OpenBibleURI: "https://www.openbible.info/geo/ancient/aea17b7"}.OpenBibleID())
 }
 
 func TestReadGeocoding_BadLine(t *testing.T) {

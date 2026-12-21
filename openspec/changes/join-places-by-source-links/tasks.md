@@ -2,8 +2,8 @@
 
 ## 1. Read the links
 
-- [ ] 1.1 In `internal/sources`, give `TheographicPlace` the OpenBible.info ID from `openBibleUri`, and give `AncientPlace` its `linked_data` TIPNR names (`s3b25cf`) and Wikidata IDs (`s7cc8b2`), as `id` or `ids`; verify with `readers_test.go` on Haran's records in `testdata`
-- [ ] 1.2 Add a TIPNR lookup that matches a linked name exactly, or else to the one unique name equal once its hyphen part is dropped, and to nothing otherwise; verify with tests of `Haran@Gen.11.31`, a name with two matches, and one with none
+- [x] 1.1 In `internal/sources`, give `TheographicPlace` the OpenBible.info ID from `openBibleUri`, and give `AncientPlace` its `linked_data` TIPNR names (`s3b25cf`) and Wikidata IDs (`s7cc8b2`), as `id` or `ids`; verify with `readers_test.go` on Haran's records in `testdata`
+- [x] 1.2 Add a TIPNR lookup that matches a linked name exactly, or else to the one unique name equal once its hyphen part is dropped, and to nothing otherwise; verify with tests of `Haran@Gen.11.31`, a name with two matches, and one with none
 
 ## 2. Fill a place's IDs
 

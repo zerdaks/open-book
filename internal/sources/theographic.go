@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"strings"
 )
 
 // Theographic publishes each table as a JSON array of records, each with an
@@ -49,11 +50,27 @@ type TheographicPlace struct {
 	OtherNames  IDs    `json:"otherNames"`
 	FeatureType string `json:"featureType"`
 	// PartOf lists the places it lies in.
-	PartOf       IDs    `json:"partOf"`
-	Latitude     string `json:"latitude"`
-	Longitude    string `json:"longitude"`
+	PartOf    IDs    `json:"partOf"`
+	Latitude  string `json:"latitude"`
+	Longitude string `json:"longitude"`
+	// OpenBibleURI is the address of its OpenBible.info place, such as
+	// "https://www.openbible.info/geo/ancient/a6d9af3".
 	OpenBibleURI string `json:"openBibleUri"`
 	Verses       IDs    `json:"verses"`
+}
+
+// openBibleAncient begins the address of every OpenBible.info place.
+const openBibleAncient = "https://www.openbible.info/geo/ancient/"
+
+// OpenBibleID returns the OpenBible.info ID its OpenBibleURI links to, such as
+// "a6d9af3", or "" if it links to none.
+func (p TheographicPlace) OpenBibleID() string {
+	id, ok := strings.CutPrefix(p.OpenBibleURI, openBibleAncient)
+	if !ok || strings.Contains(id, "/") {
+		return ""
+	}
+
+	return id
 }
 
 // TheographicEvent is one record of events.json.
