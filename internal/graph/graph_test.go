@@ -61,8 +61,8 @@ func TestSiblings(t *testing.T) {
 		"people/lot.md":     "father: \"[[haran]]\"\n---\n",
 	})
 
-	assert.Equal(t, []string{"nahor", "sarah"}, g.Siblings("abraham"), "a shared father, and stored")
-	assert.Equal(t, []string{"abraham"}, g.Siblings("nahor"))
+	assert.Equal(t, []string{"sarah"}, g.Siblings("abraham"), "stored, not from a shared father")
+	assert.Empty(t, g.Siblings("nahor"))
 	assert.Empty(t, g.Siblings("lot"))
 }
 

@@ -108,16 +108,9 @@ func (g *Graph) Children(name string) []string {
 	return g.LinkedBy(name, "father", "mother")
 }
 
-// Siblings returns the siblings a person's note stores and those who share a
-// parent, without telling full from half.
+// Siblings returns the siblings a person's note stores, eldest first.
 func (g *Graph) Siblings(name string) []string {
-	siblings := g.links(name, "sibling")
-
-	for _, parent := range append(g.links(name, "father"), g.links(name, "mother")...) {
-		siblings = append(siblings, g.Children(parent)...)
-	}
-
-	return g.sorted(slices.DeleteFunc(siblings, func(s string) bool { return s == name }))
+	return g.sorted(g.links(name, "sibling"))
 }
 
 // Members returns a group's members.
