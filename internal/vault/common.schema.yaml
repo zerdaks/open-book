@@ -1,26 +1,39 @@
-# The value types the note schemas share, named after Wikidata's datatypes. A
-# description is what just check tells a wrong value to be. In a note schema,
-# x-wikidata gives a property's Wikidata ID (none: the project's own) and x-derived
-# its inverse's names, never stored.
+# The value types the note schemas share, each with its Wikidata datatype in
+# x-datatype. A description is what just check tells a wrong value to be. In a note
+# schema, x-wikidata gives a property's Wikidata ID (none: the project's own) and
+# x-derived its inverse's names, never stored. x-gap lists how a value type or a
+# property falls short of Wikidata.
 $schema: https://json-schema.org/draft/2020-12/schema
 $defs:
   item:
     description: A link, such as "[[terah]]".
+    x-datatype: wikibase-item
+    x-gap:
+      - "Links to notes, where Wikidata links items."
     type: string
     pattern: ^\[\[[^\[\]]+\]\]$
   items:
     description: A list of links, such as - "[[hebrews]]".
+    x-datatype: wikibase-item
+    x-gap:
+      - "Links to notes, where Wikidata links items."
     type: array
     minItems: 1
     items:
       $ref: "#/$defs/item"
   time:
     description: A year, such as -2166.
+    x-datatype: time
+    x-gap:
+      - "A bare year, where Wikidata's time has a precision and a calendar."
     type: integer
   globe-coordinate:
     description: >-
       A latitude and a longitude, such as [36.8667, 39.0333], or [] for a place with
       no site.
+    x-datatype: globe-coordinate
+    x-gap:
+      - "[] for no site, where Wikidata states no value."
     type: array
     anyOf:
       - maxItems: 0
@@ -35,20 +48,24 @@ $defs:
             maximum: 180
   string:
     description: Text.
+    x-datatype: string
     type: string
     minLength: 1
   strings:
     description: A list of text.
+    x-datatype: string
     type: array
     minItems: 1
     items:
       $ref: "#/$defs/string"
   count:
     description: A whole number above 0.
+    x-datatype: quantity
     type: integer
     minimum: 1
   confidence:
     description: A whole number from 0 to 1000.
+    x-datatype: quantity
     type: integer
     minimum: 0
     maximum: 1000
@@ -57,5 +74,6 @@ $defs:
     enum: [probable, possible]
   item-id:
     description: An item ID, such as Q9181.
+    x-datatype: external-id
     type: string
     pattern: ^Q[0-9]+$

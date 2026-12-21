@@ -11,11 +11,16 @@ properties:
     description: The note's type, which is also its folder's.
     const: border
     x-wikidata: P31
+    x-gap:
+      - "A word, where P31 takes an item."
+      - "One value, where P31 takes several."
   verses:
     description: >-
       Links to verses. A chapter's events and borders are derived, never stored.
     $ref: common.schema.yaml#/$defs/items
     x-wikidata: P958
+    x-gap:
+      - "Links, where P958 takes text."
   border_of:
     description: The region whose border the note traces, a place. The project's own.
     $ref: common.schema.yaml#/$defs/item
@@ -33,3 +38,6 @@ properties:
     description: The names of the sources the note is built from.
     $ref: common.schema.yaml#/$defs/strings
     x-wikidata: P248
+    x-gap:
+      - "Names, where P248 takes items."
+      - "On the note, where P248 is a reference."

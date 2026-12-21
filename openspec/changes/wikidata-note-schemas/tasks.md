@@ -5,6 +5,7 @@
 - [x] 1.1 Add `internal/vault/common.schema.yaml` with the value types of the design (`item`, `items`, `time`, `globe-coordinate`, `string`, `strings`, `item-id`), each with a `description`; verify with a test that compiles it with `santhosh-tekuri/jsonschema/v6` and checks one passing and one failing value per type, including `globe-coordinate: []` and a year and coordinates as yaml/v3 decodes them
 - [x] 1.2 Add `chapter`, `person`, `place`, `group`, `event`, `period` and `border` `.schema.yaml` files, draft 2020-12, each with `additionalProperties: false`, its `required` list, `instance_of` as a `const` of its type (none for chapter), and every property `notes.yaml` stores in that type with its `description`, `x-wikidata` and `x-derived`; verify with a test that every schema compiles, that a property has the same definition in every schema that has it, that each `x-wikidata` is `P` and digits, and that no derived name is a property
 - [x] 1.3 Allow `github.com/santhosh-tekuri/jsonschema/v6` in the `vault` depguard rule of `.golangci.yml`; verify with `just lint`
+- [x] 1.4 Give each value type its Wikidata datatype as `x-datatype`, and add a test that each property with `x-wikidata` holds that property's datatype, as a statement Wikidata allows, recording every gap with `x-gap` on the property or value type, and that only today's ten properties are the project's own; verify with `go test ./internal/vault`
 
 ## 2. The check reads the schemas
 
