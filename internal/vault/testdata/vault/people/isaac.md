@@ -7,6 +7,7 @@ mother: "[[sarah]]"
 sources:
   - Theographic Bible Metadata
   - TIPNR
-theographic_id: recTestIsaac
+theographic_id:
+  - recTestIsaac
 tipnr_id: Isaac@Gen.1.1
 ---

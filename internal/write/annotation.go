@@ -568,7 +568,7 @@ func (f *facts) provenance() {
 	}
 
 	if len(e.Theographic) > 0 {
-		f.add("theographic_id", text(e.Theographic[0]))
+		f.add("theographic_id", list(e.Theographic, text))
 	}
 
 	// The property table keeps tipnr_id to people and places.

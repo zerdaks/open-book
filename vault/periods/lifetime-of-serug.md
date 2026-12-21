@@ -9,5 +9,6 @@ end_time: -1955
 chronology: traditional
 sources:
   - Theographic Bible Metadata
-theographic_id: recLx9SIvsFEIJgVo
+theographic_id:
+  - recLx9SIvsFEIJgVo
 ---

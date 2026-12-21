@@ -11,6 +11,7 @@ sources:
   - OpenBible.info Bible Geocoding
   - TIPNR
 certainty: probable
-theographic_id: recTestHaranPlace
+theographic_id:
+  - recTestHaranPlace
 tipnr_id: HaranPlace@Gen.1.1
 ---

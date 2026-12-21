@@ -9,5 +9,6 @@ end_time: -1921
 chronology: traditional
 sources:
   - Theographic Bible Metadata
-theographic_id: recB5Rg7JlgsMcPyq
+theographic_id:
+  - recB5Rg7JlgsMcPyq
 ---

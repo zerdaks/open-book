@@ -22,7 +22,8 @@ sources:
   - TIPNR
   - Wikidata
 wikidata: Q9181
-theographic_id: reccdFYIq50NyxNej
+theographic_id:
+  - reccdFYIq50NyxNej
 tipnr_id: Abraham@Gen.11.26-1Pe
 ---
 

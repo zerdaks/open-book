@@ -15,6 +15,7 @@ sources:
   - TIPNR
   - Wikidata
 wikidata: Q586541
-theographic_id: recXBYSWubfkpqNQm
+theographic_id:
+  - recXBYSWubfkpqNQm
 tipnr_id: Terah@Gen.11.24-Luk
 ---

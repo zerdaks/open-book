@@ -12,5 +12,6 @@ sources:
   - Theographic Bible Metadata
   - Wikidata
 wikidata: Q41213
-theographic_id: recy4o2BxavybTuX6
+theographic_id:
+  - recy4o2BxavybTuX6
 ---

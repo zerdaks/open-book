@@ -91,6 +91,14 @@ $defs:
     x-datatype: external-id
     type: string
     pattern: ^rec[0-9A-Za-z]+$
+  theographic-ids:
+    description: A list of Theographic record IDs, such as [recH5aFqTzpwfDSRi].
+    x-datatype: external-id
+    type: array
+    minItems: 1
+    uniqueItems: true
+    items:
+      $ref: "#/$defs/theographic-id"
   tipnr-id:
     description: >-
       A TIPNR unique name, such as Abraham@Gen.11.26-1Pe, or a tribe, such as Tribe of

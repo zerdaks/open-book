@@ -15,5 +15,6 @@ point_in_time: -1996
 chronology: traditional
 sources:
   - Theographic Bible Metadata
-theographic_id: recXveJRjCtPNMLqs
+theographic_id:
+  - recXveJRjCtPNMLqs
 ---

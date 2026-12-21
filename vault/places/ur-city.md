@@ -17,6 +17,7 @@ sources:
   - Wikidata
 certainty: probable
 wikidata: Q5373099
-theographic_id: recgQtoCtBjbsPwAw
+theographic_id:
+  - recgQtoCtBjbsPwAw
 tipnr_id: Ur@Gen.11.28-Neh
 ---

@@ -9,5 +9,6 @@ end_time: -2008
 chronology: traditional
 sources:
   - Theographic Bible Metadata
-theographic_id: recFXC4GpemMuhURF
+theographic_id:
+  - recFXC4GpemMuhURF
 ---

@@ -13,5 +13,6 @@ point_in_time: -2217
 chronology: traditional
 sources:
   - Theographic Bible Metadata
-theographic_id: recO9NRftpoIMlYmr
+theographic_id:
+  - recO9NRftpoIMlYmr
 ---

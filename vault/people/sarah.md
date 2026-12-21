@@ -20,6 +20,7 @@ sources:
   - TIPNR
   - Wikidata
 wikidata: Q194808
-theographic_id: rechda7WMDuW1jBTq
+theographic_id:
+  - rechda7WMDuW1jBTq
 tipnr_id: Sarah@Gen.11.29-1Pe
 ---

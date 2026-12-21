@@ -12,5 +12,6 @@ point_in_time: -1878
 chronology: traditional
 sources:
   - Theographic Bible Metadata
-theographic_id: recefHHfdDlITHHsH
+theographic_id:
+  - recefHHfdDlITHHsH
 ---

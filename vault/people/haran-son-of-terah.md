@@ -16,6 +16,7 @@ sources:
   - TIPNR
   - Wikidata
 wikidata: Q1199156
-theographic_id: recAZ1svRqs8DDACR
+theographic_id:
+  - recAZ1svRqs8DDACR
 tipnr_id: Haran@Gen.11.26-
 ---

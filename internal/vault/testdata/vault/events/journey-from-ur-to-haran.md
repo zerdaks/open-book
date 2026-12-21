@@ -17,5 +17,6 @@ point_in_time: -2092
 chronology: traditional
 sources:
   - Theographic Bible Metadata
-theographic_id: recTestJourneyLeg1
+theographic_id:
+  - recTestJourneyLeg1
 ---

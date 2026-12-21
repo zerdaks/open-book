@@ -13,6 +13,7 @@ sources:
   - TIPNR
   - Wikidata
 wikidata: Q1161313
-theographic_id: rec5I7GZ9sLwh0hI2
+theographic_id:
+  - rec5I7GZ9sLwh0hI2
 tipnr_id: Serug@Gen.11.20-Luk
 ---

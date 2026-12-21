@@ -102,8 +102,10 @@ properties:
     description: The entity's own Wikidata item.
     $ref: common.schema.yaml#/$defs/item-id
   theographic_id:
-    description: The entity's ID in Theographic Bible Metadata.
-    $ref: common.schema.yaml#/$defs/theographic-id
+    description: >-
+      The entity's records in Theographic Bible Metadata, the main one first, as
+      Babylon's include Babel's.
+    $ref: common.schema.yaml#/$defs/theographic-ids
   tipnr_id:
     description: The entity's unique name in TIPNR.
     $ref: common.schema.yaml#/$defs/tipnr-id

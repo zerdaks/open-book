@@ -12,5 +12,6 @@ end_time: -1491
 chronology: traditional
 sources:
   - Theographic Bible Metadata
-theographic_id: recc78JIsfuTy7cNu
+theographic_id:
+  - recc78JIsfuTy7cNu
 ---

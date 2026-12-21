@@ -139,8 +139,12 @@ func matchNotes(entities []*entity, notes []vault.Note) map[*entity]vault.Note {
 	}
 
 	match(func(e *entity, n vault.Note) bool {
-		if id, ok := n.Properties["theographic_id"].(string); ok && slices.Contains(e.Theographic, id) {
-			return true
+		if ids, ok := n.Properties["theographic_id"].([]any); ok {
+			for _, id := range ids {
+				if s, ok := id.(string); ok && slices.Contains(e.Theographic, s) {
+					return true
+				}
+			}
 		}
 
 		for name, id := range map[string]string{"tipnr_id": e.TIPNR, "wikidata": e.Wikidata} {
