@@ -9,6 +9,7 @@ import (
 	"strings"
 
 	"github.com/santhosh-tekuri/jsonschema/v6"
+	"github.com/santhosh-tekuri/jsonschema/v6/kind"
 	"go.yaml.in/yaml/v3"
 )
 
@@ -261,7 +262,44 @@ func (s schema) valueProblems(noteType string, properties map[string]any, done m
 		messages = append(messages, found[name])
 	}
 
+	return append(messages, dependencyProblems(invalid)...)
+}
+
+// dependencyProblems reports a property that needs another, as a schema's
+// dependentRequired and dependentSchemas give it: a date its chronology, and a
+// chronology a date.
+func dependencyProblems(err *jsonschema.ValidationError) []string {
+	var messages []string
+
+	if k, ok := err.ErrorKind.(*kind.DependentRequired); ok {
+		return []string{fmt.Sprintf("has %s, so it needs %s", k.Prop, strings.Join(k.Missing, " and "))}
+	}
+
+	if _, property, ok := strings.Cut(err.SchemaURL, "#/dependentSchemas/"); ok {
+		property, _, _ = strings.Cut(property, "/")
+
+		return []string{fmt.Sprintf("has %s, so it needs %s", property, strings.Join(missing(err), " or "))}
+	}
+
+	for _, cause := range err.Causes {
+		messages = append(messages, dependencyProblems(cause)...)
+	}
+
 	return messages
+}
+
+// missing lists the properties an error and its causes find missing.
+func missing(err *jsonschema.ValidationError) []string {
+	var names []string
+	if r, ok := err.ErrorKind.(*kind.Required); ok {
+		names = append(names, r.Missing...)
+	}
+
+	for _, cause := range err.Causes {
+		names = append(names, missing(cause)...)
+	}
+
+	return names
 }
 
 // Stores reports whether a note of a type may store a property.

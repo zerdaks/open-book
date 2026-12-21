@@ -236,15 +236,13 @@ func TestCheck_Chronology(t *testing.T) {
 		"people/lot.md": personNote("Lot", "date_of_birth: -1990\nchronology: traditional\n"),
 	}))
 
-	for _, extra := range []string{"date_of_death: -1890\n", "date_of_birth: -1990\nchronology: modern\n"} {
-		assert.Equal(t, []string{
-			`people/lot.md: has a date, so "chronology" must be "traditional"`,
-		}, check(t, map[string]string{"people/lot.md": personNote("Lot", extra)}))
+	for extra, want := range map[string]string{
+		"date_of_death: -1890\n":                     "has date_of_death, so it needs chronology",
+		"date_of_birth: -1990\nchronology: modern\n": `"chronology" must be "traditional"`,
+		"chronology: traditional\n":                  "has chronology, so it needs date_of_birth or date_of_death",
+	} {
+		assert.Equal(t, []string{"people/lot.md: " + want}, check(t, map[string]string{"people/lot.md": personNote("Lot", extra)}))
 	}
-
-	assert.Equal(t, []string{
-		`people/lot.md: has "chronology" but no date`,
-	}, check(t, map[string]string{"people/lot.md": personNote("Lot", "chronology: traditional\n")}))
 }
 
 // an event or period cannot be dated before the one it follows.
