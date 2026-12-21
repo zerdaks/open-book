@@ -41,10 +41,8 @@ func schemaDocs() (map[string]map[string]any, error) {
 	return docs, nil
 }
 
-// compileSchema compiles a schema file, or a part of one given by a fragment,
-// such as common.schema.yaml#/$defs/item, with every schema file there for its
-// $refs.
-func compileSchema(ref string) (*jsonschema.Schema, error) {
+// newCompiler holds every schema file, ready to compile one with its $refs.
+func newCompiler() (*jsonschema.Compiler, error) {
 	docs, err := schemaDocs()
 	if err != nil {
 		return nil, err
@@ -53,9 +51,20 @@ func compileSchema(ref string) (*jsonschema.Schema, error) {
 	compiler := jsonschema.NewCompiler()
 
 	for name, doc := range docs {
-		if addErr := compiler.AddResource(name, doc); addErr != nil {
-			return nil, fmt.Errorf("%s: %w", name, addErr)
+		if err := compiler.AddResource(name, doc); err != nil {
+			return nil, fmt.Errorf("%s: %w", name, err)
 		}
+	}
+
+	return compiler, nil
+}
+
+// compileSchema compiles a schema file, or a part of one given by a fragment,
+// such as common.schema.yaml#/$defs/item.
+func compileSchema(ref string) (*jsonschema.Schema, error) {
+	compiler, err := newCompiler()
+	if err != nil {
+		return nil, err
 	}
 
 	s, err := compiler.Compile(ref)

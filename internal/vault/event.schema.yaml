@@ -60,7 +60,7 @@ properties:
     $ref: common.schema.yaml#/$defs/strings
     x-wikidata: P248
   certainty:
-    enum: [probable, possible]
+    $ref: common.schema.yaml#/$defs/certainty
     x-wikidata: P1480
   wikidata:
     description: The entity's own Wikidata item.
