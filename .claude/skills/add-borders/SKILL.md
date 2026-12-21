@@ -7,32 +7,26 @@ argument-hint: "<book>-<chapter>"
 
 # Add borders
 
-Add the border descriptions of the chapter $ARGUMENTS by following the rules below.
+Write only to `agent/borders/` and `agent/reports/`.
 
-1. **Read** the chapter note, `vault/bible/<book>/<chapter>.md`. If it does not exist,
-   the chapter is not imported: stop, and tell the user to run `/add-chapter` first.
-2. **Decide** the chapter's borders file, in the form of `internal/borders/borders.yaml`.
-   If the chapter describes no border, write no file: stop, and tell the user so.
-3. **Write** the notes with `just borders <chapter>`. If it lists problems, correct the
-   borders file and run it again. If it cannot run, stop and show the user why.
-4. **Check** the vault with `just check`, and correct what it reports.
+1. Read the note of the chapter $ARGUMENTS. If missing, say to run `/add-chapter` and stop.
+2. Read the chapter's borders file and report, if any. Keep their decisions.
+3. Find each border description.
+4. Write them to `agent/borders/<chapter>.yaml`, shaped like `internal/borders/borders.yaml`.
+   If there are none, write no file.
+5. Run `just borders <chapter>`. Fix what it lists. If it cannot run, show why and stop.
+6. Run `just check`. Fix what it lists.
+7. Write `agent/reports/<chapter>-borders.md`, shaped like
+   `agent/schemas/borders-report.md`, even with no borders.
+8. Show each description and conflict.
+9. Leave everything uncommitted.
 
-Leave everything uncommitted, and show the user each description written, with its
-verses and places.
+A border description names places along a region's edge, such as Joshua 15:1-12. A town
+list or a journey is not one.
 
-## Rules
-
-- A border description is a passage that traces where a region ends by naming places
-  along its edge, such as Genesis 10:19 for Canaan or Joshua 15:1–12 for Judah. A list of
-  a region's towns, a journey, or the land "from Dan to Beersheba" is not one.
-- Each description is one entry under its region: its verses, and the places the
-  passage names along the border, in the order the border runs, so that the outline
-  follows the text as closely as the named places allow. The outline closes back to the
-  first.
-- Name the region and its places by their readable names, as the decisions files give
-  them. A place no decisions file gives is not yet imported: tell the user, and leave the
-  description out until it is.
-- A description that names fewer than three places draws no outline: leave it out.
-- A chapter that describes one region twice has two entries under it.
-- Never choose a style or edit a border note: `just borders` keeps each style and gives
-  a new description the next free one.
+- List places in the order the border runs.
+- Use the names the decisions files use.
+- Leave out a description with fewer than three places, or one with a place not yet
+  imported.
+- Give a region described twice two entries.
+- Don't choose a style or edit a border note.
