@@ -45,4 +45,4 @@ properties:
     $ref: common.schema.yaml#/$defs/item-id
   theographic_id:
     description: The entity's ID in Theographic Bible Metadata.
-    $ref: common.schema.yaml#/$defs/string
+    $ref: common.schema.yaml#/$defs/theographic-id

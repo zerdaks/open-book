@@ -79,7 +79,7 @@ func TestCheck_InstanceOfMatchesFolder(t *testing.T) {
 
 // a property not in the table, or stored in the wrong type of note, is reported.
 func TestCheck_UnknownProperties(t *testing.T) {
-	assert.Empty(t, check(t, map[string]string{"people/lot.md": personNote("Lot", "tipnr_id: test-lot\n")}))
+	assert.Empty(t, check(t, map[string]string{"people/lot.md": personNote("Lot", "tipnr_id: Lot@Gen.1.1\n")}))
 
 	assert.Equal(t, []string{
 		`people/lot.md: property "located_in" is not stored in a person note`,
@@ -332,7 +332,7 @@ func TestCheck_CrossReferenceRows(t *testing.T) {
 func TestCheck_PropertyValues(t *testing.T) {
 	assert.Empty(t, check(t, map[string]string{
 		"people/abraham.md": personNote("Abraham", "father: \"[[terah]]\"\nmember_of:\n  - \"[[hebrews]]\"\n"+
-			"date_of_birth: -2166\nchronology: traditional\ncertainty: possible\nwikidata: Q9181\ntipnr_id: test-abraham\n"),
+			"date_of_birth: -2166\nchronology: traditional\ncertainty: possible\nwikidata: Q9181\ntipnr_id: Abraham@Gen.1.1\n"),
 		"places/haran.md": noteFile("aliases:\n  - Haran\ninstance_of: place\nsources:\n  - TIPNR\nplace_type:\n  - settlement\n"+
 			"coordinate_location: [36.8667, 39]\ncoordinate_confidence: 922\n", ""),
 		"places/ur.md": noteFile("aliases:\n  - Ur\ninstance_of: place\nsources:\n  - TIPNR\ncoordinate_location: []\n", ""),

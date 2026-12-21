@@ -8,6 +8,6 @@ spouse:
 sources:
   - Theographic Bible Metadata
   - TIPNR
-theographic_id: test-sarah
-tipnr_id: test-sarah
+theographic_id: recTestSarah
+tipnr_id: Sarah@Gen.1.1
 ---

@@ -5,6 +5,6 @@ instance_of: person
 sources:
   - Theographic Bible Metadata
   - TIPNR
-theographic_id: test-terah
-tipnr_id: test-terah
+theographic_id: recTestTerah
+tipnr_id: Terah@Gen.1.1
 ---

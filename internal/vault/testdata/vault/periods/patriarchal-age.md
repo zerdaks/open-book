@@ -8,5 +8,5 @@ end_time: -1805
 chronology: traditional
 sources:
   - Theographic Bible Metadata
-theographic_id: test-patriarchal-age
+theographic_id: recTestPatriarchalAge
 ---

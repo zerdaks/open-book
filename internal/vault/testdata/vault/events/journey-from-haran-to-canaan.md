@@ -15,5 +15,5 @@ verses:
   - "[[genesis-12#^v4|Genesis 12:4–5]]"
 sources:
   - Theographic Bible Metadata
-theographic_id: test-journey-leg-2
+theographic_id: recTestJourneyLeg2
 ---

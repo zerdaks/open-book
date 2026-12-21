@@ -9,6 +9,6 @@ sibling:
 sources:
   - Theographic Bible Metadata
   - TIPNR
-theographic_id: test-haran-person
-tipnr_id: test-haran-person
+theographic_id: recTestHaranPerson
+tipnr_id: HaranPerson@Gen.1.1
 ---
