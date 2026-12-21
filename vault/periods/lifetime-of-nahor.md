@@ -2,6 +2,8 @@
 aliases:
   - Lifetime of Nahor
 instance_of: period
+participant:
+  - "[[nahor-son-of-serug]]"
 start_time: -2155
 end_time: -2007
 chronology: traditional
