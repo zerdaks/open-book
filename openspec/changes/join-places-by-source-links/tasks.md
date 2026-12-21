@@ -13,9 +13,9 @@
 
 ## 3. The agent
 
-- [ ] 3.1 Update `agent/conventions.md`: a place's IDs come from the links, the agent checks each linked Wikidata item describes the ancient place, and every override goes under Settled; update the descriptions in `internal/write/decisions.yaml` to match; verify with `just lint`
-- [ ] 3.2 Run `just write genesis-11`; remove the redundant IDs from `agent/decisions/genesis-11.yaml`, keep Babylon's `openbible`, Bethel's `tipnr` and Haran's `wikidata`, decide Shinar's `tipnr`, and record each in `agent/reports/genesis-11.md`; verify that `git diff vault/` shows no note changes, except Shinar's `tipnr_id` if the link is accepted
+- [x] 3.1 Update `agent/conventions.md`: a place's IDs come from the links, the agent checks each linked Wikidata item describes the ancient place, and every override goes under Settled; update the descriptions in `internal/write/decisions.yaml` to match; verify with `just lint`
+- [x] 3.2 Run `just write genesis-11`; remove the redundant IDs from `agent/decisions/genesis-11.yaml`, keep Babylon's `openbible`, Bethel's `tipnr` and Haran's `wikidata`, decide Shinar's `tipnr`, and record each in `agent/reports/genesis-11.md`; verify that `git diff vault/` shows no note changes, except Shinar's `tipnr_id` if the link is accepted
 
 ## 4. Integration
 
-- [ ] 4.1 Run `just check`, `just lint`, `just test` and `just build`; verify each passes
+- [x] 4.1 Run `just check`, `just lint`, `just test` and `just build`; verify each passes
