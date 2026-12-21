@@ -182,7 +182,9 @@ not the agent.
 
 Every import writes a report to `agent/reports/<book>-<chapter>.md`, in the form of
 [schemas/report.md](schemas/report.md), committed with the chapter, so the reasons for its
-decisions remain on record. It is the agent's only prose.
+decisions remain on record. It is the agent's only prose. `/add-borders` writes its own,
+`agent/reports/<book>-<chapter>-borders.md`, in the form of
+[schemas/borders-report.md](schemas/borders-report.md).
 
 Show the user each conflict in the same form, up to what wiki says. The user can overrule
 anything the agent settled.
