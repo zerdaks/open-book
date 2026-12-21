@@ -141,6 +141,12 @@ func (f *facts) place() {
 // coordinates writes a place's location from OpenBible.info and its confidence
 // in it, unless the decisions leave it out.
 func (f *facts) coordinates() {
+	if f.entity.OpenBible == "" && f.entity.Site != "" {
+		f.err = f.fail("has a site but no openbible, given or linked")
+
+		return
+	}
+
 	if f.omitted("coordinate_location") || f.entity.OpenBible == "" {
 		return
 	}

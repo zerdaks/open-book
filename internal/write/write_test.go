@@ -647,7 +647,7 @@ func TestChapter_Errors(t *testing.T) {
 		{"  Lot: {theographic: recH5aFqTzpwfDSRi}", "  Lot: {id: recH5aFqTzpwfDSRi}", "field id not found"},
 		{"openbible: a6d9af3", "openbible: a6d9af3\n    site: m1", "has the site m1, which"},
 		{"openbible: a6d9af3", "openbible: none", "has no place none"},
-		{"openbible: a6d9af3", "site: m1", "has a site but no openbible"},
+		{"openbible: a6d9af3", "site: m1", "has the site m1, which"},
 		{"certainty: probable", "certainty: sure", "not probable or possible"},
 		{"wikidata: Q9181", "wikidata: Abraham", "not an item ID"},
 		{"  Lot: {theographic: recH5aFqTzpwfDSRi}", "  Lot: {theographic: H5aFqTzpwfDSRi}", "not a Theographic record ID"},
@@ -866,6 +866,11 @@ func TestChapter_PlaceLinksSeveralOrNone(t *testing.T) {
 	require.NoError(t, err)
 	assert.Empty(t, r.Linked)
 	assert.NotContains(t, contents(r)["places/haran-city.md"], "wikidata:")
+
+	_, err = chapter(t, lib, "genesis-12", map[string]string{
+		"genesis-12": strings.Replace(decisions, "    certainty: probable\n", "    site: mc9a69d\n", 1),
+	}, nil)
+	require.ErrorContains(t, err, "has a site but no openbible, given or linked")
 
 	lib = library(t)
 	lib.TheographicPlaces = append(lib.TheographicPlaces, sources.TheographicPlace{

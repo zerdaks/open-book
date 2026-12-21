@@ -74,15 +74,17 @@ fields:
     description: >-
       TIPNR's unique name. TIPNR lists a people under its land or ancestor, with the
       same ID, so a group can share its tipnr with a place or a person. A group TIPNR
-      gives only as someone's tribe has the tribe's name, such as Tribe of Levi.
+      gives only as someone's tribe has the tribe's name, such as Tribe of Levi. For a
+      place, only where OpenBible.info's link gives none, several or a wrong one.
   openbible:
     in: [places]
     refused: only a place has openbible and site
-    description: OpenBible.info's ID for the place.
+    description: >-
+      OpenBible.info's ID for the place, where the links from its Theographic records
+      give none, several or a wrong one.
   site:
     in: [places]
     refused: only a place has openbible and site
-    needs: [openbible]
     description: Which of the place's candidate sites, if OpenBible.info gives several.
   wikipedia:
     in: [events]
@@ -102,7 +104,9 @@ fields:
       list of them, each within one book.
   wikidata:
     form: item_id
-    description: The Wikidata item of the entity itself, not of a modern site.
+    description: >-
+      The Wikidata item of the entity itself, not of a modern site. For a place, only
+      where OpenBible.info's link gives none, several or a wrong one.
   certainty:
     form: certainty
   choose:
