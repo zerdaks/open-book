@@ -2,6 +2,8 @@
 aliases:
   - Lifetime of Serug
 instance_of: period
+participant:
+  - "[[serug]]"
 start_time: -2185
 end_time: -1955
 chronology: traditional

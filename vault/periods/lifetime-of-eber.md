@@ -2,6 +2,8 @@
 aliases:
   - Lifetime of Eber
 instance_of: period
+participant:
+  - "[[eber-son-of-shelah]]"
 start_time: -2281
 end_time: -1817
 chronology: traditional

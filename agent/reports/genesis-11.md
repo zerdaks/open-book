@@ -86,6 +86,10 @@ Should Abraham's page give a birth year?
   southern Iraq, as `probable`.
 - `member_of`: TIPNR's "Early Patriarch" and Theographic's "Genealogy of Jesus" are not
   followed. They are labels, not peoples.
+- Sojourn in Canaan and Egypt, `participant`: Theographic gives the Pharaoh of Genesis 12,
+  whom the chapter does not name. Named him `Pharaoh (time of Abraham)`, with TIPNR's
+  `Pharaoh@Gen.12.15-`, so the link waits for Genesis 12. TIPNR gives "Pharaoh" to another
+  king of the Patriarchs' time, from Genesis 37 on, so the qualifier names Abraham.
 
 ## Gaps
 
