@@ -87,8 +87,8 @@ linters:
           msg: print from cmd/, or write to an io.Writer
         - pattern: ^time\.(Now|Since|Until)$
           msg: read the clock in cmd/ and pass the time in
-        - pattern: ^os\.(Getenv|LookupEnv|Environ)$
-          msg: read the environment in cmd/ and pass the value in
+        - pattern: ^os\.(Getenv|LookupEnv|Environ|ExpandEnv|Setenv|Unsetenv|Clearenv)$
+          msg: read or change the environment in cmd/ and pass the value in
         - pattern: ^os\.(Stdin|Stdout|Stderr)$
           msg: use the standard streams from cmd/, or take an io.Reader or io.Writer
         - pattern: ^os\.Exit$
