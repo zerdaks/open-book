@@ -113,7 +113,7 @@ properties:
       the note is built from, in the whole Bible, not only the imported chapters.
       Theographic's own count.
   participant:
-    stored_in: [event]
+    stored_in: [event, period]
     value: links
     wikidata: [P710]
     derived: [participant_in, events]
