@@ -580,6 +580,25 @@ func TestChapter_LargerEventAndPeriod(t *testing.T) {
 	}
 }
 
+// a period's participants are written as an event's: one a decision names is
+// linked, and one none names is undecided.
+func TestChapter_PeriodParticipants(t *testing.T) {
+	lib := library(t)
+	lib.TheographicEvents = append(lib.TheographicEvents, sources.TheographicEvent{
+		ID: "recc78JIsfuTy7cNu", Title: "Sojourn in Canaan and Egypt", StartDate: "-1920", Duration: "430Y",
+		Participants: sources.IDs{"reccdFYIq50NyxNej", "recPharaoh"},
+	})
+
+	decisions := strings.Replace(genesis12, "  recc78JIsfuTy7cNu: everywhere\n", "", 1) +
+		"periods:\n  Sojourn in Canaan and Egypt: {theographic: recc78JIsfuTy7cNu}\n"
+
+	r, err := chapter(t, lib, "genesis-12", map[string]string{"genesis-12": decisions}, nil)
+	require.NoError(t, err)
+
+	assert.Contains(t, contents(r)["periods/sojourn-in-canaan-and-egypt.md"], "participant:\n  - \"[[abraham]]\"\n")
+	assert.Contains(t, strings.Join(r.Undecided, "\n"), "recPharaoh")
+}
+
 // a people TIPNR lists under its land has a note of its own, with the same ID.
 func TestChapter_GroupListedUnderPlace(t *testing.T) {
 	lib := library(t)

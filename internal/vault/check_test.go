@@ -240,6 +240,17 @@ func TestCheck_Follows(t *testing.T) {
 	assert.Equal(t, []string{`periods/babel.md: is dated -2400, before "flood" in -2348, which it follows`}, problems)
 }
 
+// a period, like an event, can have participants.
+func TestCheck_PeriodParticipant(t *testing.T) {
+	problems := check(t, map[string]string{
+		"people/abraham.md": personNote("Abraham", ""),
+		"periods/lifetime-of-abraham.md": "---\naliases:\n  - Lifetime of Abraham\ninstance_of: period\n" +
+			"participant:\n  - \"[[abraham]]\"\nsources:\n  - Theographic Bible Metadata\n---\n",
+	})
+
+	assert.Empty(t, problems)
+}
+
 // a cross-reference must be followed by its score, which can be negative.
 func TestCheck_Scores(t *testing.T) {
 	body := "1 In the beginning ^v1\n\n## Cross-references\n\n- Verse 1: [[john-1#^v1|John 1:1]] (24), [[job-38#^v4|Job 38:4]]"
