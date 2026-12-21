@@ -8,8 +8,9 @@
 // It works from the downloaded sources and the decisions in agent/decisions,
 // and keeps the body of a note that exists. It lists whatever the sources say
 // that no decision covers, which the notes leave out, and then exits 1. It also
-// lists the family facts that only one source gives, and the facts left blank.
-// If a decision cannot be followed, it writes nothing and exits 2.
+// lists the family facts that only one source gives, the facts left blank, and
+// the place IDs a decision repeats or overrides from the sources' links. If a
+// decision cannot be followed, it writes nothing and exits 2.
 package main
 
 import (
@@ -75,6 +76,10 @@ func run(args []string, stdout, stderr io.Writer, d dirs, inc io.Reader) int {
 
 	for _, o := range result.OneSource {
 		printf(stdout, "only %s\n", o)
+	}
+
+	for _, l := range result.Linked {
+		printf(stdout, "linked: %s\n", l)
 	}
 
 	for _, b := range result.Blank {

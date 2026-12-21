@@ -31,6 +31,8 @@ type Result struct {
 	Blank []string
 	// OneSource lists the family facts written that only one source gives.
 	OneSource []string
+	// Linked lists the place IDs a decision repeats or overrides from the links.
+	Linked []string
 }
 
 // File is one note to write.
@@ -51,6 +53,7 @@ type writer struct {
 	undecided   []string
 	written     []written
 	oneSource   []string
+	linked      []string
 }
 
 // leavef records something the notes leave out.
@@ -68,6 +71,7 @@ func Chapter(lib *sources.Library, b brief.Brief, decisions *Decisions, notes []
 	}
 
 	w := &writer{brief: b, records: newRecords(lib), decisions: decisions}
+	w.linkPlaces()
 
 	for _, e := range decisions.entities {
 		if err := w.records.check(e); err != nil {
@@ -111,6 +115,7 @@ func Chapter(lib *sources.Library, b brief.Brief, decisions *Decisions, notes []
 	result.Undecided = w.undecided
 	result.Blank = blanks(w.written)
 	result.OneSource = w.oneSource
+	result.Linked = w.linked
 
 	return result, nil
 }
