@@ -23,9 +23,6 @@ type Border struct {
 	Places []string
 }
 
-// minPlaces is the fewest places that make an outline.
-const minPlaces = 3
-
 var (
 	errChapter = errors.New("chapter")
 	errBorders = errors.New("borders")
@@ -93,10 +90,6 @@ func Read(fsys fs.FS, chapter string, decisions *write.Decisions) ([]Border, []s
 				}
 
 				b.Places = append(b.Places, place)
-			}
-
-			if len(d.Places) < minPlaces {
-				problems = append(problems, fmt.Sprintf("%s, description %d: names %d places: an outline needs at least %d", name, j+1, len(d.Places), minPlaces))
 			}
 
 			borders = append(borders, b)

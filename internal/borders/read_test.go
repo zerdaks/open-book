@@ -63,17 +63,14 @@ func TestRead_Misshapen(t *testing.T) {
 	borders, problems, err := readBorders(t, "genesis-10", "Canaan:\n  - verses: [19]\n")
 	require.NoError(t, err)
 	assert.Nil(t, borders)
-	assert.Equal(t, []string{`Canaan, description 1: missing "border_places"`}, problems)
+	assert.Equal(t, []string{`Canaan, description 1: has no border_places`}, problems)
 }
 
-// a name no decisions file gives as a place, and too few places, are problems.
+// a name no decisions file gives as a place is a problem.
 func TestRead_Unresolved(t *testing.T) {
 	borders, problems, err := readBorders(t, "genesis-10", `Lebanon:
   - verses: [19]
     border_places: [Sidon, Lasha, Heth]
-Canaan:
-  - verses: [19]
-    border_places: [Sidon, Gaza]
 `)
 	require.NoError(t, err)
 	assert.Nil(t, borders)
@@ -81,7 +78,6 @@ Canaan:
 		`Lebanon: no decisions file decides a place of that name`,
 		`Lebanon, description 1: no decisions file decides a place named "Lasha"`,
 		`Lebanon, description 1: no decisions file decides a place named "Heth"`,
-		`Canaan, description 1: names 2 places: an outline needs at least 3`,
 	}, problems)
 }
 

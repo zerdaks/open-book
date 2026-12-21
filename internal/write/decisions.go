@@ -18,7 +18,7 @@ import (
 )
 
 // file is one chapter's decisions file, agent/decisions/<book>-<chapter>.yaml,
-// in the form of decisions.yaml. An entity is decided in one file, and every
+// in the form of decisions.schema.yaml. An entity is decided in one file, and every
 // other file refers to it by its readable name.
 type file struct {
 	People  map[string]entityDecision    `yaml:"people"`
@@ -283,6 +283,10 @@ func readFile(fsys fs.FS, name string) (file, error) {
 		return f, fmt.Errorf("decisions: %w", err)
 	}
 
+	if err := checkForm(decisionsForm, strings.TrimSuffix(path.Base(name), ".yaml"), data); err != nil {
+		return f, err
+	}
+
 	decoder := yaml.NewDecoder(bytes.NewReader(data))
 	decoder.KnownFields(true)
 
@@ -398,12 +402,8 @@ func (d *Decisions) checkEntities() error {
 			return fail("shares its name with %q (%s): qualify both", other.name, other.chapter)
 		}
 
-		if problem := decisionsForm.check(e); problem != "" {
+		if problem := checkChoices(e); problem != "" {
 			return fail("%s", problem)
-		}
-
-		if e.Wikipedia != "" && len(e.Theographic) > 0 {
-			return fail("has wikipedia and theographic_id: an event Theographic has takes only the wikidata ID")
 		}
 
 		for _, p := range e.Passage {

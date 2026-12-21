@@ -93,13 +93,13 @@ func TestRun(t *testing.T) {
 // it lists the problems in a borders file, exits 1 and writes nothing.
 func TestRun_Problems(t *testing.T) {
 	d := imported(t)
-	writeFile(t, d, "Canaan:\n  - verses: [19]\n    border_places: [Sidon, Lasha]\n")
+	writeFile(t, d, "Canaan:\n  - verses: [19]\n    border_places: [Sidon, Lasha, Zoar]\n")
 
 	code, stdout, stderr := runOn(d)
 	assert.Equal(t, exitProblems, code)
 	assert.Empty(t, stderr)
 	assert.Equal(t, `genesis-10: Canaan, description 1: no decisions file decides a place named "Lasha"
-genesis-10: Canaan, description 1: names 2 places: an outline needs at least 3
+genesis-10: Canaan, description 1: no decisions file decides a place named "Zoar"
 genesis-10: 2 problems, nothing written
 `, stdout)
 	assert.NoDirExists(t, filepath.Join(d.vault, "borders"))
