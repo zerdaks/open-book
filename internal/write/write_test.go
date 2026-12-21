@@ -191,7 +191,8 @@ sources:
   - TIPNR
   - Wikidata
 wikidata: Q9181
-theographic_id: reccdFYIq50NyxNej
+theographic_id:
+  - reccdFYIq50NyxNej
 tipnr_id: Abraham@Gen.11.26-1Pe
 ---
 `, files["people/abraham.md"])
@@ -215,7 +216,8 @@ sources:
   - Wikidata
 certainty: probable
 wikidata: Q199547
-theographic_id: recyuzIRhPm1IFEu0
+theographic_id:
+  - recyuzIRhPm1IFEu0
 tipnr_id: Haran@Gen.11.31-Act
 ---
 `, files["places/haran-city.md"])
@@ -236,7 +238,8 @@ point_in_time: -1921
 chronology: traditional
 sources:
   - Theographic Bible Metadata
-theographic_id: rechJv1ksZ00ye38i
+theographic_id:
+  - rechJv1ksZ00ye38i
 ---
 `, files["events/abraham-enters-canaan.md"])
 
@@ -390,7 +393,7 @@ func TestChapter_SeveralRecords(t *testing.T) {
 	assert.Empty(t, r.Undecided)
 	assert.Contains(t, contents(r)["events/abraham-enters-canaan.md"], "location:\n  - \"[[haran-city]]\"\n")
 	assert.Contains(t, contents(r)["places/haran-city.md"], "  - Charran\n")
-	assert.Contains(t, contents(r)["places/haran-city.md"], "theographic_id: recyuzIRhPm1IFEu0\n")
+	assert.Contains(t, contents(r)["places/haran-city.md"], "theographic_id:\n  - recyuzIRhPm1IFEu0\n  - recCharran\n")
 	assert.Empty(t, vault.Check(read(t, contents(r))))
 
 	r = write(with(t, "reccdFYIq50NyxNej", "[reccdFYIq50NyxNej, recAbram]"))

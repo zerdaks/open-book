@@ -16,6 +16,7 @@ sources:
   - TIPNR
   - Wikidata
 wikidata: Q200902
-theographic_id: recOCbR2kuXoxyvkq
+theographic_id:
+  - recOCbR2kuXoxyvkq
 tipnr_id: Shem@Gen.5.32-Luk
 ---

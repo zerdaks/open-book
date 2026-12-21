@@ -14,6 +14,7 @@ sources:
   - TIPNR
   - Wikidata
 wikidata: Q888890
-theographic_id: recyVuQvM4Ue7gOd4
+theographic_id:
+  - recyVuQvM4Ue7gOd4
 tipnr_id: Nahor@Gen.11.22-Luk
 ---

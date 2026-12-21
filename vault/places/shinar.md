@@ -15,5 +15,6 @@ sources:
   - TIPNR
   - Wikidata
 wikidata: Q1404297
-theographic_id: rechl3VIoaKFb2C9f
+theographic_id:
+  - rechl3VIoaKFb2C9f
 ---

@@ -14,6 +14,7 @@ sources:
   - TIPNR
   - Wikidata
 wikidata: Q502282
-theographic_id: recRO35quNb37mHVy
+theographic_id:
+  - recRO35quNb37mHVy
 tipnr_id: Eber@Gen.10.21-Luk
 ---

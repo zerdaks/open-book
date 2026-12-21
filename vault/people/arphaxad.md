@@ -18,6 +18,7 @@ sources:
   - TIPNR
   - Wikidata
 wikidata: Q457520
-theographic_id: recDncefA67SnXVsu
+theographic_id:
+  - recDncefA67SnXVsu
 tipnr_id: Arpachshad@Gen.10.22-Luk
 ---

@@ -12,5 +12,6 @@ point_in_time: -2007
 chronology: traditional
 sources:
   - Theographic Bible Metadata
-theographic_id: rec118tvZQItG2hEI
+theographic_id:
+  - rec118tvZQItG2hEI
 ---

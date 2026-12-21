@@ -15,6 +15,7 @@ sources:
   - TIPNR
   - Wikidata
 wikidata: Q9181
-theographic_id: recTestAbraham
+theographic_id:
+  - recTestAbraham
 tipnr_id: Abraham@Gen.1.1
 ---

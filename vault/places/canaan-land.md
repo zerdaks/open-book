@@ -18,6 +18,7 @@ sources:
   - TIPNR
   - Wikidata
 wikidata: Q163329
-theographic_id: recRxBBePxyyV6TFO
+theographic_id:
+  - recRxBBePxyyV6TFO
 tipnr_id: Canaan@Gen.10.18-Act
 ---

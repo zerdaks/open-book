@@ -13,6 +13,7 @@ sources:
   - TIPNR
   - Wikidata
 wikidata: Q6079192
-theographic_id: recTm23wkG8napV5L
+theographic_id:
+  - recTm23wkG8napV5L
 tipnr_id: Iscah@Gen.11.29
 ---

@@ -18,6 +18,7 @@ sources:
   - TIPNR
   - Wikidata
 wikidata: Q6323112
-theographic_id: reco9eltuMG5wxarS
+theographic_id:
+  - reco9eltuMG5wxarS
 tipnr_id: Nahor@Gen.11.26-
 ---

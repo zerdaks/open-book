@@ -14,7 +14,8 @@ sources:
   - TIPNR
   - Wikidata
 wikidata: Q1827950
-theographic_id: recMoCCDPVw5IzYq8
+theographic_id:
+  - recMoCCDPVw5IzYq8
 tipnr_id: Shelah@Gen.10.24-Luk
 ---
 

@@ -23,6 +23,8 @@ sources:
   - TIPNR
   - Wikidata
 wikidata: Q5684
-theographic_id: recpqKANUDcRgN4HU
+theographic_id:
+  - recpqKANUDcRgN4HU
+  - recO7At5WvGRe0Xsu
 tipnr_id: Babylon@Gen.10.10-Rev
 ---

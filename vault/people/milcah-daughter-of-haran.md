@@ -16,6 +16,7 @@ sources:
   - TIPNR
   - Wikidata
 wikidata: Q1752707
-theographic_id: recu1NkHTdTZhdbo7
+theographic_id:
+  - recu1NkHTdTZhdbo7
 tipnr_id: Milcah@Gen.11.29-
 ---
