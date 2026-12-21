@@ -172,6 +172,7 @@ func TestPages_Outlines(t *testing.T) {
 	assert.Equal(t, []outline{{Label: "Genesis 10:19", Style: 1, Coordinates: genesis}}, outlinesOf(t, one, "/places/canaan/"))
 	assert.Contains(t, onePages["places/canaan.md"], "- **Borders** [Genesis 10:19](/bible/genesis/10/#v19)\n")
 	assert.NotContains(t, onePages, "borders/canaan-genesis-10-19.md")
+	assert.NotContains(t, onePages["bible/genesis/10.md"], "canaan-genesis-10-19", "a border is no event in the margin")
 	assert.Empty(t, outlinesOf(t, one, "/places/sidon/"))
 
 	two := append(slices.Clone(places),
