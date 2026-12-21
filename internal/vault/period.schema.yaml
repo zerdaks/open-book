@@ -11,15 +11,24 @@ properties:
     description: The note's type, which is also its folder's.
     const: period
     x-wikidata: P31
+    x-gap:
+      - "A word, where P31 takes an item."
+      - "One value, where P31 takes several."
   participant:
     description: People and groups.
     $ref: common.schema.yaml#/$defs/items
     x-wikidata: P710
+    x-gap:
+      - "Its inverse, P1344 participant in, is derived, where Wikidata states it."
+      - "On a period, where P710 is for occurrences."
     x-derived: [participant_in, events]
   follows:
     description: An event, or a period.
     $ref: common.schema.yaml#/$defs/item
     x-wikidata: P155
+    x-gap:
+      - "One value, where P155 takes several."
+      - "Its inverse, P156 followed by, is derived, where Wikidata states it."
     x-derived: [followed_by]
   point_in_time:
     $ref: common.schema.yaml#/$defs/time
@@ -34,13 +43,22 @@ properties:
     description: traditional, the chronology the note's dates follow.
     $ref: common.schema.yaml#/$defs/string
     x-wikidata: P459
+    x-gap:
+      - "A word, where P459 takes an item."
+      - "On the note, where P459 is a qualifier."
   sources:
     description: The names of the sources the note is built from.
     $ref: common.schema.yaml#/$defs/strings
     x-wikidata: P248
+    x-gap:
+      - "Names, where P248 takes items."
+      - "On the note, where P248 is a reference."
   certainty:
     $ref: common.schema.yaml#/$defs/certainty
     x-wikidata: P1480
+    x-gap:
+      - "A word, where P1480 takes an item."
+      - "On the note, where P1480 is a qualifier."
   wikidata:
     description: The entity's own Wikidata item.
     $ref: common.schema.yaml#/$defs/item-id

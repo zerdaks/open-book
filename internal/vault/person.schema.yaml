@@ -11,13 +11,20 @@ properties:
     description: The note's type, which is also its folder's.
     const: person
     x-wikidata: P31
+    x-gap:
+      - "A word, where P31 takes an item."
+      - "One value, where P31 takes several."
   father:
     $ref: common.schema.yaml#/$defs/item
     x-wikidata: P22
+    x-gap:
+      - "Its inverse, P40 child, is derived, where Wikidata states it."
     x-derived: [child, children]
   mother:
     $ref: common.schema.yaml#/$defs/item
     x-wikidata: P25
+    x-gap:
+      - "Its inverse, P40 child, is derived, where Wikidata states it."
     x-derived: [child, children]
   spouse:
     description: Stored on both sides, so it has no inverse.
@@ -42,11 +49,11 @@ properties:
     $ref: common.schema.yaml#/$defs/item
     x-wikidata: P20
   member_of:
-    description: >-
-      Groups, tribes and nations too. Wikidata would use P172 ethnic group for those,
-      but one property keeps a person's groups in one place.
+    description: Groups, tribes and nations.
     $ref: common.schema.yaml#/$defs/items
     x-wikidata: P463
+    x-gap:
+      - "Tribes and nations too, where Wikidata's practice is P172 ethnic group."
     x-derived: [member, members]
   verse_count:
     description: >-
@@ -58,13 +65,22 @@ properties:
     description: traditional, the chronology the note's dates follow.
     $ref: common.schema.yaml#/$defs/string
     x-wikidata: P459
+    x-gap:
+      - "A word, where P459 takes an item."
+      - "On the note, where P459 is a qualifier."
   sources:
     description: The names of the sources the note is built from.
     $ref: common.schema.yaml#/$defs/strings
     x-wikidata: P248
+    x-gap:
+      - "Names, where P248 takes items."
+      - "On the note, where P248 is a reference."
   certainty:
     $ref: common.schema.yaml#/$defs/certainty
     x-wikidata: P1480
+    x-gap:
+      - "A word, where P1480 takes an item."
+      - "On the note, where P1480 is a qualifier."
   wikidata:
     description: The entity's own Wikidata item.
     $ref: common.schema.yaml#/$defs/item-id

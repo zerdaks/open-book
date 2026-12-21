@@ -57,6 +57,16 @@ and the repetition is a few lines. A test asserts that a property has the same
 definition, `x-wikidata` and `x-derived` in every schema that has it, so the copies
 cannot drift.
 
+**A test shows the gaps from Wikidata.** Each value type gives its Wikidata datatype
+as `x-datatype`, and the test holds what Wikidata says of each `x-wikidata` ID: its
+datatype, and whether an item's statement may use it or only a qualifier or reference.
+A property that differs is a gap, and must say so with `x-gap`, which records every
+gap: on a property, such as `instance_of` holding a word, and on a value type, such as
+`item` linking a note where Wikidata links an item. The test fails a gap it finds
+without `x-gap`; gaps it cannot find, such as `member_of` holding tribes, are recorded
+the same way. It also lists the project's own properties, those without `x-wikidata`,
+so a new one fails too.
+
 **`instance_of` is fixed with `const`** to the type's word, replacing the Go check
 against the folder. The chapter schema has no `instance_of`, as today.
 
