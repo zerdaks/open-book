@@ -19,7 +19,7 @@ var blankable = []struct {
 	{place, []string{"located_in", "coordinate_location"}},
 	{group, []string{"part_of"}},
 	{event, []string{"part_of", "participant", "location", "time_period", "follows", "verses", "point_in_time"}},
-	{period, []string{"follows", "point_in_time"}},
+	{period, []string{"participant", "follows", "point_in_time"}},
 }
 
 // written is one entity's note and its properties' names.
