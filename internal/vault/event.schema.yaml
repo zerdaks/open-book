@@ -1,0 +1,70 @@
+# An event note, in events/.
+# Every property it can have; any other fails. Value types are in common.schema.yaml.
+$schema: https://json-schema.org/draft/2020-12/schema
+type: object
+additionalProperties: false
+required: [aliases, instance_of, sources]
+properties:
+  aliases:
+    description: The note's names, its readable name first. Obsidian's own property.
+    $ref: common.schema.yaml#/$defs/strings
+  instance_of:
+    description: The note's type, which is also its folder's.
+    const: event
+    x-wikidata: P31
+  part_of:
+    description: >-
+      A group, or an event. Its inverse is a group's subgroups, a journey's legs.
+    $ref: common.schema.yaml#/$defs/item
+    x-wikidata: P361
+    x-derived: [has_part, has_parts]
+  participant:
+    description: People and groups.
+    $ref: common.schema.yaml#/$defs/items
+    x-wikidata: P710
+    x-derived: [participant_in, events]
+  location:
+    description: Places.
+    $ref: common.schema.yaml#/$defs/items
+    x-wikidata: P276
+    x-derived: [events]
+  time_period:
+    description: A period. A period's events are derived, never stored.
+    $ref: common.schema.yaml#/$defs/item
+    x-wikidata: P2348
+  follows:
+    description: An event, or a period.
+    $ref: common.schema.yaml#/$defs/item
+    x-wikidata: P155
+    x-derived: [followed_by]
+  verses:
+    description: >-
+      Links to verses. A chapter's events and borders are derived, never stored.
+    $ref: common.schema.yaml#/$defs/items
+    x-wikidata: P958
+  point_in_time:
+    $ref: common.schema.yaml#/$defs/time
+    x-wikidata: P585
+  start_time:
+    $ref: common.schema.yaml#/$defs/time
+    x-wikidata: P580
+  end_time:
+    $ref: common.schema.yaml#/$defs/time
+    x-wikidata: P582
+  chronology:
+    description: traditional, the chronology the note's dates follow.
+    $ref: common.schema.yaml#/$defs/string
+    x-wikidata: P459
+  sources:
+    description: The names of the sources the note is built from.
+    $ref: common.schema.yaml#/$defs/strings
+    x-wikidata: P248
+  certainty:
+    enum: [probable, possible]
+    x-wikidata: P1480
+  wikidata:
+    description: The entity's own Wikidata item.
+    $ref: common.schema.yaml#/$defs/item-id
+  theographic_id:
+    description: The entity's ID in Theographic Bible Metadata.
+    $ref: common.schema.yaml#/$defs/string

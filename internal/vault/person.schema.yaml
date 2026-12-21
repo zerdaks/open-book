@@ -1,0 +1,78 @@
+# A person note, in people/.
+# Every property it can have; any other fails. Value types are in common.schema.yaml.
+$schema: https://json-schema.org/draft/2020-12/schema
+type: object
+additionalProperties: false
+required: [aliases, instance_of, sources]
+properties:
+  aliases:
+    description: The note's names, its readable name first. Obsidian's own property.
+    $ref: common.schema.yaml#/$defs/strings
+  instance_of:
+    description: The note's type, which is also its folder's.
+    const: person
+    x-wikidata: P31
+  father:
+    $ref: common.schema.yaml#/$defs/item
+    x-wikidata: P22
+    x-derived: [child, children]
+  mother:
+    $ref: common.schema.yaml#/$defs/item
+    x-wikidata: P25
+    x-derived: [child, children]
+  spouse:
+    description: Stored on both sides, so it has no inverse.
+    $ref: common.schema.yaml#/$defs/items
+    x-wikidata: P26
+  sibling:
+    description: Stored on both sides, so it has no inverse.
+    $ref: common.schema.yaml#/$defs/items
+    x-wikidata: P3373
+  date_of_birth:
+    $ref: common.schema.yaml#/$defs/time
+    x-wikidata: P569
+  date_of_death:
+    $ref: common.schema.yaml#/$defs/time
+    x-wikidata: P570
+  place_of_birth:
+    description: A place. The people born there are derived, never stored.
+    $ref: common.schema.yaml#/$defs/item
+    x-wikidata: P19
+  place_of_death:
+    description: A place. The people who died there are derived, never stored.
+    $ref: common.schema.yaml#/$defs/item
+    x-wikidata: P20
+  member_of:
+    description: >-
+      Groups, tribes and nations too. Wikidata would use P172 ethnic group for those,
+      but one property keeps a person's groups in one place.
+    $ref: common.schema.yaml#/$defs/items
+    x-wikidata: P463
+    x-derived: [member, members]
+  verse_count:
+    description: >-
+      How many verses name it: each verse counted once across every Theographic record
+      the note is built from, in the whole Bible, not only the imported chapters.
+      Theographic's own count.
+    type: integer
+    minimum: 1
+  chronology:
+    description: traditional, the chronology the note's dates follow.
+    $ref: common.schema.yaml#/$defs/string
+    x-wikidata: P459
+  sources:
+    description: The names of the sources the note is built from.
+    $ref: common.schema.yaml#/$defs/strings
+    x-wikidata: P248
+  certainty:
+    enum: [probable, possible]
+    x-wikidata: P1480
+  wikidata:
+    description: The entity's own Wikidata item.
+    $ref: common.schema.yaml#/$defs/item-id
+  theographic_id:
+    description: The entity's ID in Theographic Bible Metadata.
+    $ref: common.schema.yaml#/$defs/string
+  tipnr_id:
+    description: The entity's unique name in TIPNR.
+    $ref: common.schema.yaml#/$defs/string
