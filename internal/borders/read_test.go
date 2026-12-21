@@ -13,18 +13,18 @@ import (
 // genesis10 decides Canaan and the places of Genesis 10:19.
 const genesis10 = `places:
   Canaan:
-    tipnr: Canaan@Gen.9.18-Act
+    tipnr_id: Canaan@Gen.9.18-Act
   Sidon:
-    tipnr: Sidon@Gen.10.15-Act
+    tipnr_id: Sidon@Gen.10.15-Act
   Gerar:
-    tipnr: Gerar@Gen.10.19-2Ch
+    tipnr_id: Gerar@Gen.10.19-2Ch
   Gaza:
-    tipnr: Gaza@Gen.10.19-Act
+    tipnr_id: Gaza@Gen.10.19-Act
   Haran (city):
-    tipnr: Haran@Gen.11.31-Act
+    tipnr_id: Haran@Gen.11.31-Act
 people:
   Heth:
-    tipnr: Heth@Gen.10.15-1Ch
+    tipnr_id: Heth@Gen.10.15-1Ch
 `
 
 // readBorders reads genesis-10's borders file over the decisions above.
@@ -46,9 +46,9 @@ func readBorders(t *testing.T, chapter, borders string) ([]Border, []string, err
 func TestRead_Valid(t *testing.T) {
 	borders, problems, err := readBorders(t, "genesis-10", `Canaan:
   - verses: [19]
-    places: [Sidon, Gerar, Gaza]
+    border_places: [Sidon, Gerar, Gaza]
   - verses: [20]
-    places: [Gaza, Haran (city), Sidon]
+    border_places: [Gaza, Haran (city), Sidon]
 `)
 	require.NoError(t, err)
 	assert.Empty(t, problems)
@@ -63,17 +63,17 @@ func TestRead_Misshapen(t *testing.T) {
 	borders, problems, err := readBorders(t, "genesis-10", "Canaan:\n  - verses: [19]\n")
 	require.NoError(t, err)
 	assert.Nil(t, borders)
-	assert.Equal(t, []string{`Canaan, description 1: missing "places"`}, problems)
+	assert.Equal(t, []string{`Canaan, description 1: missing "border_places"`}, problems)
 }
 
 // a name no decisions file gives as a place, and too few places, are problems.
 func TestRead_Unresolved(t *testing.T) {
 	borders, problems, err := readBorders(t, "genesis-10", `Lebanon:
   - verses: [19]
-    places: [Sidon, Lasha, Heth]
+    border_places: [Sidon, Lasha, Heth]
 Canaan:
   - verses: [19]
-    places: [Sidon, Gaza]
+    border_places: [Sidon, Gaza]
 `)
 	require.NoError(t, err)
 	assert.Nil(t, borders)
@@ -88,7 +88,7 @@ Canaan:
 // a chapter not imported, a malformed chapter or a missing borders file
 // cannot be read.
 func TestRead_Errors(t *testing.T) {
-	valid := "Canaan:\n  - verses: [19]\n    places: [Sidon, Gerar, Gaza]\n"
+	valid := "Canaan:\n  - verses: [19]\n    border_places: [Sidon, Gerar, Gaza]\n"
 
 	_, _, err := readBorders(t, "genesis-12", valid)
 	require.ErrorIs(t, err, errChapter)

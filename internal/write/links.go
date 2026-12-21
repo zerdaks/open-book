@@ -41,7 +41,7 @@ func (w *writer) linkPlaces() {
 			}
 		}
 
-		e.TIPNR = w.settle(e, "tipnr", e.given.TIPNR, tipnr)
+		e.TIPNR = w.settle(e, "tipnr_id", e.given.TIPNR, tipnr)
 		e.Wikidata = w.settle(e, "wikidata", e.given.Wikidata, appendNew(nil, ancient.Wikidata...))
 	}
 }

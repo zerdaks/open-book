@@ -40,7 +40,7 @@ type fieldRule struct {
 
 // descriptionFields lists the fields of a description, as a borders file names
 // them, in the order problems give them.
-var descriptionFields = []string{"verses", "places"}
+var descriptionFields = []string{"verses", "border_places"}
 
 var errSchema = errors.New("borders.yaml")
 

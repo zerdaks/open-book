@@ -34,7 +34,7 @@ var (
 // description is one description as a borders file gives it.
 type description struct {
 	Verses []int    `yaml:"verses"`
-	Places []string `yaml:"places"`
+	Places []string `yaml:"border_places"`
 }
 
 // Read reads a chapter's borders file, <chapter>.yaml in fsys, the

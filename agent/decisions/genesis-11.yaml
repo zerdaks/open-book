@@ -1,192 +1,192 @@
 people:
   Abraham:
-    theographic: reccdFYIq50NyxNej
-    tipnr: Abraham@Gen.11.26-1Pe
+    theographic_id: reccdFYIq50NyxNej
+    tipnr_id: Abraham@Gen.11.26-1Pe
     wikidata: Q9181
   Arphaxad:
-    theographic: recDncefA67SnXVsu
-    tipnr: Arpachshad@Gen.10.22-Luk
+    theographic_id: recDncefA67SnXVsu
+    tipnr_id: Arpachshad@Gen.10.22-Luk
     wikidata: Q457520
   Eber (son of Shelah):
-    theographic: recRO35quNb37mHVy
-    tipnr: Eber@Gen.10.21-Luk
+    theographic_id: recRO35quNb37mHVy
+    tipnr_id: Eber@Gen.10.21-Luk
     wikidata: Q502282
   Haran (son of Terah):
-    theographic: recAZ1svRqs8DDACR
-    tipnr: Haran@Gen.11.26-
+    theographic_id: recAZ1svRqs8DDACR
+    tipnr_id: Haran@Gen.11.26-
     wikidata: Q1199156
   Iscah:
-    theographic: recTm23wkG8napV5L
-    tipnr: Iscah@Gen.11.29
+    theographic_id: recTm23wkG8napV5L
+    tipnr_id: Iscah@Gen.11.29
     wikidata: Q6079192
   Lot:
-    theographic: recH5aFqTzpwfDSRi
-    tipnr: Lot@Gen.11.27-2Pe
+    theographic_id: recH5aFqTzpwfDSRi
+    tipnr_id: Lot@Gen.11.27-2Pe
     wikidata: Q40574
     choose:
       spouse: [] # TIPNR lists an unnamed wife, and his daughters as partners
   Milcah (daughter of Haran):
-    theographic: recu1NkHTdTZhdbo7
-    tipnr: Milcah@Gen.11.29-
+    theographic_id: recu1NkHTdTZhdbo7
+    tipnr_id: Milcah@Gen.11.29-
     wikidata: Q1752707
   Nahor (son of Serug):
-    theographic: recyVuQvM4Ue7gOd4
-    tipnr: Nahor@Gen.11.22-Luk
+    theographic_id: recyVuQvM4Ue7gOd4
+    tipnr_id: Nahor@Gen.11.22-Luk
     wikidata: Q888890
   Nahor (son of Terah):
-    theographic: reco9eltuMG5wxarS
-    tipnr: Nahor@Gen.11.26-
+    theographic_id: reco9eltuMG5wxarS
+    tipnr_id: Nahor@Gen.11.26-
     wikidata: Q6323112
   Peleg:
-    theographic: recIkDyjqErbTqdt0
-    tipnr: Peleg@Gen.10.25-Luk
+    theographic_id: recIkDyjqErbTqdt0
+    tipnr_id: Peleg@Gen.10.25-Luk
     wikidata: Q1648259
   Reu:
-    theographic: recmCYRmiSdCy63Fc
-    tipnr: Reu@Gen.11.18-Luk
+    theographic_id: recmCYRmiSdCy63Fc
+    tipnr_id: Reu@Gen.11.18-Luk
     wikidata: Q2040793
   Sarah:
-    theographic: rechda7WMDuW1jBTq
-    tipnr: Sarah@Gen.11.29-1Pe
+    theographic_id: rechda7WMDuW1jBTq
+    tipnr_id: Sarah@Gen.11.29-1Pe
     wikidata: Q194808
   Serug:
-    theographic: rec5I7GZ9sLwh0hI2
-    tipnr: Serug@Gen.11.20-Luk
+    theographic_id: rec5I7GZ9sLwh0hI2
+    tipnr_id: Serug@Gen.11.20-Luk
     wikidata: Q1161313
   Shelah (son of Arphaxad):
-    theographic: recMoCCDPVw5IzYq8
-    tipnr: Shelah@Gen.10.24-Luk
+    theographic_id: recMoCCDPVw5IzYq8
+    tipnr_id: Shelah@Gen.10.24-Luk
     wikidata: Q1827950
     choose:
       father: [] # Genesis 11:12 gives Arphaxad, the sources Cainan: see the note's text
   Shem:
-    theographic: recOCbR2kuXoxyvkq
-    tipnr: Shem@Gen.5.32-Luk
+    theographic_id: recOCbR2kuXoxyvkq
+    tipnr_id: Shem@Gen.5.32-Luk
     wikidata: Q200902
     choose:
       mother: [] # TIPNR is uncertain of Naamah
   Terah (son of Nahor):
-    theographic: recXBYSWubfkpqNQm
-    tipnr: Terah@Gen.11.24-Luk
+    theographic_id: recXBYSWubfkpqNQm
+    tipnr_id: Terah@Gen.11.24-Luk
     wikidata: Q586541
   # Not in this chapter, but named by its people's records.
   Aram (son of Shem):
-    theographic: recT8u51EoS9dm05Q
-    tipnr: Aram@Gen.10.22-1Ch
+    theographic_id: recT8u51EoS9dm05Q
+    tipnr_id: Aram@Gen.10.22-1Ch
     wikidata: Q625667
   Asshur:
-    theographic: recSlH57E2nlC5aif
-    tipnr: Asshur@Gen.10.22-1Ch
+    theographic_id: recSlH57E2nlC5aif
+    tipnr_id: Asshur@Gen.10.22-1Ch
     wikidata: Q2426606
   Elam (son of Shem):
-    theographic: recwvoWxx6OGXX1eK
-    tipnr: Elam@Gen.10.22-1Ch
+    theographic_id: recwvoWxx6OGXX1eK
+    tipnr_id: Elam@Gen.10.22-1Ch
     wikidata: Q1147704
   Hagar:
-    theographic: recL1zd3NT68owBAG
-    tipnr: Hagar@Gen.16.1-Gal
+    theographic_id: recL1zd3NT68owBAG
+    tipnr_id: Hagar@Gen.16.1-Gal
     wikidata: Q214617
   Ham (son of Noah):
-    theographic: recN6jpLG2OGhtemf
-    tipnr: Ham@Gen.5.32-1Ch
+    theographic_id: recN6jpLG2OGhtemf
+    tipnr_id: Ham@Gen.5.32-1Ch
     wikidata: Q229702
   Japheth:
-    theographic: recya4tTkl2NXT35H
-    tipnr: Japheth@Gen.5.32-1Ch
+    theographic_id: recya4tTkl2NXT35H
+    tipnr_id: Japheth@Gen.5.32-1Ch
     wikidata: Q200637
   Joktan:
-    theographic: recASuQRC4jxc1Zmv
-    tipnr: Joktan@Gen.10.25-1Ch
+    theographic_id: recASuQRC4jxc1Zmv
+    tipnr_id: Joktan@Gen.10.25-1Ch
     wikidata: Q1553059
   Keturah:
-    theographic: recr0xWgepJBPsiGH
-    tipnr: Keturah@Gen.25.1-1Ch
+    theographic_id: recr0xWgepJBPsiGH
+    tipnr_id: Keturah@Gen.25.1-1Ch
     wikidata: Q908531
   Lud:
-    theographic: recFF4kBvfcodp6aG
-    tipnr: Lud@Gen.10.22-Ezk
+    theographic_id: recFF4kBvfcodp6aG
+    tipnr_id: Lud@Gen.10.22-Ezk
     wikidata: Q1815870
   Noah (son of Lamech):
-    theographic: recVMHzYdllgvTo09
-    tipnr: Noah@Gen.5.29-2Pe
+    theographic_id: recVMHzYdllgvTo09
+    tipnr_id: Noah@Gen.5.29-2Pe
     wikidata: Q81422
   Pharaoh (time of Abraham): # a participant of the Sojourn in Canaan and Egypt
-    theographic: recd1WK44ltaGtsK0
-    tipnr: Pharaoh@Gen.12.15-
+    theographic_id: recd1WK44ltaGtsK0
+    tipnr_id: Pharaoh@Gen.12.15-
   Reumah:
-    theographic: rec4O1x2QpHHS4lBI
-    tipnr: Reumah@Gen.22.24
+    theographic_id: rec4O1x2QpHHS4lBI
+    tipnr_id: Reumah@Gen.22.24
 places:
   Babylon: # "Babel" in verse 9
-    theographic: [recpqKANUDcRgN4HU, recO7At5WvGRe0Xsu] # its records for Babylon and Babel
+    theographic_id: [recpqKANUDcRgN4HU, recO7At5WvGRe0Xsu] # its records for Babylon and Babel
     openbible: a217d18 # its two records link to two places
   Canaan (land):
-    theographic: recRxBBePxyyV6TFO
+    theographic_id: recRxBBePxyyV6TFO
   Haran (city):
-    theographic: recyuzIRhPm1IFEu0
+    theographic_id: recyuzIRhPm1IFEu0
     wikidata: Q3660711 # Carrhae; the link gives Harran, Q199547
   Shinar:
-    theographic: rechl3VIoaKFb2C9f
-    same_as: [Babylon] # TIPNR makes it another name for Babylon
+    theographic_id: rechl3VIoaKFb2C9f
+    said_to_be_the_same_as: [Babylon] # TIPNR makes it another name for Babylon
   Ur (city):
-    theographic: recgQtoCtBjbsPwAw
+    theographic_id: recgQtoCtBjbsPwAw
     site: aa01373
     certainty: probable
   # Not in this chapter, but places of Abraham's entry into Canaan.
   Ai (Benjamin):
-    theographic: recedRWoiFNdeGFm4
+    theographic_id: recedRWoiFNdeGFm4
     site: m902bcf
     certainty: probable
   Bethel (Benjamin):
-    theographic: recJK76HLZSOzxTWW
+    theographic_id: recJK76HLZSOzxTWW
     site: me58522
     certainty: probable
   Moreh (oak):
-    theographic: recyFR0y4HsEM2kds
+    theographic_id: recyFR0y4HsEM2kds
     site: adf74d4
   Negev:
-    theographic: recsX4et9ux7g07Zg
+    theographic_id: recsX4et9ux7g07Zg
   Shechem (city):
-    theographic: recUySlrBva4ffoVs
+    theographic_id: recUySlrBva4ffoVs
 groups:
   Chaldeans:
-    tipnr: Chaldea@Gen.11.28-Act
+    tipnr_id: Chaldea@Gen.11.28-Act
     wikidata: Q130293850
 events:
-  Tower of Babel: {theographic: recy4o2BxavybTuX6, wikidata: Q41213}
-  Birth of Shem: {theographic: recpUCaR0HNgYjco5}
-  Birth of Arphaxad: {theographic: rec7uQ8Nhf6h5zdfj}
-  Birth of Salah: {theographic: recN97j5QCkdCwVOC}
-  Birth of Eber: {theographic: rec1JFgGFGfK07blt}
-  Birth of Peleg: {theographic: recsQpAQgJcwaSk9l}
-  Birth of Reu: {theographic: recO9NRftpoIMlYmr}
-  Birth of Serug: {theographic: recfX4yWDQUMG8Oqh}
-  Birth of Nahor: {theographic: rec1LWfxUiRxxCrbn}
-  Birth of Terah: {theographic: recePREjv2zZ8Esoo}
-  Birth of Abraham: {theographic: recXveJRjCtPNMLqs}
-  Death of Shem: {theographic: recTZ4anILXT9AMbx}
-  Death of Arphaxad: {theographic: reciSatPkxfnd664i}
-  Death of Salah: {theographic: recefHHfdDlITHHsH}
-  Death of Eber: {theographic: rec6BqgiWIs1ADP6z}
-  Death of Peleg: {theographic: recyn98EnxpfPAaEq}
-  Death of Reu: {theographic: rec8LzDmLtoQ5PD6q}
-  Death of Serug: {theographic: rechmkETHJXlw66eb}
-  Death of Nahor: {theographic: rec118tvZQItG2hEI}
-  Death of Terah: {theographic: recYgh6yAIxRItDC9}
-  Abraham enters Canaan: {theographic: rechJv1ksZ00ye38i}
+  Tower of Babel: {theographic_id: recy4o2BxavybTuX6, wikidata: Q41213}
+  Birth of Shem: {theographic_id: recpUCaR0HNgYjco5}
+  Birth of Arphaxad: {theographic_id: rec7uQ8Nhf6h5zdfj}
+  Birth of Salah: {theographic_id: recN97j5QCkdCwVOC}
+  Birth of Eber: {theographic_id: rec1JFgGFGfK07blt}
+  Birth of Peleg: {theographic_id: recsQpAQgJcwaSk9l}
+  Birth of Reu: {theographic_id: recO9NRftpoIMlYmr}
+  Birth of Serug: {theographic_id: recfX4yWDQUMG8Oqh}
+  Birth of Nahor: {theographic_id: rec1LWfxUiRxxCrbn}
+  Birth of Terah: {theographic_id: recePREjv2zZ8Esoo}
+  Birth of Abraham: {theographic_id: recXveJRjCtPNMLqs}
+  Death of Shem: {theographic_id: recTZ4anILXT9AMbx}
+  Death of Arphaxad: {theographic_id: reciSatPkxfnd664i}
+  Death of Salah: {theographic_id: recefHHfdDlITHHsH}
+  Death of Eber: {theographic_id: rec6BqgiWIs1ADP6z}
+  Death of Peleg: {theographic_id: recyn98EnxpfPAaEq}
+  Death of Reu: {theographic_id: rec8LzDmLtoQ5PD6q}
+  Death of Serug: {theographic_id: rechmkETHJXlw66eb}
+  Death of Nahor: {theographic_id: rec118tvZQItG2hEI}
+  Death of Terah: {theographic_id: recYgh6yAIxRItDC9}
+  Abraham enters Canaan: {theographic_id: rechJv1ksZ00ye38i}
 periods:
-  Lifetime of Shem: {theographic: recxg4gEuXG5R6PUZ}
-  Lifetime of Arphaxad: {theographic: recQDMfXnyQKhXj01}
-  Lifetime of Salah: {theographic: rectmsC3P5l7oRNpD}
-  Lifetime of Eber: {theographic: rec3cw1D7e1QItoGc}
-  Lifetime of Peleg: {theographic: recFXC4GpemMuhURF}
-  Lifetime of Reu: {theographic: recZegzr6mX3DH8vc}
-  Lifetime of Serug: {theographic: recLx9SIvsFEIJgVo}
-  Lifetime of Nahor: {theographic: recIfpeMJFEOdSQhh}
-  Lifetime of Terah: {theographic: recB5Rg7JlgsMcPyq}
-  Lifetime of Abraham: {theographic: recfnatCOLEHFYeLB}
-  Sojourn in Canaan and Egypt: {theographic: recc78JIsfuTy7cNu}
-verses:
+  Lifetime of Shem: {theographic_id: recxg4gEuXG5R6PUZ}
+  Lifetime of Arphaxad: {theographic_id: recQDMfXnyQKhXj01}
+  Lifetime of Salah: {theographic_id: rectmsC3P5l7oRNpD}
+  Lifetime of Eber: {theographic_id: rec3cw1D7e1QItoGc}
+  Lifetime of Peleg: {theographic_id: recFXC4GpemMuhURF}
+  Lifetime of Reu: {theographic_id: recZegzr6mX3DH8vc}
+  Lifetime of Serug: {theographic_id: recLx9SIvsFEIJgVo}
+  Lifetime of Nahor: {theographic_id: recIfpeMJFEOdSQhh}
+  Lifetime of Terah: {theographic_id: recB5Rg7JlgsMcPyq}
+  Lifetime of Abraham: {theographic_id: recfnatCOLEHFYeLB}
+  Sojourn in Canaan and Egypt: {theographic_id: recc78JIsfuTy7cNu}
+links:
   2:
     - Shinar: Shinar
   9:

@@ -37,7 +37,7 @@ func TestWrite(t *testing.T) {
 	require.NoError(t, os.MkdirAll(filepath.Dir(old), 0o750))
 	require.NoError(t, os.WriteFile(old, []byte("---\ntipnr_id: Abraham@Gen.11.26-1Pe\n---\n\nBody.\n"), 0o600))
 	require.NoError(t, os.WriteFile(filepath.Join(d.decisions, "genesis-12.yaml"),
-		[]byte("people:\n  Abraham: {tipnr: Abraham@Gen.11.26-1Pe}\nverses:\n  1: [Abram: Abraham]\n"), 0o600))
+		[]byte("people:\n  Abraham: {tipnr_id: Abraham@Gen.11.26-1Pe}\nlinks:\n  1: [Abram: Abraham]\n"), 0o600))
 
 	code := run([]string{"genesis-12"}, &stdout, &stderr, d, excerpt(t))
 
@@ -67,7 +67,7 @@ func TestWrite_Linked(t *testing.T) {
 	d := dirs{sources: testdata, decisions: t.TempDir(), vault: t.TempDir()}
 
 	require.NoError(t, os.WriteFile(filepath.Join(d.decisions, "genesis-12.yaml"),
-		[]byte("places:\n  Haran (city): {theographic: recyuzIRhPm1IFEu0, openbible: a6d9af3}\n"), 0o600))
+		[]byte("places:\n  Haran (city): {theographic_id: recyuzIRhPm1IFEu0, openbible: a6d9af3}\n"), 0o600))
 
 	code := run([]string{"genesis-12"}, &stdout, &stderr, d, excerpt(t))
 

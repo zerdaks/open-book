@@ -14,7 +14,7 @@ type Place struct {
 	// not "Haran (city)".
 	Name string `json:"name"`
 	// Coordinates holds its latitude and longitude.
-	Coordinates []any `json:"coordinates"`
+	Coordinates []any `json:"coordinate_location"`
 	// Href is the address of its page, by which its own map finds it.
 	Href string `json:"href"`
 	// Kind is what the map draws it as: one of kinds.yaml's kinds, or "other".
@@ -22,7 +22,7 @@ type Place struct {
 	// Certainty is how sure OpenBible.info is of its location, if not known.
 	Certainty string `json:"certainty,omitempty"`
 	// VerseCount is how many verses name it, which ranks its name among others.
-	VerseCount int `json:"verseCount,omitempty"`
+	VerseCount int `json:"verse_count,omitempty"`
 	// Outlines holds a region's borders as the text describes them.
 	Outlines []outline `json:"outlines,omitempty"`
 	// View is how its own map opens.
