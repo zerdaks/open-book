@@ -40,4 +40,6 @@ properties:
     x-wikidata: P248
     x-gap:
       - "Names, where P248 takes items."
-      - "On the note, where P248 is a reference."
+      - >-
+        On the note, where P248 is a reference. Won't fix: Obsidian does not support
+        nested properties.

@@ -14,7 +14,7 @@ removes its `x-gap`.
 
 1. **Items for words.** `instance_of` (P31), `certainty` (P1480), `chronology` (P459)
    and `sources` (P248) hold Wikidata items in place of words and names.
-2. **Qualifiers and references nested.** `certainty` and `chronology` move under the
+2. **Qualifiers and references nested: won't fix.** `certainty` and `chronology` move under the
    statement they qualify, and `sources` under each statement as its reference. The
    schemas, the loader and the writer learn nesting.
 3. **`verses` as text.** P958 takes text, so `verses` holds text, or moves to a
