@@ -36,6 +36,11 @@ removes its `x-gap`.
     about it, so it is stated as Wikidata states such a doubt.
 12. **`decisions.yaml` and `borders.yaml` as JSON Schema.** Both move from the repo's
     own format to JSON Schema in YAML, like the note schemas.
+13. **Our own properties.** `aliases`, `place_type`, `coordinate_confidence`,
+    `verse_count`, `border_of`, `border_places`, `style`, `wikidata`, `theographic_id`
+    and `tipnr_id` each map to Wikidata, or stay our own by decision.
+14. **Link targets checked.** A link points to a note of a type Wikidata allows for its
+    property, such as `father` to a person.
 
 ## Open Questions
 

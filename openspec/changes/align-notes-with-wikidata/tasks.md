@@ -65,3 +65,12 @@ before the tasks after it start. Each fix's last task verifies with `just lint`,
 ## 12. No gap left
 
 - [ ] 12.1 Have the alignment test fail any `x-gap` but the won't-fix scope gaps of `certainty`, `chronology` and `sources`; verify with `just lint`, `just test`, `just check` and that `grep -r x-gap internal/vault` finds only those
+
+## 13. Our own properties
+
+- [ ] 13.1 Decide, for each of `aliases`, `place_type`, `coordinate_confidence`, `verse_count`, `border_of`, `border_places`, `style`, `wikidata`, `theographic_id` and `tipnr_id`, the Wikidata property or form it maps to, looked up on Wikidata, or that it stays our own; verify that design.md records it
+- [ ] 13.2 Map each as decided: schema, writer, `just write`, readers and the alignment test's list of our own properties; verify with `just lint`, `just test` and `just check`
+
+## 14. Link targets
+
+- [ ] 14.1 Have `just check` report a link whose note is not of a type Wikidata's value-type constraint allows for its property, such as `father` linking a place, with each property's allowed note types in its schema; verify with `check_test.go` cases and that the vault passes
