@@ -95,6 +95,8 @@ linters:
           msg: log from cmd/, or return the error
         - pattern: ^(fmt\.Print(|f|ln)|print|println)$
           msg: print from cmd/, or write to an io.Writer
+        - pattern: ^fmt\.Scan(|f|ln)$
+          msg: read input in cmd/, or take an io.Reader
         - pattern: ^time\.(Now|Since|Until)$
           msg: read the clock in cmd/ and pass the time in
         - pattern: ^os\.(Getenv|LookupEnv|Environ|ExpandEnv|Setenv|Unsetenv|Clearenv)$
