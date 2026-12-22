@@ -13,7 +13,7 @@ See proposal.md for why. A place's page gets its map from three parts:
   finds the page's place by its address and draws every place, this one marked.
 
 An event note lists its places in `location`, as links. The vault check
-(`internal/vault/check.go`) enforces the note schemas in `internal/vault`, such as
+(`internal/vault/check.go`) enforces the note schemas in `internal/model`, such as
 `place.schema.yaml`, and one note type per top-level folder.
 `just write` builds every note's front matter from the decisions files, so a note
 written by anything else must live in a folder of its own.
@@ -61,7 +61,7 @@ an annotation type, so it has no entry page and no `sources` requirement beyond 
 own row. Name: `<region>-<chapter>-<first verse>`, such as `canaan-genesis-10-19`,
 unique even when one chapter describes a region twice.
 
-**Properties.** In `internal/vault/border.schema.yaml`, which `check.go` validates notes against:
+**Properties.** In `internal/model/border.schema.yaml`, which `check.go` validates notes against:
 
 | Property        | Value                                         | Wikidata                    |
 | --------------- | --------------------------------------------- | --------------------------- |

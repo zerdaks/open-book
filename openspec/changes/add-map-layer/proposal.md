@@ -64,5 +64,5 @@ yet archived into `openspec/specs/`. The change skips specs.
   Joshua 15 (Judah) is the fullest.
 - `/add-chapter`, `just import` and `just write` are unchanged.
 - Builds on `formalize-schemas`: border notes' properties are in
-  `internal/vault/border.schema.yaml`, and `internal/borders/borders.schema.yaml` follows the
+  `internal/model/border.schema.yaml`, and `internal/borders/borders.schema.yaml` follows the
   form of `internal/write/decisions.schema.yaml`, so that change lands first.

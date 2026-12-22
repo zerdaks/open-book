@@ -71,7 +71,7 @@ None. The change skips specs.
 ## Impact
 
 - Vault: every note changes, through `just write` once the writer follows the schemas.
-- Code: `internal/vault` (schemas, loader, check), `internal/write` (writer,
+- Code: `internal/model` (schemas), `internal/vault` (loader, check), `internal/write` (writer,
   decisions), `internal/borders`, `internal/site` and `internal/graph` (readers of the
   changed properties), and `internal/brief`.
 - Agent: `agent/conventions.md` and the decisions files, for the new properties and

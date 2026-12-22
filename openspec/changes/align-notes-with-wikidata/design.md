@@ -2,7 +2,7 @@
 
 ## Context
 
-See proposal.md for why. The note schemas in `internal/vault` record each gap from
+See proposal.md for why. The note schemas in `internal/model` record each gap from
 Wikidata as `x-gap`, on a property or on a value type in `common.schema.yaml`, and
 `TestTypeSchemas_AlignWithWikidata` fails a datatype or scope gap that has none. The
 writer (`internal/write`) produces every note from the sources and the decisions files,
