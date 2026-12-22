@@ -109,6 +109,15 @@ func (s *Schema) Problems(data []byte) ([]SchemaProblem, error) {
 	}), nil
 }
 
+// keyText writes a YAML map's key as JSON's, an empty one as "".
+func keyText(k any) string {
+	if k == nil {
+		return ""
+	}
+
+	return fmt.Sprint(k)
+}
+
 // jsonValue turns YAML's maps, whose keys may be numbers, into JSON's.
 func jsonValue(v any) any {
 	switch t := v.(type) {
@@ -122,7 +131,7 @@ func jsonValue(v any) any {
 	case map[any]any:
 		out := make(map[string]any, len(t))
 		for k, item := range t {
-			out[fmt.Sprint(k)] = jsonValue(item)
+			out[keyText(k)] = jsonValue(item)
 		}
 
 		return out
@@ -252,7 +261,7 @@ func valueAt(doc any, at []string) any {
 			doc = t[key]
 		case map[any]any:
 			for k, v := range t {
-				if fmt.Sprint(k) == key {
+				if keyText(k) == key {
 					doc = v
 				}
 			}

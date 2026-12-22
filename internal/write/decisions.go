@@ -341,17 +341,8 @@ func (d *Decisions) addVerses(chapter string, f file) error {
 
 	for _, number := range sortedKeys(f.Verses) {
 		for _, item := range f.Verses[number] {
-			if len(item) != 1 {
-				return fmt.Errorf("%w: %s: verse %d: write one name per list item, such as \"- Abram: Abraham\"",
-					errDecision, chapter, number)
-			}
-
 			for text, name := range item {
 				l := link{text: text}
-
-				if strings.TrimSpace(text) == "" {
-					return fmt.Errorf("%w: %s: verse %d: a link has no text", errDecision, chapter, number)
-				}
 
 				if name != nil {
 					if l.entity = d.byName[*name]; l.entity == nil {

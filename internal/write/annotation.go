@@ -526,7 +526,7 @@ func (f *facts) resolve(property string, claims []claim, kinds []noteType) ([]*e
 // Theographic, which follows a traditional chronology.
 func (f *facts) chronology() {
 	if slices.ContainsFunc(f.properties, func(p property) bool { return vault.IsDate(p.name) }) {
-		f.add("chronology", text("traditional"))
+		f.add("chronology", text(vault.Chronology()))
 	}
 }
 
@@ -571,8 +571,7 @@ func (f *facts) provenance() {
 		f.add("theographic_id", list(e.Theographic, text))
 	}
 
-	// The property table keeps tipnr_id to people and places.
-	if e.TIPNR != "" && (e.kind == person || e.kind == place) {
+	if e.TIPNR != "" && vault.Stores(string(e.kind), "tipnr_id") {
 		f.add("tipnr_id", text(e.TIPNR))
 	}
 }

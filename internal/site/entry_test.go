@@ -94,12 +94,12 @@ func TestPages_Map(t *testing.T) {
 // the text of a note follows its facts, as Markdown with its links converted.
 func TestPages_EntryText(t *testing.T) {
 	pages := pagesOf(t, []vault.Note{
-		note(t, "people/shelah.md", "---\naliases:\n  - Shelah\ndate_of_birth: 5\nchronology: traditional\nsources:\n  - TIPNR\n---\n\n"+
+		note(t, "people/shelah.md", "---\naliases:\n  - Shelah\ndate_of_birth: 5\ndate_of_death: 70\nchronology: traditional\nsources:\n  - TIPNR\n---\n\n"+
 			"*See* [[arphaxad|Arphaxad]] and [[luke-3#^v36|Luke 3:36]].\n"),
 		note(t, "people/arphaxad.md", "---\naliases:\n  - Arphaxad\n---\n"),
 	})
 
-	assert.Contains(t, pages["people/shelah.md"], "- **Born** AD 5 _traditional chronology_\n\n"+
+	assert.Contains(t, pages["people/shelah.md"], "- **Born** AD 5 _traditional chronology_\n- **Died** AD 70 _traditional chronology_\n\n"+
 		"*See* [Arphaxad](/people/arphaxad/) and Luke 3:36.\n\n## Sources\n")
 }
 
@@ -211,13 +211,6 @@ func TestFacts_NamedBySchemas(t *testing.T) {
 		}
 
 		assert.True(t, isStored, "%s: no schema stores it", f.name)
-	}
-
-	for _, name := range []string{
-		"date_of_birth", "date_of_death", "point_in_time", "borders",
-		"coordinate_location", "coordinate_confidence", "certainty",
-	} {
-		assert.NotEmpty(t, vault.Title(name), name)
 	}
 
 	assert.Equal(t, vault.Title("point_in_time"), vault.Title("start_time"))

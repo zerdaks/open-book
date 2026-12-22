@@ -17,6 +17,7 @@ func TestLoadSchema(t *testing.T) {
 	assert.False(t, Stores("chapter", "instance_of"))
 	assert.True(t, IsDate("start_time"))
 	assert.False(t, IsDate("father"))
+	assert.Equal(t, "traditional", Chronology())
 	assert.Equal(t, "Born in", Title("place_of_birth"))
 	assert.Equal(t, "Date", Title("point_in_time"))
 	assert.Equal(t, "Children", Title("children"))
