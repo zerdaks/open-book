@@ -252,6 +252,7 @@ func TestCheck_Pairs(t *testing.T) {
 			"coordinate_location: []\n":                                        "",
 			"coordinate_location: [30.96, 46.1]\n":                             "has coordinate_location, so it needs coordinate_confidence",
 			"coordinate_confidence: 500\n":                                     "has coordinate_confidence, so it needs coordinate_location",
+			"coordinate_location: []\ncoordinate_confidence: 500\n":            "has coordinate_confidence, so it cannot have an empty coordinate_location",
 		},
 	} {
 		for extra, problem := range want {

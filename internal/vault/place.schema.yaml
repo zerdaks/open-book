@@ -14,6 +14,13 @@ dependentSchemas:
           minItems: 1
     then:
       required: [coordinate_confidence]
+  coordinate_confidence:
+    not:
+      required: [coordinate_location]
+      properties:
+        coordinate_location:
+          type: array
+          maxItems: 0
 properties:
   aliases:
     description: The note's names, its readable name first. Obsidian's own property.
