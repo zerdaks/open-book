@@ -24,48 +24,65 @@ properties:
       - "A word, where P31 takes an item."
       - "One value, where P31 takes several."
   father:
+    title: Father
     $ref: common.schema.yaml#/$defs/item
     x-wikidata: P22
     x-gap:
       - "Its inverse, P40 child, is derived, where Wikidata states it."
-    x-derived: [child, children]
+    x-derived:
+      child: ~
+      children: Children
   mother:
+    title: Mother
     $ref: common.schema.yaml#/$defs/item
     x-wikidata: P25
     x-gap:
       - "Its inverse, P40 child, is derived, where Wikidata states it."
-    x-derived: [child, children]
+    x-derived:
+      child: ~
+      children: Children
   spouse:
+    title: Spouse
     description: Stored on both sides, so it has no inverse.
     $ref: common.schema.yaml#/$defs/items
     x-wikidata: P26
   sibling:
+    title: Sibling
     description: Stored on both sides, so it has no inverse.
     $ref: common.schema.yaml#/$defs/items
     x-wikidata: P3373
   date_of_birth:
+    title: Date of birth
     $ref: common.schema.yaml#/$defs/time
     x-wikidata: P569
   date_of_death:
+    title: Date of death
     $ref: common.schema.yaml#/$defs/time
     x-wikidata: P570
   place_of_birth:
+    title: Place of birth
     description: A place. The people born there are derived, never stored.
     $ref: common.schema.yaml#/$defs/item
     x-wikidata: P19
-    x-derived: [born_here]
+    x-derived:
+      born_here: Born here
   place_of_death:
+    title: Place of death
     description: A place. The people who died there are derived, never stored.
     $ref: common.schema.yaml#/$defs/item
     x-wikidata: P20
-    x-derived: [died_here]
+    x-derived:
+      died_here: Died here
   member_of:
+    title: Member of
     description: Groups, tribes and nations.
     $ref: common.schema.yaml#/$defs/items
     x-wikidata: P463
     x-gap:
       - "Tribes and nations too, where Wikidata's practice is P172 ethnic group."
-    x-derived: [member, members]
+    x-derived:
+      member: ~
+      members: Members
   verse_count:
     description: >-
       How many verses name it: each verse counted once across every Theographic record
@@ -91,6 +108,7 @@ properties:
         On the note, where P248 is a reference. Won't fix: Obsidian does not support
         nested properties.
   certainty:
+    title: Certainty
     $ref: common.schema.yaml#/$defs/certainty
     x-wikidata: P1480
     x-gap:

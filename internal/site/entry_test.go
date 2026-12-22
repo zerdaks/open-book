@@ -27,7 +27,7 @@ type: "people"
 
 - **Father** [Terah](/people/terah/)
 - **Spouse** [Sarah](/people/sarah/)
-- **Siblings** [Haran (son of Terah)](/people/haran-son-of-terah/)
+- **Sibling** [Haran (son of Terah)](/people/haran-son-of-terah/)
 - **Children** [Isaac](/people/isaac/)
 - **Member of** [Hebrews](/groups/hebrews/)
 
@@ -61,9 +61,9 @@ func TestPages_OtherEntries(t *testing.T) {
 	pages := fixturePages(t)
 
 	assert.Contains(t, pages["places/haran-city.md"], "**Place** Also called Haran\n\n"+
-		"- **Located in** Paddan Aram\n- **Coordinates** 36.8667, 39.0333 · "+
+		"- **Located in** Paddan Aram\n- **Coordinate location** 36.8667, 39.0333 · "+
 		"[View map](https://www.openstreetmap.org/?mlat=36.8667&mlon=39.0333#map=8/36.8667/39.0333)\n"+
-		"- **Confidence** 922 out of 1000 _from OpenBible.info_\n- **Certainty** probable\n\n## Events\n")
+		"- **Coordinate confidence** 922 out of 1000 _from OpenBible.info_\n- **Certainty** probable\n\n## Events\n")
 	assert.Contains(t, pages["groups/hebrews.md"], "**Group**\n\n- **Members** [Abraham](/people/abraham/)\n- **Part of** Semites\n")
 	assert.Contains(t, pages["events/journey-from-ur-to-haran.md"], "- **Date** 2092 BC _traditional chronology_\n")
 	assert.Contains(t, pages["events/journey-from-ur-to-haran.md"],
@@ -83,7 +83,7 @@ func TestPages_Map(t *testing.T) {
 
 	region := place("  - region\n")
 	assert.Contains(t, region, "\nmap: true\nkind: \"region\"\ncertainty: \"probable\"\n---\n")
-	assert.Contains(t, region, "- **Confidence** 703 out of 1000 _from OpenBible.info_\n")
+	assert.Contains(t, region, "- **Coordinate confidence** 703 out of 1000 _from OpenBible.info_\n")
 	assert.Contains(t, place("  - region\n  - settlement\n"), "\nkind: \"settlement\"\n")
 	assert.Contains(t, place("  - special\n  - river\n"), "\nkind: \"river\"\n")
 	assert.NotContains(t, place("  - special\n"), "\nkind:")
@@ -99,7 +99,7 @@ func TestPages_EntryText(t *testing.T) {
 		note(t, "people/arphaxad.md", "---\naliases:\n  - Arphaxad\n---\n"),
 	})
 
-	assert.Contains(t, pages["people/shelah.md"], "- **Born** AD 5 _traditional chronology_\n\n"+
+	assert.Contains(t, pages["people/shelah.md"], "- **Date of birth** AD 5 _traditional chronology_\n\n"+
 		"*See* [Arphaxad](/people/arphaxad/) and Luke 3:36.\n\n## Sources\n")
 }
 
@@ -191,4 +191,35 @@ func TestPages_Outlines(t *testing.T) {
 	assert.Empty(t, outlinesOf(t, incomplete, "/places/canaan/"))
 	assert.Contains(t, pagesOf(t, incomplete)["places/canaan.md"], "- **Borders** Numbers 34:7\n")
 	assert.NotContains(t, pagesOf(t, incomplete)["places/canaan.md"], "outlines")
+}
+
+// each relationship is one the note schemas have, and they title every fact a
+// page shows.
+func TestFacts_NamedBySchemas(t *testing.T) {
+	for _, f := range facts {
+		assert.NotEmpty(t, vault.Title(f.name), f.name)
+
+		if len(f.from) > 0 {
+			assert.ElementsMatch(t, vault.DerivedFrom(f.name), f.from, f.name)
+
+			continue
+		}
+
+		isStored := false
+		for _, kind := range kinds {
+			isStored = isStored || vault.Stores(strings.ToLower(kind), f.name)
+		}
+
+		assert.True(t, isStored, "%s: no schema stores it", f.name)
+	}
+
+	for _, name := range []string{
+		"date_of_birth", "date_of_death", "point_in_time", "borders",
+		"coordinate_location", "coordinate_confidence", "certainty",
+	} {
+		assert.NotEmpty(t, vault.Title(name), name)
+	}
+
+	assert.Equal(t, vault.Title("point_in_time"), vault.Title("start_time"))
+	assert.Equal(t, vault.Title("point_in_time"), vault.Title("end_time"))
 }

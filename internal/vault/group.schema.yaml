@@ -15,6 +15,7 @@ properties:
       - "A word, where P31 takes an item."
       - "One value, where P31 takes several."
   part_of:
+    title: Part of
     description: >-
       A group, or an event. Its inverse is a group's subgroups, a journey's legs.
     $ref: common.schema.yaml#/$defs/item
@@ -22,7 +23,9 @@ properties:
     x-gap:
       - "One value, where P361 takes several."
       - "Its inverse, P527 has part(s), is derived, where Wikidata states it."
-    x-derived: [has_part, has_parts]
+    x-derived:
+      has_part: ~
+      has_parts: Has parts
   sources:
     description: The names of the sources the note is built from.
     $ref: common.schema.yaml#/$defs/strings
@@ -33,6 +36,7 @@ properties:
         On the note, where P248 is a reference. Won't fix: Obsidian does not support
         nested properties.
   certainty:
+    title: Certainty
     $ref: common.schema.yaml#/$defs/certainty
     x-wikidata: P1480
     x-gap:

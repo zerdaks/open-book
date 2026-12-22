@@ -32,14 +32,18 @@ properties:
       - "A word, where P31 takes an item."
       - "One value, where P31 takes several."
   participant:
+    title: Participant
     description: People and groups.
     $ref: common.schema.yaml#/$defs/items
     x-wikidata: P710
     x-gap:
       - "Its inverse, P1344 participant in, is derived, where Wikidata states it."
       - "On a period, where P710 is for occurrences."
-    x-derived: [participant_in, events]
+    x-derived:
+      participant_in: ~
+      events: ~
   follows:
+    title: Follows
     description: >-
       An event, or a period. The note is not dated before the one it follows.
     $ref: common.schema.yaml#/$defs/item
@@ -47,14 +51,18 @@ properties:
     x-gap:
       - "One value, where P155 takes several."
       - "Its inverse, P156 followed by, is derived, where Wikidata states it."
-    x-derived: [followed_by]
+    x-derived:
+      followed_by: Followed by
   point_in_time:
+    title: Date
     $ref: common.schema.yaml#/$defs/time
     x-wikidata: P585
   start_time:
+    title: Date
     $ref: common.schema.yaml#/$defs/time
     x-wikidata: P580
   end_time:
+    title: Date
     $ref: common.schema.yaml#/$defs/time
     x-wikidata: P582
   chronology:
@@ -76,6 +84,7 @@ properties:
         On the note, where P248 is a reference. Won't fix: Obsidian does not support
         nested properties.
   certainty:
+    title: Certainty
     $ref: common.schema.yaml#/$defs/certainty
     x-wikidata: P1480
     x-gap:

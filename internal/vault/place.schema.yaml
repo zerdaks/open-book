@@ -33,6 +33,7 @@ properties:
       - "A word, where P31 takes an item."
       - "One value, where P31 takes several."
   located_in:
+    title: Located in
     description: A place, the region or city it is in, from Theographic's partOf.
     $ref: common.schema.yaml#/$defs/item
     x-wikidata: P131
@@ -41,8 +42,10 @@ properties:
       - >-
         Its inverse, P150 contains the administrative territorial entity, is derived,
         where Wikidata states it.
-    x-derived: [contains]
+    x-derived:
+      contains: Contains
   said_to_be_the_same_as:
+    title: Said to be the same as
     description: Places a source says this one may be. Stored on both sides.
     $ref: common.schema.yaml#/$defs/items
     x-wikidata: P460
@@ -50,10 +53,12 @@ properties:
     description: OpenBible.info's kinds, such as region. OpenBible.info's own list.
     $ref: common.schema.yaml#/$defs/strings
   coordinate_location:
+    title: Coordinate location
     description: Latitude and longitude. [] records that a place has no site.
     $ref: common.schema.yaml#/$defs/globe-coordinate
     x-wikidata: P625
   coordinate_confidence:
+    title: Coordinate confidence
     description: OpenBible.info's own confidence in the coordinates.
     $ref: common.schema.yaml#/$defs/confidence
   verse_count:
@@ -72,6 +77,7 @@ properties:
         On the note, where P248 is a reference. Won't fix: Obsidian does not support
         nested properties.
   certainty:
+    title: Certainty
     $ref: common.schema.yaml#/$defs/certainty
     x-wikidata: P1480
     x-gap:

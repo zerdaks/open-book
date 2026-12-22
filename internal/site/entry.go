@@ -13,16 +13,18 @@ var kinds = map[string]string{
 	"people": "Person", "places": "Place", "groups": "Group", "events": "Event", "periods": "Period",
 }
 
-// fact is one labelled relationship of an entry.
+// fact is one relationship of an entry, named as the note schemas name it.
 type fact struct {
-	label string
+	name string
+	// from holds the properties it is worked out from, or none if it is stored.
+	from []string
 	// of returns the names of the notes it holds.
 	of func(s site, n vault.Note) []string
 }
 
 // stored reads a relationship from the entry's own note.
-func stored(label, property string) fact {
-	return fact{label, func(_ site, n vault.Note) []string { return linked(n, property) }}
+func stored(property string) fact {
+	return fact{property, nil, func(_ site, n vault.Note) []string { return linked(n, property) }}
 }
 
 // linked returns the names a note's property links to.
@@ -39,33 +41,33 @@ func linked(n vault.Note, property string) []string {
 }
 
 // derived reads a relationship from the notes that name the entry.
-func derived(label, property string) fact {
-	return fact{label, func(s site, n vault.Note) []string { return s.graph.LinkedBy(n.Name, property) }}
+func derived(name string, from ...string) fact {
+	return fact{name, from, func(s site, n vault.Note) []string { return s.graph.LinkedBy(n.Name, from...) }}
 }
 
 // facts lists the relationships an entry can have, in the order shown.
 var facts = []fact{
-	stored("Father", "father"),
-	stored("Mother", "mother"),
-	stored("Spouse", "spouse"),
-	{"Siblings", func(s site, n vault.Note) []string { return s.graph.Siblings(n.Name) }},
-	{"Children", func(s site, n vault.Note) []string { return s.graph.Children(n.Name) }},
-	stored("Born in", "place_of_birth"),
-	stored("Died in", "place_of_death"),
-	stored("Member of", "member_of"),
-	derived("Members", "member_of"),
-	stored("Located in", "located_in"),
-	derived("Contains", "located_in"),
-	stored("Same as", "said_to_be_the_same_as"),
-	derived("Born here", "place_of_birth"),
-	derived("Died here", "place_of_death"),
-	stored("Participants", "participant"),
-	stored("Location", "location"),
-	stored("Period", "time_period"),
-	stored("Part of", "part_of"),
-	derived("Includes", "part_of"),
-	stored("Follows", "follows"),
-	derived("Followed by", "follows"),
+	stored("father"),
+	stored("mother"),
+	stored("spouse"),
+	{"sibling", nil, func(s site, n vault.Note) []string { return s.graph.Siblings(n.Name) }},
+	derived("children", "father", "mother"),
+	stored("place_of_birth"),
+	stored("place_of_death"),
+	stored("member_of"),
+	derived("members", "member_of"),
+	stored("located_in"),
+	derived("contains", "located_in"),
+	stored("said_to_be_the_same_as"),
+	derived("born_here", "place_of_birth"),
+	derived("died_here", "place_of_death"),
+	stored("participant"),
+	stored("location"),
+	stored("time_period"),
+	stored("part_of"),
+	derived("has_parts", "part_of"),
+	stored("follows"),
+	derived("followed_by", "follows"),
 }
 
 // entryPage writes the page of one person, place, group, event or period: its
@@ -181,27 +183,28 @@ func mapFields(n vault.Note) []field {
 func (s site) facts(n vault.Note) []string {
 	var rows []string
 
-	row := func(label, value string) { rows = append(rows, "- **"+label+"** "+value) }
+	// A row's label is the title the note schemas give its property.
+	row := func(name, value string) { rows = append(rows, "- **"+vault.Title(name)+"** "+value) }
 
 	// A date is in the note's chronology, such as "traditional".
-	dated := func(label, date string) {
+	dated := func(name, date string) {
 		if chronology, ok := n.Properties["chronology"].(string); ok {
 			date += " _" + chronology + " chronology_"
 		}
 
-		row(label, date)
+		row(name, date)
 	}
 
 	if born, ok := n.Properties["date_of_birth"].(int); ok {
-		dated("Born", year(born))
+		dated("date_of_birth", year(born))
 	}
 
 	if died, ok := n.Properties["date_of_death"].(int); ok {
-		dated("Died", year(died))
+		dated("date_of_death", year(died))
 	}
 
 	if date := when(n); date != "" {
-		dated("Date", date)
+		dated("point_in_time", date) // a start and an end share its title
 	}
 
 	for _, f := range facts {
@@ -211,25 +214,25 @@ func (s site) facts(n vault.Note) []string {
 		}
 
 		if len(links) > 0 {
-			row(f.label, strings.Join(links, ", "))
+			row(f.name, strings.Join(links, ", "))
 		}
 	}
 
 	if borders := s.borderLinks(n); len(borders) > 0 {
-		row("Borders", strings.Join(borders, ", "))
+		row("borders", strings.Join(borders, ", "))
 	}
 
 	if at, ok := coordinates(n); ok {
-		row("Coordinates", fmt.Sprintf("%v, %v · [View map](https://www.openstreetmap.org/?mlat=%v&mlon=%v#map=8/%v/%v)",
+		row("coordinate_location", fmt.Sprintf("%v, %v · [View map](https://www.openstreetmap.org/?mlat=%v&mlon=%v#map=8/%v/%v)",
 			at[0], at[1], at[0], at[1], at[0], at[1]))
 	}
 
 	if confidence, ok := n.Properties["coordinate_confidence"].(int); ok {
-		row("Confidence", fmt.Sprintf("%d out of 1000 _from OpenBible.info_", confidence))
+		row("coordinate_confidence", fmt.Sprintf("%d out of 1000 _from OpenBible.info_", confidence))
 	}
 
 	if certainty, ok := n.Properties["certainty"].(string); ok {
-		row("Certainty", escape(certainty))
+		row("certainty", escape(certainty))
 	}
 
 	return rows
