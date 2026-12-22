@@ -26,5 +26,3 @@ theographic_id:
   - reccdFYIq50NyxNej
 tipnr_id: Abraham@Gen.11.26-1Pe
 ---
-
-The birth year follows [[acts-7#^v4|Acts 7:4]], where Abraham leaves [[haran-city|Haran]] after his father's death, so [[terah-son-of-nahor|Terah]] was 130 when he was born. [[genesis-11#^v26|Genesis 11:26]] can also be read as Terah being 70.

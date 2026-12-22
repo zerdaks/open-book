@@ -223,5 +223,4 @@ property its notes can have, with its Wikidata property; `just check` validates 
 note against it. The example notes in
 `internal/vault/testdata/vault/` show one of each type but a border.
 
-The text after an annotation note's front matter is for the user's own curated prose.
-`just write` keeps it, and it is the only part of a note edited by hand.
+Only chapter notes have text after their front matter.

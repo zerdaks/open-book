@@ -18,5 +18,3 @@ theographic_id:
   - recMoCCDPVw5IzYq8
 tipnr_id: Shelah@Gen.10.24-Luk
 ---
-
-[[genesis-11#^v12|Genesis 11:12]] gives [[arphaxad|Arphaxad]] as Shelah's father. [[luke-3#^v36|Luke 3:36]] puts Cainan between them.
