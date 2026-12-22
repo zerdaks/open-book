@@ -38,11 +38,11 @@ Before a rule is added, it is looked at with the user, who can change or drop it
 ## 4. Rules between notes, in `notes.Check`
 
 - [x] 4.1 A link to a verse points to a real one, if its chapter has a note; verify with its test
-- [ ] 4.2 An event or period is not dated before the one it follows; verify with its test
-- [ ] 4.3 Spouses, siblings and `said_to_be_the_same_as` are on both notes; verify with its test
-- [ ] 4.4 A border's region and places have notes; verify with its test
-- [ ] 4.5 Borders of one region have different styles; verify with its test
+- [x] 4.2 An event or period is not dated before the one it follows; verify with its test
+- [x] 4.3 Spouses, siblings and `said_to_be_the_same_as` are on both notes; verify with its test
+- [x] 4.4 A border's region and places have notes; verify with its test
+- [x] 4.5 Borders of one region have different styles; verify with its test
 
 ## 5. Finish
 
-- [ ] 5.1 Verify with `just lint`, `just test`, `just check` and `just build`, and that `Load` and `Check` find no problems in `vault/`
+- [x] 5.1 Verify with `just lint`, `just test`, `just check` and `just build`, and that `Load` and `Check` find no problems in `vault/`

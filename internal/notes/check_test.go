@@ -44,3 +44,69 @@ func TestCheck_VerseLinksAreReal(t *testing.T) {
 		require.ErrorIs(t, notes.Check(), errVerseLink, name)
 	}
 }
+
+func TestCheck_DatesFollowInOrder(t *testing.T) {
+	events := func(year int) *Notes {
+		return &Notes{Events: map[string]model.Event{
+			"birth-of-serug": {PointInTime: -2000},
+			"birth-of-nahor": {PointInTime: year, Follows: "[[birth-of-serug]]"},
+		}}
+	}
+
+	require.NoError(t, events(-1970).Check())
+	require.NoError(t, events(0).Check(), "has no date")
+	require.ErrorIs(t, events(-2030).Check(), errFollows)
+
+	periods := &Notes{Periods: map[string]model.Period{
+		"exodus":   {StartTime: -1446},
+		"conquest": {StartTime: -1500, Follows: "[[exodus]]"},
+	}}
+	require.ErrorIs(t, periods.Check(), errFollows)
+}
+
+func TestCheck_LinksAreOnBothNotes(t *testing.T) {
+	abraham := model.Person{Spouse: []string{"[[sarah]]"}}
+	sarah := model.Person{Spouse: []string{"[[abraham]]"}}
+
+	require.NoError(t, (&Notes{People: map[string]model.Person{"abraham": abraham, "sarah": sarah}}).Check())
+	require.NoError(t, (&Notes{People: map[string]model.Person{"abraham": abraham}}).Check(), "sarah has no note yet")
+
+	tests := map[string]*Notes{
+		"spouse":  {People: map[string]model.Person{"abraham": abraham, "sarah": {}}},
+		"sibling": {People: map[string]model.Person{"abraham": {Sibling: []string{"[[nahor]]"}}, "nahor": {}}},
+		"place":   {Places: map[string]model.Place{"babel": {SaidToBeTheSameAs: []string{"[[babylon]]"}}, "babylon": {}}},
+	}
+
+	for name, notes := range tests {
+		require.ErrorIs(t, notes.Check(), errOneSided, name)
+	}
+}
+
+func TestCheck_BorderPlacesHaveNotes(t *testing.T) {
+	border := func(region, place string) *Notes {
+		return &Notes{
+			Places:  map[string]model.Place{"canaan": {}, "sidon": {}},
+			Borders: map[string]model.Border{"border-of-canaan": {BorderOf: region, BorderPlaces: []string{place}}},
+		}
+	}
+
+	require.NoError(t, border("[[canaan]]", "[[sidon]]").Check())
+	require.ErrorIs(t, border("[[canaan]]", "[[gaza]]").Check(), errNoPlace)
+	require.ErrorIs(t, border("[[shinar]]", "[[sidon]]").Check(), errNoPlace)
+}
+
+func TestCheck_BorderStylesDiffer(t *testing.T) {
+	borders := func(region string, style int) *Notes {
+		return &Notes{
+			Places: map[string]model.Place{"canaan": {}, "shinar": {}},
+			Borders: map[string]model.Border{
+				"border-in-genesis": {BorderOf: "[[canaan]]", Style: 1},
+				"border-in-numbers": {BorderOf: region, Style: style},
+			},
+		}
+	}
+
+	require.NoError(t, borders("[[canaan]]", 2).Check())
+	require.NoError(t, borders("[[shinar]]", 1).Check())
+	require.ErrorIs(t, borders("[[canaan]]", 1).Check(), errStyle)
+}
