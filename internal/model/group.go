@@ -1,9 +1,9 @@
 package model
 
 type Group struct {
-	Aliases       []string `yaml:"aliases"`
+	Aliases       Aliases  `yaml:"aliases"`
 	InstanceOf    string   `yaml:"instance_of"`
-	PartOf        string   `yaml:"part_of"`
+	PartOf        Link     `yaml:"part_of"`
 	Sources       []string `yaml:"sources"`
 	Certainty     string   `yaml:"certainty"`
 	Wikidata      string   `yaml:"wikidata"`

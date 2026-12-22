@@ -1,7 +1,12 @@
 package model
 
+import "strings"
+
+// highlightMark opens and closes a highlight, such as "==a city==".
+const highlightMark = "=="
+
 type Chapter struct {
-	Aliases []string    `yaml:"aliases"`
+	Aliases Aliases     `yaml:"aliases"`
 	Text    ChapterText `validate:"-"   yaml:"-"`
 }
 
@@ -18,12 +23,27 @@ type Verse struct {
 	Links  []Link
 }
 
-// Link is a link such as [[genesis-12#^v1|Genesis 12:1]].
-type Link struct {
-	Note  string // "genesis-12"
-	Verse string // "v1"
-	Text  string // "Genesis 12:1"
-	Embed bool   // written ![[...]]
+// Highlighted reports whether the verse has a highlight.
+func (v Verse) Highlighted() bool {
+	return len(v.Highlights()) > 0
+}
+
+// Plain returns the text without the marks of its highlights.
+func (v Verse) Plain() string {
+	return strings.ReplaceAll(v.Text, highlightMark, "")
+}
+
+// Highlights returns the parts of the text between two marks.
+func (v Verse) Highlights() []string {
+	var highlights []string
+
+	// Every second part is highlighted.
+	parts := strings.Split(v.Text, highlightMark)
+	for i := 1; i < len(parts); i += 2 {
+		highlights = append(highlights, parts[i])
+	}
+
+	return highlights
 }
 
 // CrossReference is a link such as "- Verse 1: [[acts-2#^v6|Acts 2:6]] (24)".

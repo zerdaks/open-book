@@ -79,10 +79,11 @@ func readReferences(line string) []model.CrossReference {
 	return references
 }
 
-// readLink reads "acts-2#^v6|Acts 2:6".
-func readLink(link string) model.Link {
-	target, text, _ := strings.Cut(link, "|")
-	note, verse, _ := strings.Cut(target, "#^")
+// readLink reads "acts-2#^v6|Acts 2:6". It cannot fail, since it adds the brackets.
+func readLink(text string) model.Link {
+	var link model.Link
 
-	return model.Link{Note: note, Verse: verse, Text: text}
+	_ = link.UnmarshalText([]byte("[[" + text + "]]"))
+
+	return link
 }

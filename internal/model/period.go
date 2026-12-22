@@ -1,10 +1,12 @@
 package model
 
+import "cmp"
+
 type Period struct {
-	Aliases       []string `yaml:"aliases"`
+	Aliases       Aliases  `yaml:"aliases"`
 	InstanceOf    string   `yaml:"instance_of"`
-	Participant   []string `yaml:"participant"`
-	Follows       string   `yaml:"follows"`
+	Participant   []Link   `yaml:"participant"`
+	Follows       Link     `yaml:"follows"`
 	PointInTime   int      `yaml:"point_in_time"`
 	StartTime     int      `yaml:"start_time"`
 	EndTime       int      `validate:"omitempty,gtefield=StartTime" yaml:"end_time"`
@@ -13,6 +15,11 @@ type Period struct {
 	Certainty     string   `yaml:"certainty"`
 	Wikidata      string   `yaml:"wikidata"`
 	TheographicID []string `yaml:"theographic_id"`
+}
+
+// Year returns when it happened or started, or 0 if it has no date.
+func (p Period) Year() int {
+	return cmp.Or(p.PointInTime, p.StartTime)
 }
 
 type PeriodSchema struct {

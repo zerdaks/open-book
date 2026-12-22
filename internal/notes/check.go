@@ -1,12 +1,12 @@
 package notes
 
 import (
-	"cmp"
 	"errors"
 	"fmt"
 	"maps"
 	"slices"
 
+	"github.com/zerdaks/open-book/internal/bible"
 	"github.com/zerdaks/open-book/internal/model"
 )
 
@@ -49,7 +49,7 @@ func (n *Notes) verseLinksAreReal() error {
 	for _, name := range slices.Sorted(maps.Keys(links)) {
 		for _, link := range links[name] {
 			chapter, ok := n.Chapters[link.Note]
-			if !ok && isChapter(link.Note) {
+			if _, err := bible.ParseChapter(link.Note); !ok && err == nil {
 				continue
 			}
 
@@ -75,15 +75,11 @@ func (n *Notes) verseLinks() map[string][]model.Link {
 	}
 
 	for name, event := range n.Events {
-		for _, verse := range event.Verses {
-			links[name] = append(links[name], readProperty(verse))
-		}
+		links[name] = event.Verses
 	}
 
 	for name, border := range n.Borders {
-		for _, verse := range border.Verses {
-			links[name] = append(links[name], readProperty(verse))
-		}
+		links[name] = border.Verses
 	}
 
 	return links
@@ -94,13 +90,13 @@ func (n *Notes) datesFollowInOrder() error {
 	years, follows := map[string]int{}, map[string]string{}
 
 	for name, event := range n.Events {
-		years[name] = cmp.Or(event.PointInTime, event.StartTime)
-		follows[name] = linkName(event.Follows)
+		years[name] = event.Year()
+		follows[name] = event.Follows.Note
 	}
 
 	for name, period := range n.Periods {
-		years[name] = cmp.Or(period.PointInTime, period.StartTime)
-		follows[name] = linkName(period.Follows)
+		years[name] = period.Year()
+		follows[name] = period.Follows.Note
 	}
 
 	for _, name := range slices.Sorted(maps.Keys(follows)) {
@@ -114,7 +110,7 @@ func (n *Notes) datesFollowInOrder() error {
 }
 
 func (n *Notes) familyLinksAreToPeople() error {
-	isPerson := func(link string) bool {
+	isPerson := func(link model.Link) bool {
 		_, ok := n.Person(link)
 
 		return ok
@@ -124,8 +120,8 @@ func (n *Notes) familyLinksAreToPeople() error {
 		person := n.People[name]
 
 		err := n.areToType(name, isPerson,
-			property{"father", []string{person.Father}},
-			property{"mother", []string{person.Mother}},
+			property{"father", []model.Link{person.Father}},
+			property{"mother", []model.Link{person.Mother}},
 			property{"spouse", person.Spouse},
 			property{"sibling", person.Sibling},
 		)
@@ -138,7 +134,7 @@ func (n *Notes) familyLinksAreToPeople() error {
 }
 
 func (n *Notes) placeLinksAreToPlaces() error {
-	isPlace := func(link string) bool {
+	isPlace := func(link model.Link) bool {
 		_, ok := n.Place(link)
 
 		return ok
@@ -148,8 +144,8 @@ func (n *Notes) placeLinksAreToPlaces() error {
 		person := n.People[name]
 
 		err := n.areToType(name, isPlace,
-			property{"place_of_birth", []string{person.PlaceOfBirth}},
-			property{"place_of_death", []string{person.PlaceOfDeath}},
+			property{"place_of_birth", []model.Link{person.PlaceOfBirth}},
+			property{"place_of_death", []model.Link{person.PlaceOfDeath}},
 		)
 		if err != nil {
 			return err
@@ -160,7 +156,7 @@ func (n *Notes) placeLinksAreToPlaces() error {
 		place := n.Places[name]
 
 		err := n.areToType(name, isPlace,
-			property{"located_in", []string{place.LocatedIn}},
+			property{"located_in", []model.Link{place.LocatedIn}},
 			property{"said_to_be_the_same_as", place.SaidToBeTheSameAs},
 		)
 		if err != nil {
@@ -173,15 +169,15 @@ func (n *Notes) placeLinksAreToPlaces() error {
 
 type property struct {
 	name  string
-	links []string
+	links []model.Link
 }
 
 // areToType allows a link to a note that does not exist yet.
-func (n *Notes) areToType(note string, isType func(link string) bool, properties ...property) error {
+func (n *Notes) areToType(note string, isType func(link model.Link) bool, properties ...property) error {
 	for _, p := range properties {
 		for _, link := range p.links {
 			if n.exists(link) && !isType(link) {
-				return fmt.Errorf("%s: %w: %s %q", note, errWrongType, p.name, linkName(link))
+				return fmt.Errorf("%s: %w: %s %q", note, errWrongType, p.name, link.Note)
 			}
 		}
 	}
@@ -190,7 +186,7 @@ func (n *Notes) areToType(note string, isType func(link string) bool, properties
 }
 
 func (n *Notes) spousesAreOnBothNotes() error {
-	spouses := map[string][]string{}
+	spouses := map[string][]model.Link{}
 	for name, person := range n.People {
 		spouses[name] = person.Spouse
 	}
@@ -199,7 +195,7 @@ func (n *Notes) spousesAreOnBothNotes() error {
 }
 
 func (n *Notes) siblingsAreOnBothNotes() error {
-	siblings := map[string][]string{}
+	siblings := map[string][]model.Link{}
 	for name, person := range n.People {
 		siblings[name] = person.Sibling
 	}
@@ -208,7 +204,7 @@ func (n *Notes) siblingsAreOnBothNotes() error {
 }
 
 func (n *Notes) samePlacesAreOnBothNotes() error {
-	places := map[string][]string{}
+	places := map[string][]model.Link{}
 	for name, place := range n.Places {
 		places[name] = place.SaidToBeTheSameAs
 	}
@@ -217,13 +213,13 @@ func (n *Notes) samePlacesAreOnBothNotes() error {
 }
 
 // areOnBothNotes takes each note's links, and allows a link to a note that does not exist yet.
-func areOnBothNotes(property string, links map[string][]string) error {
+func areOnBothNotes(property string, links map[string][]model.Link) error {
 	for _, name := range slices.Sorted(maps.Keys(links)) {
 		for _, link := range links[name] {
-			other := linkName(link)
+			other := link.Note
 
 			back, ok := links[other]
-			if ok && !slices.ContainsFunc(back, func(l string) bool { return linkName(l) == name }) {
+			if ok && !slices.ContainsFunc(back, func(l model.Link) bool { return l.Note == name }) {
 				return fmt.Errorf("%s: %w: %s %q", name, errOneSided, property, other)
 			}
 		}
@@ -237,9 +233,9 @@ func (n *Notes) borderPlacesHaveNotes() error {
 	for _, name := range slices.Sorted(maps.Keys(n.Borders)) {
 		border := n.Borders[name]
 
-		for _, link := range append([]string{border.BorderOf}, border.BorderPlaces...) {
+		for _, link := range append([]model.Link{border.BorderOf}, border.BorderPlaces...) {
 			if _, ok := n.Place(link); !ok {
-				return fmt.Errorf("%s: %w: %q", name, errNoPlace, linkName(link))
+				return fmt.Errorf("%s: %w: %q", name, errNoPlace, link.Note)
 			}
 		}
 	}
@@ -258,7 +254,7 @@ func (n *Notes) borderStylesDiffer() error {
 
 	for _, name := range slices.Sorted(maps.Keys(n.Borders)) {
 		border := n.Borders[name]
-		drawn := line{linkName(border.BorderOf), border.Style}
+		drawn := line{border.BorderOf.Note, border.Style}
 
 		if other, ok := used[drawn]; ok {
 			return fmt.Errorf("%s: %w: %d, by %q", name, errStyle, border.Style, other)

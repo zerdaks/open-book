@@ -6,13 +6,15 @@ import (
 	"fmt"
 	"regexp"
 	"strings"
+
+	"github.com/zerdaks/open-book/internal/bible"
 )
 
 var (
 	errName         = errors.New("name is not lowercase words with hyphens")
 	errSharedName   = errors.New("name is already used")
 	errFolder       = errors.New("not in one of the vault's folders")
-	errChapter      = errors.New("not a chapter")
+	errChapter      = errors.New("file name")
 	errNoProperties = errors.New(`no properties between two "---" lines`)
 	errText         = errors.New("text outside a chapter")
 )
@@ -69,8 +71,12 @@ func (n noteFile) folderIsKnown() error {
 }
 
 func (n noteFile) chapterIsReal() error {
-	if n.folder == "bible" && !isChapter(n.name) {
-		return fmt.Errorf("%w: %q", errChapter, n.name)
+	if n.folder != "bible" {
+		return nil
+	}
+
+	if _, err := bible.ParseChapter(n.name); err != nil {
+		return fmt.Errorf("%w: %w", errChapter, err)
 	}
 
 	return nil

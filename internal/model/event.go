@@ -1,14 +1,16 @@
 package model
 
+import "cmp"
+
 type Event struct {
-	Aliases       []string `yaml:"aliases"`
+	Aliases       Aliases  `yaml:"aliases"`
 	InstanceOf    string   `yaml:"instance_of"`
-	PartOf        string   `yaml:"part_of"`
-	Participant   []string `yaml:"participant"`
-	Location      []string `yaml:"location"`
-	TimePeriod    string   `yaml:"time_period"`
-	Follows       string   `yaml:"follows"`
-	Verses        []string `yaml:"verses"`
+	PartOf        Link     `yaml:"part_of"`
+	Participant   []Link   `yaml:"participant"`
+	Location      []Link   `yaml:"location"`
+	TimePeriod    Link     `yaml:"time_period"`
+	Follows       Link     `yaml:"follows"`
+	Verses        []Link   `yaml:"verses"`
 	PointInTime   int      `yaml:"point_in_time"`
 	StartTime     int      `yaml:"start_time"`
 	EndTime       int      `validate:"omitempty,gtefield=StartTime" yaml:"end_time"`
@@ -17,6 +19,11 @@ type Event struct {
 	Certainty     string   `yaml:"certainty"`
 	Wikidata      string   `yaml:"wikidata"`
 	TheographicID []string `yaml:"theographic_id"`
+}
+
+// Year returns when it happened or started, or 0 if it has no date.
+func (e Event) Year() int {
+	return cmp.Or(e.PointInTime, e.StartTime)
 }
 
 type EventSchema struct {

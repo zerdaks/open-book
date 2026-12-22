@@ -33,6 +33,9 @@ var validate = newValidator()
 func newValidator() *validator.Validate {
 	v := validator.New(validator.WithRequiredStructEnabled())
 
+	// The validator cannot compare structs, so it compares links by their note.
+	v.RegisterCustomTypeFunc(func(link reflect.Value) any { return link.FieldByName("Note").String() }, Link{})
+
 	v.RegisterTagNameFunc(func(f reflect.StructField) string {
 		key, _, _ := strings.Cut(f.Tag.Get("yaml"), ",")
 
