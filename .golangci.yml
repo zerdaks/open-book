@@ -37,6 +37,8 @@ linters:
         linters: [tagliatelle]
       - path: internal/vault/schema.go # the schemas' keys, such as x-derived, follow JSON Schema's
         linters: [tagliatelle]
+      - path: internal/model/ # the schemas' keys follow JSON Schema's, and the notes' are snake_case
+        linters: [tagliatelle]
       - path: internal/write/decisions.go # a decisions file's keys are snake_case, like the note properties it names
         linters: [tagliatelle]
       - path: internal/(borders/read|site/places).go # keys named after note properties, which are snake_case
@@ -45,7 +47,7 @@ linters:
     depguard:
       rules:
         base: # standard library, and the module's own internal packages
-          files: ["$all", "!**/internal/vault/*.go", "!**/internal/write/*.go", "!**/internal/borders/*.go", "!**/internal/sources/inconsistencies.go", "!**/internal/site/kinds.go", "!**/cmd/**/*.go", "!$test"]
+          files: ["$all", "!**/internal/model/*.go", "!**/internal/vault/*.go", "!**/internal/write/*.go", "!**/internal/borders/*.go", "!**/internal/sources/inconsistencies.go", "!**/internal/site/kinds.go", "!**/cmd/**/*.go", "!$test"]
           allow: [$gostd, github.com/zerdaks/open-book/internal]
         kinds: # reads kinds.yaml
           files: ["**/internal/site/kinds.go"]
@@ -53,9 +55,12 @@ linters:
         inconsistencies: # reads inconsistencies.yaml
           files: ["**/internal/sources/inconsistencies.go"]
           allow: [$gostd, go.yaml.in/yaml/v3]
+        model: # reads schemas and notes' front matter, both YAML, checked against JSON Schemas; nothing of the module's own
+          files: ["**/internal/model/*.go", "!$test"]
+          allow: [$gostd, go.yaml.in/yaml/v3, github.com/santhosh-tekuri/jsonschema/v6]
         vault: # reads notes: YAML front matter, Markdown body, checked against JSON Schemas
           files: ["**/internal/vault/*.go", "!$test"]
-          allow: [$gostd, go.yaml.in/yaml/v3, github.com/yuin/goldmark, go.abhg.dev/goldmark/wikilink, go.abhg.dev/goldmark/hashtag, github.com/santhosh-tekuri/jsonschema/v6]
+          allow: [$gostd, github.com/zerdaks/open-book/internal/model, go.yaml.in/yaml/v3, github.com/yuin/goldmark, go.abhg.dev/goldmark/wikilink, go.abhg.dev/goldmark/hashtag, github.com/santhosh-tekuri/jsonschema/v6]
         borders: # reads borders files, YAML
           files: ["**/internal/borders/*.go", "!$test"]
           allow: [$gostd, go.yaml.in/yaml/v3, github.com/zerdaks/open-book/internal]

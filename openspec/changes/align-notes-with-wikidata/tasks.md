@@ -64,7 +64,7 @@ before the tasks after it start. Each fix's last task verifies with `just lint`,
 
 ## 12. No gap left
 
-- [ ] 12.1 Have the alignment test fail any `x-gap` but the won't-fix scope gaps of `certainty`, `chronology` and `sources`; verify with `just lint`, `just test`, `just check` and that `grep -r x-gap internal/vault` finds only those
+- [ ] 12.1 Have the alignment test fail any `x-gap` but the won't-fix scope gaps of `certainty`, `chronology` and `sources`; verify with `just lint`, `just test`, `just check` and that `grep -r x-gap internal/model` finds only those
 
 ## 13. Our own properties
 

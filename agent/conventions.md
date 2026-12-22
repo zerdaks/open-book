@@ -218,7 +218,7 @@ change, like a first import.
 ## The notes
 
 `just write` writes the notes and `just check` enforces their form. Each note type has a JSON Schema in
-[internal/vault](../internal/vault), such as `person.schema.yaml`, that lists every
+[internal/model](../internal/model), such as `person.schema.yaml`, that lists every
 property its notes can have, with its Wikidata property; `just check` validates each
 note against it. The example notes in
 `internal/vault/testdata/vault/` show one of each type but a border.

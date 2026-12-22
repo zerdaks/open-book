@@ -2,7 +2,7 @@
 # `just write` checks each file against. What to decide is in agent/conventions.md.
 # Every section can be left out, and the file is empty if the chapter names nobody.
 # The value types it shares with the notes, such as item-id, are in
-# internal/vault/common.schema.yaml.
+# internal/model/common.schema.yaml.
 #
 # A decisions file looks like this:
 #

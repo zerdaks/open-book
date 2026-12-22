@@ -1,22 +1,18 @@
 package vault
 
 import (
-	"embed"
 	"fmt"
 	"io/fs"
 
 	"github.com/santhosh-tekuri/jsonschema/v6"
 	"go.yaml.in/yaml/v3"
-)
 
-// schemaFiles holds common.schema.yaml and one schema per note type.
-//
-//go:embed *.schema.yaml
-var schemaFiles embed.FS
+	"github.com/zerdaks/open-book/internal/model"
+)
 
 // schemaDocs reads every schema file, by file name.
 func schemaDocs() (map[string]map[string]any, error) {
-	names, err := fs.Glob(schemaFiles, "*.schema.yaml")
+	names, err := fs.Glob(model.SchemaFiles, "*.schema.yaml")
 	if err != nil {
 		return nil, fmt.Errorf("schemas: %w", err)
 	}
@@ -24,7 +20,7 @@ func schemaDocs() (map[string]map[string]any, error) {
 	docs := make(map[string]map[string]any, len(names))
 
 	for _, name := range names {
-		data, err := schemaFiles.ReadFile(name)
+		data, err := model.SchemaFiles.ReadFile(name)
 		if err != nil {
 			return nil, fmt.Errorf("%s: %w", name, err)
 		}

@@ -11,6 +11,8 @@ import (
 	"github.com/santhosh-tekuri/jsonschema/v6"
 	"github.com/santhosh-tekuri/jsonschema/v6/kind"
 	"go.yaml.in/yaml/v3"
+
+	"github.com/zerdaks/open-book/internal/model"
 )
 
 // schema is the compiled note schemas and what the code asks of them.
@@ -122,7 +124,7 @@ func loadSchema() (schema, error) {
 
 		s.compiled[noteType] = compiled
 
-		data, err := schemaFiles.ReadFile(name)
+		data, err := model.SchemaFiles.ReadFile(name)
 		if err != nil {
 			return schema{}, fmt.Errorf("%w: %s: %w", errSchema, name, err)
 		}
@@ -191,7 +193,7 @@ func loadSchema() (schema, error) {
 func readCommon() (commonFile, error) {
 	var file commonFile
 
-	data, err := schemaFiles.ReadFile(commonSchema)
+	data, err := model.SchemaFiles.ReadFile(commonSchema)
 	if err != nil {
 		return file, fmt.Errorf("%w: %w", errSchema, err)
 	}
