@@ -2,7 +2,7 @@
 $schema: https://json-schema.org/draft/2020-12/schema
 type: object
 additionalProperties: false
-required: [aliases, instance_of, border_of, border_places, style, sources]
+required: [aliases, instance_of, verses, border_of, border_places, style, sources]
 properties:
   aliases:
     description: The note's names, its readable name first. Obsidian's own property.
@@ -17,7 +17,7 @@ properties:
   verses:
     description: >-
       Links to verses. A chapter's events and borders are derived, never stored.
-    $ref: common.schema.yaml#/$defs/items
+    $ref: common.schema.yaml#/$defs/verses
     x-wikidata: P958
     x-gap:
       - "Links, where P958 takes text."

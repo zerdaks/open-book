@@ -343,8 +343,8 @@ func TestCheck_PropertyValues(t *testing.T) {
 		`people/abraham.md: "certainty" must be "probable" or "possible"`,
 		`people/abraham.md: "date_of_birth" must be a year other than 0, such as -2166`,
 		`people/abraham.md: "father" must be a link, such as "[[terah]]"`,
-		`people/abraham.md: "member_of" must be a list of links, such as - "[[hebrews]]"`,
-		`people/abraham.md: "spouse" must be a list of links, such as - "[[hebrews]]"`,
+		`people/abraham.md: "member_of" must be a list of different links, such as - "[[hebrews]]"`,
+		`people/abraham.md: "spouse" must be a list of different links, such as - "[[hebrews]]"`,
 		`people/abraham.md: "wikidata" must be an item ID, such as Q9181`,
 	}, check(t, map[string]string{
 		"people/abraham.md": personNote("Abraham", "father: Terah\nmember_of: \"[[hebrews]]\"\nspouse:\n  - Sarah\n"+
@@ -354,8 +354,8 @@ func TestCheck_PropertyValues(t *testing.T) {
 	assert.Equal(t, []string{
 		`places/haran.md: "coordinate_confidence" must be a whole number from 0 to 1000`,
 		`places/haran.md: "coordinate_location" must be a latitude and a longitude, such as [36.8667, 39.0333], or [] for a place with no site`,
-		`places/haran.md: "place_type" must be a list of text`,
-		`places/haran.md: "sources" must be a list of text`,
+		`places/haran.md: "place_type" must be a list of OpenBible.info's place types without repeats, such as [region]`,
+		`places/haran.md: "sources" must be a list of text without repeats`,
 	}, check(t, map[string]string{
 		"places/haran.md": noteFile("aliases:\n  - Haran\ninstance_of: place\nsources: TIPNR\nplace_type: settlement\n"+
 			"coordinate_location: 36.8667, 39.0333\ncoordinate_confidence: 1200\n", ""),
@@ -407,7 +407,7 @@ func TestCheck_BorderProperties(t *testing.T) {
 		{region, "\n  - Sidon", "1", verses, `"border_places" must be three or more links, such as - "[[sidon]]"`},
 		{region, places, "0", verses, `"style" must be a whole number above 0`},
 		{region, places, "dashed", verses, `"style" must be a whole number above 0`},
-		{region, places, "1", " Genesis 10:19", `"verses" must be a list of links, such as - "[[hebrews]]"`},
+		{region, places, "1", " Genesis 10:19", `"verses" must be a list of different links to verses, such as - "[[genesis-12#^v1|Genesis 12:1]]"`},
 	} {
 		files := withPlaces("canaan", "sidon", "gerar", "gaza")
 		files["borders/canaan-genesis-10-19.md"] = borderNote(c.borderOf, c.borderPlaces, c.style, c.verses)
@@ -420,6 +420,7 @@ func TestCheck_BorderProperties(t *testing.T) {
 		`borders/canaan-genesis-10-19.md: missing required property "border_places"`,
 		`borders/canaan-genesis-10-19.md: missing required property "instance_of"`,
 		`borders/canaan-genesis-10-19.md: missing required property "style"`,
+		`borders/canaan-genesis-10-19.md: missing required property "verses"`,
 	}, check(t, map[string]string{
 		"borders/canaan-genesis-10-19.md": noteFile("aliases:\n  - Canaan (Genesis 10:19)\nsources:\n  - Berean Standard Bible\n", ""),
 	}))
