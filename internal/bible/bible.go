@@ -97,7 +97,7 @@ var errChapter = errors.New("not a chapter")
 // ParseChapter reads the name of a chapter's note, such as "genesis-11".
 func ParseChapter(name string) (Chapter, error) {
 	for _, book := range Books {
-		number, ok := strings.CutPrefix(name, book.Slug()+"-")
+		number, ok := strings.CutPrefix(name, book.slug()+"-")
 		if !ok {
 			continue
 		}
@@ -116,7 +116,7 @@ func ParseChapter(name string) (Chapter, error) {
 
 // String returns the name of the chapter's note, such as "genesis-11".
 func (c Chapter) String() string {
-	return c.Book.Slug() + "-" + strconv.Itoa(c.Number)
+	return c.Book.slug() + "-" + strconv.Itoa(c.Number)
 }
 
 // Compare returns -1 if the chapter comes before other in the Bible, 1 if after, or 0.
@@ -127,7 +127,7 @@ func (c Chapter) Compare(other Chapter) int {
 	)
 }
 
-// Slug returns the book's name in a chapter's, such as "1-samuel".
-func (b Book) Slug() string {
+// slug returns the book's name in a chapter's, such as "1-samuel".
+func (b Book) slug() string {
 	return strings.ReplaceAll(strings.ToLower(b.Name), " ", "-")
 }
