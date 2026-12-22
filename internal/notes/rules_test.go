@@ -1,6 +1,7 @@
 package notes
 
 import (
+	"bytes"
 	"os"
 	"testing"
 	"testing/fstest"
@@ -40,6 +41,16 @@ func TestLoad_Rules(t *testing.T) {
 
 		_, err := Load(fstest.MapFS{"bible/genesis-11.md": {Data: []byte(chapter)}})
 		require.ErrorContains(t, err, "verses are not numbered in order")
+	})
+
+	t.Run("property links are not to headings", func(t *testing.T) {
+		person, err := os.ReadFile("../../vault/people/terah-son-of-nahor.md")
+		require.NoError(t, err)
+
+		person = bytes.Replace(person, []byte("[[nahor-son-of-serug]]"), []byte("[[nahor-son-of-serug#Family]]"), 1)
+
+		_, err = Load(fstest.MapFS{"people/terah.md": {Data: person}})
+		require.ErrorContains(t, err, "at '/father'")
 	})
 
 	t.Run("name is unique", func(t *testing.T) {
