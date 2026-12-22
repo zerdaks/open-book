@@ -2,8 +2,6 @@
 package pages
 
 import (
-	"fmt"
-
 	"github.com/zerdaks/open-book/internal/bible"
 	"github.com/zerdaks/open-book/internal/notes"
 )
@@ -67,7 +65,7 @@ func chapters(all *notes.Notes, book bible.Book) []Chapter {
 		name := bible.Chapter{Book: book, Number: number}.String()
 
 		if _, ok := all.Chapters[name]; ok {
-			list = append(list, Chapter{Number: number, Href: fmt.Sprintf("/bible/%s/%d/", book.Slug(), number)})
+			list = append(list, Chapter{Number: number, Href: chapterHref(name)})
 		}
 	}
 
