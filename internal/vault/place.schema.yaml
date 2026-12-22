@@ -45,7 +45,7 @@ properties:
     x-derived:
       contains: Contains
   said_to_be_the_same_as:
-    title: Said to be the same as
+    title: Possibly
     description: Places a source says this one may be. Stored on both sides.
     $ref: common.schema.yaml#/$defs/items
     x-wikidata: P460
@@ -53,12 +53,12 @@ properties:
     description: OpenBible.info's kinds, such as region. OpenBible.info's own list.
     $ref: common.schema.yaml#/$defs/strings
   coordinate_location:
-    title: Coordinate location
+    title: Coordinates
     description: Latitude and longitude. [] records that a place has no site.
     $ref: common.schema.yaml#/$defs/globe-coordinate
     x-wikidata: P625
   coordinate_confidence:
-    title: Coordinate confidence
+    title: Confidence
     description: OpenBible.info's own confidence in the coordinates.
     $ref: common.schema.yaml#/$defs/confidence
   verse_count:
