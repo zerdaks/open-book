@@ -297,9 +297,16 @@ func dependencyProblems(err *jsonschema.ValidationError, sch *jsonschema.Schema)
 	return messages
 }
 
-// required lists the properties a schema, or any of its anyOf, requires.
+// required lists the properties a schema, or any of its anyOf, requires, such
+// as "an empty coordinate_location" for one it requires to be empty.
 func required(sch *jsonschema.Schema) []string {
 	names := slices.Clone(sch.Required)
+	for i, name := range names {
+		if p := sch.Properties[name]; p != nil && p.MaxItems != nil && *p.MaxItems == 0 {
+			names[i] = "an empty " + name
+		}
+	}
+
 	for _, branch := range sch.AnyOf {
 		names = append(names, required(branch)...)
 	}
