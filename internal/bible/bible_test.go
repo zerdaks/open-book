@@ -1,0 +1,28 @@
+package bible
+
+import (
+	"testing"
+
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+)
+
+func TestParseChapter(t *testing.T) {
+	tests := map[string]Chapter{
+		"genesis-11":      {Book{"Genesis", 50}, 11},
+		"1-samuel-31":     {Book{"1 Samuel", 31}, 31},
+		"song-of-songs-1": {Book{"Song of Songs", 8}, 1},
+	}
+
+	for name, want := range tests {
+		chapter, err := ParseChapter(name)
+		require.NoError(t, err)
+		assert.Equal(t, want, chapter)
+		assert.Equal(t, name, chapter.String())
+	}
+
+	for _, name := range []string{"genisis-11", "genesis", "genesis-0", "genesis-011", "genesis-99"} {
+		_, err := ParseChapter(name)
+		require.ErrorIs(t, err, errChapter, name)
+	}
+}
