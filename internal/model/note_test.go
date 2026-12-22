@@ -37,7 +37,7 @@ func TestNoteRules(t *testing.T) {
 func readSchemas(t *testing.T) *Schemas {
 	t.Helper()
 
-	s, err := loadSchemas(SchemaFiles)
+	s, err := LoadSchemas(SchemaFiles)
 	require.NoError(t, err)
 
 	return s

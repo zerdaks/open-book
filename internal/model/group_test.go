@@ -7,6 +7,6 @@ import (
 )
 
 func TestGroup(t *testing.T) {
-	_, err := loadNote[Group](readSchemas(t).Group.Head, readTestdata(t, "group.yaml"))
+	_, err := LoadNote[Group](readSchemas(t).Group.Head, readTestdata(t, "group.yaml"))
 	require.NoError(t, err)
 }

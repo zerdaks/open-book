@@ -7,6 +7,6 @@ import (
 )
 
 func TestBorder(t *testing.T) {
-	_, err := loadNote[Border](readSchemas(t).Border.Head, readTestdata(t, "border.yaml"))
+	_, err := LoadNote[Border](readSchemas(t).Border.Head, readTestdata(t, "border.yaml"))
 	require.NoError(t, err)
 }
