@@ -102,6 +102,9 @@ linters:
           msg: exit from cmd/, or return the error
         - pattern: ^os\.Args$
           msg: read arguments in cmd/ and pass the values in
+        - pattern: ^flag\.
+          pkg: ^flag$
+          msg: read arguments in cmd/ and pass the values in
         - pattern: ^os\.StartProcess$ # applies everywhere, cmd/ and tests too
           msg: run programs from bash, not Go
     govet:
