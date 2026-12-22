@@ -13,7 +13,7 @@ $defs:
     x-gap:
       - "Links to notes, where Wikidata links items."
     type: string
-    pattern: ^\[\[[^\[\]]+\]\]$
+    pattern: ^\[\[[^\[\]#]+\]\]$
   items:
     description: A list of different links, such as - "[[hebrews]]".
     x-datatype: wikibase-item
