@@ -52,22 +52,22 @@ properties:
     $ref: common.schema.yaml#/$defs/items
     x-wikidata: P3373
   date_of_birth:
-    title: Date of birth
+    title: Born
     $ref: common.schema.yaml#/$defs/time
     x-wikidata: P569
   date_of_death:
-    title: Date of death
+    title: Died
     $ref: common.schema.yaml#/$defs/time
     x-wikidata: P570
   place_of_birth:
-    title: Place of birth
+    title: Born in
     description: A place. The people born there are derived, never stored.
     $ref: common.schema.yaml#/$defs/item
     x-wikidata: P19
     x-derived:
       born_here: Born here
   place_of_death:
-    title: Place of death
+    title: Died in
     description: A place. The people who died there are derived, never stored.
     $ref: common.schema.yaml#/$defs/item
     x-wikidata: P20

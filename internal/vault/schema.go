@@ -358,7 +358,7 @@ func DerivedFrom(name string) []string {
 }
 
 // Title returns the label a page gives a property or a derived name, such as
-// "Place of birth", or "" if the schemas give none.
+// "Born in", or "" if the schemas give none.
 func Title(name string) string {
 	return loaded.titles[name]
 }

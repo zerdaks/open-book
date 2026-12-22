@@ -61,7 +61,7 @@ properties:
     x-derived:
       events: ~
   time_period:
-    title: Time period
+    title: Period
     description: A period. A period's events are derived, never stored.
     $ref: common.schema.yaml#/$defs/item
     x-wikidata: P2348
