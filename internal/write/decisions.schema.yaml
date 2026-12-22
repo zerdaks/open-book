@@ -239,8 +239,13 @@ $defs:
     type: object
     minProperties: 1
     maxProperties: 1
+    propertyNames:
+      $ref: "#/$defs/words"
     additionalProperties:
       type: [string, "null"]
+  words:
+    description: Words of the translation, such as Abram.
+    pattern: \S
   skipped:
     description: '"everywhere", or a list of the chapter''s verse numbers.'
     anyOf:

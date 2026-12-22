@@ -32,6 +32,8 @@ func pagesOf(t *testing.T, notes []vault.Note) map[string]string {
 	byPath := make(map[string]string, len(pages))
 	for _, p := range pages {
 		byPath[p.Path] = p.Contents
+
+		assert.NotContains(t, p.Contents, "- **** ", "%s: a fact has no title in the schemas", p.Path)
 	}
 
 	return byPath

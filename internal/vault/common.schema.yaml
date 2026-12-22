@@ -4,6 +4,7 @@
 # ID (none: the project's own) and x-derived its inverse's names, never stored, each
 # with its label, or ~ if no page shows it. x-gap lists how a value type or a property
 # falls short of Wikidata.
+# The x- keys describe; none decides whether a note passes.
 $schema: https://json-schema.org/draft/2020-12/schema
 $defs:
   item:

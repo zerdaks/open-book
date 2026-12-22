@@ -25,6 +25,8 @@ type schema struct {
 	// titles maps a property or a derived name to the label a page gives it.
 	titles map[string]string
 	dates  []string
+	// chronology is the one chronology the notes' dates follow.
+	chronology string
 }
 
 // typeSchema is what one note type's schema lists.
@@ -52,6 +54,7 @@ type schemaProperty struct {
 type commonFile struct {
 	Defs map[string]struct {
 		Description string `yaml:"description"`
+		Const       string `yaml:"const"`
 	} `yaml:"$defs"`
 }
 
@@ -81,7 +84,12 @@ func loadSchema() (schema, error) {
 		return schema{}, err
 	}
 
-	forms, err := readForms()
+	common, err := readCommon()
+	if err != nil {
+		return schema{}, err
+	}
+
+	forms, err := common.forms()
 	if err != nil {
 		return schema{}, err
 	}
@@ -92,6 +100,12 @@ func loadSchema() (schema, error) {
 		stored:   map[string]bool{},
 		inverses: map[string]string{},
 		titles:   map[string]string{},
+
+		chronology: common.Defs["chronology"].Const,
+	}
+
+	if s.chronology == "" {
+		return schema{}, fmt.Errorf("%w: %s: chronology has no const", errSchema, commonSchema)
 	}
 
 	derivedFrom := map[string][]string{}
@@ -173,19 +187,25 @@ func loadSchema() (schema, error) {
 	return s, nil
 }
 
-// readForms maps each value type's $ref to its description, as a form such as
-// `a link, such as "[[terah]]"`.
-func readForms() (map[string]string, error) {
+// readCommon reads the value types the note schemas share.
+func readCommon() (commonFile, error) {
+	var file commonFile
+
 	data, err := schemaFiles.ReadFile(commonSchema)
 	if err != nil {
-		return nil, fmt.Errorf("%w: %w", errSchema, err)
+		return file, fmt.Errorf("%w: %w", errSchema, err)
 	}
 
-	var file commonFile
 	if err := yaml.Unmarshal(data, &file); err != nil {
-		return nil, fmt.Errorf("%w: %s: %w", errSchema, commonSchema, err)
+		return file, fmt.Errorf("%w: %s: %w", errSchema, commonSchema, err)
 	}
 
+	return file, nil
+}
+
+// forms maps each value type's $ref to its description, as a form such as
+// `a link, such as "[[terah]]"`.
+func (file commonFile) forms() (map[string]string, error) {
 	forms := map[string]string{}
 
 	for name, def := range file.Defs {
@@ -361,6 +381,11 @@ func DerivedFrom(name string) []string {
 // "Born in", or "" if the schemas give none.
 func Title(name string) string {
 	return loaded.titles[name]
+}
+
+// Chronology returns the chronology the notes' dates follow, "traditional".
+func Chronology() string {
+	return loaded.chronology
 }
 
 // IsDate reports whether a property holds a date.
