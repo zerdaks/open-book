@@ -142,8 +142,6 @@ func (f *facts) place() {
 	f.verseCount(verses)
 }
 
-// coordinates writes a place's location from OpenBible.info and its confidence
-// in it, unless the decisions leave it out.
 // sameAs writes the places a decision says this one may be, from either side,
 // since the relation holds both ways.
 func (f *facts) sameAs() {
@@ -173,6 +171,8 @@ func (f *facts) sameAs() {
 	}
 }
 
+// coordinates writes a place's location from OpenBible.info and its confidence
+// in it, unless the decisions leave it out.
 func (f *facts) coordinates() {
 	if f.entity.OpenBible == "" && f.entity.Site != "" {
 		f.err = f.fail("has a site but no openbible, given or linked")
