@@ -46,6 +46,33 @@ func (v Verse) Highlights() []string {
 	return highlights
 }
 
+// Replace returns the text with each link written by link, and the text around
+// the links by text.
+func (v Verse) Replace(link func(Link) string, text func(string) string) string {
+	var replaced strings.Builder
+
+	rest := v.Text
+
+	for {
+		before, after, opened := strings.Cut(rest, "[[")
+		inside, next, closed := strings.Cut(after, "]]")
+
+		if !opened || !closed {
+			replaced.WriteString(text(rest))
+
+			return replaced.String()
+		}
+
+		var l Link
+
+		_ = l.UnmarshalText([]byte("[[" + inside + "]]")) // cannot fail with its brackets
+
+		replaced.WriteString(text(before) + link(l))
+
+		rest = next
+	}
+}
+
 // CrossReference is a link such as "- Verse 1: [[acts-2#^v6|Acts 2:6]] (24)".
 type CrossReference struct {
 	Verse int

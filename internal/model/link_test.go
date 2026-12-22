@@ -7,6 +7,20 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
+func TestLink_Verses(t *testing.T) {
+	tests := map[Link][2]int{
+		{Note: "genesis-11", Verse: "v1", Text: "Genesis 11:1–9"}:    {1, 9},
+		{Note: "genesis-11", Verse: "v1", Text: "Genesis 11:1"}:      {1, 1},
+		{Note: "genesis-11", Verse: "v1", Text: "Genesis 11:1–12:3"}: {1, 1}, // in its own chapter
+		{Note: "terah", Text: "Terah"}:                               {0, 0},
+	}
+
+	for link, want := range tests {
+		first, last := link.Verses()
+		assert.Equal(t, want, [2]int{first, last}, link.Text)
+	}
+}
+
 func TestLink(t *testing.T) {
 	tests := map[string]Link{
 		"[[terah]]":                       {Note: "terah"},

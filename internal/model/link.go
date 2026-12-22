@@ -3,6 +3,7 @@ package model
 import (
 	"errors"
 	"fmt"
+	"strconv"
 	"strings"
 )
 
@@ -14,6 +15,26 @@ type Link struct {
 	Verse string // "v1"
 	Text  string // "Genesis 12:1"
 	Embed bool   // written ![[...]]
+}
+
+// Verses returns the first and last verse the link covers, such as 1 and 9 for
+// "Genesis 11:1–9", or 0 and 0 if it is not to a verse.
+func (l Link) Verses() (int, int) {
+	first, err := strconv.Atoi(strings.TrimPrefix(l.Verse, "v"))
+	if err != nil {
+		return 0, 0
+	}
+
+	// Only the text shown has the last verse.
+	verses := l.Text[strings.LastIndex(l.Text, ":")+1:]
+	_, end, _ := strings.Cut(verses, "–")
+
+	last, err := strconv.Atoi(end)
+	if err != nil {
+		return first, first
+	}
+
+	return first, last
 }
 
 // UnmarshalText reads a link as it is written in a note.

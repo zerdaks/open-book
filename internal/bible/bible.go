@@ -2,8 +2,10 @@
 package bible
 
 import (
+	"cmp"
 	"errors"
 	"fmt"
+	"slices"
 	"strconv"
 	"strings"
 )
@@ -115,6 +117,14 @@ func ParseChapter(name string) (Chapter, error) {
 // String returns the name of the chapter's note, such as "genesis-11".
 func (c Chapter) String() string {
 	return c.Book.slug() + "-" + strconv.Itoa(c.Number)
+}
+
+// Compare returns -1 if the chapter comes before other in the Bible, 1 if after, or 0.
+func (c Chapter) Compare(other Chapter) int {
+	return cmp.Or(
+		cmp.Compare(slices.Index(Books, c.Book), slices.Index(Books, other.Book)),
+		cmp.Compare(c.Number, other.Number),
+	)
 }
 
 // slug returns the book's name in a chapter's, such as "1-samuel".
