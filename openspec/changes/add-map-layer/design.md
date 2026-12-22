@@ -83,8 +83,8 @@ borders are added only after import, so every place exists.
 ### Border decisions and command
 
 **Decisions file.** `agent/borders/<chapter>.yaml`, whose shape is the schema
-`internal/borders/borders.yaml`, beside the code that enforces it and built into
-`openbook`, written like `formalize-schemas`' `decisions.yaml`: each
+`internal/borders/borders.schema.yaml`, beside the code that enforces it and built into
+`just borders`, a JSON Schema like `internal/write/decisions.schema.yaml`: each
 region maps to a list of descriptions, each with `verses` (verse numbers) and `border_places`
 (readable names), and a `description` says what is not mechanical, such as the places
 being in the order the outline joins them:
@@ -110,7 +110,7 @@ file, rejected because the agent never writes note names elsewhere.
    one the lowest number its region's other border notes do not use;
 4. deletes the chapter's border notes that are no longer in the file;
 5. exits 1 on a problem it lists, 2 if it cannot run, and then changes nothing, as
-   `openbook write` does.
+   `just write` does.
 
 It lives in a new package, `internal/borders`, and uses `internal/write`'s formatting
 helpers and decisions reader rather than copying them.
