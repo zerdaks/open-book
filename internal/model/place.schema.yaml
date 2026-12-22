@@ -51,7 +51,7 @@ properties:
     x-wikidata: P460
   place_type:
     description: OpenBible.info's kinds, such as region. OpenBible.info's own list.
-    $ref: common.schema.yaml#/$defs/strings
+    $ref: common.schema.yaml#/$defs/place-types
   coordinate_location:
     title: Coordinates
     description: Latitude and longitude. [] records that a place has no site.

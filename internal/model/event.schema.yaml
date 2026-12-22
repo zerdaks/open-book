@@ -83,7 +83,7 @@ properties:
   verses:
     description: >-
       Links to verses. A chapter's events and borders are derived, never stored.
-    $ref: common.schema.yaml#/$defs/items
+    $ref: common.schema.yaml#/$defs/verses
     x-wikidata: P958
     x-gap:
       - "Links, where P958 takes text."

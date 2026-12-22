@@ -1,0 +1,53 @@
+package model
+
+import (
+	"io/fs"
+	"os"
+	"testing"
+
+	"github.com/stretchr/testify/require"
+)
+
+// the rules that compare two fields of a note.
+func TestNoteRules(t *testing.T) {
+	good := []any{
+		Person{Father: "[[abraham]]", Mother: "[[sarah]]"},
+		Person{Mother: "[[sarah]]"},
+		Person{DateOfBirth: -200, DateOfDeath: -100},
+		Person{DateOfBirth: -200},
+		Person{DateOfDeath: -100},
+		Event{StartTime: -200, EndTime: -200},
+		Period{StartTime: -200, EndTime: -200},
+	}
+	for _, note := range good {
+		require.NoError(t, validate.Struct(note))
+	}
+
+	bad := []any{
+		Person{Father: "[[abraham]]", Mother: "[[abraham]]"},
+		Person{DateOfBirth: -100, DateOfDeath: -200},
+		Event{StartTime: -100, EndTime: -200},
+		Period{StartTime: -100, EndTime: -200},
+	}
+	for _, note := range bad {
+		require.Error(t, validate.Struct(note), "%+v", note)
+	}
+}
+
+func readSchemas(t *testing.T) *Schemas {
+	t.Helper()
+
+	s, err := loadSchemas(SchemaFiles)
+	require.NoError(t, err)
+
+	return s
+}
+
+func readTestdata(t *testing.T, file string) []byte {
+	t.Helper()
+
+	data, err := fs.ReadFile(os.DirFS("testdata"), file)
+	require.NoError(t, err)
+
+	return data
+}
