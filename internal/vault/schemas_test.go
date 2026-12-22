@@ -121,10 +121,9 @@ func TestTypeSchemas_Agree(t *testing.T) {
 				assert.Regexp(t, `^P[0-9]+$`, s, "%s: %s", file, name)
 			}
 
-			if names, ok := d["x-derived"].([]any); ok {
-				for _, n := range names {
-					s, _ := n.(string)
-					derived[s] = true
+			if names, ok := d["x-derived"].(map[string]any); ok {
+				for n := range names {
+					derived[n] = true
 				}
 			}
 

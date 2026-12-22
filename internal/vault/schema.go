@@ -20,7 +20,11 @@ type schema struct {
 	stored   map[string]bool
 	// inverses maps a derived name to its properties, such as "father and mother".
 	inverses map[string]string
-	dates    []string
+	// derivedFrom maps a derived name to the properties it is worked out from.
+	derivedFrom map[string][]string
+	// titles maps a property or a derived name to the label a page gives it.
+	titles map[string]string
+	dates  []string
 }
 
 // typeSchema is what one note type's schema lists.
@@ -38,8 +42,10 @@ type schemaFile struct {
 
 // schemaProperty is one property's schema.
 type schemaProperty struct {
-	Ref     string   `yaml:"$ref"`
-	Derived []string `yaml:"x-derived"`
+	Ref   string `yaml:"$ref"`
+	Title string `yaml:"title"`
+	// Derived maps each derived name to its title, empty if no page shows it.
+	Derived map[string]string `yaml:"x-derived"`
 }
 
 // commonFile is common.schema.yaml.
@@ -85,6 +91,7 @@ func loadSchema() (schema, error) {
 		types:    map[string]typeSchema{},
 		stored:   map[string]bool{},
 		inverses: map[string]string{},
+		titles:   map[string]string{},
 	}
 
 	derivedFrom := map[string][]string{}
@@ -123,12 +130,19 @@ func loadSchema() (schema, error) {
 
 			t.properties[property] = forms[p.Ref]
 			s.stored[property] = true
+			s.titles[property] = p.Title
 
 			if p.Ref == timeRef && !slices.Contains(s.dates, property) {
 				s.dates = append(s.dates, property)
 			}
 
-			for _, d := range p.Derived {
+			for _, d := range slices.Sorted(maps.Keys(p.Derived)) {
+				if title, ok := s.titles[d]; ok && title != p.Derived[d] {
+					return schema{}, fmt.Errorf("%w: %q has two titles, %q and %q", errSchema, d, title, p.Derived[d])
+				}
+
+				s.titles[d] = p.Derived[d]
+
 				if derivedFrom[d] == nil {
 					derivedOrder = append(derivedOrder, d)
 				}
@@ -153,6 +167,8 @@ func loadSchema() (schema, error) {
 		s.inverses[d] = strings.Join(slices.DeleteFunc([]string{strings.Join(from[:last], ", "), from[last]},
 			func(part string) bool { return part == "" }), " and ")
 	}
+
+	s.derivedFrom = derivedFrom
 
 	return s, nil
 }
@@ -333,6 +349,18 @@ func Stores(noteType, property string) bool {
 	_, ok := loaded.types[noteType].properties[property]
 
 	return ok
+}
+
+// DerivedFrom returns the properties a derived name, such as children, is worked
+// out from, or none if the schemas do not name it.
+func DerivedFrom(name string) []string {
+	return slices.Clone(loaded.derivedFrom[name])
+}
+
+// Title returns the label a page gives a property or a derived name, such as
+// "Place of birth", or "" if the schemas give none.
+func Title(name string) string {
+	return loaded.titles[name]
 }
 
 // IsDate reports whether a property holds a date.
