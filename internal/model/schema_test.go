@@ -8,6 +8,6 @@ import (
 
 // every schema file loads.
 func TestLoadSchemas(t *testing.T) {
-	_, err := loadSchemas(SchemaFiles)
+	_, err := LoadSchemas(SchemaFiles)
 	require.NoError(t, err)
 }

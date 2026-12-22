@@ -42,8 +42,8 @@ func newValidator() *validator.Validate {
 	return v
 }
 
-// loadSchemas reads and checks every schema file.
-func loadSchemas(fsys fs.FS) (*Schemas, error) {
+// LoadSchemas reads and checks every schema file.
+func LoadSchemas(fsys fs.FS) (*Schemas, error) {
 	var s Schemas
 
 	files := []struct {
