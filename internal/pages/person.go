@@ -12,6 +12,8 @@ type Person struct {
 	Father       *Link    `json:"father,omitempty"`
 	Mother       *Link    `json:"mother,omitempty"`
 	Spouses      []Link   `json:"spouses"`
+	Siblings     []Link   `json:"siblings"`
+	Children     []Link   `json:"children"`
 	PlaceOfBirth *Link    `json:"placeOfBirth,omitempty"`
 	PlaceOfDeath *Link    `json:"placeOfDeath,omitempty"`
 	MemberOf     []Link   `json:"memberOf"`
@@ -33,6 +35,8 @@ func NewPerson(all *notes.Notes, file string) Person {
 		Father:       maybeLink(all, person.Father, linkToPerson),
 		Mother:       maybeLink(all, person.Mother, linkToPerson),
 		Spouses:      links(all, person.Spouse, linkToPerson),
+		Siblings:     links(all, all.Siblings(file), linkToPerson),
+		Children:     links(all, all.Children(file), linkToPerson),
 		PlaceOfBirth: maybeLink(all, person.PlaceOfBirth, linkToPlace),
 		PlaceOfDeath: maybeLink(all, person.PlaceOfDeath, linkToPlace),
 		MemberOf:     links(all, person.MemberOf, linkToGroup),
