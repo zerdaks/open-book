@@ -35,6 +35,13 @@ func TestLoad_Rules(t *testing.T) {
 		})
 	}
 
+	t.Run("chapter text is checked", func(t *testing.T) {
+		chapter := "---\naliases:\n  - Genesis 11\n---\n\n2 Wrong number. ^v2\n"
+
+		_, err := Load(fstest.MapFS{"bible/genesis-11.md": {Data: []byte(chapter)}})
+		require.ErrorContains(t, err, "verses are not numbered in order")
+	})
+
 	t.Run("name is unique", func(t *testing.T) {
 		person, err := os.ReadFile("../../vault/people/terah-son-of-nahor.md")
 		require.NoError(t, err)
