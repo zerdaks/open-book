@@ -18,6 +18,7 @@ type Person struct {
 	PlaceOfDeath *Link    `json:"placeOfDeath,omitempty"`
 	MemberOf     []Link   `json:"memberOf"`
 	Certainty    string   `json:"certainty,omitempty"`
+	Mentions     []Link   `json:"mentions"`
 	Sources      []string `json:"sources"`
 }
 
@@ -41,6 +42,7 @@ func NewPerson(all *notes.Notes, file string) Person {
 		PlaceOfDeath: maybeLink(all, person.PlaceOfDeath, linkToPlace),
 		MemberOf:     links(all, person.MemberOf, linkToGroup),
 		Certainty:    person.Certainty,
+		Mentions:     linksToVerses(all.Mentions(file)),
 		Sources:      person.Sources,
 	}
 }

@@ -31,6 +31,11 @@ func TestNewPerson(t *testing.T) {
 			"jacob":   {Aliases: model.Aliases{"Jacob"}, Father: model.Link{Note: "isaac"}, Sources: []string{"TIPNR"}},
 			"terah":   {Aliases: model.Aliases{"Terah"}, Sources: []string{"TIPNR"}},
 		},
+		Chapters: map[string]model.Chapter{
+			"1-chronicles-1": {Aliases: model.Aliases{"1 Chronicles 1"}, Text: model.ChapterText{Verses: []model.Verse{
+				{Number: 28, ID: "v28", Links: []model.Link{{Note: "isaac"}}},
+			}}},
+		},
 		Places: map[string]model.Place{"hebron": {Aliases: model.Aliases{"Hebron"}}},
 		Groups: map[string]model.Group{"hebrews": {Aliases: model.Aliases{"Hebrews"}}},
 	}
@@ -50,6 +55,7 @@ func TestNewPerson(t *testing.T) {
 		PlaceOfDeath: &Link{"Hebron", "/places/hebron/"},
 		MemberOf:     []Link{{"Hebrews", "/groups/hebrews/"}},
 		Certainty:    "probable",
+		Mentions:     []Link{{"1 Chronicles 1:28", "/bible/1-chronicles/1/#v28"}},
 		Sources:      []string{"TIPNR"},
 	}, NewPerson(all, "isaac"))
 
@@ -61,6 +67,7 @@ func TestNewPerson(t *testing.T) {
 		Siblings:   []Link{},
 		Children:   []Link{},
 		MemberOf:   []Link{},
+		Mentions:   []Link{},
 		Sources:    []string{"TIPNR"},
 	}, NewPerson(all, "terah"))
 }

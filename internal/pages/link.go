@@ -37,6 +37,23 @@ func linkToGroup(all *notes.Notes, link model.Link) Link {
 	return Link{Name: nameFromLink(link)}
 }
 
+func linksToVerses(verses []model.Link) []Link {
+	made := make([]Link, 0, len(verses))
+
+	for _, verse := range verses {
+		made = append(made, Link{verse.Text, chapterHref(verse.Note) + "#" + verse.Verse})
+	}
+
+	return made
+}
+
+// chapterHref returns "/bible/genesis/11/" for "genesis-11".
+func chapterHref(note string) string {
+	hyphen := strings.LastIndex(note, "-")
+
+	return "/bible/" + note[:hyphen] + "/" + note[hyphen+1:] + "/"
+}
+
 // linkTo is a function such as linkToPerson.
 type linkTo func(*notes.Notes, model.Link) Link
 
