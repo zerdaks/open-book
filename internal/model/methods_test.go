@@ -1,6 +1,7 @@
 package model
 
 import (
+	"strings"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -13,6 +14,14 @@ func TestVerse_Highlights(t *testing.T) {
 	assert.Equal(t, "Come, let us build a city", verse.Plain())
 
 	assert.False(t, Verse{Text: "Come, let us build"}.Highlighted())
+}
+
+func TestVerse_Replace(t *testing.T) {
+	link := func(l Link) string { return "<" + l.Note + " " + l.Text + ">" }
+
+	verse := Verse{Text: "and [[terah|Terah]] took [[abraham|Abram]] his son"}
+	assert.Equal(t, "AND <terah Terah> TOOK <abraham Abram> HIS SON", verse.Replace(link, strings.ToUpper))
+	assert.Equal(t, "THEY SETTLED", Verse{Text: "they settled"}.Replace(link, strings.ToUpper))
 }
 
 func TestYear(t *testing.T) {

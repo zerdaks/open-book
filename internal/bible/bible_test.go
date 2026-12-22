@@ -26,3 +26,10 @@ func TestParseChapter(t *testing.T) {
 		require.ErrorIs(t, err, errChapter, name)
 	}
 }
+
+func TestChapter_Compare(t *testing.T) {
+	genesis, exodus := Book{"Genesis", 50}, Book{"Exodus", 40}
+
+	assert.Equal(t, -1, Chapter{genesis, 11}.Compare(Chapter{exodus, 1}))
+	assert.Equal(t, 1, Chapter{genesis, 11}.Compare(Chapter{genesis, 2}))
+}
