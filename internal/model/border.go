@@ -1,11 +1,11 @@
 package model
 
 type Border struct {
-	Aliases      []string `yaml:"aliases"`
+	Aliases      Aliases  `yaml:"aliases"`
 	InstanceOf   string   `yaml:"instance_of"`
-	Verses       []string `yaml:"verses"`
-	BorderOf     string   `yaml:"border_of"`
-	BorderPlaces []string `yaml:"border_places"`
+	Verses       []Link   `yaml:"verses"`
+	BorderOf     Link     `yaml:"border_of"`
+	BorderPlaces []Link   `yaml:"border_places"`
 	Style        int      `yaml:"style"`
 	Sources      []string `yaml:"sources"`
 }

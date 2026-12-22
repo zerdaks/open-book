@@ -79,7 +79,7 @@ func (t ChapterText) versesEndWithTheirID() error {
 
 func (t ChapterText) highlightsAreClosed() error {
 	for _, verse := range t.Verses {
-		if strings.Count(verse.Text, "==")%2 != 0 {
+		if strings.Count(verse.Text, highlightMark)%2 != 0 {
 			return fmt.Errorf("%w: verse %d", errHighlight, verse.Number)
 		}
 	}
@@ -89,10 +89,8 @@ func (t ChapterText) highlightsAreClosed() error {
 
 func (t ChapterText) highlightsStartAndEndWithAWord() error {
 	for _, verse := range t.Verses {
-		// Every second part is highlighted.
-		parts := strings.Split(verse.Text, "==")
-		for i := 1; i < len(parts); i += 2 {
-			if words := parts[i]; words == "" || words != strings.TrimSpace(words) {
+		for _, words := range verse.Highlights() {
+			if words == "" || words != strings.TrimSpace(words) {
 				return fmt.Errorf("%w: verse %d, %q", errHighlightWord, verse.Number, words)
 			}
 		}
@@ -104,7 +102,7 @@ func (t ChapterText) highlightsStartAndEndWithAWord() error {
 func (t ChapterText) highlightsAreOutsideLinks() error {
 	for _, verse := range t.Verses {
 		for _, link := range verse.Links {
-			if strings.Contains(link.Note+"#"+link.Verse+"|"+link.Text, "==") {
+			if strings.Contains(link.Note+"#"+link.Verse+"|"+link.Text, highlightMark) {
 				return fmt.Errorf("%w: verse %d", errHighlightLink, verse.Number)
 			}
 		}

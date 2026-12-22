@@ -28,10 +28,10 @@ func TestCheck_VerseLinksAreReal(t *testing.T) {
 	require.NoError(t, chapters(model.Link{Note: "acts-7", Verse: "v4"}).Check(), "has no note yet")
 
 	event := chapters(model.Link{})
-	event.Events = map[string]model.Event{"babel": {Verses: []string{"[[genesis-11#^v45|Genesis 11:45]]"}}}
+	event.Events = map[string]model.Event{"babel": {Verses: []model.Link{{Note: "genesis-11", Verse: "v45", Text: "Genesis 11:45"}}}}
 
 	border := chapters(model.Link{})
-	border.Borders = map[string]model.Border{"shinar-1": {Verses: []string{"[[genesis-11#^v45|Genesis 11:45]]"}}}
+	border.Borders = map[string]model.Border{"shinar-1": {Verses: []model.Link{{Note: "genesis-11", Verse: "v45", Text: "Genesis 11:45"}}}}
 
 	tests := map[string]*Notes{
 		"chapter":       chapters(model.Link{Note: "genesis-11", Verse: "v45"}),
@@ -49,7 +49,7 @@ func TestCheck_DatesFollowInOrder(t *testing.T) {
 	events := func(year int) *Notes {
 		return &Notes{Events: map[string]model.Event{
 			"birth-of-serug": {PointInTime: -2000},
-			"birth-of-nahor": {PointInTime: year, Follows: "[[birth-of-serug]]"},
+			"birth-of-nahor": {PointInTime: year, Follows: model.Link{Note: "birth-of-serug"}},
 		}}
 	}
 
@@ -59,25 +59,25 @@ func TestCheck_DatesFollowInOrder(t *testing.T) {
 
 	periods := &Notes{Periods: map[string]model.Period{
 		"exodus":   {StartTime: -1446},
-		"conquest": {StartTime: -1500, Follows: "[[exodus]]"},
+		"conquest": {StartTime: -1500, Follows: model.Link{Note: "exodus"}},
 	}}
 	require.ErrorIs(t, periods.Check(), errFollows)
 }
 
 func TestCheck_LinksAreToTheRightType(t *testing.T) {
-	const person, place = "[[nahor]]", "[[haran-city]]"
+	person, place := model.Link{Note: "nahor"}, model.Link{Note: "haran-city"}
 
 	people := map[string]model.Person{
 		"father":         {Father: place},
 		"mother":         {Mother: place},
-		"spouse":         {Spouse: []string{place}},
-		"sibling":        {Sibling: []string{place}},
+		"spouse":         {Spouse: []model.Link{place}},
+		"sibling":        {Sibling: []model.Link{place}},
 		"place_of_birth": {PlaceOfBirth: person},
 		"place_of_death": {PlaceOfDeath: person},
 	}
 	places := map[string]model.Place{
 		"located_in":             {LocatedIn: person},
-		"said_to_be_the_same_as": {SaidToBeTheSameAs: []string{person}},
+		"said_to_be_the_same_as": {SaidToBeTheSameAs: []model.Link{person}},
 	}
 
 	notes := func() *Notes {
@@ -100,21 +100,21 @@ func TestCheck_LinksAreToTheRightType(t *testing.T) {
 	}
 
 	right := notes()
-	right.People["terah"] = model.Person{Father: person, Mother: "[[nobody]]", PlaceOfDeath: place}
+	right.People["terah"] = model.Person{Father: person, Mother: model.Link{Note: "nobody"}, PlaceOfDeath: place}
 	require.NoError(t, right.Check())
 }
 
 func TestCheck_LinksAreOnBothNotes(t *testing.T) {
-	abraham := model.Person{Spouse: []string{"[[sarah]]"}}
-	sarah := model.Person{Spouse: []string{"[[abraham]]"}}
+	abraham := model.Person{Spouse: []model.Link{{Note: "sarah"}}}
+	sarah := model.Person{Spouse: []model.Link{{Note: "abraham"}}}
 
 	require.NoError(t, (&Notes{People: map[string]model.Person{"abraham": abraham, "sarah": sarah}}).Check())
 	require.NoError(t, (&Notes{People: map[string]model.Person{"abraham": abraham}}).Check(), "sarah has no note yet")
 
 	tests := map[string]*Notes{
 		"spouse":  {People: map[string]model.Person{"abraham": abraham, "sarah": {}}},
-		"sibling": {People: map[string]model.Person{"abraham": {Sibling: []string{"[[nahor]]"}}, "nahor": {}}},
-		"place":   {Places: map[string]model.Place{"babel": {SaidToBeTheSameAs: []string{"[[babylon]]"}}, "babylon": {}}},
+		"sibling": {People: map[string]model.Person{"abraham": {Sibling: []model.Link{{Note: "nahor"}}}, "nahor": {}}},
+		"place":   {Places: map[string]model.Place{"babel": {SaidToBeTheSameAs: []model.Link{{Note: "babylon"}}}, "babylon": {}}},
 	}
 
 	for name, notes := range tests {
@@ -123,30 +123,30 @@ func TestCheck_LinksAreOnBothNotes(t *testing.T) {
 }
 
 func TestCheck_BorderPlacesHaveNotes(t *testing.T) {
-	border := func(region, place string) *Notes {
+	border := func(region, place model.Link) *Notes {
 		return &Notes{
 			Places:  map[string]model.Place{"canaan": {}, "sidon": {}},
-			Borders: map[string]model.Border{"border-of-canaan": {BorderOf: region, BorderPlaces: []string{place}}},
+			Borders: map[string]model.Border{"border-of-canaan": {BorderOf: region, BorderPlaces: []model.Link{place}}},
 		}
 	}
 
-	require.NoError(t, border("[[canaan]]", "[[sidon]]").Check())
-	require.ErrorIs(t, border("[[canaan]]", "[[gaza]]").Check(), errNoPlace)
-	require.ErrorIs(t, border("[[shinar]]", "[[sidon]]").Check(), errNoPlace)
+	require.NoError(t, border(model.Link{Note: "canaan"}, model.Link{Note: "sidon"}).Check())
+	require.ErrorIs(t, border(model.Link{Note: "canaan"}, model.Link{Note: "gaza"}).Check(), errNoPlace)
+	require.ErrorIs(t, border(model.Link{Note: "shinar"}, model.Link{Note: "sidon"}).Check(), errNoPlace)
 }
 
 func TestCheck_BorderStylesDiffer(t *testing.T) {
-	borders := func(region string, style int) *Notes {
+	borders := func(region model.Link, style int) *Notes {
 		return &Notes{
 			Places: map[string]model.Place{"canaan": {}, "shinar": {}},
 			Borders: map[string]model.Border{
-				"border-in-genesis": {BorderOf: "[[canaan]]", Style: 1},
+				"border-in-genesis": {BorderOf: model.Link{Note: "canaan"}, Style: 1},
 				"border-in-numbers": {BorderOf: region, Style: style},
 			},
 		}
 	}
 
-	require.NoError(t, borders("[[canaan]]", 2).Check())
-	require.NoError(t, borders("[[shinar]]", 1).Check())
-	require.ErrorIs(t, borders("[[canaan]]", 1).Check(), errStyle)
+	require.NoError(t, borders(model.Link{Note: "canaan"}, 2).Check())
+	require.NoError(t, borders(model.Link{Note: "shinar"}, 1).Check())
+	require.ErrorIs(t, borders(model.Link{Note: "canaan"}, 1).Check(), errStyle)
 }

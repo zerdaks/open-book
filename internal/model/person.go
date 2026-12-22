@@ -1,17 +1,17 @@
 package model
 
 type Person struct {
-	Aliases       []string `yaml:"aliases"`
+	Aliases       Aliases  `yaml:"aliases"`
 	InstanceOf    string   `yaml:"instance_of"`
-	Father        string   `yaml:"father"`
-	Mother        string   `validate:"omitempty,nefield=Father"                                 yaml:"mother"`
-	Spouse        []string `yaml:"spouse"`
-	Sibling       []string `yaml:"sibling"`
+	Father        Link     `yaml:"father"`
+	Mother        Link     `validate:"omitempty,nefield=Father"                                 yaml:"mother"`
+	Spouse        []Link   `yaml:"spouse"`
+	Sibling       []Link   `yaml:"sibling"`
 	DateOfBirth   int      `yaml:"date_of_birth"`
 	DateOfDeath   int      `validate:"omitempty,gtefield=DateOfBirth|excluded_with=DateOfBirth" yaml:"date_of_death"`
-	PlaceOfBirth  string   `yaml:"place_of_birth"`
-	PlaceOfDeath  string   `yaml:"place_of_death"`
-	MemberOf      []string `yaml:"member_of"`
+	PlaceOfBirth  Link     `yaml:"place_of_birth"`
+	PlaceOfDeath  Link     `yaml:"place_of_death"`
+	MemberOf      []Link   `yaml:"member_of"`
 	VerseCount    int      `yaml:"verse_count"`
 	Chronology    string   `yaml:"chronology"`
 	Sources       []string `yaml:"sources"`

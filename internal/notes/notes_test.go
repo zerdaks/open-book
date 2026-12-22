@@ -6,6 +6,8 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+
+	"github.com/zerdaks/open-book/internal/model"
 )
 
 func TestLoad(t *testing.T) {
@@ -19,8 +21,8 @@ func TestNotes_Person(t *testing.T) {
 
 	terah, ok := notes.Person(notes.People["abraham"].Father)
 	assert.True(t, ok)
-	assert.Equal(t, "Terah (son of Nahor)", terah.Aliases[0])
+	assert.Equal(t, "Terah (son of Nahor)", terah.Aliases.Name())
 
-	_, ok = notes.Person("[[nobody]]")
+	_, ok = notes.Person(model.Link{Note: "nobody"})
 	assert.False(t, ok)
 }

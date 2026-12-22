@@ -11,8 +11,8 @@ import (
 // the rules that compare two fields of a note.
 func TestNoteRules(t *testing.T) {
 	good := []any{
-		Person{Father: "[[abraham]]", Mother: "[[sarah]]"},
-		Person{Mother: "[[sarah]]"},
+		Person{Father: Link{Note: "abraham"}, Mother: Link{Note: "sarah"}},
+		Person{Mother: Link{Note: "sarah"}},
 		Person{DateOfBirth: -200, DateOfDeath: -100},
 		Person{DateOfBirth: -200},
 		Person{DateOfDeath: -100},
@@ -24,7 +24,7 @@ func TestNoteRules(t *testing.T) {
 	}
 
 	bad := []any{
-		Person{Father: "[[abraham]]", Mother: "[[abraham]]"},
+		Person{Father: Link{Note: "abraham"}, Mother: Link{Note: "abraham"}},
 		Person{DateOfBirth: -100, DateOfDeath: -200},
 		Event{StartTime: -100, EndTime: -200},
 		Period{StartTime: -100, EndTime: -200},

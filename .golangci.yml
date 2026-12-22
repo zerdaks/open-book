@@ -60,7 +60,7 @@ linters:
           allow: [$gostd, go.yaml.in/yaml/v3, github.com/santhosh-tekuri/jsonschema/v6, github.com/go-playground/validator/v10]
         notes: # reads the vault, each note through internal/model
           files: ["**/internal/notes/*.go", "!$test"]
-          allow: [$gostd, github.com/zerdaks/open-book/internal/model]
+          allow: [$gostd, github.com/zerdaks/open-book/internal/model, github.com/zerdaks/open-book/internal/bible]
         vault: # reads notes: YAML front matter, Markdown body, checked against JSON Schemas
           files: ["**/internal/vault/*.go", "!$test"]
           allow: [$gostd, github.com/zerdaks/open-book/internal/model, go.yaml.in/yaml/v3, github.com/yuin/goldmark, go.abhg.dev/goldmark/wikilink, go.abhg.dev/goldmark/hashtag, github.com/santhosh-tekuri/jsonschema/v6]

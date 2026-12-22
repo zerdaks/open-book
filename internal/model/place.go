@@ -1,10 +1,10 @@
 package model
 
 type Place struct {
-	Aliases              []string  `yaml:"aliases"`
+	Aliases              Aliases   `yaml:"aliases"`
 	InstanceOf           string    `yaml:"instance_of"`
-	LocatedIn            string    `yaml:"located_in"`
-	SaidToBeTheSameAs    []string  `yaml:"said_to_be_the_same_as"`
+	LocatedIn            Link      `yaml:"located_in"`
+	SaidToBeTheSameAs    []Link    `yaml:"said_to_be_the_same_as"`
 	PlaceType            []string  `yaml:"place_type"`
 	CoordinateLocation   []float64 `yaml:"coordinate_location"`
 	CoordinateConfidence int       `yaml:"coordinate_confidence"`
@@ -14,6 +14,11 @@ type Place struct {
 	Wikidata             string    `yaml:"wikidata"`
 	TheographicID        []string  `yaml:"theographic_id"`
 	TIPNRID              string    `yaml:"tipnr_id"`
+}
+
+// HasSite reports whether the place has coordinates.
+func (p Place) HasSite() bool {
+	return len(p.CoordinateLocation) > 0
 }
 
 type PlaceSchema struct {
