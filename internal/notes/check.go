@@ -13,6 +13,7 @@ import (
 var (
 	errVerseLink = errors.New("link to a verse that does not exist")
 	errFollows   = errors.New("dated before what it follows")
+	errWrongType = errors.New("link to the wrong type of note")
 	errOneSided  = errors.New("missing on the other note")
 	errNoPlace   = errors.New("border place has no note")
 	errStyle     = errors.New("style is already used")
@@ -23,6 +24,8 @@ func (n *Notes) Check() error {
 	rules := []func() error{
 		n.verseLinksAreReal,
 		n.datesFollowInOrder,
+		n.familyLinksAreToPeople,
+		n.placeLinksAreToPlaces,
 		n.spousesAreOnBothNotes,
 		n.siblingsAreOnBothNotes,
 		n.samePlacesAreOnBothNotes,
@@ -104,6 +107,82 @@ func (n *Notes) datesFollowInOrder() error {
 		year, before := years[name], years[follows[name]]
 		if year != 0 && before != 0 && year < before {
 			return fmt.Errorf("%s: %w: %d, but %q is %d", name, errFollows, year, follows[name], before)
+		}
+	}
+
+	return nil
+}
+
+func (n *Notes) familyLinksAreToPeople() error {
+	isPerson := func(link string) bool {
+		_, ok := n.Person(link)
+
+		return ok
+	}
+
+	for _, name := range slices.Sorted(maps.Keys(n.People)) {
+		person := n.People[name]
+
+		err := n.areToType(name, isPerson,
+			property{"father", []string{person.Father}},
+			property{"mother", []string{person.Mother}},
+			property{"spouse", person.Spouse},
+			property{"sibling", person.Sibling},
+		)
+		if err != nil {
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (n *Notes) placeLinksAreToPlaces() error {
+	isPlace := func(link string) bool {
+		_, ok := n.Place(link)
+
+		return ok
+	}
+
+	for _, name := range slices.Sorted(maps.Keys(n.People)) {
+		person := n.People[name]
+
+		err := n.areToType(name, isPlace,
+			property{"place_of_birth", []string{person.PlaceOfBirth}},
+			property{"place_of_death", []string{person.PlaceOfDeath}},
+		)
+		if err != nil {
+			return err
+		}
+	}
+
+	for _, name := range slices.Sorted(maps.Keys(n.Places)) {
+		place := n.Places[name]
+
+		err := n.areToType(name, isPlace,
+			property{"located_in", []string{place.LocatedIn}},
+			property{"said_to_be_the_same_as", place.SaidToBeTheSameAs},
+		)
+		if err != nil {
+			return err
+		}
+	}
+
+	return nil
+}
+
+type property struct {
+	name  string
+	links []string
+}
+
+// areToType allows a link to a note that does not exist yet.
+func (n *Notes) areToType(note string, isType func(link string) bool, properties ...property) error {
+	for _, p := range properties {
+		for _, link := range p.links {
+			if n.exists(link) && !isType(link) {
+				return fmt.Errorf("%s: %w: %s %q", note, errWrongType, p.name, linkName(link))
+			}
 		}
 	}
 

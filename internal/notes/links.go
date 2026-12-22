@@ -50,6 +50,19 @@ func (n *Notes) Border(link string) (model.Border, bool) {
 	return note, ok
 }
 
+// exists reports whether a link has a note of any type.
+func (n *Notes) exists(link string) bool {
+	_, chapter := n.Chapter(link)
+	_, person := n.Person(link)
+	_, place := n.Place(link)
+	_, group := n.Group(link)
+	_, event := n.Event(link)
+	_, period := n.Period(link)
+	_, border := n.Border(link)
+
+	return chapter || person || place || group || event || period || border
+}
+
 // linkName returns "genesis-12" for "[[genesis-12#^v1|Genesis 12:1]]".
 func linkName(link string) string {
 	return readProperty(link).Note
