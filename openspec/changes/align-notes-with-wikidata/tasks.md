@@ -45,7 +45,7 @@ before the tasks after it start. Each fix's last task verifies with `just lint`,
 ## 8. Dates as Wikidata times
 
 - [ ] 8.1 Decide how a date states its precision and calendar in YAML, and the calendar of a year before the common era; verify that design.md records it
-- [ ] 8.2 Change the `time` value type, the writer, the notes and the readers, including `checkChronology`, and remove the `x-gap`; verify as above
+- [ ] 8.2 Change the `time` value type, the writer, the notes and the readers, and remove the `x-gap`; verify as above
 
 ## 9. No value
 
