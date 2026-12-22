@@ -64,6 +64,46 @@ func TestCheck_DatesFollowInOrder(t *testing.T) {
 	require.ErrorIs(t, periods.Check(), errFollows)
 }
 
+func TestCheck_LinksAreToTheRightType(t *testing.T) {
+	const person, place = "[[nahor]]", "[[haran-city]]"
+
+	people := map[string]model.Person{
+		"father":         {Father: place},
+		"mother":         {Mother: place},
+		"spouse":         {Spouse: []string{place}},
+		"sibling":        {Sibling: []string{place}},
+		"place_of_birth": {PlaceOfBirth: person},
+		"place_of_death": {PlaceOfDeath: person},
+	}
+	places := map[string]model.Place{
+		"located_in":             {LocatedIn: person},
+		"said_to_be_the_same_as": {SaidToBeTheSameAs: []string{person}},
+	}
+
+	notes := func() *Notes {
+		return &Notes{
+			People: map[string]model.Person{"nahor": {}},
+			Places: map[string]model.Place{"haran-city": {}},
+		}
+	}
+
+	for property, terah := range people {
+		wrong := notes()
+		wrong.People["terah"] = terah
+		require.ErrorIs(t, wrong.Check(), errWrongType, property)
+	}
+
+	for property, ur := range places {
+		wrong := notes()
+		wrong.Places["ur"] = ur
+		require.ErrorIs(t, wrong.Check(), errWrongType, property)
+	}
+
+	right := notes()
+	right.People["terah"] = model.Person{Father: person, Mother: "[[nobody]]", PlaceOfDeath: place}
+	require.NoError(t, right.Check())
+}
+
 func TestCheck_LinksAreOnBothNotes(t *testing.T) {
 	abraham := model.Person{Spouse: []string{"[[sarah]]"}}
 	sarah := model.Person{Spouse: []string{"[[abraham]]"}}
