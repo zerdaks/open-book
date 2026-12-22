@@ -1,0 +1,39 @@
+package pages
+
+import (
+	"testing"
+
+	"github.com/stretchr/testify/assert"
+
+	"github.com/zerdaks/open-book/internal/model"
+	"github.com/zerdaks/open-book/internal/notes"
+)
+
+func TestLinkTo(t *testing.T) {
+	all := &notes.Notes{
+		People: map[string]model.Person{"terah-son-of-nahor": {Aliases: model.Aliases{"Terah (son of Nahor)"}}},
+		Places: map[string]model.Place{"ur-city": {Aliases: model.Aliases{"Ur (city)"}}},
+		Groups: map[string]model.Group{"hebrews": {Aliases: model.Aliases{"Hebrews"}}},
+	}
+
+	assert.Equal(t, Link{"Terah (son of Nahor)", "/people/terah-son-of-nahor/"},
+		linkToPerson(all, model.Link{Note: "terah-son-of-nahor"}))
+	assert.Equal(t, Link{"Ur (city)", "/places/ur-city/"}, linkToPlace(all, model.Link{Note: "ur-city"}))
+	assert.Equal(t, Link{"Hebrews", "/groups/hebrews/"}, linkToGroup(all, model.Link{Note: "hebrews"}))
+
+	// Without a note.
+	assert.Equal(t, Link{Name: "Hagar"}, linkToPerson(all, model.Link{Note: "hagar"}))
+	assert.Equal(t, Link{Name: "Haran city"}, linkToPlace(all, model.Link{Note: "haran-city"}))
+	assert.Equal(t, Link{Name: "Amorites"}, linkToGroup(all, model.Link{Note: "amorites"}))
+}
+
+func TestNameFromLink(t *testing.T) {
+	for note, want := range map[string]string{
+		"birth-of-shem":            "Birth of Shem",
+		"noah-son-of-lamech":       "Noah son of Lamech",
+		"milcah-daughter-of-haran": "Milcah daughter of Haran",
+		"the-flood":                "The Flood",
+	} {
+		assert.Equal(t, want, nameFromLink(model.Link{Note: note}))
+	}
+}
