@@ -21,15 +21,15 @@ func (n *Notes) BordersOf(region string) []model.Border {
 	}
 
 	slices.SortStableFunc(borders, func(a, b model.Border) int {
-		return compareVerses(firstVerse(a), firstVerse(b))
+		return compareVerses(firstVerse(a.Verses), firstVerse(b.Verses))
 	})
 
 	return borders
 }
 
-// firstVerse relies on the schema, which needs a border to have a verse.
-func firstVerse(border model.Border) model.Link {
-	return slices.MinFunc(border.Verses, compareVerses)
+// firstVerse needs at least one verse, as the schema gives every border and event.
+func firstVerse(verses []model.Link) model.Link {
+	return slices.MinFunc(verses, compareVerses)
 }
 
 // compareVerses compares two links to verses in Bible order.
