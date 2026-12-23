@@ -7,8 +7,8 @@ type Person struct {
 	Mother        Link     `validate:"omitempty,nefield=Father"                                 yaml:"mother"`
 	Spouse        []Link   `yaml:"spouse"`
 	Sibling       []Link   `yaml:"sibling"`
-	DateOfBirth   int      `yaml:"date_of_birth"`
-	DateOfDeath   int      `validate:"omitempty,gtefield=DateOfBirth|excluded_with=DateOfBirth" yaml:"date_of_death"`
+	DateOfBirth   Year     `yaml:"date_of_birth"`
+	DateOfDeath   Year     `validate:"omitempty,gtefield=DateOfBirth|excluded_with=DateOfBirth" yaml:"date_of_death"`
 	PlaceOfBirth  Link     `yaml:"place_of_birth"`
 	PlaceOfDeath  Link     `yaml:"place_of_death"`
 	MemberOf      []Link   `yaml:"member_of"`

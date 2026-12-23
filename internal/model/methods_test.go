@@ -25,9 +25,15 @@ func TestVerse_Replace(t *testing.T) {
 }
 
 func TestYear(t *testing.T) {
-	assert.Equal(t, -2000, Event{PointInTime: -2000}.Year())
-	assert.Equal(t, -1446, Period{StartTime: -1446, EndTime: -1406}.Year())
+	assert.Equal(t, Year(-2000), Event{PointInTime: -2000}.Year())
+	assert.Equal(t, Year(-1446), Period{StartTime: -1446, EndTime: -1406}.Year())
 	assert.Zero(t, Event{}.Year())
+}
+
+func TestYear_String(t *testing.T) {
+	assert.Equal(t, "1996 BC", Year(-1996).String())
+	assert.Equal(t, "AD 30", Year(30).String())
+	assert.Empty(t, Year(0).String())
 }
 
 func TestAliases_Name(t *testing.T) {

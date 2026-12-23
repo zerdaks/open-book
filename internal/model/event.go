@@ -11,9 +11,9 @@ type Event struct {
 	TimePeriod    Link     `yaml:"time_period"`
 	Follows       Link     `yaml:"follows"`
 	Verses        []Link   `yaml:"verses"`
-	PointInTime   int      `yaml:"point_in_time"`
-	StartTime     int      `yaml:"start_time"`
-	EndTime       int      `validate:"omitempty,gtefield=StartTime" yaml:"end_time"`
+	PointInTime   Year     `yaml:"point_in_time"`
+	StartTime     Year     `yaml:"start_time"`
+	EndTime       Year     `validate:"omitempty,gtefield=StartTime" yaml:"end_time"`
 	Chronology    string   `yaml:"chronology"`
 	Sources       []string `yaml:"sources"`
 	Certainty     string   `yaml:"certainty"`
@@ -22,7 +22,7 @@ type Event struct {
 }
 
 // Year returns when it happened or started, or 0 if it has no date.
-func (e Event) Year() int {
+func (e Event) Year() Year {
 	return cmp.Or(e.PointInTime, e.StartTime)
 }
 

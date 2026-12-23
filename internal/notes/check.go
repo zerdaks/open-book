@@ -87,7 +87,7 @@ func (n *Notes) verseLinks() map[string][]model.Link {
 
 // datesFollowInOrder allows a note, or the one it follows, to have no date.
 func (n *Notes) datesFollowInOrder() error {
-	years, follows := map[string]int{}, map[string]string{}
+	years, follows := map[string]model.Year{}, map[string]string{}
 
 	for name, event := range n.Events {
 		years[name] = event.Year()
