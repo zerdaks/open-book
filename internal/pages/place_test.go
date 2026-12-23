@@ -1,0 +1,81 @@
+package pages
+
+import (
+	"testing"
+
+	"github.com/stretchr/testify/assert"
+
+	"github.com/zerdaks/open-book/internal/model"
+	"github.com/zerdaks/open-book/internal/notes"
+)
+
+func TestNewPlace(t *testing.T) {
+	canaan := model.Link{Note: "canaan-land"}
+	all := &notes.Notes{
+		Places: map[string]model.Place{
+			"canaan-land": {
+				Aliases:              model.Aliases{"Canaan (land)", "Canaan"},
+				LocatedIn:            model.Link{Note: "levant"},
+				SaidToBeTheSameAs:    []model.Link{{Note: "phoenicia"}},
+				PlaceType:            []string{"region", "settlement"},
+				CoordinateLocation:   []float64{32.766667, 35.333333},
+				CoordinateConfidence: 1000,
+				Certainty:            "probable",
+				Sources:              []string{"TIPNR"},
+			},
+			"hebron": {Aliases: model.Aliases{"Hebron"}, LocatedIn: canaan, Sources: []string{"TIPNR"}},
+		},
+		People: map[string]model.Person{
+			"isaac": {Aliases: model.Aliases{"Isaac"}, PlaceOfBirth: canaan},
+			"sarah": {Aliases: model.Aliases{"Sarah"}, PlaceOfDeath: canaan},
+		},
+		Events: map[string]model.Event{
+			"abraham-enters-canaan": {Aliases: model.Aliases{"Abraham enters Canaan"}, Location: []model.Link{canaan}},
+		},
+		Borders: map[string]model.Border{
+			"canaan-border": {BorderOf: canaan, Verses: []model.Link{
+				{Note: "genesis-10", Verse: "v19", Text: "Genesis 10:19–20"},
+				{Note: "genesis-15", Verse: "v18", Text: "Genesis 15:18"},
+			}},
+		},
+		Chapters: map[string]model.Chapter{
+			"genesis-11": {Aliases: model.Aliases{"Genesis 11"}, Text: model.ChapterText{Verses: []model.Verse{
+				{Number: 31, ID: "v31", Links: []model.Link{canaan}},
+			}}},
+		},
+	}
+
+	assert.Equal(t, Place{
+		Name:                 "Canaan (land)",
+		OtherNames:           []string{"Canaan"},
+		Types:                []string{"region", "settlement"},
+		LocatedIn:            &Link{Name: "Levant"},
+		PlacesIn:             []Link{{"Hebron", "/places/hebron/"}},
+		SaidToBeTheSameAs:    []Link{{Name: "Phoenicia"}},
+		BornHere:             []Link{{"Isaac", "/people/isaac/"}},
+		DiedHere:             []Link{{"Sarah", "/people/sarah/"}},
+		Borders:              []Link{{"Genesis 10:19–20, Genesis 15:18", "/bible/genesis/10/#v19"}},
+		Coordinates:          []float64{32.766667, 35.333333},
+		CoordinateConfidence: 1000,
+		Certainty:            "probable",
+		Events:               []Link{{"Abraham enters Canaan", "/events/abraham-enters-canaan/"}},
+		Mentions:             []Link{{"Genesis 11:31", "/bible/genesis/11/#v31"}},
+		Sources:              []string{"TIPNR"},
+	}, NewPlace(all, "canaan-land"))
+
+	// Only what a note must have: the lists are empty, not nil.
+	all.Places["hebron"] = model.Place{Aliases: model.Aliases{"Hebron"}, Sources: []string{"TIPNR"}}
+	assert.Equal(t, Place{
+		Name:              "Hebron",
+		OtherNames:        []string{},
+		Types:             []string{},
+		PlacesIn:          []Link{},
+		SaidToBeTheSameAs: []Link{},
+		BornHere:          []Link{},
+		DiedHere:          []Link{},
+		Borders:           []Link{},
+		Events:            []Link{},
+		Mentions:          []Link{},
+		Sources:           []string{"TIPNR"},
+	}, NewPlace(all, "hebron"))
+}
