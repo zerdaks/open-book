@@ -44,9 +44,14 @@ type View struct {
 }
 ```
 
-**The kinds are a list in Go**, in the order of `kinds.yaml`: settlement, region, water,
-landform, structure. The order matters, since a place is the first kind that lists one of its
-types, or "other". A YAML file would need code to read it and an error to handle.
+**The kinds are a map in Go**, from each place type in the schema to its kind: "river" is
+water. A test fails if a type is missing. A place with several types takes the first of its
+kinds in the order of `kinds.yaml`: settlement, region, water, landform, structure, then
+"other". The place schema refuses coordinates without a type, and `Places` returns an error for
+a place with no kind. A YAML file would need code to read it.
+
+One type moves: "structure" is in the kind "structure", where today it has no kind and so
+becomes "other". No place in the vault has that type.
 
 **`BordersOf` returns the borders themselves**, not links, since a border has no page. The
 first verse a border cites is the earliest in the Bible, wherever it is in the note's list.
