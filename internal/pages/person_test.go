@@ -43,8 +43,8 @@ func TestNewPerson(t *testing.T) {
 	assert.Equal(t, Person{
 		Name:         "Isaac",
 		OtherNames:   []string{"Yitzhak"},
-		Born:         -1896,
-		Died:         -1716,
+		Born:         "1896 BC",
+		Died:         "1716 BC",
 		Chronology:   "traditional",
 		Father:       &Link{"Abraham", "/people/abraham/"},
 		Mother:       &Link{Name: "Sarah"},
