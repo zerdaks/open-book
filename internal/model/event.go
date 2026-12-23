@@ -25,3 +25,8 @@ type Event struct {
 func (e Event) Year() Year {
 	return cmp.Or(e.PointInTime, e.StartTime)
 }
+
+// When returns "1996 BC", "2126 BC to 1921 BC", or "" if it has no date.
+func (e Event) When() string {
+	return when(e.PointInTime, e.StartTime, e.EndTime)
+}

@@ -21,3 +21,8 @@ type Period struct {
 func (p Period) Year() Year {
 	return cmp.Or(p.PointInTime, p.StartTime)
 }
+
+// When returns "1996 BC", "2126 BC to 1921 BC", or "" if it has no date.
+func (p Period) When() string {
+	return when(p.PointInTime, p.StartTime, p.EndTime)
+}
