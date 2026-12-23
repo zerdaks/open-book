@@ -46,7 +46,7 @@ func TestCheck_VerseLinksAreReal(t *testing.T) {
 }
 
 func TestCheck_DatesFollowInOrder(t *testing.T) {
-	events := func(year int) *Notes {
+	events := func(year model.Year) *Notes {
 		return &Notes{Events: map[string]model.Event{
 			"birth-of-serug": {PointInTime: -2000},
 			"birth-of-nahor": {PointInTime: year, Follows: model.Link{Note: "birth-of-serug"}},

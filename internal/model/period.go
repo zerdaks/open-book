@@ -7,9 +7,9 @@ type Period struct {
 	InstanceOf    string   `yaml:"instance_of"`
 	Participant   []Link   `yaml:"participant"`
 	Follows       Link     `yaml:"follows"`
-	PointInTime   int      `yaml:"point_in_time"`
-	StartTime     int      `yaml:"start_time"`
-	EndTime       int      `validate:"omitempty,gtefield=StartTime" yaml:"end_time"`
+	PointInTime   Year     `yaml:"point_in_time"`
+	StartTime     Year     `yaml:"start_time"`
+	EndTime       Year     `validate:"omitempty,gtefield=StartTime" yaml:"end_time"`
 	Chronology    string   `yaml:"chronology"`
 	Sources       []string `yaml:"sources"`
 	Certainty     string   `yaml:"certainty"`
@@ -18,7 +18,7 @@ type Period struct {
 }
 
 // Year returns when it happened or started, or 0 if it has no date.
-func (p Period) Year() int {
+func (p Period) Year() Year {
 	return cmp.Or(p.PointInTime, p.StartTime)
 }
 

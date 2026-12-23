@@ -1,25 +1,28 @@
 package pages
 
-import "github.com/zerdaks/open-book/internal/notes"
+import (
+	"github.com/zerdaks/open-book/internal/model"
+	"github.com/zerdaks/open-book/internal/notes"
+)
 
 // Person is what a person's page shows.
 type Person struct {
-	Name         string   `json:"name"`
-	OtherNames   []string `json:"otherNames"`
-	Born         int      `json:"born,omitempty"` // -2126 is 2126 BC
-	Died         int      `json:"died,omitempty"`
-	Chronology   string   `json:"chronology,omitempty"`
-	Father       *Link    `json:"father,omitempty"`
-	Mother       *Link    `json:"mother,omitempty"`
-	Spouses      []Link   `json:"spouses"`
-	Siblings     []Link   `json:"siblings"`
-	Children     []Link   `json:"children"`
-	PlaceOfBirth *Link    `json:"placeOfBirth,omitempty"`
-	PlaceOfDeath *Link    `json:"placeOfDeath,omitempty"`
-	MemberOf     []Link   `json:"memberOf"`
-	Certainty    string   `json:"certainty,omitempty"`
-	Mentions     []Link   `json:"mentions"`
-	Sources      []string `json:"sources"`
+	Name         string     `json:"name"`
+	OtherNames   []string   `json:"otherNames"`
+	Born         model.Year `json:"born,omitempty"` // -2126 is 2126 BC
+	Died         model.Year `json:"died,omitempty"`
+	Chronology   string     `json:"chronology,omitempty"`
+	Father       *Link      `json:"father,omitempty"`
+	Mother       *Link      `json:"mother,omitempty"`
+	Spouses      []Link     `json:"spouses"`
+	Siblings     []Link     `json:"siblings"`
+	Children     []Link     `json:"children"`
+	PlaceOfBirth *Link      `json:"placeOfBirth,omitempty"`
+	PlaceOfDeath *Link      `json:"placeOfDeath,omitempty"`
+	MemberOf     []Link     `json:"memberOf"`
+	Certainty    string     `json:"certainty,omitempty"`
+	Mentions     []Link     `json:"mentions"`
+	Sources      []string   `json:"sources"`
 }
 
 // NewPerson takes the name of a person's file, such as "abraham", which must
