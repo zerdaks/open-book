@@ -8,7 +8,7 @@ import (
 
 func TestEvent(t *testing.T) {
 	for _, file := range []string{"event.yaml", "event-span.yaml"} {
-		_, err := LoadNote[Event](readSchemas(t).Event.Head, readTestdata(t, file))
+		_, err := LoadNote[Event](readSchemas(t).Event, readTestdata(t, file))
 		require.NoError(t, err, file)
 	}
 }

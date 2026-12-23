@@ -7,6 +7,6 @@ import (
 )
 
 func TestPerson(t *testing.T) {
-	_, err := LoadNote[Person](readSchemas(t).Person.Head, readTestdata(t, "person.yaml"))
+	_, err := LoadNote[Person](readSchemas(t).Person, readTestdata(t, "person.yaml"))
 	require.NoError(t, err)
 }

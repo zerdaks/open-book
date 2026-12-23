@@ -14,15 +14,20 @@ import (
 	"go.yaml.in/yaml/v3"
 )
 
+// Schemas holds the schema of each type of note.
 type Schemas struct {
-	Common  CommonSchema
-	Chapter ChapterSchema
-	Person  PersonSchema
-	Place   PlaceSchema
-	Group   GroupSchema
-	Event   EventSchema
-	Period  PeriodSchema
-	Border  BorderSchema
+	Chapter Schema
+	Person  Schema
+	Place   Schema
+	Group   Schema
+	Event   Schema
+	Period  Schema
+	Border  Schema
+}
+
+// Schema checks the notes of one type.
+type Schema struct {
+	compiled *jsonschema.Schema
 }
 
 var errSchema = errors.New("note schemas")
@@ -45,75 +50,62 @@ func newValidator() *validator.Validate {
 	return v
 }
 
-// LoadSchemas reads and checks every schema file.
+// LoadSchemas reads the schema files.
 func LoadSchemas(fsys fs.FS) (*Schemas, error) {
+	compiler, err := newCompiler(fsys)
+	if err != nil {
+		return nil, err
+	}
+
 	var s Schemas
 
-	files := []struct {
-		name string
-		into any
-		head *Head
-	}{
-		{"common", &s.Common, nil},
-		{"chapter", &s.Chapter, &s.Chapter.Head},
-		{"person", &s.Person, &s.Person.Head},
-		{"place", &s.Place, &s.Place.Head},
-		{"group", &s.Group, &s.Group.Head},
-		{"event", &s.Event, &s.Event.Head},
-		{"period", &s.Period, &s.Period.Head},
-		{"border", &s.Border, &s.Border.Head},
+	schemas := map[string]*Schema{
+		"chapter.schema.yaml": &s.Chapter,
+		"person.schema.yaml":  &s.Person,
+		"place.schema.yaml":   &s.Place,
+		"group.schema.yaml":   &s.Group,
+		"event.schema.yaml":   &s.Event,
+		"period.schema.yaml":  &s.Period,
+		"border.schema.yaml":  &s.Border,
 	}
 
-	compiler := jsonschema.NewCompiler()
-
-	for _, f := range files {
-		name := f.name + ".schema.yaml"
-
-		data, err := fs.ReadFile(fsys, name)
+	for file, schema := range schemas {
+		schema.compiled, err = compiler.Compile(file)
 		if err != nil {
 			return nil, fmt.Errorf("%w: %w", errSchema, err)
-		}
-
-		if err := loadSchema(compiler, name, data, f.into); err != nil {
-			return nil, err
-		}
-	}
-
-	// After every file is added, since one refers to another.
-	for _, f := range files {
-		compiled, err := compiler.Compile(f.name + ".schema.yaml")
-		if err != nil {
-			return nil, fmt.Errorf("%w: %w", errSchema, err)
-		}
-
-		if f.head != nil {
-			f.head.compiled = compiled
 		}
 	}
 
 	return &s, nil
 }
 
-// loadSchema loads one schema file into its struct and adds it to the compiler.
-func loadSchema(compiler *jsonschema.Compiler, name string, data []byte, into any) error {
-	var file any
-	if err := decode(data, &file); err != nil {
-		return fmt.Errorf("%w: %s: %w", errSchema, name, err)
+// newCompiler returns a compiler that has every schema file, since they refer to
+// common.schema.yaml.
+func newCompiler(fsys fs.FS) (*jsonschema.Compiler, error) {
+	files, err := fs.Glob(fsys, "*.schema.yaml")
+	if err != nil {
+		return nil, fmt.Errorf("%w: %w", errSchema, err)
 	}
 
-	if err := decode(data, into); err != nil {
-		return fmt.Errorf("%w: %s: %w", errSchema, name, err)
+	compiler := jsonschema.NewCompiler()
+
+	for _, file := range files {
+		data, err := fs.ReadFile(fsys, file)
+		if err != nil {
+			return nil, fmt.Errorf("%w: %w", errSchema, err)
+		}
+
+		var content any
+		if err := decode(data, &content); err != nil {
+			return nil, fmt.Errorf("%w: %s: %w", errSchema, file, err)
+		}
+
+		if err := compiler.AddResource(file, content); err != nil {
+			return nil, fmt.Errorf("%w: %s: %w", errSchema, file, err)
+		}
 	}
 
-	if err := validate.Struct(into); err != nil {
-		return fmt.Errorf("%w: %s: %w", errSchema, name, err)
-	}
-
-	if err := compiler.AddResource(name, file); err != nil {
-		return fmt.Errorf("%w: %s: %w", errSchema, name, err)
-	}
-
-	return nil
+	return compiler, nil
 }
 
 // decode reads one YAML document and refuses unknown keys.

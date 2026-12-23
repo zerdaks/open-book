@@ -1,4 +1,4 @@
-// Package model holds the note schemas and the structs they load into.
+// Package model holds the note schemas and the structs that notes load into.
 package model
 
 import "embed"

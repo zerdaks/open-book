@@ -83,25 +83,25 @@ func Load(vault fs.FS) (*Notes, error) {
 func (n *Notes) add(schemas *model.Schemas, note noteFile) error {
 	switch note.folder {
 	case "bible":
-		return n.addChapter(schemas.Chapter.Head, note)
+		return n.addChapter(schemas.Chapter, note)
 	case "people":
-		return addNote(n.People, schemas.Person.Head, note)
+		return addNote(n.People, schemas.Person, note)
 	case "places":
-		return addNote(n.Places, schemas.Place.Head, note)
+		return addNote(n.Places, schemas.Place, note)
 	case "groups":
-		return addNote(n.Groups, schemas.Group.Head, note)
+		return addNote(n.Groups, schemas.Group, note)
 	case "events":
-		return addNote(n.Events, schemas.Event.Head, note)
+		return addNote(n.Events, schemas.Event, note)
 	case "periods":
-		return addNote(n.Periods, schemas.Period.Head, note)
+		return addNote(n.Periods, schemas.Period, note)
 	case "borders":
-		return addNote(n.Borders, schemas.Border.Head, note)
+		return addNote(n.Borders, schemas.Border, note)
 	}
 
 	return errFolder
 }
 
-func (n *Notes) addChapter(schema model.Head, note noteFile) error {
+func (n *Notes) addChapter(schema model.Schema, note noteFile) error {
 	if err := addNote(n.Chapters, schema, note); err != nil {
 		return err
 	}
@@ -117,7 +117,7 @@ func (n *Notes) addChapter(schema model.Head, note noteFile) error {
 	return nil
 }
 
-func addNote[T any](notes map[string]T, schema model.Head, note noteFile) error {
+func addNote[T any](notes map[string]T, schema model.Schema, note noteFile) error {
 	loaded, err := model.LoadNote[T](schema, note.properties)
 	if err != nil {
 		return fmt.Errorf("properties: %w", err)
