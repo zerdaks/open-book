@@ -29,6 +29,7 @@ func TestNewPerson(t *testing.T) {
 			},
 			"abraham": {Aliases: model.Aliases{"Abraham"}, Sources: []string{"TIPNR"}},
 			"jacob":   {Aliases: model.Aliases{"Jacob"}, Father: model.Link{Note: "isaac"}, Sources: []string{"TIPNR"}},
+			"judah":   {Aliases: model.Aliases{"Judah"}, Father: model.Link{Note: "jacob"}, Sources: []string{"TIPNR"}},
 			"terah":   {Aliases: model.Aliases{"Terah"}, Sources: []string{"TIPNR"}},
 		},
 		Chapters: map[string]model.Chapter{
@@ -55,8 +56,12 @@ func TestNewPerson(t *testing.T) {
 		PlaceOfDeath: &Link{"Hebron", "/places/hebron/"},
 		MemberOf:     []Link{{"Hebrews", "/groups/hebrews/"}},
 		Certainty:    "probable",
-		Mentions:     []Link{{"1 Chronicles 1:28", "/bible/1-chronicles/1/#v28"}},
-		Sources:      []string{"TIPNR"},
+		FamilyTree: FamilyTree{
+			Ancestors:   []Link{{"Abraham", "/people/abraham/"}},
+			Descendants: []Descendant{{Link{"Jacob", "/people/jacob/"}, []Descendant{{Link{"Judah", "/people/judah/"}, []Descendant{}}}}},
+		},
+		Mentions: []Link{{"1 Chronicles 1:28", "/bible/1-chronicles/1/#v28"}},
+		Sources:  []string{"TIPNR"},
 	}, NewPerson(all, "isaac"))
 
 	// Only what a note must have: the lists are empty, not nil.
@@ -67,6 +72,7 @@ func TestNewPerson(t *testing.T) {
 		Siblings:   []Link{},
 		Children:   []Link{},
 		MemberOf:   []Link{},
+		FamilyTree: FamilyTree{Ancestors: []Link{}, Descendants: []Descendant{}},
 		Mentions:   []Link{},
 		Sources:    []string{"TIPNR"},
 	}, NewPerson(all, "terah"))

@@ -1,0 +1,36 @@
+package pages
+
+import "github.com/zerdaks/open-book/internal/notes"
+
+type FamilyTree struct {
+	Ancestors   []Link       `json:"ancestors"` // earliest first
+	Descendants []Descendant `json:"descendants"`
+}
+
+type Descendant struct {
+	Link
+
+	Children []Descendant `json:"children"`
+}
+
+func newFamilyTree(all *notes.Notes, file string) FamilyTree {
+	tree := all.FamilyTree(file)
+
+	return FamilyTree{
+		Ancestors:   links(all, tree.Ancestors, linkToPerson),
+		Descendants: newDescendants(all, tree.Descendants),
+	}
+}
+
+func newDescendants(all *notes.Notes, list []notes.Descendant) []Descendant {
+	made := make([]Descendant, 0, len(list)) // not nil
+
+	for _, descendant := range list {
+		made = append(made, Descendant{
+			Link:     linkToPerson(all, descendant.Person),
+			Children: newDescendants(all, descendant.Children),
+		})
+	}
+
+	return made
+}
