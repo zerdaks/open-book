@@ -10,6 +10,8 @@ The site's maps load `places.json`, and the new packages cannot make it yet.
   `Border.Reference`, the border's verses as text, such as "Genesis 10:19–20".
 - The note schemas refuse a name with text after its brackets, such as "Haran (city) north",
   so that `ShortName` can cut a name at its brackets. `just check` refuses it from now on.
+- The place schema refuses coordinates without a `place_type`, which decides what the map
+  draws. `just check` refuses it from now on.
 - `internal/notes` gets `BordersOf`, which returns a region's borders in Bible order, by the
   first verse each cites.
 - A new package, `internal/mapdata`, returns every place that has coordinates, with what the
