@@ -45,9 +45,36 @@ func TestPeriodsInOrder(t *testing.T) {
 	assert.Equal(t, []string{"oldest", "a", "b", "no-year"}, names(all.PeriodsInOrder()))
 }
 
-func TestInOrder_EventBeforePeriod(t *testing.T) {
+func TestEventsOf(t *testing.T) {
+	abraham, hebrews := model.Link{Note: "abraham"}, model.Link{Note: "hebrews"}
 	verses := []model.Link{{Note: "genesis-11", Verse: "v26"}}
-	list := []dated{{"a-period", -1996, nil}, {"birth", -1996, verses}, {"undated-period", 0, nil}, {"undated-event", 0, verses}}
+	all := &Notes{
+		Events: map[string]model.Event{
+			"abraham-enters-canaan": {PointInTime: -1921, Participant: []model.Link{abraham}, Verses: verses},
+			"birth-of-abraham":      {PointInTime: -1996, Participant: []model.Link{{Note: "terah"}, abraham}, Verses: verses},
+			"exodus":                {PointInTime: -1491, Participant: []model.Link{hebrews}, Verses: verses},
+			"flood":                 {PointInTime: -2348, Location: []model.Link{{Note: "ararat"}}, Verses: verses},
+		},
+		Periods: map[string]model.Period{"lifetime-of-sarah": {Participant: []model.Link{{Note: "sarah"}}}},
+	}
 
-	assert.Equal(t, []string{"birth", "a-period", "undated-event", "undated-period"}, names(inOrder(list)))
+	assert.Equal(t, []string{"birth-of-abraham", "abraham-enters-canaan"}, names(all.EventsOf("abraham")))
+	assert.Equal(t, []string{"exodus"}, names(all.EventsOf("hebrews")))
+	assert.Empty(t, all.EventsOf("sarah"), "only a period")
+	assert.Empty(t, all.EventsOf("ararat"), "a location")
+}
+
+func TestPeriodsOf(t *testing.T) {
+	abraham, hebrews := model.Link{Note: "abraham"}, model.Link{Note: "hebrews"}
+	all := &Notes{
+		Events: map[string]model.Event{"birth-of-sarah": {Participant: []model.Link{{Note: "sarah"}}}},
+		Periods: map[string]model.Period{
+			"a-sojourn":           {StartTime: -1921, EndTime: -1491, Participant: []model.Link{abraham, hebrews}},
+			"lifetime-of-abraham": {StartTime: -1996, EndTime: -1821, Participant: []model.Link{abraham}},
+		},
+	}
+
+	assert.Equal(t, []string{"lifetime-of-abraham", "a-sojourn"}, names(all.PeriodsOf("abraham")))
+	assert.Equal(t, []string{"a-sojourn"}, names(all.PeriodsOf("hebrews")))
+	assert.Empty(t, all.PeriodsOf("sarah"), "only an event")
 }
