@@ -33,6 +33,17 @@ func TestLinkTo(t *testing.T) {
 	assert.Equal(t, Link{Name: "Patriarchal Age"}, linkToPeriod(all, model.Link{Note: "patriarchal-age"}))
 }
 
+func TestLinkToParticipant(t *testing.T) {
+	all := &notes.Notes{
+		People: map[string]model.Person{"abraham": {Aliases: model.Aliases{"Abraham"}}},
+		Groups: map[string]model.Group{"hebrews": {Aliases: model.Aliases{"Hebrews"}}},
+	}
+
+	assert.Equal(t, Link{"Abraham", "/people/abraham/"}, linkToParticipant(all, model.Link{Note: "abraham"}))
+	assert.Equal(t, Link{"Hebrews", "/groups/hebrews/"}, linkToParticipant(all, model.Link{Note: "hebrews"}))
+	assert.Equal(t, Link{Name: "Pharaoh"}, linkToParticipant(all, model.Link{Note: "pharaoh"}))
+}
+
 func TestLinkToVerse(t *testing.T) {
 	all := &notes.Notes{Chapters: map[string]model.Chapter{"genesis-11": {}}}
 

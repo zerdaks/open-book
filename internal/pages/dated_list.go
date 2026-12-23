@@ -25,8 +25,7 @@ func NewEvents(all *notes.Notes) DatedList {
 	list := DatedList{Centuries: []Century{}} // not nil, which JSON writes as null
 
 	for _, link := range all.EventsInOrder() {
-		event := all.Events[link.Note]
-		list.add(event.Year(), DatedEntry{event.Aliases.Name(), "/events/" + link.Note + "/", event.When()})
+		list.add(all.Events[link.Note].Year(), datedEvent(all, link))
 	}
 
 	return list
@@ -41,6 +40,12 @@ func NewPeriods(all *notes.Notes) DatedList {
 	}
 
 	return list
+}
+
+func datedEvent(all *notes.Notes, link model.Link) DatedEntry {
+	event := all.Events[link.Note]
+
+	return DatedEntry{event.Aliases.Name(), "/events/" + link.Note + "/", event.When()}
 }
 
 // add needs the entries in order. It starts a new century when the year is not

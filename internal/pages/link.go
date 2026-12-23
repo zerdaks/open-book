@@ -53,6 +53,18 @@ func linkToPeriod(all *notes.Notes, link model.Link) Link {
 	return Link{Name: nameFromLink(link)}
 }
 
+func linkToParticipant(all *notes.Notes, link model.Link) Link {
+	if _, ok := all.Person(link); ok {
+		return linkToPerson(all, link)
+	}
+
+	if _, ok := all.Group(link); ok {
+		return linkToGroup(all, link)
+	}
+
+	return Link{Name: nameFromLink(link)}
+}
+
 // linkToVerse has no address if the chapter is not in the vault.
 func linkToVerse(all *notes.Notes, verse model.Link) Link {
 	if _, ok := all.Chapter(verse); ok {
