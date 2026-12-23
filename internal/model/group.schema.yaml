@@ -6,7 +6,7 @@ required: [aliases, instance_of, sources]
 properties:
   aliases:
     description: The note's names, its readable name first. Obsidian's own property.
-    $ref: common.schema.yaml#/$defs/strings
+    $ref: common.schema.yaml#/$defs/names
   instance_of:
     description: The note's type, which is also its folder's.
     const: group

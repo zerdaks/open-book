@@ -91,6 +91,17 @@ $defs:
     uniqueItems: true
     items:
       $ref: "#/$defs/string"
+  names:
+    description: >-
+      A list of names without repeats, each with any brackets at its end, such as
+      "Haran (city)".
+    x-datatype: string
+    type: array
+    minItems: 1
+    uniqueItems: true
+    items:
+      type: string
+      pattern: ^[^)]+\)?$
   place-type:
     description: One of OpenBible.info's place types, such as region.
     x-datatype: string
