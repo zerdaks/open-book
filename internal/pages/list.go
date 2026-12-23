@@ -5,7 +5,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/zerdaks/open-book/internal/notes"
+	"github.com/zerdaks/open-book/internal/model"
 )
 
 // List is what the page that lists the people, places or groups shows.
@@ -19,30 +19,30 @@ type Entry struct {
 	Verses int    `json:"verses,omitempty"` // how many verses name it
 }
 
-func NewPeople(all *notes.Notes) List {
-	entries := make([]Entry, 0, len(all.People)) // not nil, which JSON writes as null
+func NewPeople(people map[string]model.Person) List {
+	entries := make([]Entry, 0, len(people)) // not nil, which JSON writes as null
 
-	for file, person := range all.People {
+	for file, person := range people {
 		entries = append(entries, Entry{person.Aliases.Name(), "/people/" + file + "/", person.VerseCount})
 	}
 
 	return newList(entries)
 }
 
-func NewPlaces(all *notes.Notes) List {
-	entries := make([]Entry, 0, len(all.Places))
+func NewPlaces(places map[string]model.Place) List {
+	entries := make([]Entry, 0, len(places))
 
-	for file, place := range all.Places {
+	for file, place := range places {
 		entries = append(entries, Entry{place.Aliases.Name(), "/places/" + file + "/", place.VerseCount})
 	}
 
 	return newList(entries)
 }
 
-func NewGroups(all *notes.Notes) List {
-	entries := make([]Entry, 0, len(all.Groups))
+func NewGroups(groups map[string]model.Group) List {
+	entries := make([]Entry, 0, len(groups))
 
-	for file, group := range all.Groups {
+	for file, group := range groups {
 		entries = append(entries, Entry{Name: group.Aliases.Name(), Href: "/groups/" + file + "/"})
 	}
 
