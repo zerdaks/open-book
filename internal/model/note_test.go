@@ -41,6 +41,18 @@ func TestLoadNote_UnknownProperty(t *testing.T) {
 	require.ErrorContains(t, err, "nickname")
 }
 
+func TestLoadNote_Names(t *testing.T) {
+	load := func(name string) error {
+		_, err := LoadNote[Group](readSchemas(t).Group, []byte("aliases: ["+name+"]\ninstance_of: group\nsources: [TIPNR]\n"))
+
+		return err
+	}
+
+	require.NoError(t, load("Haran"))
+	require.NoError(t, load("Haran (city)"))
+	require.ErrorContains(t, load("Haran (city) north"), "aliases")
+}
+
 func readSchemas(t *testing.T) *Schemas {
 	t.Helper()
 
