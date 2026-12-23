@@ -41,6 +41,20 @@ func TestAliases_Name(t *testing.T) {
 	assert.Empty(t, Aliases{}.Name())
 }
 
+func TestAliases_ShortName(t *testing.T) {
+	assert.Equal(t, "Haran", Aliases{"Haran (city)", "Charran"}.ShortName())
+	assert.Equal(t, "Canaan", Aliases{"Canaan"}.ShortName())
+	assert.Empty(t, Aliases{}.ShortName())
+}
+
+func TestBorder_Reference(t *testing.T) {
+	genesis := Link{Note: "genesis-10", Verse: "v19", Text: "Genesis 10:19–20"}
+	numbers := Link{Note: "numbers-34", Verse: "v2", Text: "Numbers 34:2"}
+
+	assert.Equal(t, "Genesis 10:19–20", Border{Verses: []Link{genesis}}.Reference())
+	assert.Equal(t, "Genesis 10:19–20, Numbers 34:2", Border{Verses: []Link{genesis, numbers}}.Reference())
+}
+
 func TestPlace_HasSite(t *testing.T) {
 	assert.True(t, Place{CoordinateLocation: []float64{36.8667, 39.0333}}.HasSite())
 	assert.False(t, Place{CoordinateLocation: []float64{}}.HasSite())

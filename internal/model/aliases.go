@@ -1,5 +1,7 @@
 package model
 
+import "strings"
+
 // Aliases holds a note's names, the readable one first.
 type Aliases []string
 
@@ -10,4 +12,11 @@ func (a Aliases) Name() string {
 	}
 
 	return a[0]
+}
+
+// ShortName returns the name without its brackets, such as "Haran" for "Haran (city)".
+func (a Aliases) ShortName() string {
+	short, _, _ := strings.Cut(a.Name(), " (")
+
+	return short
 }
