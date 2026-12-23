@@ -248,11 +248,12 @@ func TestCheck_Pairs(t *testing.T) {
 			"point_in_time: -2348\nend_time: -2347\n": "has point_in_time, so it cannot have start_time or end_time",
 		},
 		"places/ur.md": {
-			"coordinate_location: [30.96, 46.1]\ncoordinate_confidence: 500\n": "",
-			"coordinate_location: []\n":                                        "",
-			"coordinate_location: [30.96, 46.1]\n":                             "has coordinate_location, so it needs coordinate_confidence",
-			"coordinate_confidence: 500\n":                                     "has coordinate_confidence, so it needs coordinate_location",
-			"coordinate_location: []\ncoordinate_confidence: 500\n":            "has coordinate_confidence, so it cannot have an empty coordinate_location",
+			"place_type: [region]\ncoordinate_location: [30.96, 46.1]\ncoordinate_confidence: 500\n": "",
+			"coordinate_location: [30.96, 46.1]\ncoordinate_confidence: 500\n":                       "has coordinate_location, so it needs place_type",
+			"coordinate_location: []\n":                                  "",
+			"place_type: [region]\ncoordinate_location: [30.96, 46.1]\n": "has coordinate_location, so it needs coordinate_confidence",
+			"coordinate_confidence: 500\n":                               "has coordinate_confidence, so it needs coordinate_location",
+			"coordinate_location: []\ncoordinate_confidence: 500\n":      "has coordinate_confidence, so it cannot have an empty coordinate_location",
 		},
 	} {
 		for extra, problem := range want {
