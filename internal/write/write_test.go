@@ -559,6 +559,7 @@ func TestChapter_LargerEventAndPeriod(t *testing.T) {
 	lib := library(t)
 	lib.TheographicEvents = append(lib.TheographicEvents, sources.TheographicEvent{
 		ID: "recc78JIsfuTy7cNu", Title: "Sojourn in Canaan and Egypt", StartDate: "-1920", Duration: "430Y",
+		Verses: sources.IDs{"recVgar4gTGR2K8Qh"},
 	})
 
 	for section, want := range map[string]string{
