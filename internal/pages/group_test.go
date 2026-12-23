@@ -1,0 +1,54 @@
+package pages
+
+import (
+	"testing"
+
+	"github.com/stretchr/testify/assert"
+
+	"github.com/zerdaks/open-book/internal/model"
+	"github.com/zerdaks/open-book/internal/notes"
+)
+
+func TestNewGroup(t *testing.T) {
+	all := &notes.Notes{
+		Groups: map[string]model.Group{
+			"hebrews": {
+				Aliases:   model.Aliases{"Hebrews", "Hebrew"},
+				PartOf:    model.Link{Note: "semites"},
+				Certainty: "probable",
+				Sources:   []string{"TIPNR"},
+			},
+			"levites":   {Aliases: model.Aliases{"Levites"}, PartOf: model.Link{Note: "hebrews"}, Sources: []string{"TIPNR"}},
+			"chaldeans": {Aliases: model.Aliases{"Chaldeans"}, Sources: []string{"TIPNR"}},
+		},
+		People: map[string]model.Person{
+			"abraham": {Aliases: model.Aliases{"Abraham"}, MemberOf: []model.Link{{Note: "hebrews"}}},
+		},
+		Chapters: map[string]model.Chapter{
+			"genesis-14": {Aliases: model.Aliases{"Genesis 14"}, Text: model.ChapterText{Verses: []model.Verse{
+				{Number: 13, ID: "v13", Links: []model.Link{{Note: "hebrews"}}},
+			}}},
+		},
+	}
+
+	assert.Equal(t, Group{
+		Name:       "Hebrews",
+		OtherNames: []string{"Hebrew"},
+		Members:    []Link{{"Abraham", "/people/abraham/"}},
+		PartOf:     &Link{Name: "Semites"},
+		Subgroups:  []Link{{"Levites", "/groups/levites/"}},
+		Certainty:  "probable",
+		Mentions:   []Link{{"Genesis 14:13", "/bible/genesis/14/#v13"}},
+		Sources:    []string{"TIPNR"},
+	}, NewGroup(all, "hebrews"))
+
+	// Only what a note must have: the lists are empty, not nil.
+	assert.Equal(t, Group{
+		Name:       "Chaldeans",
+		OtherNames: []string{},
+		Members:    []Link{},
+		Subgroups:  []Link{},
+		Mentions:   []Link{},
+		Sources:    []string{"TIPNR"},
+	}, NewGroup(all, "chaldeans"))
+}
