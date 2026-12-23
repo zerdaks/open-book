@@ -33,6 +33,15 @@ func TestLinkTo(t *testing.T) {
 	assert.Equal(t, Link{Name: "Patriarchal Age"}, linkToPeriod(all, model.Link{Note: "patriarchal-age"}))
 }
 
+func TestLinkToVerse(t *testing.T) {
+	all := &notes.Notes{Chapters: map[string]model.Chapter{"genesis-11": {}}}
+
+	assert.Equal(t, Link{"Genesis 11:31–32", "/bible/genesis/11/#v31"},
+		linkToVerse(all, model.Link{Note: "genesis-11", Verse: "v31", Text: "Genesis 11:31–32"}))
+	assert.Equal(t, Link{Name: "Genesis 12:1–9"},
+		linkToVerse(all, model.Link{Note: "genesis-12", Verse: "v1", Text: "Genesis 12:1–9"}))
+}
+
 func TestNameFromLink(t *testing.T) {
 	for note, want := range map[string]string{
 		"birth-of-shem":            "Birth of Shem",

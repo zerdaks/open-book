@@ -38,7 +38,7 @@ func NewPlace(all *notes.Notes, file string) Place {
 		SaidToBeTheSameAs:    links(all, place.SaidToBeTheSameAs, linkToPlace),
 		BornHere:             links(all, all.BornIn(file), linkToPerson),
 		DiedHere:             links(all, all.DiedIn(file), linkToPerson),
-		Borders:              linksToBorders(all.BordersOf(file)),
+		Borders:              linksToBorders(all, all.BordersOf(file)),
 		Coordinates:          place.CoordinateLocation,
 		CoordinateConfidence: place.CoordinateConfidence,
 		Certainty:            place.Certainty,
@@ -48,13 +48,12 @@ func NewPlace(all *notes.Notes, file string) Place {
 	}
 }
 
-// linksToBorders links each border to its first verse, as it has no page.
-func linksToBorders(borders []model.Border) []Link {
-	made := make([]Link, 0, len(borders))
+// linksToBorders links to every verse of each border, as a border has no page.
+func linksToBorders(all *notes.Notes, borders []model.Border) []Link {
+	made := make([]Link, 0, len(borders)) // not nil
 
 	for _, border := range borders {
-		first := border.Verses[0]
-		made = append(made, Link{border.Reference(), chapterHref(first.Note) + "#" + first.Verse})
+		made = append(made, links(all, border.Verses, linkToVerse)...)
 	}
 
 	return made

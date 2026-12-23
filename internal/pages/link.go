@@ -53,6 +53,15 @@ func linkToPeriod(all *notes.Notes, link model.Link) Link {
 	return Link{Name: nameFromLink(link)}
 }
 
+// linkToVerse has no address if the chapter is not in the vault.
+func linkToVerse(all *notes.Notes, verse model.Link) Link {
+	if _, ok := all.Chapter(verse); ok {
+		return Link{verse.Text, chapterHref(verse.Note) + "#" + verse.Verse}
+	}
+
+	return Link{Name: verse.Text}
+}
+
 func linksToVerses(verses []model.Link) []Link {
 	made := make([]Link, 0, len(verses))
 
