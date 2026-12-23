@@ -234,7 +234,7 @@ func TestCheck_LinkAndTagForms(t *testing.T) {
 // coordinates and their confidence together.
 func TestCheck_Pairs(t *testing.T) {
 	event := func(extra string) string {
-		return noteFile("aliases:\n  - Flood\ninstance_of: event\nsources:\n  - TIPNR\n"+extra+"chronology: traditional\n", "")
+		return noteFile("aliases:\n  - Flood\ninstance_of: event\nverses:\n  - \"[[genesis-7#^v11|Genesis 7:11]]\"\nsources:\n  - TIPNR\n"+extra+"chronology: traditional\n", "")
 	}
 	place := func(extra string) string {
 		return noteFile("aliases:\n  - Ur\ninstance_of: place\n"+extra+"sources:\n  - TIPNR\n", "")
@@ -379,7 +379,7 @@ func TestCheck_VerseCount(t *testing.T) {
 	assert.Equal(t, []string{
 		`events/flood.md: property "verse_count" is not stored in a event note`,
 	}, check(t, map[string]string{
-		"events/flood.md": noteFile("aliases:\n  - Flood\ninstance_of: event\nsources:\n  - TIPNR\nverse_count: 4\n", ""),
+		"events/flood.md": noteFile("aliases:\n  - Flood\ninstance_of: event\nverses:\n  - \"[[genesis-7#^v11|Genesis 7:11]]\"\nsources:\n  - TIPNR\nverse_count: 4\n", ""),
 	}))
 }
 
@@ -436,7 +436,7 @@ func TestCheck_BorderProperties(t *testing.T) {
 	assert.Equal(t, []string{
 		`events/flood.md: property "style" is not stored in a event note`,
 	}, check(t, map[string]string{
-		"events/flood.md": noteFile("aliases:\n  - Flood\ninstance_of: event\nsources:\n  - TIPNR\nstyle: 1\n", ""),
+		"events/flood.md": noteFile("aliases:\n  - Flood\ninstance_of: event\nverses:\n  - \"[[genesis-7#^v11|Genesis 7:11]]\"\nsources:\n  - TIPNR\nstyle: 1\n", ""),
 	}))
 }
 

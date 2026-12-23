@@ -2,7 +2,7 @@
 $schema: https://json-schema.org/draft/2020-12/schema
 type: object
 additionalProperties: false
-required: [aliases, instance_of, sources]
+required: [aliases, instance_of, verses, sources]
 # A date needs its chronology, and a chronology needs a date. A note has a
 # point_in_time, or a start_time and an end_time.
 dependentRequired:
