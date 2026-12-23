@@ -35,8 +35,7 @@ func NewPeriods(all *notes.Notes) DatedList {
 	list := DatedList{Centuries: []Century{}}
 
 	for _, link := range all.PeriodsInOrder() {
-		period := all.Periods[link.Note]
-		list.add(period.Year(), DatedEntry{period.Aliases.Name(), "/periods/" + link.Note + "/", period.When()})
+		list.add(all.Periods[link.Note].Year(), datedPeriod(all, link))
 	}
 
 	return list
@@ -46,6 +45,12 @@ func datedEvent(all *notes.Notes, link model.Link) DatedEntry {
 	event := all.Events[link.Note]
 
 	return DatedEntry{event.Aliases.Name(), "/events/" + link.Note + "/", event.When()}
+}
+
+func datedPeriod(all *notes.Notes, link model.Link) DatedEntry {
+	period := all.Periods[link.Note]
+
+	return DatedEntry{period.Aliases.Name(), "/periods/" + link.Note + "/", period.When()}
 }
 
 // add needs the entries in order. It starts a new century when the year is not
