@@ -27,6 +27,9 @@ func (n *Notes) Check() error {
 		n.datesFollowInOrder,
 		n.familyLinksAreToPeople,
 		n.placeLinksAreToPlaces,
+		n.groupLinksAreToGroups,
+		n.eventLinksAreToTheirType,
+		n.periodLinksAreToTheirType,
 		n.noOneIsTheirOwnAncestor,
 		n.spousesAreOnBothNotes,
 		n.siblingsAreOnBothNotes,
@@ -167,6 +170,93 @@ func (n *Notes) placeLinksAreToPlaces() error {
 	}
 
 	return nil
+}
+
+func (n *Notes) groupLinksAreToGroups() error {
+	for _, name := range slices.Sorted(maps.Keys(n.People)) {
+		if err := n.areToType(name, n.isGroup, property{"member_of", n.People[name].MemberOf}); err != nil {
+			return err
+		}
+	}
+
+	for _, name := range slices.Sorted(maps.Keys(n.Groups)) {
+		if err := n.areToType(name, n.isGroup, property{"part_of", []model.Link{n.Groups[name].PartOf}}); err != nil {
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (n *Notes) eventLinksAreToTheirType() error {
+	isEvent := func(link model.Link) bool {
+		_, ok := n.Event(link)
+
+		return ok
+	}
+
+	isPlace := func(link model.Link) bool {
+		_, ok := n.Place(link)
+
+		return ok
+	}
+
+	for _, name := range slices.Sorted(maps.Keys(n.Events)) {
+		event := n.Events[name]
+
+		errs := []error{
+			n.areToType(name, isEvent,
+				property{"part_of", []model.Link{event.PartOf}},
+				property{"follows", []model.Link{event.Follows}},
+			),
+			n.areToType(name, n.isPersonOrGroup, property{"participant", event.Participant}),
+			n.areToType(name, isPlace, property{"location", event.Location}),
+			n.areToType(name, n.isPeriod, property{"time_period", []model.Link{event.TimePeriod}}),
+		}
+		for _, err := range errs {
+			if err != nil {
+				return err
+			}
+		}
+	}
+
+	return nil
+}
+
+func (n *Notes) periodLinksAreToTheirType() error {
+	for _, name := range slices.Sorted(maps.Keys(n.Periods)) {
+		period := n.Periods[name]
+
+		errs := []error{
+			n.areToType(name, n.isPersonOrGroup, property{"participant", period.Participant}),
+			n.areToType(name, n.isPeriod, property{"follows", []model.Link{period.Follows}}),
+		}
+		for _, err := range errs {
+			if err != nil {
+				return err
+			}
+		}
+	}
+
+	return nil
+}
+
+func (n *Notes) isGroup(link model.Link) bool {
+	_, ok := n.Group(link)
+
+	return ok
+}
+
+func (n *Notes) isPeriod(link model.Link) bool {
+	_, ok := n.Period(link)
+
+	return ok
+}
+
+func (n *Notes) isPersonOrGroup(link model.Link) bool {
+	_, person := n.Person(link)
+
+	return person || n.isGroup(link)
 }
 
 type property struct {
