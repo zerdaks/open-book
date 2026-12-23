@@ -14,6 +14,7 @@ var (
 	errVerseLink = errors.New("link to a verse that does not exist")
 	errFollows   = errors.New("dated before what it follows")
 	errWrongType = errors.New("link to the wrong type of note")
+	errLoop      = errors.New("is their own ancestor")
 	errOneSided  = errors.New("missing on the other note")
 	errNoPlace   = errors.New("border place has no note")
 	errStyle     = errors.New("style is already used")
@@ -26,6 +27,7 @@ func (n *Notes) Check() error {
 		n.datesFollowInOrder,
 		n.familyLinksAreToPeople,
 		n.placeLinksAreToPlaces,
+		n.noOneIsTheirOwnAncestor,
 		n.spousesAreOnBothNotes,
 		n.siblingsAreOnBothNotes,
 		n.samePlacesAreOnBothNotes,
@@ -183,6 +185,37 @@ func (n *Notes) areToType(note string, isType func(link model.Link) bool, proper
 	}
 
 	return nil
+}
+
+func (n *Notes) noOneIsTheirOwnAncestor() error {
+	for _, name := range slices.Sorted(maps.Keys(n.People)) {
+		if slices.Contains(n.ancestors(name), name) {
+			return fmt.Errorf("%s: %w", name, errLoop)
+		}
+	}
+
+	return nil
+}
+
+// ancestors returns everyone above a person, through fathers and mothers, each
+// once. In a loop, that includes the person.
+func (n *Notes) ancestors(person string) []string {
+	var found []string
+
+	next := []string{person}
+	for len(next) > 0 {
+		child := n.People[next[0]]
+		next = next[1:]
+
+		for _, parent := range []string{child.Father.Note, child.Mother.Note} {
+			if parent != "" && !slices.Contains(found, parent) {
+				found = append(found, parent)
+				next = append(next, parent)
+			}
+		}
+	}
+
+	return found
 }
 
 func (n *Notes) spousesAreOnBothNotes() error {

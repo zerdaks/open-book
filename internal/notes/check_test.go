@@ -104,6 +104,26 @@ func TestCheck_LinksAreToTheRightType(t *testing.T) {
 	require.NoError(t, right.Check())
 }
 
+func TestCheck_NoOneIsTheirOwnAncestor(t *testing.T) {
+	abraham, sarah, isaac, jacob := model.Link{Note: "abraham"}, model.Link{Note: "sarah"}, model.Link{Note: "isaac"}, model.Link{Note: "jacob"}
+
+	loops := map[string]map[string]model.Person{
+		"their own father": {"abraham": {Father: abraham}},
+		"longer":           {"abraham": {Father: jacob}, "isaac": {Father: abraham}, "jacob": {Father: isaac}},
+		"through a mother": {"sarah": {Father: isaac}, "isaac": {Father: abraham, Mother: sarah}},
+	}
+	for name, people := range loops {
+		require.ErrorIs(t, (&Notes{People: people}).Check(), errLoop, name)
+	}
+
+	// Jacob reaches Terah through both of Isaac's parents.
+	terah := model.Link{Note: "terah"}
+	twice := &Notes{People: map[string]model.Person{
+		"terah": {}, "abraham": {Father: terah}, "sarah": {Father: terah}, "isaac": {Father: abraham, Mother: sarah}, "jacob": {Father: isaac},
+	}}
+	require.NoError(t, twice.Check())
+}
+
 func TestCheck_LinksAreOnBothNotes(t *testing.T) {
 	abraham := model.Person{Spouse: []model.Link{{Note: "sarah"}}}
 	sarah := model.Person{Spouse: []model.Link{{Note: "abraham"}}}
