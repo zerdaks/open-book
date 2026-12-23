@@ -72,7 +72,8 @@ properties:
   follows:
     title: Follows
     description: >-
-      An event, or a period. The note is not dated before the one it follows.
+      An event on an event, a period on a period. The note is not dated before the one
+      it follows.
     $ref: common.schema.yaml#/$defs/item
     x-wikidata: P155
     x-gap:

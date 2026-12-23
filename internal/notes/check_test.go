@@ -2,6 +2,7 @@ package notes
 
 import (
 	"os"
+	"strings"
 	"testing"
 
 	"github.com/stretchr/testify/require"
@@ -101,6 +102,52 @@ func TestCheck_LinksAreToTheRightType(t *testing.T) {
 
 	right := notes()
 	right.People["terah"] = model.Person{Father: person, Mother: model.Link{Note: "nobody"}, PlaceOfDeath: place}
+	require.NoError(t, right.Check())
+}
+
+func TestCheck_GroupEventAndPeriodLinks(t *testing.T) {
+	person, place, group := model.Link{Note: "terah"}, model.Link{Note: "ur"}, model.Link{Note: "hebrews"}
+	event, period := model.Link{Note: "flood"}, model.Link{Note: "exile"}
+
+	notes := func() *Notes {
+		return &Notes{
+			People:  map[string]model.Person{"terah": {}},
+			Places:  map[string]model.Place{"ur": {}},
+			Groups:  map[string]model.Group{"hebrews": {}},
+			Events:  map[string]model.Event{"flood": {}},
+			Periods: map[string]model.Period{"exile": {}},
+		}
+	}
+
+	wrong := map[string]func(n *Notes){
+		"member_of":             func(n *Notes) { n.People["x"] = model.Person{MemberOf: []model.Link{place}} },
+		"part_of, a group's":    func(n *Notes) { n.Groups["x"] = model.Group{PartOf: event} },
+		"part_of, an event's":   func(n *Notes) { n.Events["x"] = model.Event{PartOf: group} },
+		"participant, event's":  func(n *Notes) { n.Events["x"] = model.Event{Participant: []model.Link{person, place}} },
+		"participant, period's": func(n *Notes) { n.Periods["x"] = model.Period{Participant: []model.Link{group, place}} },
+		"location":              func(n *Notes) { n.Events["x"] = model.Event{Location: []model.Link{person}} },
+		"time_period":           func(n *Notes) { n.Events["x"] = model.Event{TimePeriod: event} },
+		"follows, an event's":   func(n *Notes) { n.Events["x"] = model.Event{Follows: period} },
+		"follows, a period's":   func(n *Notes) { n.Periods["x"] = model.Period{Follows: event} },
+	}
+	for name, add := range wrong {
+		n := notes()
+		add(n)
+
+		property, _, _ := strings.Cut(name, ",")
+		err := n.Check()
+		require.ErrorIs(t, err, errWrongType, name)
+		require.ErrorContains(t, err, "x: "+errWrongType.Error()+": "+property, name)
+	}
+
+	right := notes()
+	right.People["x"] = model.Person{MemberOf: []model.Link{group}}
+	right.Groups["y"] = model.Group{PartOf: group}
+	right.Events["z"] = model.Event{
+		PartOf: event, Participant: []model.Link{person, group, {Note: "nobody"}}, Location: []model.Link{place},
+		TimePeriod: period, Follows: event,
+	}
+	right.Periods["w"] = model.Period{Participant: []model.Link{person, group}, Follows: period}
 	require.NoError(t, right.Check())
 }
 
