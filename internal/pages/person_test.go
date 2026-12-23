@@ -37,6 +37,12 @@ func TestNewPerson(t *testing.T) {
 				{Number: 28, ID: "v28", Links: []model.Link{{Note: "isaac"}}},
 			}}},
 		},
+		Events: map[string]model.Event{
+			"birth-of-isaac": {Aliases: model.Aliases{"Birth of Isaac"}, Participant: []model.Link{{Note: "isaac"}}, PointInTime: -1896},
+		},
+		Periods: map[string]model.Period{
+			"lifetime-of-isaac": {Aliases: model.Aliases{"Lifetime of Isaac"}, Participant: []model.Link{{Note: "isaac"}}, StartTime: -1896},
+		},
 		Places: map[string]model.Place{"hebron": {Aliases: model.Aliases{"Hebron"}}},
 		Groups: map[string]model.Group{"hebrews": {Aliases: model.Aliases{"Hebrews"}}},
 	}
@@ -60,6 +66,8 @@ func TestNewPerson(t *testing.T) {
 			Ancestors:   []Link{{"Abraham", "/people/abraham/"}},
 			Descendants: []Descendant{{Link{"Jacob", "/people/jacob/"}, []Descendant{{Link{"Judah", "/people/judah/"}, []Descendant{}}}}},
 		},
+		Events:   []Link{{"Birth of Isaac", "/events/birth-of-isaac/"}},
+		Periods:  []Link{{"Lifetime of Isaac", "/periods/lifetime-of-isaac/"}},
 		Mentions: []Link{{"1 Chronicles 1:28", "/bible/1-chronicles/1/#v28"}},
 		Sources:  []string{"TIPNR"},
 	}, NewPerson(all, "isaac"))
@@ -73,6 +81,8 @@ func TestNewPerson(t *testing.T) {
 		Children:   []Link{},
 		MemberOf:   []Link{},
 		FamilyTree: FamilyTree{Ancestors: []Link{}, Descendants: []Descendant{}},
+		Events:     []Link{},
+		Periods:    []Link{},
 		Mentions:   []Link{},
 		Sources:    []string{"TIPNR"},
 	}, NewPerson(all, "terah"))

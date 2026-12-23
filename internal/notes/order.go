@@ -9,47 +9,81 @@ import (
 
 // EventsInOrder returns every event, earliest first.
 func (n *Notes) EventsInOrder() []model.Link {
-	events := make([]dated, 0, len(n.Events))
-	for name, event := range n.Events {
-		events = append(events, dated{name, event.Year(), event.Verses})
+	events := make([]model.Link, 0, len(n.Events))
+	for name := range n.Events {
+		events = append(events, model.Link{Note: name})
 	}
 
-	return inOrder(events)
+	return n.earliestEventFirst(events)
 }
 
 // PeriodsInOrder returns every period, earliest first.
 func (n *Notes) PeriodsInOrder() []model.Link {
-	periods := make([]dated, 0, len(n.Periods))
-	for name, period := range n.Periods {
-		periods = append(periods, dated{name, period.Year(), nil})
+	periods := make([]model.Link, 0, len(n.Periods))
+	for name := range n.Periods {
+		periods = append(periods, model.Link{Note: name})
 	}
 
-	return inOrder(periods)
+	return n.earliestPeriodFirst(periods)
 }
 
-// dated is an event, or a period, which has no verses.
-type dated struct {
-	name   string
-	year   model.Year
-	verses []model.Link
+// EventsOf returns the events that a person or group took part in, earliest
+// first.
+func (n *Notes) EventsOf(note string) []model.Link {
+	var events []model.Link
+
+	for name, event := range n.Events {
+		for _, participant := range event.Participant {
+			if participant.Note == note {
+				events = append(events, model.Link{Note: name})
+			}
+		}
+	}
+
+	return n.earliestEventFirst(events)
 }
 
-// inOrder sorts by year, then first verse, then file name.
-func inOrder(list []dated) []model.Link {
-	slices.SortFunc(list, func(a, b dated) int {
+// PeriodsOf returns the periods that a person or group took part in, earliest
+// first.
+func (n *Notes) PeriodsOf(note string) []model.Link {
+	var periods []model.Link
+
+	for name, period := range n.Periods {
+		for _, participant := range period.Participant {
+			if participant.Note == note {
+				periods = append(periods, model.Link{Note: name})
+			}
+		}
+	}
+
+	return n.earliestPeriodFirst(periods)
+}
+
+// earliestEventFirst sorts by year, then first verse, then file name.
+func (n *Notes) earliestEventFirst(events []model.Link) []model.Link {
+	slices.SortFunc(events, func(a, b model.Link) int {
+		eventA, eventB := n.Events[a.Note], n.Events[b.Note]
+
 		return cmp.Or(
-			compareYears(a.year, b.year),
-			compareFirstVerses(a.verses, b.verses),
-			cmp.Compare(a.name, b.name),
+			compareYears(eventA.Year(), eventB.Year()),
+			compareVerses(firstVerse(eventA.Verses), firstVerse(eventB.Verses)),
+			cmp.Compare(a.Note, b.Note),
 		)
 	})
 
-	links := make([]model.Link, 0, len(list))
-	for _, note := range list {
-		links = append(links, model.Link{Note: note.name})
-	}
+	return events
+}
 
-	return links
+// earliestPeriodFirst sorts by year, then file name.
+func (n *Notes) earliestPeriodFirst(periods []model.Link) []model.Link {
+	slices.SortFunc(periods, func(a, b model.Link) int {
+		return cmp.Or(
+			compareYears(n.Periods[a.Note].Year(), n.Periods[b.Note].Year()),
+			cmp.Compare(a.Note, b.Note),
+		)
+	})
+
+	return periods
 }
 
 // compareYears puts no year last.
@@ -63,19 +97,5 @@ func compareYears(a, b model.Year) int {
 		return -1
 	default:
 		return cmp.Compare(a, b)
-	}
-}
-
-// compareFirstVerses puts no verses last.
-func compareFirstVerses(a, b []model.Link) int {
-	switch {
-	case len(a) == 0 && len(b) == 0:
-		return 0
-	case len(a) == 0:
-		return 1
-	case len(b) == 0:
-		return -1
-	default:
-		return compareVerses(firstVerse(a), firstVerse(b))
 	}
 }

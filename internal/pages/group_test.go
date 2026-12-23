@@ -24,6 +24,12 @@ func TestNewGroup(t *testing.T) {
 		People: map[string]model.Person{
 			"abraham": {Aliases: model.Aliases{"Abraham"}, MemberOf: []model.Link{{Note: "hebrews"}}},
 		},
+		Events: map[string]model.Event{
+			"exodus": {Aliases: model.Aliases{"Exodus"}, Participant: []model.Link{{Note: "hebrews"}}},
+		},
+		Periods: map[string]model.Period{
+			"exile": {Aliases: model.Aliases{"Exile"}, Participant: []model.Link{{Note: "hebrews"}}},
+		},
 		Chapters: map[string]model.Chapter{
 			"genesis-14": {Aliases: model.Aliases{"Genesis 14"}, Text: model.ChapterText{Verses: []model.Verse{
 				{Number: 13, ID: "v13", Links: []model.Link{{Note: "hebrews"}}},
@@ -38,6 +44,8 @@ func TestNewGroup(t *testing.T) {
 		PartOf:     &Link{Name: "Semites"},
 		Subgroups:  []Link{{"Levites", "/groups/levites/"}},
 		Certainty:  "probable",
+		Events:     []Link{{"Exodus", "/events/exodus/"}},
+		Periods:    []Link{{"Exile", "/periods/exile/"}},
 		Mentions:   []Link{{"Genesis 14:13", "/bible/genesis/14/#v13"}},
 		Sources:    []string{"TIPNR"},
 	}, NewGroup(all, "hebrews"))
@@ -48,6 +56,8 @@ func TestNewGroup(t *testing.T) {
 		OtherNames: []string{},
 		Members:    []Link{},
 		Subgroups:  []Link{},
+		Events:     []Link{},
+		Periods:    []Link{},
 		Mentions:   []Link{},
 		Sources:    []string{"TIPNR"},
 	}, NewGroup(all, "chaldeans"))

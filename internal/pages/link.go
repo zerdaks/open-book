@@ -37,6 +37,22 @@ func linkToGroup(all *notes.Notes, link model.Link) Link {
 	return Link{Name: nameFromLink(link)}
 }
 
+func linkToEvent(all *notes.Notes, link model.Link) Link {
+	if event, ok := all.Event(link); ok {
+		return Link{event.Aliases.Name(), "/events/" + link.Note + "/"}
+	}
+
+	return Link{Name: nameFromLink(link)}
+}
+
+func linkToPeriod(all *notes.Notes, link model.Link) Link {
+	if period, ok := all.Period(link); ok {
+		return Link{period.Aliases.Name(), "/periods/" + link.Note + "/"}
+	}
+
+	return Link{Name: nameFromLink(link)}
+}
+
 func linksToVerses(verses []model.Link) []Link {
 	made := make([]Link, 0, len(verses))
 
