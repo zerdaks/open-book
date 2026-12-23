@@ -5,9 +5,9 @@ import "github.com/zerdaks/open-book/internal/notes"
 // Group is what a group's page shows.
 type Group struct {
 	Name       string   `json:"name"`
-	OtherNames []string `json:"otherNames"`
+	OtherNames []string `json:"other_names"`
 	Members    []Link   `json:"members"`
-	PartOf     *Link    `json:"partOf,omitempty"`
+	PartOf     *Link    `json:"part_of,omitempty"`
 	Subgroups  []Link   `json:"subgroups"`
 	Certainty  string   `json:"certainty,omitempty"`
 	Mentions   []Link   `json:"mentions"`
