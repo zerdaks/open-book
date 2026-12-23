@@ -37,8 +37,10 @@ func TestNewPlace(t *testing.T) {
 				{Note: "genesis-10", Verse: "v19", Text: "Genesis 10:19–20"},
 				{Note: "genesis-15", Verse: "v18", Text: "Genesis 15:18"},
 			}},
+			"numbers-border": {BorderOf: canaan, Verses: []model.Link{{Note: "numbers-34", Verse: "v2", Text: "Numbers 34:2"}}},
 		},
 		Chapters: map[string]model.Chapter{
+			"genesis-10": {},
 			"genesis-11": {Aliases: model.Aliases{"Genesis 11"}, Text: model.ChapterText{Verses: []model.Verse{
 				{Number: 31, ID: "v31", Links: []model.Link{canaan}},
 			}}},
@@ -54,7 +56,7 @@ func TestNewPlace(t *testing.T) {
 		SaidToBeTheSameAs:    []Link{{Name: "Phoenicia"}},
 		BornHere:             []Link{{"Isaac", "/people/isaac/"}},
 		DiedHere:             []Link{{"Sarah", "/people/sarah/"}},
-		Borders:              []Link{{"Genesis 10:19–20, Genesis 15:18", "/bible/genesis/10/#v19"}},
+		Borders:              []Link{{"Genesis 10:19–20", "/bible/genesis/10/#v19"}, {Name: "Genesis 15:18"}, {Name: "Numbers 34:2"}},
 		Coordinates:          []float64{32.766667, 35.333333},
 		CoordinateConfidence: 1000,
 		Certainty:            "probable",
