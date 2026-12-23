@@ -5,7 +5,7 @@ import "github.com/zerdaks/open-book/internal/notes"
 // Person is what a person's page shows.
 type Person struct {
 	Name         string     `json:"name"`
-	OtherNames   []string   `json:"otherNames"`
+	OtherNames   []string   `json:"other_names"`
 	Born         string     `json:"born,omitempty"` // "2126 BC"
 	Died         string     `json:"died,omitempty"`
 	Chronology   string     `json:"chronology,omitempty"`
@@ -14,11 +14,11 @@ type Person struct {
 	Spouses      []Link     `json:"spouses"`
 	Siblings     []Link     `json:"siblings"`
 	Children     []Link     `json:"children"`
-	PlaceOfBirth *Link      `json:"placeOfBirth,omitempty"`
-	PlaceOfDeath *Link      `json:"placeOfDeath,omitempty"`
-	MemberOf     []Link     `json:"memberOf"`
+	PlaceOfBirth *Link      `json:"place_of_birth,omitempty"`
+	PlaceOfDeath *Link      `json:"place_of_death,omitempty"`
+	MemberOf     []Link     `json:"member_of"`
 	Certainty    string     `json:"certainty,omitempty"`
-	FamilyTree   FamilyTree `json:"familyTree"`
+	FamilyTree   FamilyTree `json:"family_tree"`
 	Mentions     []Link     `json:"mentions"`
 	Sources      []string   `json:"sources"`
 }

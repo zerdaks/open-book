@@ -33,15 +33,9 @@ linters:
       - path: _test\.go # or in tests
         linters: [forbidigo]
         text: cmd/
-      - path: internal/sources/ # JSON keys are the sources' own, not ours to name
+      - path: internal/sources/theographic.go # JSON keys are the sources' own, not ours to name
         linters: [tagliatelle]
       - path: internal/vault/schema.go # the schemas' keys, such as x-derived, follow JSON Schema's
-        linters: [tagliatelle]
-      - path: internal/model/ # the schemas' keys follow JSON Schema's, and the notes' are snake_case
-        linters: [tagliatelle]
-      - path: internal/write/decisions.go # a decisions file's keys are snake_case, like the note properties it names
-        linters: [tagliatelle]
-      - path: internal/(borders/read|site/places).go # keys named after note properties, which are snake_case
         linters: [tagliatelle]
   settings:
     depguard:
@@ -129,6 +123,11 @@ linters:
     wrapcheck:
       ignore-package-globs:
         - github.com/zerdaks/* # our own packages add their own context
+    tagliatelle:
+      case:
+        rules:
+          json: snake # matches the note properties
+          yaml: snake
 # fail lint on unformatted Go; fix with go fmt
 formatters:
   enable:
