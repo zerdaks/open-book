@@ -80,6 +80,9 @@ nothing says which it is, so they cannot be two lists.
 as today. The verses of an event and of a border both do this. The mentions do not need it, since
 they come from the chapters.
 
+**Each verse of a border is its own link**, so that each can be opened. Today's page has one link
+for all of them, such as "Genesis 10:19–20, Genesis 15:18", which goes to the first.
+
 ## Risks / Trade-offs
 
 - [In `vault/`, no event is part of another, no period follows another, no group is a participant
