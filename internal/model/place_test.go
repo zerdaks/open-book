@@ -8,7 +8,7 @@ import (
 
 func TestPlace(t *testing.T) {
 	for _, file := range []string{"place.yaml", "place-no-site.yaml"} {
-		_, err := LoadNote[Place](readSchemas(t).Place.Head, readTestdata(t, file))
+		_, err := LoadNote[Place](readSchemas(t).Place, readTestdata(t, file))
 		require.NoError(t, err, file)
 	}
 }

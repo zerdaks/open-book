@@ -79,13 +79,3 @@ type CrossReference struct {
 	Link  Link
 	Score *int // nil if it has none
 }
-
-type ChapterSchema struct {
-	Head `yaml:",inline"`
-
-	Properties ChapterProperties `yaml:"properties"`
-}
-
-type ChapterProperties struct {
-	Aliases Property `validate:"required" yaml:"aliases"`
-}

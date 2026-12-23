@@ -9,7 +9,7 @@ import (
 var errNote = errors.New("front matter")
 
 // LoadNote checks the schema first, since YAML loads 2.5 into an int as 2.
-func LoadNote[T any](schema Head, frontMatter []byte) (*T, error) {
+func LoadNote[T any](schema Schema, frontMatter []byte) (*T, error) {
 	var properties any = map[string]any{}
 	if err := decode(frontMatter, &properties); err != nil && !errors.Is(err, io.EOF) {
 		return nil, fmt.Errorf("%w: %w", errNote, err)

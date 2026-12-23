@@ -34,6 +34,13 @@ func TestNoteRules(t *testing.T) {
 	}
 }
 
+func TestLoadNote_UnknownProperty(t *testing.T) {
+	data := append(readTestdata(t, "person.yaml"), "\nnickname: Abe\n"...)
+
+	_, err := LoadNote[Person](readSchemas(t).Person, data)
+	require.ErrorContains(t, err, "nickname")
+}
+
 func readSchemas(t *testing.T) *Schemas {
 	t.Helper()
 

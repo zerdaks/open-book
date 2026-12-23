@@ -7,6 +7,6 @@ import (
 )
 
 func TestChapter(t *testing.T) {
-	_, err := LoadNote[Chapter](readSchemas(t).Chapter.Head, readTestdata(t, "chapter.yaml"))
+	_, err := LoadNote[Chapter](readSchemas(t).Chapter, readTestdata(t, "chapter.yaml"))
 	require.NoError(t, err)
 }
