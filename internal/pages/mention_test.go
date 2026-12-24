@@ -1,0 +1,28 @@
+package pages
+
+import (
+	"testing"
+
+	"github.com/stretchr/testify/assert"
+
+	"github.com/zerdaks/open-book/internal/model"
+	"github.com/zerdaks/open-book/internal/notes"
+)
+
+func TestNewMentions(t *testing.T) {
+	all := &notes.Notes{Chapters: map[string]model.Chapter{
+		"genesis-11": {Aliases: model.Aliases{"Genesis 11"}, Text: model.ChapterText{Verses: []model.Verse{{
+			Number: 29, ID: "v29",
+			Text:  "[[abraham|Abram]] and [[nahor|Nahor]] took wives. ==The wife of [[abraham|Abram]]== was Sarai",
+			Links: []model.Link{{Note: "abraham"}, {Note: "nahor"}, {Note: "abraham"}},
+		}}}},
+	}}
+
+	// Both of his names are marked, and nobody else's.
+	assert.Equal(t, []Mention{{
+		Verse: Link{"Genesis 11:29", "/bible/genesis/11/#v29"},
+		Text: []MentionPart{
+			{"Abram", true}, {Text: " and "}, {Text: "Nahor"}, {Text: " took wives. The wife of "}, {"Abram", true}, {Text: " was Sarai"},
+		},
+	}}, newMentions(all, "abraham"))
+}

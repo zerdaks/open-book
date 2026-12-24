@@ -42,7 +42,7 @@ func TestNewPlace(t *testing.T) {
 		Chapters: map[string]model.Chapter{
 			"genesis-10": {},
 			"genesis-11": {Aliases: model.Aliases{"Genesis 11"}, Text: model.ChapterText{Verses: []model.Verse{
-				{Number: 31, ID: "v31", Links: []model.Link{canaan}},
+				{Number: 31, ID: "v31", Text: "to go to [[canaan-land|Canaan]]", Links: []model.Link{canaan}},
 			}}},
 		},
 	}
@@ -61,7 +61,7 @@ func TestNewPlace(t *testing.T) {
 		CoordinateConfidence: 1000,
 		Certainty:            "probable",
 		Events:               []Link{{"Abraham enters Canaan", "/events/abraham-enters-canaan/"}},
-		Mentions:             []Link{{"Genesis 11:31", "/bible/genesis/11/#v31"}},
+		Mentions:             []Mention{{Link{"Genesis 11:31", "/bible/genesis/11/#v31"}, []MentionPart{{Text: "to go to "}, {"Canaan", true}}}},
 		Sources:              []string{"TIPNR"},
 	}, NewPlace(all, "canaan-land"))
 
@@ -77,7 +77,7 @@ func TestNewPlace(t *testing.T) {
 		DiedHere:          []Link{},
 		Borders:           []Link{},
 		Events:            []Link{},
-		Mentions:          []Link{},
+		Mentions:          []Mention{},
 		Sources:           []string{"TIPNR"},
 	}, NewPlace(all, "hebron"))
 }

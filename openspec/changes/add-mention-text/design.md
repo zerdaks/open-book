@@ -56,7 +56,7 @@ type Mention struct {
 
 type MentionPart struct {
 	Text  string `json:"text"`
-	Named bool   `json:"named,omitempty"` // the page's own name
+	Named bool   `json:"named,omitempty"` // names the page's person, place or group
 }
 ```
 
