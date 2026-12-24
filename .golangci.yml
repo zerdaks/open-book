@@ -41,7 +41,7 @@ linters:
     depguard:
       rules:
         base: # standard library, and the module's own internal packages
-          files: ["$all", "!**/internal/model/*.go", "!**/internal/notes/*.go", "!**/internal/pages/*.go", "!**/internal/vault/*.go", "!**/internal/write/*.go", "!**/internal/borders/*.go", "!**/internal/decision/*.go", "!**/internal/sources/inconsistencies.go", "!**/internal/site/kinds.go", "!**/cmd/**/*.go", "!$test"]
+          files: ["$all", "!**/internal/model/*.go", "!**/internal/notes/*.go", "!**/internal/pages/*.go", "!**/internal/vault/*.go", "!**/internal/write/*.go", "!**/internal/borders/*.go", "!**/internal/decision/*.go", "!**/internal/decisions/*.go", "!**/internal/sources/inconsistencies.go", "!**/internal/site/kinds.go", "!**/cmd/**/*.go", "!$test"]
           allow: [$gostd, github.com/zerdaks/open-book/internal]
         kinds: # reads kinds.yaml
           files: ["**/internal/site/kinds.go"]
@@ -67,6 +67,9 @@ linters:
         decision: # reads decisions files, YAML, checked against a JSON Schema; nothing of the module's own
           files: ["**/internal/decision/*.go", "!$test"]
           allow: [$gostd, go.yaml.in/yaml/v3, github.com/santhosh-tekuri/jsonschema/v6]
+        decisions: # reads every decisions file, each through internal/decision
+          files: ["**/internal/decisions/*.go", "!$test"]
+          allow: [$gostd, github.com/zerdaks/open-book/internal/decision, github.com/zerdaks/open-book/internal/bible]
         write: # reads decisions and writes front matter, both YAML
           files: ["**/internal/write/*.go", "!$test"]
           allow: [$gostd, github.com/zerdaks/open-book/internal, go.yaml.in/yaml/v3]
