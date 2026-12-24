@@ -1,0 +1,20 @@
+package decision
+
+import (
+	"testing"
+
+	"github.com/stretchr/testify/assert"
+)
+
+func TestPlace(t *testing.T) {
+	assert.Equal(t, map[string]Place{"Babylon": {
+		TheographicID:     OneOrMore{"recpqKANUDcRgN4HU", "recO7At5WvGRe0Xsu"},
+		TIPNRID:           "Babylon@Gen.10.10-Rev",
+		Wikidata:          "Q5684",
+		Certainty:         "possible",
+		Choose:            PlaceChoice{LocatedIn: []string{"Shinar"}},
+		OpenBible:         "a217d18",
+		Site:              "mc9a69d",
+		SaidToBeTheSameAs: []string{"Shinar"},
+	}}, loadTestdata(t, "place.yaml").Places)
+}
