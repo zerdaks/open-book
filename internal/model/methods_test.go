@@ -1,7 +1,6 @@
 package model
 
 import (
-	"strings"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -16,12 +15,26 @@ func TestVerse_Highlights(t *testing.T) {
 	assert.False(t, Verse{Text: "Come, let us build"}.Highlighted())
 }
 
-func TestVerse_Replace(t *testing.T) {
-	link := func(l Link) string { return "<" + l.Note + " " + l.Text + ">" }
+func TestVerse_Parts(t *testing.T) {
+	terah := Part{"Terah", &Link{Note: "terah", Text: "Terah"}}
+	abram := Part{"Abram", &Link{Note: "abraham", Text: "Abram"}}
 
-	verse := Verse{Text: "and [[terah|Terah]] took [[abraham|Abram]] his son"}
-	assert.Equal(t, "AND <terah Terah> TOOK <abraham Abram> HIS SON", verse.Replace(link, strings.ToUpper))
-	assert.Equal(t, "THEY SETTLED", Verse{Text: "they settled"}.Replace(link, strings.ToUpper))
+	tests := map[string]struct {
+		text string
+		want []Part
+	}{
+		"text around links":         {"and [[terah|Terah]] took [[abraham|Abram]] his son", []Part{{Text: "and "}, terah, {Text: " took "}, abram, {Text: " his son"}}},
+		"links at both ends":        {"[[terah|Terah]] took [[abraham|Abram]]", []Part{terah, {Text: " took "}, abram}},
+		"no link":                   {"they settled", []Part{{Text: "they settled"}}},
+		"a link in a highlight":     {"and ==[[terah|Terah]] took== his son", []Part{{Text: "and "}, terah, {Text: " took his son"}}},
+		"a link that is not closed": {"and [[terah", []Part{{Text: "and [[terah"}}},
+	}
+
+	for name, test := range tests {
+		t.Run(name, func(t *testing.T) {
+			assert.Equal(t, test.want, Verse{Text: test.text}.Parts())
+		})
+	}
 }
 
 func TestYear(t *testing.T) {

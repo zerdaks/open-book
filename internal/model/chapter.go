@@ -23,6 +23,12 @@ type Verse struct {
 	Links  []Link
 }
 
+// Part is a piece of a verse.
+type Part struct {
+	Text string // as shown, such as "Terah"
+	Link *Link  // nil if it is plain text
+}
+
 // Highlighted reports whether the verse has a highlight.
 func (v Verse) Highlighted() bool {
 	return len(v.Highlights()) > 0
@@ -46,28 +52,34 @@ func (v Verse) Highlights() []string {
 	return highlights
 }
 
-// Replace returns the text with each link written by link, and the text around
-// the links by text.
-func (v Verse) Replace(link func(Link) string, text func(string) string) string {
-	var replaced strings.Builder
+// Parts returns the text in order, split into plain text and links, without the
+// marks of its highlights.
+func (v Verse) Parts() []Part {
+	var parts []Part
 
-	rest := v.Text
+	rest := v.Plain()
 
 	for {
 		before, after, opened := strings.Cut(rest, "[[")
 		inside, next, closed := strings.Cut(after, "]]")
 
 		if !opened || !closed {
-			replaced.WriteString(text(rest))
-
-			return replaced.String()
+			before = rest
 		}
 
-		var l Link
+		if before != "" {
+			parts = append(parts, Part{Text: before})
+		}
 
-		_ = l.UnmarshalText([]byte("[[" + inside + "]]")) // cannot fail with its brackets
+		if !opened || !closed {
+			return parts
+		}
 
-		replaced.WriteString(text(before) + link(l))
+		var link Link
+
+		_ = link.UnmarshalText([]byte("[[" + inside + "]]")) // cannot fail with its brackets
+
+		parts = append(parts, Part{Text: link.Text, Link: &link})
 
 		rest = next
 	}
