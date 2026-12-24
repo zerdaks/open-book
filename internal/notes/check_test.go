@@ -46,7 +46,7 @@ func TestCheck_VerseLinksAreReal(t *testing.T) {
 	}
 }
 
-func TestCheck_DatesFollowInOrder(t *testing.T) {
+func TestCheck_EventsFollowInOrder(t *testing.T) {
 	events := func(year model.Year) *Notes {
 		return &Notes{Events: map[string]model.Event{
 			"birth-of-serug": {PointInTime: -2000},
@@ -57,12 +57,19 @@ func TestCheck_DatesFollowInOrder(t *testing.T) {
 	require.NoError(t, events(-1970).Check())
 	require.NoError(t, events(0).Check(), "has no date")
 	require.ErrorIs(t, events(-2030).Check(), errFollows)
+}
 
-	periods := &Notes{Periods: map[string]model.Period{
-		"exodus":   {StartTime: -1446},
-		"conquest": {StartTime: -1500, Follows: model.Link{Note: "exodus"}},
-	}}
-	require.ErrorIs(t, periods.Check(), errFollows)
+func TestCheck_PeriodsFollowInOrder(t *testing.T) {
+	periods := func(year model.Year) *Notes {
+		return &Notes{Periods: map[string]model.Period{
+			"exodus":   {StartTime: -1446},
+			"conquest": {StartTime: year, Follows: model.Link{Note: "exodus"}},
+		}}
+	}
+
+	require.NoError(t, periods(-1406).Check())
+	require.NoError(t, periods(0).Check(), "has no date")
+	require.ErrorIs(t, periods(-1500).Check(), errFollows)
 }
 
 func TestCheck_LinksAreToTheRightType(t *testing.T) {
