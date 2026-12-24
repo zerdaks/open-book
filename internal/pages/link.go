@@ -74,16 +74,6 @@ func linkToVerse(all *notes.Notes, verse model.Link) Link {
 	return Link{Name: verse.Text}
 }
 
-func linksToVerses(verses []model.Link) []Link {
-	made := make([]Link, 0, len(verses))
-
-	for _, verse := range verses {
-		made = append(made, Link{verse.Text, chapterHref(verse.Note) + "#" + verse.Verse})
-	}
-
-	return made
-}
-
 // chapterHref returns "/bible/genesis/11/" for "genesis-11".
 func chapterHref(note string) string {
 	hyphen := strings.LastIndex(note, "-")

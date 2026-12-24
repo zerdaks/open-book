@@ -2,15 +2,20 @@ package notes
 
 import (
 	"fmt"
-	"slices"
 
 	"github.com/zerdaks/open-book/internal/bible"
 	"github.com/zerdaks/open-book/internal/model"
 )
 
-// Mentions returns a link to each verse that names a note, in Bible order.
-func (n *Notes) Mentions(note string) []model.Link {
-	var mentions []model.Link
+// Mention is a verse that names a note.
+type Mention struct {
+	Link  model.Link // to the verse, such as "Genesis 11:24"
+	Verse model.Verse
+}
+
+// Mentions returns each verse that names a note, in Bible order.
+func (n *Notes) Mentions(note string) []Mention {
+	var mentions []Mention
 
 	for _, book := range bible.Books {
 		for number := 1; number <= book.Chapters; number++ {
@@ -18,9 +23,13 @@ func (n *Notes) Mentions(note string) []model.Link {
 			chapter := n.Chapters[name]
 
 			for _, verse := range chapter.Text.Verses {
-				if slices.ContainsFunc(verse.Links, func(link model.Link) bool { return link.Note == note }) {
-					text := fmt.Sprintf("%s:%d", chapter.Aliases.Name(), verse.Number)
-					mentions = append(mentions, model.Link{Note: name, Verse: verse.ID, Text: text})
+				for _, link := range verse.Links {
+					if link.Note == note {
+						text := fmt.Sprintf("%s:%d", chapter.Aliases.Name(), verse.Number)
+						mentions = append(mentions, Mention{model.Link{Note: name, Verse: verse.ID, Text: text}, verse})
+
+						break // a verse that names the note twice is listed once
+					}
 				}
 			}
 		}

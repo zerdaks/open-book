@@ -21,7 +21,7 @@ type Person struct {
 	FamilyTree   FamilyTree `json:"family_tree"`
 	Events       []Link     `json:"events"`
 	Periods      []Link     `json:"periods"`
-	Mentions     []Link     `json:"mentions"`
+	Mentions     []Mention  `json:"mentions"`
 	Sources      []string   `json:"sources"`
 }
 
@@ -48,7 +48,7 @@ func NewPerson(all *notes.Notes, file string) Person {
 		FamilyTree:   newFamilyTree(all, file),
 		Events:       links(all, all.EventsOf(file), linkToEvent),
 		Periods:      links(all, all.PeriodsOf(file), linkToPeriod),
-		Mentions:     linksToVerses(all.Mentions(file)),
+		Mentions:     newMentions(all, file),
 		Sources:      person.Sources,
 	}
 }

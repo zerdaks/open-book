@@ -34,7 +34,7 @@ func TestNewPerson(t *testing.T) {
 		},
 		Chapters: map[string]model.Chapter{
 			"1-chronicles-1": {Aliases: model.Aliases{"1 Chronicles 1"}, Text: model.ChapterText{Verses: []model.Verse{
-				{Number: 28, ID: "v28", Links: []model.Link{{Note: "isaac"}}},
+				{Number: 28, ID: "v28", Text: "The sons of Abraham: [[isaac|Isaac]]", Links: []model.Link{{Note: "isaac"}}},
 			}}},
 		},
 		Events: map[string]model.Event{
@@ -68,7 +68,7 @@ func TestNewPerson(t *testing.T) {
 		},
 		Events:   []Link{{"Birth of Isaac", "/events/birth-of-isaac/"}},
 		Periods:  []Link{{"Lifetime of Isaac", "/periods/lifetime-of-isaac/"}},
-		Mentions: []Link{{"1 Chronicles 1:28", "/bible/1-chronicles/1/#v28"}},
+		Mentions: []Mention{{Link{"1 Chronicles 1:28", "/bible/1-chronicles/1/#v28"}, []MentionPart{{Text: "The sons of Abraham: "}, {"Isaac", true}}}},
 		Sources:  []string{"TIPNR"},
 	}, NewPerson(all, "isaac"))
 
@@ -83,7 +83,7 @@ func TestNewPerson(t *testing.T) {
 		FamilyTree: FamilyTree{Ancestors: []Link{}, Descendants: []Descendant{}},
 		Events:     []Link{},
 		Periods:    []Link{},
-		Mentions:   []Link{},
+		Mentions:   []Mention{},
 		Sources:    []string{"TIPNR"},
 	}, NewPerson(all, "terah"))
 }

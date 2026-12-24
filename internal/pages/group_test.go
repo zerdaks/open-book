@@ -32,7 +32,7 @@ func TestNewGroup(t *testing.T) {
 		},
 		Chapters: map[string]model.Chapter{
 			"genesis-14": {Aliases: model.Aliases{"Genesis 14"}, Text: model.ChapterText{Verses: []model.Verse{
-				{Number: 13, ID: "v13", Links: []model.Link{{Note: "hebrews"}}},
+				{Number: 13, ID: "v13", Text: "Abram the [[hebrews|Hebrew]]", Links: []model.Link{{Note: "hebrews"}}},
 			}}},
 		},
 	}
@@ -46,7 +46,7 @@ func TestNewGroup(t *testing.T) {
 		Certainty:  "probable",
 		Events:     []Link{{"Exodus", "/events/exodus/"}},
 		Periods:    []Link{{"Exile", "/periods/exile/"}},
-		Mentions:   []Link{{"Genesis 14:13", "/bible/genesis/14/#v13"}},
+		Mentions:   []Mention{{Link{"Genesis 14:13", "/bible/genesis/14/#v13"}, []MentionPart{{Text: "Abram the "}, {"Hebrew", true}}}},
 		Sources:    []string{"TIPNR"},
 	}, NewGroup(all, "hebrews"))
 
@@ -58,7 +58,7 @@ func TestNewGroup(t *testing.T) {
 		Subgroups:  []Link{},
 		Events:     []Link{},
 		Periods:    []Link{},
-		Mentions:   []Link{},
+		Mentions:   []Mention{},
 		Sources:    []string{"TIPNR"},
 	}, NewGroup(all, "chaldeans"))
 }
