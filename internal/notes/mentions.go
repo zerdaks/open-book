@@ -17,19 +17,17 @@ type Mention struct {
 func (n *Notes) Mentions(note string) []Mention {
 	var mentions []Mention
 
-	for _, book := range bible.Books {
-		for number := 1; number <= book.Chapters; number++ {
-			name := bible.Chapter{Book: book, Number: number}.String()
-			chapter := n.Chapters[name]
+	for _, inBible := range bible.Chapters {
+		name := inBible.String()
+		chapter := n.Chapters[name]
 
-			for _, verse := range chapter.Text.Verses {
-				for _, link := range verse.Links {
-					if link.Note == note {
-						text := fmt.Sprintf("%s:%d", chapter.Aliases.Name(), verse.Number)
-						mentions = append(mentions, Mention{model.Link{Note: name, Verse: verse.ID, Text: text}, verse})
+		for _, verse := range chapter.Text.Verses {
+			for _, link := range verse.Links {
+				if link.Note == note {
+					text := fmt.Sprintf("%s:%d", chapter.Aliases.Name(), verse.Number)
+					mentions = append(mentions, Mention{model.Link{Note: name, Verse: verse.ID, Text: text}, verse})
 
-						break // a verse that names the note twice is listed once
-					}
+					break // a verse that names the note twice is listed once
 				}
 			}
 		}
