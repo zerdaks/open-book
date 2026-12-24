@@ -61,8 +61,9 @@ folder and ignores any other file, as `just write` does.
 
 **A file name can be used once, across all types and chapters,** since notes cannot share a name
 across folders. This also refuses one name decided twice. The error gives both names and both files.
-The function that turns "Haran (city)" into `haran-city` is copied from `vault.Slug`, since the new
-code does not use `internal/vault`.
+"Haran (city)" makes `haran-city`: the name in lowercase, without apostrophes, and with a hyphen for
+everything else that is not a letter from A to Z or a digit. Unlike `vault.Slug`, it has no list of
+accented letters, since names are the common English ones.
 
 **`Check` returns the first rule broken,** as `notes.Check` does, and goes through names in order so
 that the error is always the same. The details of each rule:
@@ -83,7 +84,9 @@ The `wikidata` part of rule 1 is new. The rest is in today's writer.
 
 ## Risks / Trade-offs
 
-- [`decisions.schema.yaml` and `vault.Slug` exist twice until the new writer replaces the old one] ->
-  a change to one must be made to the other. The old copies go with the old writer.
+- [`decisions.schema.yaml` exists twice until the new writer replaces the old one] -> a change to one
+  must be made to the other. The old copy goes with the old writer.
+- [An accented letter becomes a hyphen in a file name] -> no name has one today. The odd file name
+  would show in the review of the notes.
 - [`Decisions` does not keep which file an entry came from] -> an error from `Check` names the
   entries, but not their files. Names are unique, so a search finds them.

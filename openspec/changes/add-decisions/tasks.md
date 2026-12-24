@@ -6,9 +6,9 @@
 
 ## 2. Every file
 
-- [ ] 2.1 Add `internal/decisions` with `Decisions` and `Load`, and add the package to `.golangci.yml`; verify with `just lint` and `just test`, with a test of two chapters, one of them empty, and of what is refused: a bad file, a file that isn't named after a chapter, a name that makes no file name, a name decided in two chapters, and two names of different types that make the same file name
-- [ ] 2.2 Add `Check` with its six rules, one function each; verify with `just lint` and `just test`, with a test per rule in which one entry breaks it, for rule 1 with each of its four IDs, and a test of what the rules allow: a group and a place with one `tipnr_id`, a link to `~`, an ID skipped in some verses, and a spouse with no choice or no entry
+- [x] 2.1 Add `internal/decisions` with `Decisions` and `Load`, and add the package to `.golangci.yml`; verify with `just lint` and `just test`, with a test of two chapters, one of them empty, and of what is refused: a bad file, a file that isn't named after a chapter, a name that makes no file name, a name decided in two chapters, and two names of different types that make the same file name
+- [x] 2.2 Add `Check` with its six rules, one function each; verify with `just lint` and `just test`, with a test per rule in which one entry breaks it, for rule 1 with each of its four IDs, and a test of what the rules allow: a group and a place with one `tipnr_id`, a link to `~`, an ID skipped in some verses, and a spouse with no choice or no entry
 
 ## 3. The real decisions
 
-- [ ] 3.1 Load and check `agent/decisions` once; verify that there are no problems, and that it has 28 people, 10 places, 1 group, 21 events, 11 periods, 72 links in 25 verses and 7 skipped IDs
+- [x] 3.1 Load and check `agent/decisions` once; verify that there are no problems, and that it has 28 people, 10 places, 1 group, 21 events, 11 periods, 72 links in 25 verses and 7 skipped IDs

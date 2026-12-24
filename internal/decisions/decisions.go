@@ -1,0 +1,141 @@
+// Package decisions loads the agent's decisions on every chapter and checks that they agree.
+package decisions
+
+import (
+	"errors"
+	"fmt"
+	"io/fs"
+	"maps"
+	"slices"
+	"strings"
+
+	"github.com/zerdaks/open-book/internal/bible"
+	"github.com/zerdaks/open-book/internal/decision"
+)
+
+var (
+	errNoFileName   = errors.New("name makes no file name")
+	errUsedFileName = errors.New("file name is already used")
+)
+
+// Decisions holds the entries of every chapter by their readable names, such as
+// "Haran (city)". Links and Skips have every chapter that has a file, even an empty one.
+type Decisions struct {
+	People  map[string]decision.Person
+	Places  map[string]decision.Place
+	Groups  map[string]decision.Group
+	Events  map[string]decision.Event
+	Periods map[string]decision.Period
+	Links   map[string]map[int][]decision.Link  // by chapter, such as "genesis-11", then verse number
+	Skips   map[string]map[string]decision.Skip // by chapter, then source ID
+}
+
+// Load reads each .yaml file in the folder, and stops at the first bad one.
+func Load(folder fs.FS) (*Decisions, error) {
+	schema, err := decision.LoadSchema()
+	if err != nil {
+		return nil, fmt.Errorf("loading decisions: %w", err)
+	}
+
+	files, err := fs.Glob(folder, "*.yaml")
+	if err != nil {
+		return nil, fmt.Errorf("loading decisions: %w", err)
+	}
+
+	all := &Decisions{
+		People:  map[string]decision.Person{},
+		Places:  map[string]decision.Place{},
+		Groups:  map[string]decision.Group{},
+		Events:  map[string]decision.Event{},
+		Periods: map[string]decision.Period{},
+		Links:   map[string]map[int][]decision.Link{},
+		Skips:   map[string]map[string]decision.Skip{},
+	}
+
+	used := fileNames{}
+
+	for _, file := range files {
+		chapter := strings.TrimSuffix(file, ".yaml")
+		if _, err := bible.ParseChapter(chapter); err != nil {
+			return nil, fmt.Errorf("%s: %w", file, err)
+		}
+
+		data, err := fs.ReadFile(folder, file)
+		if err != nil {
+			return nil, fmt.Errorf("reading decisions: %w", err)
+		}
+
+		loaded, err := decision.Load(schema, data)
+		if err != nil {
+			return nil, fmt.Errorf("%s: %w", file, err)
+		}
+
+		if err := used.add(file, loaded); err != nil {
+			return nil, fmt.Errorf("%s: %w", file, err)
+		}
+
+		all.add(chapter, loaded)
+	}
+
+	return all, nil
+}
+
+func (d *Decisions) add(chapter string, loaded *decision.Decision) {
+	maps.Copy(d.People, loaded.People)
+	maps.Copy(d.Places, loaded.Places)
+	maps.Copy(d.Groups, loaded.Groups)
+	maps.Copy(d.Events, loaded.Events)
+	maps.Copy(d.Periods, loaded.Periods)
+
+	d.Links[chapter] = loaded.Links
+	d.Skips[chapter] = loaded.Skip
+}
+
+// names returns the names of every entry, in order.
+func (d *Decisions) names() []string {
+	names := slices.Concat(
+		slices.Collect(maps.Keys(d.People)),
+		slices.Collect(maps.Keys(d.Places)),
+		slices.Collect(maps.Keys(d.Groups)),
+		slices.Collect(maps.Keys(d.Events)),
+		slices.Collect(maps.Keys(d.Periods)),
+	)
+	slices.Sort(names)
+
+	return names
+}
+
+// fileNames holds the entry that uses each file name, such as "haran-city".
+type fileNames map[string]entry
+
+type entry struct {
+	name string // "Haran (city)"
+	file string // "genesis-11.yaml"
+}
+
+// add refuses a file name used by an entry of any type, since notes cannot share a
+// name across folders.
+func (f fileNames) add(file string, loaded *decision.Decision) error {
+	names := slices.Concat(
+		slices.Sorted(maps.Keys(loaded.People)),
+		slices.Sorted(maps.Keys(loaded.Places)),
+		slices.Sorted(maps.Keys(loaded.Groups)),
+		slices.Sorted(maps.Keys(loaded.Events)),
+		slices.Sorted(maps.Keys(loaded.Periods)),
+	)
+
+	for _, name := range names {
+		fileName := newFileName(name)
+		if fileName == "" {
+			return fmt.Errorf("%w: %q", errNoFileName, name)
+		}
+
+		if other, ok := f[fileName]; ok {
+			return fmt.Errorf("%w: %q makes %q, as %q does in %s", errUsedFileName, name, fileName, other.name, other.file)
+		}
+
+		f[fileName] = entry{name, file}
+	}
+
+	return nil
+}

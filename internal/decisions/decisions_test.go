@@ -1,0 +1,106 @@
+package decisions
+
+import (
+	"testing"
+	"testing/fstest"
+
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+
+	"github.com/zerdaks/open-book/internal/decision"
+)
+
+func TestLoad(t *testing.T) {
+	all, err := load(map[string]string{
+		"genesis-11.yaml": `
+people: {Abraham: {theographic_id: rec1}}
+places: {Haran (city): {theographic_id: rec2}}
+groups: {Chaldeans: {theographic_id: rec3}}
+events: {Tower of Babel: {theographic_id: rec4}}
+periods: {Lifetime of Abraham: {theographic_id: rec5}}
+links: {31: [Abram: Abraham, Haran: Haran (city)]}
+skip: {rec9: everywhere}
+`,
+		"genesis-12.yaml": `
+people: {Hagar: {theographic_id: rec6}}
+links: {1: [Abram: Abraham]}
+skip: {rec9: [2]}
+`,
+		"genesis-13.yaml": "# names nobody\n",
+		"notes.txt":       "not a decisions file",
+	})
+	require.NoError(t, err)
+
+	assert.Equal(t, &Decisions{
+		People: map[string]decision.Person{
+			"Abraham": {TheographicID: decision.OneOrMore{"rec1"}},
+			"Hagar":   {TheographicID: decision.OneOrMore{"rec6"}},
+		},
+		Places:  map[string]decision.Place{"Haran (city)": {TheographicID: decision.OneOrMore{"rec2"}}},
+		Groups:  map[string]decision.Group{"Chaldeans": {TheographicID: decision.OneOrMore{"rec3"}}},
+		Events:  map[string]decision.Event{"Tower of Babel": {TheographicID: decision.OneOrMore{"rec4"}}},
+		Periods: map[string]decision.Period{"Lifetime of Abraham": {TheographicID: decision.OneOrMore{"rec5"}}},
+		Links: map[string]map[int][]decision.Link{
+			"genesis-11": {31: {{Words: "Abram", Name: "Abraham"}, {Words: "Haran", Name: "Haran (city)"}}},
+			"genesis-12": {1: {{Words: "Abram", Name: "Abraham"}}},
+			"genesis-13": nil,
+		},
+		Skips: map[string]map[string]decision.Skip{
+			"genesis-11": {"rec9": {Everywhere: true}},
+			"genesis-12": {"rec9": {Verses: []int{2}}},
+			"genesis-13": nil,
+		},
+	}, all)
+}
+
+func TestLoad_Refuses(t *testing.T) {
+	tests := map[string]struct {
+		files map[string]string
+		want  []string
+	}{
+		"a bad file": {
+			map[string]string{"genesis-11.yaml": "people: {Lot: {nickname: L}}"},
+			[]string{"genesis-11.yaml", "nickname"},
+		},
+		"a file not named after a chapter": {
+			map[string]string{"genesis-51.yaml": ""},
+			[]string{"genesis-51.yaml", "not a chapter"},
+		},
+		"a name that makes no file name": {
+			map[string]string{"genesis-11.yaml": `people: {"(?)": {theographic_id: rec1}}`},
+			[]string{"genesis-11.yaml", errNoFileName.Error(), `"(?)"`},
+		},
+		"a name decided in two chapters": {
+			map[string]string{
+				"genesis-11.yaml": "people: {Lot: {theographic_id: rec1}}",
+				"genesis-12.yaml": "people: {Lot: {theographic_id: rec1}}",
+			},
+			[]string{"genesis-12.yaml", errUsedFileName.Error(), `"Lot"`, "genesis-11.yaml"},
+		},
+		"two types with one file name": {
+			map[string]string{"genesis-11.yaml": `
+people: {Haran-city: {theographic_id: rec1}}
+places: {Haran (city): {theographic_id: rec2}}
+`},
+			[]string{"genesis-11.yaml", errUsedFileName.Error(), `"Haran (city)"`, `"Haran-city"`},
+		},
+	}
+
+	for name, test := range tests {
+		t.Run(name, func(t *testing.T) {
+			_, err := load(test.files)
+			for _, want := range test.want {
+				require.ErrorContains(t, err, want)
+			}
+		})
+	}
+}
+
+func load(files map[string]string) (*Decisions, error) {
+	folder := fstest.MapFS{}
+	for name, data := range files {
+		folder[name] = &fstest.MapFile{Data: []byte(data)}
+	}
+
+	return Load(folder)
+}
