@@ -30,52 +30,56 @@
 #     reccZB8SVU5bEMcgo: everywhere
 #     recOdl9oB4UWmbiqP: [15]
 $schema: https://json-schema.org/draft/2020-12/schema
-type: object
-additionalProperties: false
-properties:
-  people:
-    description: The people the chapter names, by readable name.
-    type: object
-    additionalProperties:
-      $ref: "#/$defs/person"
-  places:
-    description: The places, by readable name.
-    type: object
-    additionalProperties:
-      $ref: "#/$defs/place"
-  groups:
-    description: The groups, by readable name.
-    type: object
-    additionalProperties:
-      $ref: "#/$defs/group"
-  events:
-    description: The events, by readable name.
-    type: object
-    additionalProperties:
-      $ref: "#/$defs/event"
-  periods:
-    description: The periods, by readable name.
-    type: object
-    additionalProperties:
-      $ref: "#/$defs/period"
-  links:
-    description: >-
-      Each verse's links, by verse number, in the verse's order: one item per link, the
-      translation's words then the entity's readable name, or ~ to leave the words
-      plain.
-    type: object
-    propertyNames:
-      $ref: "#/$defs/verse-number"
-    additionalProperties:
-      type: array
-      items:
-        $ref: "#/$defs/link"
-  skip:
-    description: Source IDs not to follow, each everywhere or in some verses.
-    type: object
-    additionalProperties:
-      $ref: "#/$defs/skipped"
+$ref: "#/$defs/decision"
 $defs:
+  # The root: one decisions file.
+  decision:
+    type: object
+    additionalProperties: false
+    properties:
+      people:
+        description: The people the chapter names, by readable name.
+        type: object
+        additionalProperties:
+          $ref: "#/$defs/person"
+      places:
+        description: The places, by readable name.
+        type: object
+        additionalProperties:
+          $ref: "#/$defs/place"
+      groups:
+        description: The groups, by readable name.
+        type: object
+        additionalProperties:
+          $ref: "#/$defs/group"
+      events:
+        description: The events, by readable name.
+        type: object
+        additionalProperties:
+          $ref: "#/$defs/event"
+      periods:
+        description: The periods, by readable name.
+        type: object
+        additionalProperties:
+          $ref: "#/$defs/period"
+      links:
+        description: >-
+          Each verse's links, by verse number, in the verse's order: one item per link, the
+          translation's words then the entity's readable name, or ~ to leave the words
+          plain.
+        type: object
+        propertyNames:
+          $ref: "#/$defs/verse-number"
+        additionalProperties:
+          type: array
+          items:
+            $ref: "#/$defs/link"
+      skip:
+        description: Source IDs not to follow, each everywhere or in some verses.
+        type: object
+        additionalProperties:
+          $ref: "#/$defs/skip"
+
   # Each type of entity: the fields it may have, and the IDs it needs one of.
   person:
     type: object
@@ -93,7 +97,7 @@ $defs:
       certainty:
         $ref: "#/$defs/certainty"
       choose:
-        $ref: "#/$defs/choose"
+        $ref: "#/$defs/person-choice"
   place:
     type: object
     additionalProperties: false
@@ -102,6 +106,8 @@ $defs:
       - required: [tipnr_id]
     properties:
       <<: *identified
+      choose:
+        $ref: "#/$defs/place-choice"
       openbible:
         description: >-
           OpenBible.info's ID for the place, where the links from its Theographic records
@@ -116,6 +122,7 @@ $defs:
           Shinar another name for Babylon. Written on both notes.
         type: array
         minItems: 1
+        uniqueItems: true
         items:
           $ref: "#/$defs/name"
   group:
@@ -124,7 +131,10 @@ $defs:
     anyOf:
       - required: [theographic_id]
       - required: [tipnr_id]
-    properties: *identified
+    properties:
+      <<: *identified
+      choose:
+        $ref: "#/$defs/group-choice"
   event:
     type: object
     additionalProperties: false
@@ -155,7 +165,7 @@ $defs:
       certainty:
         $ref: "#/$defs/certainty"
       choose:
-        $ref: "#/$defs/choose"
+        $ref: "#/$defs/event-choice"
   period:
     type: object
     additionalProperties: false
@@ -168,7 +178,7 @@ $defs:
       certainty:
         $ref: "#/$defs/certainty"
       choose:
-        $ref: "#/$defs/choose"
+        $ref: "#/$defs/period-choice"
 
   # Each field, and the form of its value.
   theographic_id:
@@ -181,6 +191,7 @@ $defs:
       - $ref: "#/$defs/theographic-id"
       - type: array
         minItems: 1
+        uniqueItems: true
         items:
           $ref: "#/$defs/theographic-id"
   tipnr_id:
@@ -199,17 +210,99 @@ $defs:
     $comment: How sure the identification is. Leave it out when certain.
     description: '"probable" or "possible".'
     enum: [probable, possible]
-  choose:
-    $comment: >-
-      Each property the decisions settle among what the sources give, such as
-      located_in, with readable names among those the sources give, or [] to leave the
-      property out. A date or coordinate_location, which one source gives, can only be
-      left out. A property the writer works out, such as verse_count, cannot be chosen.
+  # What each type can have under choose: each property the decisions settle among what
+  # the sources give, such as located_in. A property the writer works out, such as
+  # verse_count, cannot be chosen.
+  person-choice:
     type: object
-    additionalProperties:
-      type: array
-      items:
-        $ref: "#/$defs/name"
+    additionalProperties: false
+    properties:
+      father:
+        $ref: "#/$defs/choose-one"
+      mother:
+        $ref: "#/$defs/choose-one"
+      spouse:
+        $ref: "#/$defs/choose-several"
+      sibling:
+        $ref: "#/$defs/choose-several"
+      date_of_birth:
+        $ref: "#/$defs/leave-out"
+      date_of_death:
+        $ref: "#/$defs/leave-out"
+      place_of_birth:
+        $ref: "#/$defs/choose-one"
+      place_of_death:
+        $ref: "#/$defs/choose-one"
+      member_of:
+        $ref: "#/$defs/choose-several"
+  place-choice:
+    type: object
+    additionalProperties: false
+    properties:
+      located_in:
+        $ref: "#/$defs/choose-one"
+      coordinate_location:
+        $ref: "#/$defs/leave-out"
+  group-choice:
+    type: object
+    additionalProperties: false
+    properties:
+      part_of:
+        $ref: "#/$defs/choose-one"
+  event-choice:
+    type: object
+    additionalProperties: false
+    properties:
+      part_of:
+        $ref: "#/$defs/choose-one"
+      participant:
+        $ref: "#/$defs/choose-several"
+      location:
+        $ref: "#/$defs/choose-several"
+      time_period:
+        $ref: "#/$defs/choose-one"
+      follows:
+        $ref: "#/$defs/choose-one"
+      point_in_time:
+        $ref: "#/$defs/leave-out"
+      start_time:
+        $ref: "#/$defs/leave-out"
+      end_time:
+        $ref: "#/$defs/leave-out"
+  period-choice:
+    type: object
+    additionalProperties: false
+    properties:
+      participant:
+        $ref: "#/$defs/choose-several"
+      follows:
+        $ref: "#/$defs/choose-one"
+      point_in_time:
+        $ref: "#/$defs/leave-out"
+      start_time:
+        $ref: "#/$defs/leave-out"
+      end_time:
+        $ref: "#/$defs/leave-out"
+  choose-one:
+    description: >-
+      A list of one readable name among those the sources give, such as [Paddan-aram], or
+      [] to leave the property out.
+    type: array
+    maxItems: 1
+    items:
+      $ref: "#/$defs/name"
+  choose-several:
+    description: >-
+      A list of different readable names among those the sources give, such as [Sarah,
+      Hagar], or [] to leave the property out.
+    type: array
+    uniqueItems: true
+    items:
+      $ref: "#/$defs/name"
+  leave-out:
+    description: "[], since a date or coordinate_location, which one source gives, can only be left out."
+    type: array
+    maxItems: 0
   passages:
     description: >-
       An OSIS verse or range, such as Gen.15.7-21, Gen.15.7-16.3 or Exod.19.1-Exod.24.11,
@@ -219,6 +312,7 @@ $defs:
       - $ref: "#/$defs/passage"
       - type: array
         minItems: 1
+        uniqueItems: true
         items:
           $ref: "#/$defs/passage"
   passage:
@@ -246,12 +340,13 @@ $defs:
   words:
     description: Words of the translation, such as Abram.
     pattern: \S
-  skipped:
+  skip:
     description: '"everywhere", or a list of the chapter''s verse numbers.'
     anyOf:
       - const: everywhere
       - type: array
         minItems: 1
+        uniqueItems: true
         items:
           type: integer
           minimum: 1

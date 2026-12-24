@@ -5,27 +5,29 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"maps"
+	"slices"
 
 	"go.yaml.in/yaml/v3"
 )
 
 var errDecisions = errors.New("decisions")
 
-// Chapter holds the decisions file of one chapter. Each entry is held by its readable name,
+// Decision holds the decisions file of one chapter. Each entry is held by its readable name,
 // such as "Haran (city)".
-type Chapter struct {
-	People  map[string]Person `validate:"dive" yaml:"people"`
-	Places  map[string]Place  `validate:"dive" yaml:"places"`
-	Groups  map[string]Group  `validate:"dive" yaml:"groups"`
-	Events  map[string]Event  `validate:"dive" yaml:"events"`
-	Periods map[string]Period `validate:"dive" yaml:"periods"`
-	Links   map[int][]Link    `yaml:"links"`                // by verse number
-	Skip    map[string]Skip   `validate:"dive" yaml:"skip"` // by source ID
+type Decision struct {
+	People  map[string]Person `yaml:"people"`
+	Places  map[string]Place  `yaml:"places"`
+	Groups  map[string]Group  `yaml:"groups"`
+	Events  map[string]Event  `yaml:"events"`
+	Periods map[string]Period `yaml:"periods"`
+	Links   map[int][]Link    `yaml:"links"` // by verse number
+	Skip    map[string]Skip   `yaml:"skip"`  // by source ID
 }
 
 // Load reads one decisions file, which is empty if the chapter names nobody. It
 // checks the schema first, since YAML loads 2.5 into an int as 2.
-func Load(schema *Schema, data []byte) (*Chapter, error) {
+func Load(schema *Schema, data []byte) (*Decision, error) {
 	file, err := readForCheck(data)
 	if err != nil {
 		return nil, fmt.Errorf("%w: %w", errDecisions, err)
@@ -35,16 +37,18 @@ func Load(schema *Schema, data []byte) (*Chapter, error) {
 		return nil, fmt.Errorf("%w: %w", errDecisions, err)
 	}
 
-	var chapter Chapter
-	if err := decode(data, &chapter); err != nil && !errors.Is(err, io.EOF) {
+	var decision Decision
+	if err := decode(data, &decision); err != nil && !errors.Is(err, io.EOF) {
 		return nil, fmt.Errorf("%w: %w", errDecisions, err)
 	}
 
-	if err := validate.Struct(chapter); err != nil {
-		return nil, fmt.Errorf("%w: %w", errDecisions, err)
+	for _, name := range slices.Sorted(maps.Keys(decision.Events)) {
+		if err := decision.Events[name].checkVerses(); err != nil {
+			return nil, fmt.Errorf("%w: %s: %w", errDecisions, name, err)
+		}
 	}
 
-	return &chapter, nil
+	return &decision, nil
 }
 
 // readForCheck reads the verse numbers under links as text, since the schema

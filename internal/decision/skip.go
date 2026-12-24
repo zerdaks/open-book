@@ -9,7 +9,7 @@ import (
 // Skip is written "everywhere" or as a list of verses.
 type Skip struct {
 	Everywhere bool
-	Verses     []int `validate:"unique"`
+	Verses     []int
 }
 
 func (s *Skip) UnmarshalYAML(node *yaml.Node) error {
