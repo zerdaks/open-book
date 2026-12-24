@@ -1,0 +1,15 @@
+events:
+  Tower of Babel:
+    theographic_id: recy4o2BxavybTuX6
+    wikidata: Q41213
+    certainty: probable
+    choose:
+      point_in_time: []
+  Covenant of the pieces:
+    wikipedia: Covenant of the pieces
+    verses: Gen.15.7-21
+    wikidata: Q2914214
+  Giving of the law:
+    wikipedia: Giving of the law
+    verses: [Exod.19.1-Exod.24.11, Deut.5.1]
+    wikidata: Q1

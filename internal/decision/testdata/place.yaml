@@ -1,0 +1,11 @@
+places:
+  Babylon:
+    theographic_id: [recpqKANUDcRgN4HU, recO7At5WvGRe0Xsu]
+    tipnr_id: Babylon@Gen.10.10-Rev
+    wikidata: Q5684
+    certainty: possible
+    choose:
+      located_in: [Shinar]
+    openbible: a217d18
+    site: mc9a69d
+    said_to_be_the_same_as: [Shinar]
