@@ -29,8 +29,9 @@ func (n *Notes) Check() error {
 		n.familyLinksAreToPeople,
 		n.placeLinksAreToPlaces,
 		n.groupLinksAreToGroups,
-		n.eventLinksAreToTheirType,
-		n.periodLinksAreToTheirType,
+		n.eventLinksAreToEvents,
+		n.periodLinksAreToPeriods,
+		n.participantsArePeopleOrGroups,
 		n.noOneIsTheirOwnAncestor,
 		n.spousesAreOnBothNotes,
 		n.siblingsAreOnBothNotes,
@@ -127,108 +128,83 @@ func followsInOrder(name string, year model.Year, follows model.Link, before mod
 	return nil
 }
 
+// familyLinksAreToPeople allows a link to a note that does not exist yet.
 func (n *Notes) familyLinksAreToPeople() error {
-	isPerson := func(link model.Link) bool {
-		_, ok := n.Person(link)
-
-		return ok
-	}
-
 	for _, name := range slices.Sorted(maps.Keys(n.People)) {
 		person := n.People[name]
+		family := slices.Concat([]model.Link{person.Father, person.Mother}, person.Spouse, person.Sibling)
 
-		err := n.areToType(name, isPerson,
-			property{"father", []model.Link{person.Father}},
-			property{"mother", []model.Link{person.Mother}},
-			property{"spouse", person.Spouse},
-			property{"sibling", person.Sibling},
-		)
-		if err != nil {
-			return err
+		for _, link := range family {
+			if _, ok := n.Person(link); !ok && n.exists(link) {
+				return fmt.Errorf("%s: %w: %q", name, errWrongType, link.Note)
+			}
 		}
 	}
 
 	return nil
 }
 
+// placeLinksAreToPlaces allows a link to a note that does not exist yet.
 func (n *Notes) placeLinksAreToPlaces() error {
-	isPlace := func(link model.Link) bool {
-		_, ok := n.Place(link)
-
-		return ok
-	}
-
 	for _, name := range slices.Sorted(maps.Keys(n.People)) {
 		person := n.People[name]
 
-		err := n.areToType(name, isPlace,
-			property{"place_of_birth", []model.Link{person.PlaceOfBirth}},
-			property{"place_of_death", []model.Link{person.PlaceOfDeath}},
-		)
-		if err != nil {
-			return err
+		for _, link := range []model.Link{person.PlaceOfBirth, person.PlaceOfDeath} {
+			if _, ok := n.Place(link); !ok && n.exists(link) {
+				return fmt.Errorf("%s: %w: %q", name, errWrongType, link.Note)
+			}
 		}
 	}
 
 	for _, name := range slices.Sorted(maps.Keys(n.Places)) {
 		place := n.Places[name]
 
-		err := n.areToType(name, isPlace,
-			property{"located_in", []model.Link{place.LocatedIn}},
-			property{"said_to_be_the_same_as", place.SaidToBeTheSameAs},
-		)
-		if err != nil {
-			return err
+		for _, link := range append([]model.Link{place.LocatedIn}, place.SaidToBeTheSameAs...) {
+			if _, ok := n.Place(link); !ok && n.exists(link) {
+				return fmt.Errorf("%s: %w: %q", name, errWrongType, link.Note)
+			}
+		}
+	}
+
+	for _, name := range slices.Sorted(maps.Keys(n.Events)) {
+		for _, link := range n.Events[name].Location {
+			if _, ok := n.Place(link); !ok && n.exists(link) {
+				return fmt.Errorf("%s: %w: %q", name, errWrongType, link.Note)
+			}
 		}
 	}
 
 	return nil
 }
 
+// groupLinksAreToGroups allows a link to a note that does not exist yet.
 func (n *Notes) groupLinksAreToGroups() error {
 	for _, name := range slices.Sorted(maps.Keys(n.People)) {
-		if err := n.areToType(name, n.isGroup, property{"member_of", n.People[name].MemberOf}); err != nil {
-			return err
+		for _, link := range n.People[name].MemberOf {
+			if _, ok := n.Group(link); !ok && n.exists(link) {
+				return fmt.Errorf("%s: %w: %q", name, errWrongType, link.Note)
+			}
 		}
 	}
 
 	for _, name := range slices.Sorted(maps.Keys(n.Groups)) {
-		if err := n.areToType(name, n.isGroup, property{"part_of", []model.Link{n.Groups[name].PartOf}}); err != nil {
-			return err
+		link := n.Groups[name].PartOf
+		if _, ok := n.Group(link); !ok && n.exists(link) {
+			return fmt.Errorf("%s: %w: %q", name, errWrongType, link.Note)
 		}
 	}
 
 	return nil
 }
 
-func (n *Notes) eventLinksAreToTheirType() error {
-	isEvent := func(link model.Link) bool {
-		_, ok := n.Event(link)
-
-		return ok
-	}
-
-	isPlace := func(link model.Link) bool {
-		_, ok := n.Place(link)
-
-		return ok
-	}
-
+// eventLinksAreToEvents allows a link to a note that does not exist yet.
+func (n *Notes) eventLinksAreToEvents() error {
 	for _, name := range slices.Sorted(maps.Keys(n.Events)) {
 		event := n.Events[name]
 
-		errs := []error{
-			n.areToType(name, isEvent,
-				property{"part_of", []model.Link{event.PartOf}},
-				property{"follows", []model.Link{event.Follows}},
-			),
-			n.areToType(name, n.isPersonOrGroup, property{"participant", event.Participant}),
-			n.areToType(name, isPlace, property{"location", event.Location}),
-			n.areToType(name, n.isPeriod, property{"time_period", []model.Link{event.TimePeriod}}),
-		}
-		for _, err := range errs {
-			if err != nil {
-				return err
+		for _, link := range []model.Link{event.PartOf, event.Follows} {
+			if _, ok := n.Event(link); !ok && n.exists(link) {
+				return fmt.Errorf("%s: %w: %q", name, errWrongType, link.Note)
 			}
 		}
 	}
@@ -236,53 +212,45 @@ func (n *Notes) eventLinksAreToTheirType() error {
 	return nil
 }
 
-func (n *Notes) periodLinksAreToTheirType() error {
+// periodLinksAreToPeriods allows a link to a note that does not exist yet.
+func (n *Notes) periodLinksAreToPeriods() error {
+	for _, name := range slices.Sorted(maps.Keys(n.Events)) {
+		link := n.Events[name].TimePeriod
+		if _, ok := n.Period(link); !ok && n.exists(link) {
+			return fmt.Errorf("%s: %w: %q", name, errWrongType, link.Note)
+		}
+	}
+
 	for _, name := range slices.Sorted(maps.Keys(n.Periods)) {
-		period := n.Periods[name]
-
-		errs := []error{
-			n.areToType(name, n.isPersonOrGroup, property{"participant", period.Participant}),
-			n.areToType(name, n.isPeriod, property{"follows", []model.Link{period.Follows}}),
-		}
-		for _, err := range errs {
-			if err != nil {
-				return err
-			}
+		link := n.Periods[name].Follows
+		if _, ok := n.Period(link); !ok && n.exists(link) {
+			return fmt.Errorf("%s: %w: %q", name, errWrongType, link.Note)
 		}
 	}
 
 	return nil
 }
 
-func (n *Notes) isGroup(link model.Link) bool {
-	_, ok := n.Group(link)
+// participantsArePeopleOrGroups allows a link to a note that does not exist yet.
+func (n *Notes) participantsArePeopleOrGroups() error {
+	for _, name := range slices.Sorted(maps.Keys(n.Events)) {
+		for _, link := range n.Events[name].Participant {
+			_, person := n.Person(link)
+			_, group := n.Group(link)
 
-	return ok
-}
+			if !person && !group && n.exists(link) {
+				return fmt.Errorf("%s: %w: %q", name, errWrongType, link.Note)
+			}
+		}
+	}
 
-func (n *Notes) isPeriod(link model.Link) bool {
-	_, ok := n.Period(link)
+	for _, name := range slices.Sorted(maps.Keys(n.Periods)) {
+		for _, link := range n.Periods[name].Participant {
+			_, person := n.Person(link)
+			_, group := n.Group(link)
 
-	return ok
-}
-
-func (n *Notes) isPersonOrGroup(link model.Link) bool {
-	_, person := n.Person(link)
-
-	return person || n.isGroup(link)
-}
-
-type property struct {
-	name  string
-	links []model.Link
-}
-
-// areToType allows a link to a note that does not exist yet.
-func (n *Notes) areToType(note string, isType func(link model.Link) bool, properties ...property) error {
-	for _, p := range properties {
-		for _, link := range p.links {
-			if n.exists(link) && !isType(link) {
-				return fmt.Errorf("%s: %w: %s %q", note, errWrongType, p.name, link.Note)
+			if !person && !group && n.exists(link) {
+				return fmt.Errorf("%s: %w: %q", name, errWrongType, link.Note)
 			}
 		}
 	}

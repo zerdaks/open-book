@@ -2,7 +2,6 @@ package notes
 
 import (
 	"os"
-	"strings"
 	"testing"
 
 	"github.com/stretchr/testify/require"
@@ -141,10 +140,9 @@ func TestCheck_GroupEventAndPeriodLinks(t *testing.T) {
 		n := notes()
 		add(n)
 
-		property, _, _ := strings.Cut(name, ",")
 		err := n.Check()
 		require.ErrorIs(t, err, errWrongType, name)
-		require.ErrorContains(t, err, "x: "+errWrongType.Error()+": "+property, name)
+		require.ErrorContains(t, err, "x: "+errWrongType.Error(), name)
 	}
 
 	right := notes()
