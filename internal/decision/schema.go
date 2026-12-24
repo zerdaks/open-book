@@ -6,10 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"reflect"
-	"strings"
 
-	"github.com/go-playground/validator/v10"
 	"github.com/santhosh-tekuri/jsonschema/v6"
 	"go.yaml.in/yaml/v3"
 )
@@ -24,21 +21,6 @@ var errSchema = errors.New("decisions schema")
 // Schema checks a decisions file.
 type Schema struct {
 	compiled *jsonschema.Schema
-}
-
-var validate = newValidator()
-
-// newValidator returns a validator that names a key as the file does.
-func newValidator() *validator.Validate {
-	v := validator.New(validator.WithRequiredStructEnabled())
-
-	v.RegisterTagNameFunc(func(f reflect.StructField) string {
-		key, _, _ := strings.Cut(f.Tag.Get("yaml"), ",")
-
-		return key
-	})
-
-	return v
 }
 
 func LoadSchema() (*Schema, error) {

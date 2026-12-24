@@ -2,7 +2,7 @@
 
 ## 1. One file
 
-- [ ] 1.1 In `internal/decision`, rename `Chapter` to `Decision`, move the validator's rules into `decisions.schema.yaml`, take `go-playground/validator` out of the package and its rule in `.golangci.yml`, and refuse an event whose `verses` run backwards or span two books; verify with `just lint` and `just test`, with every test of what is refused today kept, and a test of `verses` that run backwards within a chapter and across chapters, that span two books, and that are allowed
+- [x] 1.1 In `internal/decision`, rename `Chapter` to `Decision`, move the validator's rules into `decisions.schema.yaml`, take `go-playground/validator` out of the package and its rule in `.golangci.yml`, and refuse an event whose `verses` run backwards or span two books; verify with `just lint` and `just test`, with every test of what is refused today kept, and a test of `verses` that run backwards within a chapter and across chapters, that span two books, and that are allowed
 
 ## 2. Every file
 

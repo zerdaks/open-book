@@ -11,9 +11,9 @@ import (
 
 func TestLoad_Empty(t *testing.T) {
 	for _, data := range []string{"", "# names nobody\n"} {
-		chapter, err := Load(readSchema(t), []byte(data))
+		decision, err := Load(readSchema(t), []byte(data))
 		require.NoError(t, err)
-		assert.Equal(t, &Chapter{}, chapter)
+		assert.Equal(t, &Decision{}, decision)
 	}
 }
 
@@ -36,21 +36,21 @@ func TestLoad_Refuses(t *testing.T) {
 	}
 }
 
-// the rules the schema does not have.
+// the rules on choices and lists.
 func TestLoad_Rules(t *testing.T) {
 	tests := map[string]struct{ data, want string }{
-		"a person's choice":     {"people: {Lot: {theographic_id: rec1, choose: {fathr: []}}}", "field fathr not found"},
-		"a place's choice":      {"places: {Ur: {theographic_id: rec1, choose: {father: []}}}", "field father not found"},
-		"a group's choice":      {"groups: {Levites: {theographic_id: rec1, choose: {father: []}}}", "field father not found"},
-		"an event's choice":     {"events: {Flood: {theographic_id: rec1, choose: {verses: []}}}", "field verses not found"},
-		"a period's choice":     {"periods: {Exile: {theographic_id: rec1, choose: {location: []}}}", "field location not found"},
-		"a choice repeated":     {"people: {Lot: {theographic_id: rec1, choose: {spouse: [Sarah, Sarah]}}}", "people[Lot].choose.spouse"},
-		"two fathers":           {"people: {Lot: {theographic_id: rec1, choose: {father: [Haran, Terah]}}}", "people[Lot].choose.father"},
-		"a date given":          {"people: {Lot: {theographic_id: rec1, choose: {date_of_birth: [Lot]}}}", "people[Lot].choose.date_of_birth"},
-		"an ID repeated":        {"people: {Lot: {theographic_id: [rec1, rec1]}}", "people[Lot].theographic_id"},
-		"a place repeated":      {"places: {Ur: {theographic_id: rec1, said_to_be_the_same_as: [Babel, Babel]}}", "places[Ur].said_to_be_the_same_as"},
-		"a passage repeated":    {"events: {Flood: {wikipedia: Flood, wikidata: Q1, verses: [Gen.6.1, Gen.6.1]}}", "events[Flood].verses"},
-		"a skipped verse twice": {"skip: {rec1: [2, 2]}", "skip[rec1]"},
+		"a person's choice":     {"people: {Lot: {theographic_id: rec1, choose: {fathr: []}}}", "'fathr' not allowed"},
+		"a place's choice":      {"places: {Ur: {theographic_id: rec1, choose: {father: []}}}", "'father' not allowed"},
+		"a group's choice":      {"groups: {Levites: {theographic_id: rec1, choose: {father: []}}}", "'father' not allowed"},
+		"an event's choice":     {"events: {Flood: {theographic_id: rec1, choose: {verses: []}}}", "'verses' not allowed"},
+		"a period's choice":     {"periods: {Exile: {theographic_id: rec1, choose: {location: []}}}", "'location' not allowed"},
+		"a choice repeated":     {"people: {Lot: {theographic_id: rec1, choose: {spouse: [Sarah, Sarah]}}}", "/people/Lot/choose/spouse"},
+		"two fathers":           {"people: {Lot: {theographic_id: rec1, choose: {father: [Haran, Terah]}}}", "/people/Lot/choose/father"},
+		"a date given":          {"people: {Lot: {theographic_id: rec1, choose: {date_of_birth: [Lot]}}}", "/people/Lot/choose/date_of_birth"},
+		"an ID repeated":        {"people: {Lot: {theographic_id: [rec1, rec1]}}", "/people/Lot/theographic_id"},
+		"a place repeated":      {"places: {Ur: {theographic_id: rec1, said_to_be_the_same_as: [Babel, Babel]}}", "/places/Ur/said_to_be_the_same_as"},
+		"a passage repeated":    {"events: {Flood: {wikipedia: Flood, wikidata: Q1, verses: [Gen.6.1, Gen.6.1]}}", "/events/Flood/verses"},
+		"a skipped verse twice": {"skip: {rec1: [2, 2]}", "/skip/rec1"},
 	}
 
 	for name, test := range tests {
@@ -71,14 +71,14 @@ func readSchema(t *testing.T) *Schema {
 	return schema
 }
 
-func loadTestdata(t *testing.T, file string) *Chapter {
+func loadTestdata(t *testing.T, file string) *Decision {
 	t.Helper()
 
 	data, err := fs.ReadFile(os.DirFS("testdata"), file)
 	require.NoError(t, err)
 
-	chapter, err := Load(readSchema(t), data)
+	decision, err := Load(readSchema(t), data)
 	require.NoError(t, err)
 
-	return chapter
+	return decision
 }
