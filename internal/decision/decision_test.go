@@ -11,9 +11,9 @@ import (
 
 func TestLoad_Empty(t *testing.T) {
 	for _, data := range []string{"", "# names nobody\n"} {
-		decisions, err := Load(readSchema(t), []byte(data))
+		chapter, err := Load(readSchema(t), []byte(data))
 		require.NoError(t, err)
-		assert.Equal(t, &Decisions{}, decisions)
+		assert.Equal(t, &Chapter{}, chapter)
 	}
 }
 
@@ -71,14 +71,14 @@ func readSchema(t *testing.T) *Schema {
 	return schema
 }
 
-func loadTestdata(t *testing.T, file string) *Decisions {
+func loadTestdata(t *testing.T, file string) *Chapter {
 	t.Helper()
 
 	data, err := fs.ReadFile(os.DirFS("testdata"), file)
 	require.NoError(t, err)
 
-	decisions, err := Load(readSchema(t), data)
+	chapter, err := Load(readSchema(t), data)
 	require.NoError(t, err)
 
-	return decisions
+	return chapter
 }
