@@ -11,9 +11,9 @@ import (
 
 var errDecisions = errors.New("decisions")
 
-// Decisions holds one decisions file. Each entry is held by its readable name,
+// Chapter holds the decisions file of one chapter. Each entry is held by its readable name,
 // such as "Haran (city)".
-type Decisions struct {
+type Chapter struct {
 	People  map[string]Person `validate:"dive" yaml:"people"`
 	Places  map[string]Place  `validate:"dive" yaml:"places"`
 	Groups  map[string]Group  `validate:"dive" yaml:"groups"`
@@ -25,7 +25,7 @@ type Decisions struct {
 
 // Load reads one decisions file, which is empty if the chapter names nobody. It
 // checks the schema first, since YAML loads 2.5 into an int as 2.
-func Load(schema *Schema, data []byte) (*Decisions, error) {
+func Load(schema *Schema, data []byte) (*Chapter, error) {
 	file, err := readForCheck(data)
 	if err != nil {
 		return nil, fmt.Errorf("%w: %w", errDecisions, err)
@@ -35,16 +35,16 @@ func Load(schema *Schema, data []byte) (*Decisions, error) {
 		return nil, fmt.Errorf("%w: %w", errDecisions, err)
 	}
 
-	var decisions Decisions
-	if err := decode(data, &decisions); err != nil && !errors.Is(err, io.EOF) {
+	var chapter Chapter
+	if err := decode(data, &chapter); err != nil && !errors.Is(err, io.EOF) {
 		return nil, fmt.Errorf("%w: %w", errDecisions, err)
 	}
 
-	if err := validate.Struct(decisions); err != nil {
+	if err := validate.Struct(chapter); err != nil {
 		return nil, fmt.Errorf("%w: %w", errDecisions, err)
 	}
 
-	return &decisions, nil
+	return &chapter, nil
 }
 
 // readForCheck reads the verse numbers under links as text, since the schema
