@@ -24,7 +24,8 @@ var (
 func (n *Notes) Check() error {
 	rules := []func() error{
 		n.verseLinksAreReal,
-		n.datesFollowInOrder,
+		n.eventsFollowInOrder,
+		n.periodsFollowInOrder,
 		n.familyLinksAreToPeople,
 		n.placeLinksAreToPlaces,
 		n.groupLinksAreToGroups,
@@ -90,25 +91,37 @@ func (n *Notes) verseLinks() map[string][]model.Link {
 	return links
 }
 
-// datesFollowInOrder allows a note, or the one it follows, to have no date.
-func (n *Notes) datesFollowInOrder() error {
-	years, follows := map[string]model.Year{}, map[string]string{}
+// eventsFollowInOrder allows an event, or the one it follows, to have no date.
+func (n *Notes) eventsFollowInOrder() error {
+	for _, name := range slices.Sorted(maps.Keys(n.Events)) {
+		event := n.Events[name]
+		before := n.Events[event.Follows.Note]
 
-	for name, event := range n.Events {
-		years[name] = event.Year()
-		follows[name] = event.Follows.Note
-	}
-
-	for name, period := range n.Periods {
-		years[name] = period.Year()
-		follows[name] = period.Follows.Note
-	}
-
-	for _, name := range slices.Sorted(maps.Keys(follows)) {
-		year, before := years[name], years[follows[name]]
-		if year != 0 && before != 0 && year < before {
-			return fmt.Errorf("%s: %w: %d, but %q is %d", name, errFollows, year, follows[name], before)
+		if err := followsInOrder(name, event.Year(), event.Follows, before.Year()); err != nil {
+			return err
 		}
+	}
+
+	return nil
+}
+
+// periodsFollowInOrder allows a period, or the one it follows, to have no date.
+func (n *Notes) periodsFollowInOrder() error {
+	for _, name := range slices.Sorted(maps.Keys(n.Periods)) {
+		period := n.Periods[name]
+		before := n.Periods[period.Follows.Note]
+
+		if err := followsInOrder(name, period.Year(), period.Follows, before.Year()); err != nil {
+			return err
+		}
+	}
+
+	return nil
+}
+
+func followsInOrder(name string, year model.Year, follows model.Link, before model.Year) error {
+	if year != 0 && before != 0 && year < before {
+		return fmt.Errorf("%s: %w: %d, but %q is %d", name, errFollows, year, follows.Note, before)
 	}
 
 	return nil
