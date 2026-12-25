@@ -7,7 +7,7 @@ import (
 )
 
 // each rule refuses a text that breaks it.
-func TestChapterText_Validate(t *testing.T) {
+func TestChapterText_Check(t *testing.T) {
 	verse := func(text string, links ...Link) ChapterText {
 		return ChapterText{Verses: []Verse{{Number: 1, ID: "v1", Text: text, Links: links}}, Source: text}
 	}
@@ -42,7 +42,7 @@ func TestChapterText_Validate(t *testing.T) {
 
 	for rule, test := range tests {
 		t.Run(rule, func(t *testing.T) {
-			require.ErrorIs(t, test.text.Validate(), test.want)
+			require.ErrorIs(t, test.text.Check(), test.want)
 		})
 	}
 }

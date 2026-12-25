@@ -7,7 +7,7 @@ import (
 	"github.com/zerdaks/open-book/internal/model"
 )
 
-// readText keeps mistakes as they are, for ChapterText.Validate to find.
+// readText keeps mistakes as they are, for ChapterText.Check to find.
 func readText(text []byte) model.ChapterText {
 	chapter := model.ChapterText{Source: string(text)}
 
