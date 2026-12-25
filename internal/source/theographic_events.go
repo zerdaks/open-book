@@ -13,15 +13,15 @@ type TheographicEvent struct {
 }
 
 type TheographicEventFields struct {
-	Title        string   `json:"title"`        // "Creation of all things"
-	StartDate    string   `json:"startDate"`    // "-4003", which is BC, or "0030-05-01"
-	Duration     string   `json:"duration"`     // "7D", in days, weeks, months or years
-	Participants []string `json:"participants"` // people
-	Groups       []string `json:"groups"`
-	Locations    []string `json:"locations"`   // places
-	PartOf       []string `json:"partOf"`      // events
-	Predecessor  []string `json:"predecessor"` // the event before it
-	Verses       []string `json:"verses"`
+	Title        string          `json:"title"` // "Creation of all things"
+	StartDate    TheographicDate `json:"startDate"`
+	Duration     string          `json:"duration"`     // "7D", in days, weeks, months or years
+	Participants []string        `json:"participants"` // people
+	Groups       []string        `json:"groups"`
+	Locations    []string        `json:"locations"`   // places
+	PartOf       []string        `json:"partOf"`      // events
+	Predecessor  []string        `json:"predecessor"` // the event before it
+	Verses       []string        `json:"verses"`
 }
 
 // ReadTheographicEvents reads theographic-events.json: a list of events.

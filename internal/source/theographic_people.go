@@ -13,23 +13,23 @@ type TheographicPerson struct {
 }
 
 type TheographicPersonFields struct {
-	Name                   string   `json:"name"`         // "Abiram"
-	DisplayTitle           string   `json:"displayTitle"` // "Abiram (son of Eliab)"
-	AlsoCalled             string   `json:"alsoCalled"`   // "Ner,Jehiel"
-	Surname                string   `json:"surname"`      // "Iscariot"
-	Gender                 string   `json:"gender"`       // "Male"
-	BirthYear              string   `json:"birthYear"`    // "-1995", which is BC
-	DeathYear              string   `json:"deathYear"`
-	BirthPlace             []string `json:"birthPlace"`
-	DeathPlace             []string `json:"deathPlace"`
-	Father                 []string `json:"father"`
-	Mother                 []string `json:"mother"`
-	Partners               []string `json:"partners"`
-	Siblings               []string `json:"siblings"`
-	HalfSiblingsSameFather []string `json:"halfSiblingsSameFather"`
-	HalfSiblingsSameMother []string `json:"halfSiblingsSameMother"`
-	MemberOf               []string `json:"memberOf"` // groups
-	Verses                 []string `json:"verses"`
+	Name                   string          `json:"name"`         // "Abiram"
+	DisplayTitle           string          `json:"displayTitle"` // "Abiram (son of Eliab)"
+	AlsoCalled             string          `json:"alsoCalled"`   // "Ner,Jehiel"
+	Surname                string          `json:"surname"`      // "Iscariot"
+	Gender                 string          `json:"gender"`       // "Male"
+	BirthYear              TheographicDate `json:"birthYear"`
+	DeathYear              TheographicDate `json:"deathYear"`
+	BirthPlace             []string        `json:"birthPlace"`
+	DeathPlace             []string        `json:"deathPlace"`
+	Father                 []string        `json:"father"`
+	Mother                 []string        `json:"mother"`
+	Partners               []string        `json:"partners"`
+	Siblings               []string        `json:"siblings"`
+	HalfSiblingsSameFather []string        `json:"halfSiblingsSameFather"`
+	HalfSiblingsSameMother []string        `json:"halfSiblingsSameMother"`
+	MemberOf               []string        `json:"memberOf"` // groups
+	Verses                 []string        `json:"verses"`
 }
 
 // ReadTheographicPeople reads theographic-people.json: a list of people.
