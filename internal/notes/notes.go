@@ -63,7 +63,7 @@ func Load(vault fs.FS) (*Notes, error) {
 		note.sameName = files[note.name]
 		files[note.name] = file
 
-		if err := note.validate(); err != nil {
+		if err := note.check(); err != nil {
 			return fmt.Errorf("%s: %w", file, err)
 		}
 
@@ -110,7 +110,7 @@ func (n *Notes) addChapter(schema model.Schema, note noteFile) error {
 	chapter.Text = readText(note.text)
 	n.Chapters[note.name] = chapter
 
-	if err := chapter.Text.Validate(); err != nil {
+	if err := chapter.Text.Check(); err != nil {
 		return fmt.Errorf("text: %w", err)
 	}
 

@@ -22,8 +22,8 @@ var (
 	errTag            = errors.New("tag")
 )
 
-// Validate returns the first rule that the text breaks.
-func (t ChapterText) Validate() error {
+// Check returns the first rule that the text breaks.
+func (t ChapterText) Check() error {
 	rules := []func() error{
 		t.hasVerses,
 		t.versesAreInOrder,

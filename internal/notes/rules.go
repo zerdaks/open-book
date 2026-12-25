@@ -22,8 +22,8 @@ var (
 // validName matches a name such as "terah-son-of-nahor".
 var validName = regexp.MustCompile(`^[a-z0-9]+(-[a-z0-9]+)*$`)
 
-// validate returns the first rule that the file breaks.
-func (n noteFile) validate() error {
+// check returns the first rule that the file breaks.
+func (n noteFile) check() error {
 	rules := []func() error{
 		n.nameIsValid,
 		n.nameIsUnique,
