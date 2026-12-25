@@ -9,9 +9,9 @@ import (
 
 func TestParseChapter(t *testing.T) {
 	tests := map[string]Chapter{
-		"genesis-11":      {Book{"Genesis", 50}, 11},
-		"1-samuel-31":     {Book{"1 Samuel", 31}, 31},
-		"song-of-songs-1": {Book{"Song of Songs", 8}, 1},
+		"genesis-11":        {Book{"Genesis", 50}, 11},
+		"1-samuel-31":       {Book{"1 Samuel", 31}, 31},
+		"song-of-solomon-1": {Book{"Song of Solomon", 8}, 1},
 	}
 
 	for name, want := range tests {

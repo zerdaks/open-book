@@ -19,13 +19,8 @@ type Book struct {
 }
 
 // Name returns the book's readable name in the vault: the Berean Standard
-// Bible's, except that the conventions call the Song of Solomon the Song of
-// Songs.
+// Bible's.
 func (b Book) Name() string {
-	if b.OSIS == "Song" {
-		return "Song of Songs"
-	}
-
 	return b.BSB
 }
 

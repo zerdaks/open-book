@@ -39,7 +39,7 @@ var Books = []Book{
 	{"Psalm", 150},
 	{"Proverbs", 31},
 	{"Ecclesiastes", 12},
-	{"Song of Songs", 8},
+	{"Song of Solomon", 8},
 	{"Isaiah", 66},
 	{"Jeremiah", 52},
 	{"Lamentations", 5},
