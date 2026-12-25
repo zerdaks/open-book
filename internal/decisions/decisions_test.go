@@ -1,6 +1,8 @@
 package decisions
 
 import (
+	"io/fs"
+	"os"
 	"testing"
 	"testing/fstest"
 
@@ -94,6 +96,11 @@ places: {Haran (city): {theographic_id: rec2}}
 			}
 		})
 	}
+}
+
+func TestLoad_RefusesAMissingFolder(t *testing.T) {
+	_, err := Load(os.DirFS("missing"))
+	require.ErrorIs(t, err, fs.ErrNotExist)
 }
 
 func load(files map[string]string) (*Decisions, error) {
