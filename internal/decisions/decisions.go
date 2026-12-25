@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"io/fs"
 	"maps"
+	"path"
 	"slices"
 	"strings"
 
@@ -37,7 +38,7 @@ func Load(folder fs.FS) (*Decisions, error) {
 		return nil, fmt.Errorf("loading decisions: %w", err)
 	}
 
-	files, err := fs.Glob(folder, "*.yaml")
+	files, err := fs.ReadDir(folder, ".")
 	if err != nil {
 		return nil, fmt.Errorf("loading decisions: %w", err)
 	}
@@ -54,7 +55,12 @@ func Load(folder fs.FS) (*Decisions, error) {
 
 	used := fileNames{}
 
-	for _, file := range files {
+	for _, entry := range files {
+		file := entry.Name()
+		if path.Ext(file) != ".yaml" {
+			continue
+		}
+
 		chapter := strings.TrimSuffix(file, ".yaml")
 		if _, err := bible.ParseChapter(chapter); err != nil {
 			return nil, fmt.Errorf("%s: %w", file, err)

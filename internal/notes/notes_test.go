@@ -1,6 +1,7 @@
 package notes
 
 import (
+	"io/fs"
 	"os"
 	"testing"
 
@@ -25,4 +26,9 @@ func TestNotes_Person(t *testing.T) {
 
 	_, ok = notes.Person(model.Link{Note: "nobody"})
 	assert.False(t, ok)
+}
+
+func TestLoad_RefusesAMissingFolder(t *testing.T) {
+	_, err := Load(os.DirFS("missing"))
+	require.ErrorIs(t, err, fs.ErrNotExist)
 }
