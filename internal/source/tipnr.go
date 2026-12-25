@@ -3,11 +3,18 @@ package source
 import (
 	"errors"
 	"fmt"
+	"regexp"
 	"slices"
 	"strings"
 )
 
-var errNoTIPNREntry = errors.New("family link to an entry that is not in the file")
+var (
+	errNoTIPNREntry  = errors.New("family link to an entry that is not in the file")
+	errNameNotListed = errors.New("name with (, ) or / is not in inconsistencies.yaml")
+)
+
+// capitalized matches a name such as "(Mount )Seir".
+var capitalized = regexp.MustCompile(`^\P{L}*\p{Lu}`)
 
 // TIPNREntry is one person, place or other name in TIPNR.
 type TIPNREntry struct {
@@ -73,23 +80,25 @@ func ReadTIPNR(file []byte) ([]TIPNREntry, error) {
 		entries = append(entries, entry)
 	}
 
-	if err := (tipnrEntries{entries, listed.Relations["tipnr"]}).check(); err != nil {
+	if err := (tipnrEntries{entries, listed.Relations["tipnr"], listed.Names["tipnr"]}).check(); err != nil {
 		return nil, fmt.Errorf("tipnr.txt: %w", err)
 	}
 
 	return entries, nil
 }
 
-// tipnrEntries is every entry in the file, with the corrections to their family links.
+// tipnrEntries is every entry in the file, with the corrections listed for them.
 type tipnrEntries struct {
 	entries   []TIPNREntry
 	relations corrections
+	names     corrections
 }
 
 // check returns the first rule that the entries break.
 func (t tipnrEntries) check() error {
 	rules := []func() error{
 		t.familyLinksAreToEntries,
+		t.markedNamesAreListed,
 	}
 
 	for _, rule := range rules {
@@ -101,8 +110,8 @@ func (t tipnrEntries) check() error {
 	return nil
 }
 
-// familyLinksAreToEntries checks that every family link leads to an entry in the file. It
-// allows a link that inconsistencies.yaml lists with "", which is known to lead to none.
+// familyLinksAreToEntries checks that every family link leads to an entry in the file.
+// It allows a link listed with "", which is known to lead to none.
 func (t tipnrEntries) familyLinksAreToEntries() error {
 	ids := make(map[string]bool, len(t.entries))
 	for _, entry := range t.entries {
@@ -118,6 +127,26 @@ func (t tipnrEntries) familyLinksAreToEntries() error {
 
 			if !ids[link.ID] && !known {
 				return fmt.Errorf("%s: %w: %q", entry.ID, errNoTIPNREntry, link.ID)
+			}
+		}
+	}
+
+	return nil
+}
+
+// markedNamesAreListed checks that every name with "(", ")" or "/" is in inconsistencies.yaml.
+// It leaves out phrases, which start in lowercase: "men of/ Tob".
+func (t tipnrEntries) markedNamesAreListed() error {
+	for _, entry := range t.entries {
+		for _, form := range entry.Forms {
+			for _, name := range form.Names {
+				if !strings.ContainsAny(name.Name, "()/") || !capitalized.MatchString(name.Name) {
+					continue
+				}
+
+				if _, ok := t.names[name.Name]; !ok {
+					return fmt.Errorf("%s: %w: %q", entry.ID, errNameNotListed, name.Name)
+				}
 			}
 		}
 	}

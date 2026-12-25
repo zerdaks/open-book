@@ -132,6 +132,26 @@ func TestReadTIPNR_FamilyLinksAreToEntries(t *testing.T) {
 	}
 }
 
+func TestReadTIPNR_MarkedNamesAreListed(t *testing.T) {
+	read := func(name string) error {
+		_, err := ReadTIPNR(tipnrFile(tipnrNotes + tipnrPlace + "– Named\tTekoa@2Sa.14.2-Amo\tH8620\t" + name + "\t2Sa.14.2\n"))
+
+		return err
+	}
+
+	require.NoError(t, read("Tekoa"))
+	require.NoError(t, read("(Mount )Carmel"), "listed with its plain name")
+	require.NoError(t, read("Passover (lamb)"), `listed with ""`)
+	require.NoError(t, read("men of/ Tekoa"), "a phrase")
+	require.NoError(t, read("(men of) Tekoa"), "a phrase")
+
+	for _, name := range []string{"Tekoa (town)", "(Mount )Tekoa", "Tekoa/-hill", "Tekoa)"} {
+		err := read("Tekoa =ESV; " + name + " =KJV")
+		require.ErrorIs(t, err, errNameNotListed, name)
+		require.EqualError(t, err, `tipnr.txt: Tekoa@2Sa.14.2-Amo: name with (, ) or / is not in inconsistencies.yaml: "`+name+`"`)
+	}
+}
+
 // tipnrFile ends each line as tipnr.txt does.
 func tipnrFile(text string) []byte {
 	return []byte(strings.ReplaceAll(text, "\n", "\r\n"))
