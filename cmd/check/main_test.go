@@ -2,59 +2,70 @@ package main
 
 import (
 	"bytes"
-	"io/fs"
 	"os"
 	"testing"
 	"testing/fstest"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
-// only returns an open function that always opens fsys.
-func only(fsys fs.FS) func(string) fs.FS {
-	return func(string) fs.FS { return fsys }
+func TestRun_RealFiles(t *testing.T) {
+	var stdout bytes.Buffer
+
+	require.NoError(t, run(nil, &stdout, os.DirFS("../../vault"), os.DirFS("../../agent/decisions")))
+	assert.Equal(t, "vault and agent/decisions: no problems\n", stdout.String())
 }
 
-// check passes on the fixture vault and says how many notes it read.
-func TestCheck_Passes(t *testing.T) {
-	var stdout, stderr bytes.Buffer
-
-	code := run([]string{"../../internal/vault/testdata/vault"}, &stdout, &stderr, os.DirFS)
-
-	assert.Equal(t, exitOK, code)
-	assert.Equal(t, "../../internal/vault/testdata/vault: 12 notes, no problems\n", stdout.String())
-	assert.Empty(t, stderr.String())
+func TestRun_Usage(t *testing.T) {
+	require.ErrorIs(t, run([]string{"vault"}, nil, nil, nil), errUsage)
 }
 
-// check prints each problem with the vault's folder, and exits 1.
-func TestCheck_Problems(t *testing.T) {
-	var stdout, stderr bytes.Buffer
+func TestRun_Problems(t *testing.T) {
+	const lot = "---\naliases: [Lot]\ninstance_of: person\nsources: [TIPNR]\n"
 
-	code := run(nil, &stdout, &stderr,
-		only(fstest.MapFS{"people/lot.md": {Data: []byte("---\naliases:\n  - Lot\n---\n")}}))
+	tests := map[string]struct {
+		note, decisions string
+		want            []string
+	}{
+		"a bad note": {
+			note: "---\naliases: [Lot]\n---\n",
+			want: []string{"vault: ", "people/lot.md", "missing properties 'instance_of', 'sources'"},
+		},
+		"notes that disagree": {
+			note: lot + "father: \"[[lot]]\"\n---\n",
+			want: []string{"vault: lot: is their own ancestor"},
+		},
+		"bad notes and bad decisions": {
+			note:      "Lot\n",
+			decisions: "links: {4: [Abram: Abrham]}",
+			want:      []string{"vault: "},
+		},
+		"bad decisions": {
+			note:      lot + "---\n",
+			decisions: "people: {Lot: {theographic_id: rec1, nickname: L}}",
+			want:      []string{"agent/decisions: genesis-11.yaml", "'nickname' not allowed"},
+		},
+		"decisions that disagree": {
+			note:      lot + "---\n",
+			decisions: "links: {4: [Abram: Abrham]}",
+			want:      []string{`agent/decisions: genesis-11: verse 4: no entry for the name: "Abrham"`},
+		},
+	}
 
-	assert.Equal(t, exitProblems, code)
-	assert.Equal(t, `vault/people/lot.md: missing required property "instance_of"
-vault/people/lot.md: missing required property "sources"
-vault: 1 note, 2 problems
-`, stdout.String())
-}
+	for name, test := range tests {
+		t.Run(name, func(t *testing.T) {
+			var stdout bytes.Buffer
 
-// a note that cannot be read stops check with an error.
-func TestCheck_UnreadableNote(t *testing.T) {
-	var stdout, stderr bytes.Buffer
+			err := run(nil, &stdout,
+				fstest.MapFS{"people/lot.md": {Data: []byte(test.note)}},
+				fstest.MapFS{"genesis-11.yaml": {Data: []byte(test.decisions)}})
 
-	code := run(nil, &stdout, &stderr, only(fstest.MapFS{"people/lot.md": {Data: []byte("no front matter\n")}}))
+			for _, want := range test.want {
+				require.ErrorContains(t, err, want)
+			}
 
-	assert.Equal(t, exitError, code)
-	assert.Empty(t, stdout.String())
-	assert.Equal(t, "check: reading vault: people/lot.md: no front matter\n", stderr.String())
-}
-
-// more than one argument prints the usage.
-func TestCheck_Usage(t *testing.T) {
-	var stdout, stderr bytes.Buffer
-
-	assert.Equal(t, exitError, run([]string{"a", "b"}, &stdout, &stderr, os.DirFS))
-	assert.Equal(t, usage+"\n", stderr.String())
+			assert.Empty(t, stdout.String())
+		})
+	}
 }
