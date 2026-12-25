@@ -96,13 +96,12 @@ var errChapter = errors.New("not a chapter")
 
 // ParseChapter reads the name of a chapter's note, such as "genesis-11".
 func ParseChapter(name string) (Chapter, error) {
-	for _, chapter := range Chapters {
-		if chapter.String() == name {
-			return chapter, nil
-		}
+	chapter, ok := chaptersByName[name]
+	if !ok {
+		return Chapter{}, fmt.Errorf("%w: %q", errChapter, name)
 	}
 
-	return Chapter{}, fmt.Errorf("%w: %q", errChapter, name)
+	return chapter, nil
 }
 
 // String returns the name of the chapter's note, such as "genesis-11".
