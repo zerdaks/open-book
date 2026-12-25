@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"maps"
 	"slices"
+	"strings"
 )
 
 var errNoVerse = errors.New("not a verse of the Bible text")
@@ -15,6 +16,7 @@ func (s *Sources) Check() error {
 		s.crossReferenceVersesAreReal,
 		s.theographicVersesAreReal,
 		s.ancientPlaceVersesAreReal,
+		s.tipnrVersesAreReal,
 	}
 
 	for _, rule := range rules {
@@ -70,6 +72,35 @@ func (s *Sources) ancientPlaceVersesAreReal() error {
 	}
 
 	return nil
+}
+
+// tipnrVersesAreReal checks that every verse in TIPNR's forms is in the Bible text. It
+// skips the Septuagint's verses, such as "LXX.Est.3.1".
+func (s *Sources) tipnrVersesAreReal() error {
+	verses := s.verses()
+
+	for _, id := range slices.Sorted(maps.Keys(s.TIPNR)) {
+		for _, form := range s.TIPNR[id].Forms {
+			for _, verse := range form.Verses {
+				if strings.HasPrefix(verse, "LXX.") {
+					continue
+				}
+
+				if !verses[tipnrVerseID(verse)] {
+					return fmt.Errorf("tipnr.txt: %s: %w: %q", id, errNoVerse, verse)
+				}
+			}
+		}
+	}
+
+	return nil
+}
+
+// tipnrVerseID returns "Exod.7.10" for TIPNR's "Exo.7.10b".
+func tipnrVerseID(verse string) string {
+	book, number, _ := strings.Cut(verse, ".")
+
+	return tipnrBooks[book] + "." + strings.TrimRight(number, "abcde")
 }
 
 // verses returns the ID of every verse in the Bible text, such as "Gen.12.1".
