@@ -30,6 +30,13 @@ func ReadCrossReferences(archive []byte) ([]CrossReference, error) {
 		return nil, errors.New("cross-references.zip: the header is missing")
 	}
 
+	listed, err := readInconsistencies()
+	if err != nil {
+		return nil, err
+	}
+
+	verses := listed.Verses["cross-references"]
+
 	var crossReferences []CrossReference
 
 	for line := range strings.Lines(lines) {
@@ -37,6 +44,10 @@ func ReadCrossReferences(archive []byte) ([]CrossReference, error) {
 		if err != nil {
 			return nil, fmt.Errorf("cross-references.zip: %q: %w", line, err)
 		}
+
+		crossReference.From = verses.correct(crossReference.From)
+		crossReference.ToFirst = verses.correct(crossReference.ToFirst)
+		crossReference.ToLast = verses.correct(crossReference.ToLast)
 
 		crossReferences = append(crossReferences, crossReference)
 	}
