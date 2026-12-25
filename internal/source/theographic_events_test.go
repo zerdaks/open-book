@@ -13,7 +13,8 @@ func TestReadTheographicEvents(t *testing.T) {
 			"title": "Exodus from Egypt", "startDate": "-1445", "duration": "1D",
 			"participants": ["recPerson1", "recPerson2"], "groups": ["recGroup"], "locations": ["recPlace"],
 			"partOf": ["rec3"], "predecessor": ["rec2"], "verses": ["recVerse1", "recVerse2"], "eventID": 1}},
-		{"id": "rec2", "fields": {"title": "Jesus ascends to Heaven", "startDate": "0030-05-01", "duration": "1D", "verses": ["recVerse3"]}}
+		{"id": "rec2", "fields": {"title": "Jesus ascends to Heaven", "startDate": "0030-05-01", "duration": "1D", "verses": ["recVerse3"]}},
+		{"id": "rec3"}
 	]`))
 	require.NoError(t, err)
 
@@ -32,6 +33,7 @@ func TestReadTheographicEvents(t *testing.T) {
 		{ID: "rec2", Fields: TheographicEventFields{
 			Title: "Jesus ascends to Heaven", StartDate: "0030-05-01", Duration: "1D", Verses: []string{"recVerse3"},
 		}},
+		{ID: "rec3"},
 	}, events)
 }
 
@@ -43,5 +45,13 @@ func TestReadTheographicEvents_Refuses(t *testing.T) {
 	} {
 		_, err := ReadTheographicEvents([]byte(file))
 		require.ErrorContains(t, err, "theographic-events.json", name)
+	}
+}
+
+func TestReadTheographicEvents_EventLinksAreToEvents(t *testing.T) {
+	for _, field := range []string{"partOf", "predecessor"} {
+		_, err := ReadTheographicEvents([]byte(`[{"id": "rec1", "fields": {"` + field + `": ["rec2", "rec3"]}}, {"id": "rec2"}]`))
+		require.ErrorIs(t, err, errNoEvent, field)
+		require.EqualError(t, err, `theographic-events.json: rec1: link to an event that is not in the file: "rec3"`, field)
 	}
 }

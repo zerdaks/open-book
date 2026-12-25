@@ -35,3 +35,9 @@ func TestReadTheographicGroups_Refuses(t *testing.T) {
 		require.ErrorContains(t, err, "theographic-people-groups.json", name)
 	}
 }
+
+func TestReadTheographicGroups_GroupLinksAreToGroups(t *testing.T) {
+	_, err := ReadTheographicGroups([]byte(`[{"id": "rec1", "fields": {"partOf": ["rec2", "rec3"]}}, {"id": "rec2"}]`))
+	require.ErrorIs(t, err, errNoGroup)
+	require.EqualError(t, err, `theographic-people-groups.json: rec1: link to a group that is not in the file: "rec3"`)
+}
