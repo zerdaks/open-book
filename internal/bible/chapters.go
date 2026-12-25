@@ -14,3 +14,15 @@ func listChapters() []Chapter {
 
 	return list
 }
+
+// chaptersByName holds each chapter by its note's name, such as "genesis-11".
+var chaptersByName = indexChapters()
+
+func indexChapters() map[string]Chapter {
+	index := make(map[string]Chapter, len(Chapters))
+	for _, chapter := range Chapters {
+		index[chapter.String()] = chapter
+	}
+
+	return index
+}
