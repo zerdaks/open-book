@@ -1,0 +1,100 @@
+package source
+
+import (
+	"strings"
+	"testing"
+
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+)
+
+// The lines of tipnr.txt end in tabs, which these leave out.
+const (
+	tipnrNotes = "TIPNR - Translators Individualised Proper Names\n" +
+		"$==========PERSON(s)\nUnifiedName=uStrong\tDescription\n– Significance\tUniqueName\n"
+
+	tipnrDescriptions = "– Total\tAll names\tFewest names\tAll dStrongs\tAll refs\t9\n" +
+		"@Briefest= High Priest\n@Brief= Moses' brother\n@Short= Aaron was a priest.\n@Article= Aaron = a priest. <BR>He\n@Ambiguity=\n"
+
+	tipnrPerson = "$========== PERSON(s)\n" +
+		"Aaron@Exo.4.14-Heb=H0175\tHigh Priest\tAmram@Exo.6.18-1Ch(a) + Jochebed@Exo.6.20-Num\t" +
+		"Moses@Exo.2.10-Rev, Gazez@1Ch.2.46a(?)\tElisheba@Exo.6.23\tNadab@Exo.6.23-1Ch(f)\tTribe of Levi\t#A high priest\tMale\n" +
+		"– Named\tAaron@Exo.4.14-Heb\tH0175\tAaron =ESV,NIV; (Mount )Carmel =KJV; Passover (lamb)\tExo.7.10a; Exo.7.10b; \n" +
+		"– Greek\tAaron@Exo.4.14-Heb\tG0002\tAaron\tLXX.Est.3.1; Num.13.8,16; Exo.1.13, Exo.1.19; Psa.52.0b; etc\n" +
+		tipnrDescriptions
+
+	tipnrPlacePerson = "$========== PLACE+PERSON\n" +
+		"Ir-nahash@1Ch.4.12=H5904\tIr-nahash\tTehinnah@1Ch.4.12=H8468 + \t\thttps://maps\thttps://maps\tJudea\t#A location\tPlace\n"
+
+	tipnrPlace = "$========== PLACE\n" +
+		"Tekoa@2Sa.14.2-Amo=H8620\tTekoa_1\tWord sometimes translated as a place\t\thttps://maps\thttps://maps\t>\t#A place\tPlace\n"
+
+	tipnrOther = "$========== OTHER\nAbib@Exo.13.4-Est=H0024G\tA month\t\t\t\t\t>\t#Name of a month\tTime\n" +
+		"\nNotes\n– except when it is a note\n$\n©\n"
+)
+
+func TestReadTIPNR(t *testing.T) {
+	entries, err := ReadTIPNR(tipnrFile(tipnrNotes + tipnrPerson + tipnrPlacePerson + tipnrPlace + tipnrOther))
+	require.NoError(t, err)
+
+	assert.Equal(t, []TIPNREntry{
+		{
+			ID:          "Aaron@Exo.4.14-Heb",
+			Kind:        "PERSON(s)",
+			Description: "High Priest",
+			Summary:     "A high priest",
+			Briefest:    "High Priest",
+			Brief:       "Moses' brother",
+			Short:       "Aaron was a priest.",
+			Article:     "Aaron = a priest. <BR>He",
+			Tribe:       "Tribe of Levi",
+			Fathers:     []TIPNRLink{{ID: "Amram@Exo.6.18-1Ch", Mark: "a"}},
+			Mothers:     []TIPNRLink{{ID: "Jochebed@Exo.6.20-Num"}},
+			Siblings:    []TIPNRLink{{ID: "Moses@Exo.2.10-Rev"}, {ID: "Gazez@1Ch.2.46a", Mark: "?"}},
+			Partners:    []TIPNRLink{{ID: "Elisheba@Exo.6.23"}},
+			Offspring:   []TIPNRLink{{ID: "Nadab@Exo.6.23-1Ch", Mark: "f"}},
+			Forms: []TIPNRForm{
+				{
+					Significance: "Named",
+					Names:        []TIPNRName{{Name: "Aaron", Translations: "ESV,NIV"}, {Name: "Mount Carmel", Translations: "KJV"}, {Name: "Passover (lamb)"}},
+					Verses:       []string{"Exo.7.10a", "Exo.7.10b"},
+				},
+				{
+					Significance: "Greek", Names: []TIPNRName{{Name: "Aaron"}},
+					Verses: []string{"LXX.Est.3.1", "Num.13.8", "Num.13.16", "Exo.1.13", "Exo.1.19", "Psa.52.1b"},
+				},
+			},
+		},
+		{
+			ID: "Ir-nahash@1Ch.4.12", Kind: "PLACE+PERSON", OpenBibleName: "Ir-nahash", Summary: "A location",
+			Fathers: []TIPNRLink{{ID: "Tehinnah@1Ch.4.12"}},
+		},
+		{ID: "Tekoa@2Sa.14.2-Amo", Kind: "PLACE", OpenBibleName: "Tekoa_1", Summary: "A place"},
+		{ID: "Abib@Exo.13.4-Est", Kind: "OTHER", Description: "A month", Summary: "Name of a month"},
+	}, entries)
+}
+
+func TestReadTIPNR_Refuses(t *testing.T) {
+	replace := func(old, text string) string {
+		require.Contains(t, tipnrPerson, old)
+
+		return tipnrNotes + strings.Replace(tipnrPerson, old, text, 1)
+	}
+
+	for want, file := range map[string]string{
+		"the entries are missing":  tipnrNotes,
+		"unknown kind":             replace("PERSON(s)", "ANIMAL"),
+		"fewer than eight columns": replace("\tTribe of Levi\t#A high priest\tMale", ""),
+		"fewer than five columns":  replace("Aaron =ESV,NIV; (Mount )Carmel =KJV; Passover (lamb)\tExo.7.10a; Exo.7.10b; ", ""),
+		"unknown line":             replace("@Brief=", "@Longest="),
+	} {
+		_, err := ReadTIPNR(tipnrFile(file))
+		require.ErrorContains(t, err, "tipnr.txt: ", want)
+		require.ErrorContains(t, err, want)
+	}
+}
+
+// tipnrFile ends each line as tipnr.txt does.
+func tipnrFile(text string) []byte {
+	return []byte(strings.ReplaceAll(text, "\n", "\r\n"))
+}
