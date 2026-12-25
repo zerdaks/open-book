@@ -14,12 +14,14 @@ const crossReferencesHeader = "From Verse\tTo Verse\tVotes\t#www.openbible.info 
 func TestReadCrossReferences(t *testing.T) {
 	crossReferences, err := ReadCrossReferences(zipFile(t, "cross_references.txt", crossReferencesHeader+
 		"Gen.12.1\tGen.15.7\t14\n"+
-		"Gen.12.1\tPs.45.10-Ps.45.11\t-8\n"))
+		"Gen.12.1\tPs.45.10-Ps.45.11\t-8\n"+
+		"3John.1.15\t3John.1.15-3John.1.15\t2\n"))
 	require.NoError(t, err)
 
 	assert.Equal(t, []CrossReference{
 		{From: "Gen.12.1", ToFirst: "Gen.15.7", ToLast: "Gen.15.7", Votes: 14},
 		{From: "Gen.12.1", ToFirst: "Ps.45.10", ToLast: "Ps.45.11", Votes: -8},
+		{From: "3John.1.14", ToFirst: "3John.1.14", ToLast: "3John.1.14", Votes: 2},
 	}, crossReferences)
 }
 
