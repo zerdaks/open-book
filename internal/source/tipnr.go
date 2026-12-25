@@ -24,6 +24,7 @@ type TIPNREntry struct {
 	OpenBibleName string // places only: "Abel-beth-maacah"
 	Summary       string // one sentence, with tags
 	Briefest      string // "High Priest"
+	Ambiguity     string // a link to TIPNR's notes on an unclear family link, or empty
 	Tribe         string // people only: "Tribe of Levi"
 	Fathers       []TIPNRLink
 	Mothers       []TIPNRLink
@@ -226,7 +227,8 @@ func readTIPNREntry(text string) (TIPNREntry, error) {
 		case label == "@Briefest":
 			entry.Briefest = value
 		case label == "@Brief", label == "@Short", label == "@Article": // written by an AI, so not kept
-		case label == "@Ambiguity": // not kept
+		case label == "@Ambiguity":
+			entry.Ambiguity = value
 		default:
 			return TIPNREntry{}, fmt.Errorf("%s: unknown line: %q", entry.ID, line)
 		}
