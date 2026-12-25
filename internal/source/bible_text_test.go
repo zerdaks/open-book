@@ -19,9 +19,9 @@ func TestReadBibleText(t *testing.T) {
 	require.NoError(t, err)
 
 	assert.Equal(t, []Verse{
-		{bible.Chapter{Book: bible.Book{Name: "Genesis", Chapters: 50}, Number: 12}, 1, "Then the LORD said to Abram…"},
-		{bible.Chapter{Book: bible.Book{Name: "1 Samuel", Chapters: 31}, Number: 31}, 13, "Then they took their bones…"},
-		{bible.Chapter{Book: bible.Book{Name: "Matthew", Chapters: 28}, Number: 17}, 21, ""},
+		{bible.Chapter{Book: bible.Book{Name: "Genesis", Code: "Gen", Chapters: 50}, Number: 12}, 1, "Then the LORD said to Abram…"},
+		{bible.Chapter{Book: bible.Book{Name: "1 Samuel", Code: "1Sam", Chapters: 31}, Number: 31}, 13, "Then they took their bones…"},
+		{bible.Chapter{Book: bible.Book{Name: "Matthew", Code: "Matt", Chapters: 28}, Number: 17}, 21, ""},
 	}, verses)
 }
 
