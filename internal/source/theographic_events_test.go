@@ -13,7 +13,7 @@ func TestReadTheographicEvents(t *testing.T) {
 			"title": "Exodus from Egypt", "startDate": "-1445", "duration": "1D",
 			"participants": ["recPerson1", "recPerson2"], "groups": ["recGroup"], "locations": ["recPlace"],
 			"partOf": ["rec3"], "predecessor": ["rec2"], "verses": ["recVerse1", "recVerse2"], "eventID": 1}},
-		{"id": "rec2", "fields": {"title": "First Passover", "startDate": "-1445", "duration": "1D", "verses": ["recVerse3"]}}
+		{"id": "rec2", "fields": {"title": "Jesus ascends to Heaven", "startDate": "0030-05-01", "duration": "1D", "verses": ["recVerse3"]}}
 	]`))
 	require.NoError(t, err)
 
@@ -30,7 +30,7 @@ func TestReadTheographicEvents(t *testing.T) {
 			Verses:       []string{"recVerse1", "recVerse2"},
 		}},
 		{ID: "rec2", Fields: TheographicEventFields{
-			Title: "First Passover", StartDate: "-1445", Duration: "1D", Verses: []string{"recVerse3"},
+			Title: "Jesus ascends to Heaven", StartDate: "0030-05-01", Duration: "1D", Verses: []string{"recVerse3"},
 		}},
 	}, events)
 }
