@@ -20,7 +20,7 @@ const (
 		"Aaron@Exo.4.14-Heb=H0175\tHigh Priest\tAmram@Exo.6.18-1Ch(a) + Jochebed@Exo.6.20-Num\t" +
 		"Moses@Exo.2.10-Rev, Gazez@1Ch.2.46a(?)\tElisheba@Exo.6.23\tNadab@Exo.6.23-1Ch(f)\tTribe of Levi\t#A high priest\tMale\n" +
 		"– Named\tAaron@Exo.4.14-Heb\tH0175\tAaron =ESV,NIV; (Mount )Carmel =KJV; Passover (lamb)\tExo.7.10a; Exo.7.10b; \n" +
-		"– Greek\tAaron@Exo.4.14-Heb\tG0002\tAaron\tLXX.Est.3.1; Num.13.8,16; Exo.1.13, Exo.1.19; Psa.52.0b; etc\n" +
+		"– Greek\tAaron@Exo.4.14-Heb\tG0002\tAaron; [ ] =NIV\tLXX.Est.3.1; Num.13.8,16; Exo.1.13, Exo.1.19; Psa.52.0b; etc\n" +
 		tipnrDescriptions
 
 	tipnrPlacePerson = "$========== PLACE+PERSON\n" +
@@ -44,9 +44,6 @@ func TestReadTIPNR(t *testing.T) {
 			Description: "High Priest",
 			Summary:     "A high priest",
 			Briefest:    "High Priest",
-			Brief:       "Moses' brother",
-			Short:       "Aaron was a priest.",
-			Article:     "Aaron = a priest. <BR>He",
 			Tribe:       "Tribe of Levi",
 			Fathers:     []TIPNRLink{{ID: "Amram@Exo.6.18-1Ch", Mark: "a"}},
 			Mothers:     []TIPNRLink{{ID: "Jochebed@Exo.6.20-Num"}},
