@@ -13,6 +13,8 @@ var errNoVerse = errors.New("not a verse of the Bible text")
 func (s *Sources) Check() error {
 	rules := []func() error{
 		s.crossReferenceVersesAreReal,
+		s.theographicVersesAreReal,
+		s.ancientPlaceVersesAreReal,
 	}
 
 	for _, rule := range rules {
@@ -35,6 +37,34 @@ func (s *Sources) crossReferenceVersesAreReal() error {
 				if !verses[verse] {
 					return fmt.Errorf("cross-references.zip: %s: %w: %q", from, errNoVerse, verse)
 				}
+			}
+		}
+	}
+
+	return nil
+}
+
+// theographicVersesAreReal checks that every verse in Theographic is in the Bible text.
+func (s *Sources) theographicVersesAreReal() error {
+	verses := s.verses()
+
+	for _, id := range slices.Sorted(maps.Keys(s.TheographicVerses)) {
+		if verse := s.TheographicVerses[id].Fields.OSISRef; !verses[verse] {
+			return fmt.Errorf("theographic-verses.json: %s: %w: %q", id, errNoVerse, verse)
+		}
+	}
+
+	return nil
+}
+
+// ancientPlaceVersesAreReal checks that every verse in the ancient places is in the Bible text.
+func (s *Sources) ancientPlaceVersesAreReal() error {
+	verses := s.verses()
+
+	for _, id := range slices.Sorted(maps.Keys(s.AncientPlaces)) {
+		for _, verse := range s.AncientPlaces[id].Verses {
+			if !verses[verse.OSIS] {
+				return fmt.Errorf("geocoding-ancient.jsonl: %s: %w: %q", id, errNoVerse, verse.OSIS)
 			}
 		}
 	}
