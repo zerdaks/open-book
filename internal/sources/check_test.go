@@ -100,3 +100,61 @@ func TestCheck_BirthAndDeathPlacesAreReal(t *testing.T) {
 	require.ErrorIs(t, check([]string{"recHaran"}, []string{"recHebron"}), errNoPlace, "birth place")
 	require.ErrorIs(t, check([]string{"recUr"}, []string{"recHaran"}), errNoPlace, "death place")
 }
+
+func TestCheck_LinksAreReal(t *testing.T) {
+	genesis12, err := bible.ParseChapter("genesis-12")
+	require.NoError(t, err)
+
+	bibleText := []source.Verse{{Chapter: genesis12, Number: 1}}
+	person, place, group, event, verse := []string{"recPerson"}, []string{"recPlace"}, []string{"recGroup"}, []string{"recEvent"}, []string{"recVerse"}
+
+	good := &Sources{
+		BibleText: bibleText,
+		TheographicPeople: map[string]source.TheographicPerson{
+			"recPerson": {Fields: source.TheographicPersonFields{BirthPlace: place, DeathPlace: place, MemberOf: group, Verses: verse}},
+			"no links":  {},
+		},
+		TheographicPlaces: map[string]source.TheographicPlace{"recPlace": {Fields: source.TheographicPlaceFields{Verses: verse}}},
+		TheographicGroups: map[string]source.TheographicGroup{"recGroup": {Fields: source.TheographicGroupFields{Members: person}}},
+		TheographicEvents: map[string]source.TheographicEvent{
+			"recEvent": {Fields: source.TheographicEventFields{Participants: person, Groups: group, Locations: place, Verses: verse}},
+		},
+		TheographicVerses: map[string]source.TheographicVerse{
+			"recVerse": {Fields: source.TheographicVerseFields{OSISRef: "Gen.12.1", People: person, Groups: group, Places: place, Events: event}},
+		},
+	}
+	require.NoError(t, good.Check())
+
+	missing := []string{"missing"}
+
+	bad := map[error]map[string]*Sources{
+		errNoPerson: {
+			"group, Members":      {TheographicGroups: map[string]source.TheographicGroup{"rec1": {Fields: source.TheographicGroupFields{Members: missing}}}},
+			"event, Participants": {TheographicEvents: map[string]source.TheographicEvent{"rec1": {Fields: source.TheographicEventFields{Participants: missing}}}},
+			"verse, People":       {TheographicVerses: map[string]source.TheographicVerse{"rec1": {Fields: source.TheographicVerseFields{OSISRef: "Gen.12.1", People: missing}}}},
+		},
+		errNoPlace: {
+			"event, Locations": {TheographicEvents: map[string]source.TheographicEvent{"rec1": {Fields: source.TheographicEventFields{Locations: missing}}}},
+			"verse, Places":    {TheographicVerses: map[string]source.TheographicVerse{"rec1": {Fields: source.TheographicVerseFields{OSISRef: "Gen.12.1", Places: missing}}}},
+		},
+		errNoGroup: {
+			"person, MemberOf": {TheographicPeople: map[string]source.TheographicPerson{"rec1": {Fields: source.TheographicPersonFields{MemberOf: missing}}}},
+			"event, Groups":    {TheographicEvents: map[string]source.TheographicEvent{"rec1": {Fields: source.TheographicEventFields{Groups: missing}}}},
+			"verse, Groups":    {TheographicVerses: map[string]source.TheographicVerse{"rec1": {Fields: source.TheographicVerseFields{OSISRef: "Gen.12.1", Groups: missing}}}},
+		},
+		errNoEvent: {
+			"verse, Events": {TheographicVerses: map[string]source.TheographicVerse{"rec1": {Fields: source.TheographicVerseFields{OSISRef: "Gen.12.1", Events: missing}}}},
+		},
+		errNoVerseEntry: {
+			"person, Verses": {TheographicPeople: map[string]source.TheographicPerson{"rec1": {Fields: source.TheographicPersonFields{Verses: missing}}}},
+			"place, Verses":  {TheographicPlaces: map[string]source.TheographicPlace{"rec1": {Fields: source.TheographicPlaceFields{Verses: missing}}}},
+			"event, Verses":  {TheographicEvents: map[string]source.TheographicEvent{"rec1": {Fields: source.TheographicEventFields{Verses: missing}}}},
+		},
+	}
+	for want, tests := range bad {
+		for name, sources := range tests {
+			sources.BibleText = bibleText
+			require.ErrorIs(t, sources.Check(), want, name)
+		}
+	}
+}

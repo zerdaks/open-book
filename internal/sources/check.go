@@ -9,8 +9,12 @@ import (
 )
 
 var (
-	errNoVerse = errors.New("not a verse of the Bible text")
-	errNoPlace = errors.New("link to a place that is not in Theographic's places")
+	errNoVerse      = errors.New("not a verse of the Bible text")
+	errNoPerson     = errors.New("link to a person who is not in Theographic's people")
+	errNoPlace      = errors.New("link to a place that is not in Theographic's places")
+	errNoGroup      = errors.New("link to a group that is not in Theographic's groups")
+	errNoEvent      = errors.New("link to an event that is not in Theographic's events")
+	errNoVerseEntry = errors.New("link to a verse that is not in Theographic's verses")
 )
 
 // Check returns the first rule that the sources break.
@@ -21,6 +25,18 @@ func (s *Sources) Check() error {
 		s.ancientPlaceVersesAreReal,
 		s.tipnrVersesAreReal,
 		s.birthAndDeathPlacesAreReal,
+		s.personGroupsAreReal,
+		s.personVersesAreReal,
+		s.placeVersesAreReal,
+		s.groupMembersAreReal,
+		s.eventParticipantsAreReal,
+		s.eventGroupsAreReal,
+		s.eventLocationsAreReal,
+		s.eventVersesAreReal,
+		s.versePeopleAreReal,
+		s.verseGroupsAreReal,
+		s.versePlacesAreReal,
+		s.verseEventsAreReal,
 	}
 
 	for _, rule := range rules {
@@ -116,6 +132,128 @@ func (s *Sources) birthAndDeathPlacesAreReal() error {
 		for _, place := range slices.Concat(person.BirthPlace, person.DeathPlace) {
 			if _, ok := s.TheographicPlaces[place]; !ok {
 				return fmt.Errorf("theographic-people.json: %s: %w: %q", id, errNoPlace, place)
+			}
+		}
+	}
+
+	return nil
+}
+
+func (s *Sources) personGroupsAreReal() error {
+	links := map[string][]string{}
+	for id, person := range s.TheographicPeople {
+		links[id] = person.Fields.MemberOf
+	}
+
+	return linksAreReal("theographic-people.json", links, s.TheographicGroups, errNoGroup)
+}
+
+func (s *Sources) personVersesAreReal() error {
+	links := map[string][]string{}
+	for id, person := range s.TheographicPeople {
+		links[id] = person.Fields.Verses
+	}
+
+	return linksAreReal("theographic-people.json", links, s.TheographicVerses, errNoVerseEntry)
+}
+
+func (s *Sources) placeVersesAreReal() error {
+	links := map[string][]string{}
+	for id, place := range s.TheographicPlaces {
+		links[id] = place.Fields.Verses
+	}
+
+	return linksAreReal("theographic-places.json", links, s.TheographicVerses, errNoVerseEntry)
+}
+
+func (s *Sources) groupMembersAreReal() error {
+	links := map[string][]string{}
+	for id, group := range s.TheographicGroups {
+		links[id] = group.Fields.Members
+	}
+
+	return linksAreReal("theographic-people-groups.json", links, s.TheographicPeople, errNoPerson)
+}
+
+func (s *Sources) eventParticipantsAreReal() error {
+	links := map[string][]string{}
+	for id, event := range s.TheographicEvents {
+		links[id] = event.Fields.Participants
+	}
+
+	return linksAreReal("theographic-events.json", links, s.TheographicPeople, errNoPerson)
+}
+
+func (s *Sources) eventGroupsAreReal() error {
+	links := map[string][]string{}
+	for id, event := range s.TheographicEvents {
+		links[id] = event.Fields.Groups
+	}
+
+	return linksAreReal("theographic-events.json", links, s.TheographicGroups, errNoGroup)
+}
+
+func (s *Sources) eventLocationsAreReal() error {
+	links := map[string][]string{}
+	for id, event := range s.TheographicEvents {
+		links[id] = event.Fields.Locations
+	}
+
+	return linksAreReal("theographic-events.json", links, s.TheographicPlaces, errNoPlace)
+}
+
+func (s *Sources) eventVersesAreReal() error {
+	links := map[string][]string{}
+	for id, event := range s.TheographicEvents {
+		links[id] = event.Fields.Verses
+	}
+
+	return linksAreReal("theographic-events.json", links, s.TheographicVerses, errNoVerseEntry)
+}
+
+func (s *Sources) versePeopleAreReal() error {
+	links := map[string][]string{}
+	for id, verse := range s.TheographicVerses {
+		links[id] = verse.Fields.People
+	}
+
+	return linksAreReal("theographic-verses.json", links, s.TheographicPeople, errNoPerson)
+}
+
+func (s *Sources) verseGroupsAreReal() error {
+	links := map[string][]string{}
+	for id, verse := range s.TheographicVerses {
+		links[id] = verse.Fields.Groups
+	}
+
+	return linksAreReal("theographic-verses.json", links, s.TheographicGroups, errNoGroup)
+}
+
+func (s *Sources) versePlacesAreReal() error {
+	links := map[string][]string{}
+	for id, verse := range s.TheographicVerses {
+		links[id] = verse.Fields.Places
+	}
+
+	return linksAreReal("theographic-verses.json", links, s.TheographicPlaces, errNoPlace)
+}
+
+func (s *Sources) verseEventsAreReal() error {
+	links := map[string][]string{}
+	for id, verse := range s.TheographicVerses {
+		links[id] = verse.Fields.Events
+	}
+
+	return linksAreReal("theographic-verses.json", links, s.TheographicEvents, errNoEvent)
+}
+
+// linksAreReal checks that each entry's links lead to one of the targets. missing is the
+// error if one does not.
+func linksAreReal[T any](file string, links map[string][]string, targets map[string]T, missing error) error {
+	for _, id := range slices.Sorted(maps.Keys(links)) {
+		for _, link := range links[id] {
+			if _, ok := targets[link]; !ok {
+				return fmt.Errorf("%s: %s: %w: %q", file, id, missing, link)
 			}
 		}
 	}
