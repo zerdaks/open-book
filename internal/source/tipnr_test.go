@@ -14,7 +14,7 @@ const (
 		"$==========PERSON(s)\nUnifiedName=uStrong\tDescription\n– Significance\tUniqueName\n"
 
 	tipnrDescriptions = "– Total\tAll names\tFewest names\tAll dStrongs\tAll refs\t9\n" +
-		"@Briefest= High Priest\n@Brief= Moses' brother\n@Short= Aaron was a priest.\n@Article= Aaron = a priest. <BR>He\n@Ambiguity=\n"
+		"@Briefest= High Priest\n@Brief= Moses' brother\n@Short= Aaron was a priest.\n@Article= Aaron = a priest. <BR>He\n@Ambiguity=https://docs.google.com/preview?tab=t.0#bookmark=id.5z\n"
 
 	tipnrPerson = "$========== PERSON(s)\n" +
 		"Aaron@Exo.4.14-Heb=H0175\tHigh Priest\tAmram@Exo.6.18-1Ch(a) + Jochebed@Exo.6.20-Num\t" +
@@ -53,6 +53,7 @@ func TestReadTIPNR(t *testing.T) {
 			Description: "High Priest",
 			Summary:     "A high priest",
 			Briefest:    "High Priest",
+			Ambiguity:   "https://docs.google.com/preview?tab=t.0#bookmark=id.5z",
 			Tribe:       "Tribe of Levi",
 			Fathers:     []TIPNRLink{{ID: "Amram@Exo.6.18-1Ch", Mark: "a"}},
 			Mothers:     []TIPNRLink{{ID: "Jochebed@Exo.6.20-Num"}},
