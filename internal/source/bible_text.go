@@ -14,7 +14,7 @@ import (
 type Verse struct {
 	Chapter bible.Chapter // holds the book too
 	Number  int
-	Text    string // empty where the translation leaves the verse out, such as Matthew 17:21
+	Text    string // empty if the BSB leaves the verse out
 }
 
 // ReadBibleText reads bsb.txt: a header, then one verse per line.

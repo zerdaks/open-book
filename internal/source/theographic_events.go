@@ -5,8 +5,7 @@ import (
 	"fmt"
 )
 
-// TheographicEvent is one event in Theographic. The lists hold the IDs of its
-// other entries, such as "recSFDBpbT8HGEtyd".
+// TheographicEvent is one event. Its lists hold other entries' IDs.
 type TheographicEvent struct {
 	ID     string                 `json:"id"` // "recSFDBpbT8HGEtyd"
 	Fields TheographicEventFields `json:"fields"`

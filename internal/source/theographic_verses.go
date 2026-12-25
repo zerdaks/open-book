@@ -5,8 +5,7 @@ import (
 	"fmt"
 )
 
-// TheographicVerse is one verse in Theographic. The lists hold the IDs of its
-// other entries, such as "reccdFYIq50NyxNej".
+// TheographicVerse is one verse. Its lists hold other entries' IDs.
 type TheographicVerse struct {
 	ID     string                 `json:"id"` // "rec9zZSdb798FoFX8"
 	Fields TheographicVerseFields `json:"fields"`

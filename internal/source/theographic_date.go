@@ -6,7 +6,7 @@ import (
 	"time"
 )
 
-// TheographicDate is a date as Theographic writes it, such as "-4003" or "0030-05-01".
+// TheographicDate is a date such as "-4003" or "0030-05-01".
 type TheographicDate string
 
 // Year returns the date's year as we count it, or 0 if there is no date.

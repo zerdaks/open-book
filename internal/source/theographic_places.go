@@ -5,8 +5,7 @@ import (
 	"fmt"
 )
 
-// TheographicPlace is one place in Theographic. The lists hold the IDs of its
-// other entries, such as "recgQtoCtBjbsPwAw".
+// TheographicPlace is one place. Its lists hold other entries' IDs.
 type TheographicPlace struct {
 	ID     string                 `json:"id"` // "recgQtoCtBjbsPwAw"
 	Fields TheographicPlaceFields `json:"fields"`

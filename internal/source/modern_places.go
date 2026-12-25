@@ -19,8 +19,7 @@ type CoordinatesSource struct {
 	ID   string `json:"id"`   // "Q199547", or another source's own ID
 }
 
-// WikidataID returns the Wikidata item the coordinates come from, or "" if they
-// come from another source.
+// WikidataID returns the coordinates' Wikidata item, or "" if they have none.
 func (c CoordinatesSource) WikidataID() string {
 	if c.Type != "wikidata" {
 		return ""
