@@ -1,0 +1,47 @@
+package source
+
+import (
+	"testing"
+
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+)
+
+func TestReadTheographicEvents(t *testing.T) {
+	events, err := ReadTheographicEvents([]byte(`[
+		{"id": "rec1", "createdTime": "not kept", "fields": {
+			"title": "Exodus from Egypt", "startDate": "-1445", "duration": "1D",
+			"participants": ["recPerson1", "recPerson2"], "groups": ["recGroup"], "locations": ["recPlace"],
+			"partOf": ["rec3"], "predecessor": ["rec2"], "verses": ["recVerse1", "recVerse2"], "eventID": 1}},
+		{"id": "rec2", "fields": {"title": "First Passover", "startDate": "-1445", "duration": "1D", "verses": ["recVerse3"]}}
+	]`))
+	require.NoError(t, err)
+
+	assert.Equal(t, []TheographicEvent{
+		{ID: "rec1", Fields: TheographicEventFields{
+			Title:        "Exodus from Egypt",
+			StartDate:    "-1445",
+			Duration:     "1D",
+			Participants: []string{"recPerson1", "recPerson2"},
+			Groups:       []string{"recGroup"},
+			Locations:    []string{"recPlace"},
+			PartOf:       []string{"rec3"},
+			Predecessor:  []string{"rec2"},
+			Verses:       []string{"recVerse1", "recVerse2"},
+		}},
+		{ID: "rec2", Fields: TheographicEventFields{
+			Title: "First Passover", StartDate: "-1445", Duration: "1D", Verses: []string{"recVerse3"},
+		}},
+	}, events)
+}
+
+func TestReadTheographicEvents_Refuses(t *testing.T) {
+	for name, file := range map[string]string{
+		"an empty file":      "",
+		"not a list":         `{"id": "rec1"}`,
+		"verses, not a list": `[{"id": "rec1", "fields": {"verses": "recVerse1"}}]`,
+	} {
+		_, err := ReadTheographicEvents([]byte(file))
+		require.ErrorContains(t, err, "theographic-events.json", name)
+	}
+}
