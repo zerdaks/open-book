@@ -14,7 +14,8 @@ func TestReadTheographicPlaces(t *testing.T) {
 			"otherNames": ["rec2"], "featureType": "Water", "latitude": "33.514135", "longitude": "36.294504",
 			"partOf": ["rec3"], "openBibleUri": "https://www.openbible.info/geo/ancient/aea17b7",
 			"verses": ["recVerse1", "recVerse2"], "verseCount": 2}},
-		{"id": "rec2", "fields": {"displayTitle": "Amana", "kjvName": "Amana"}}
+		{"id": "rec2", "fields": {"displayTitle": "Amana", "kjvName": "Amana"}},
+		{"id": "rec3"}
 	]`))
 	require.NoError(t, err)
 
@@ -33,6 +34,7 @@ func TestReadTheographicPlaces(t *testing.T) {
 			Verses:       []string{"recVerse1", "recVerse2"},
 		}},
 		{ID: "rec2", Fields: TheographicPlaceFields{DisplayTitle: "Amana", KJVName: "Amana"}},
+		{ID: "rec3"},
 	}, places)
 }
 
@@ -44,5 +46,13 @@ func TestReadTheographicPlaces_Refuses(t *testing.T) {
 	} {
 		_, err := ReadTheographicPlaces([]byte(file))
 		require.ErrorContains(t, err, "theographic-places.json", name)
+	}
+}
+
+func TestReadTheographicPlaces_PlaceLinksAreToPlaces(t *testing.T) {
+	for _, field := range []string{"partOf", "otherNames"} {
+		_, err := ReadTheographicPlaces([]byte(`[{"id": "rec1", "fields": {"` + field + `": ["rec2", "rec3"]}}, {"id": "rec2"}]`))
+		require.ErrorIs(t, err, errNoPlace, field)
+		require.EqualError(t, err, `theographic-places.json: rec1: link to a place that is not in the file: "rec3"`, field)
 	}
 }

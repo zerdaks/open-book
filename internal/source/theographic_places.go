@@ -2,8 +2,12 @@ package source
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
+	"slices"
 )
+
+var errNoPlace = errors.New("link to a place that is not in the file")
 
 // TheographicPlace is one place. Its lists hold other entries' IDs.
 type TheographicPlace struct {
@@ -32,5 +36,45 @@ func ReadTheographicPlaces(file []byte) ([]TheographicPlace, error) {
 		return nil, fmt.Errorf("theographic-places.json: %w", err)
 	}
 
+	if err := theographicPlaces(places).check(); err != nil {
+		return nil, fmt.Errorf("theographic-places.json: %w", err)
+	}
+
 	return places, nil
+}
+
+// theographicPlaces is every place in the file.
+type theographicPlaces []TheographicPlace
+
+// check returns the first rule that the places break.
+func (p theographicPlaces) check() error {
+	rules := []func() error{
+		p.placeLinksAreToPlaces,
+	}
+
+	for _, rule := range rules {
+		if err := rule(); err != nil {
+			return err
+		}
+	}
+
+	return nil
+}
+
+// placeLinksAreToPlaces checks that the places each one is part of, and its other names, are in the file.
+func (p theographicPlaces) placeLinksAreToPlaces() error {
+	ids := make(map[string]bool, len(p))
+	for _, place := range p {
+		ids[place.ID] = true
+	}
+
+	for _, place := range p {
+		for _, id := range slices.Concat(place.Fields.PartOf, place.Fields.OtherNames) {
+			if !ids[id] {
+				return fmt.Errorf("%s: %w: %q", place.ID, errNoPlace, id)
+			}
+		}
+	}
+
+	return nil
 }
