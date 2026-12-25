@@ -15,7 +15,9 @@ func TestReadTheographicPeople(t *testing.T) {
 			"father": ["recFather"], "mother": ["recMother"], "partners": ["recPartner"], "siblings": ["recSibling"],
 			"halfSiblingsSameFather": ["recHalf1", "recHalf2"], "halfSiblingsSameMother": ["recHalf3"],
 			"memberOf": ["recGroup"], "verses": ["recVerse1", "recVerse2"], "verseCount": 2}},
-		{"id": "rec2", "fields": {"name": "Adah", "displayTitle": "Adah", "gender": "Female", "verses": ["recVerse3"]}}
+		{"id": "rec2", "fields": {"name": "Adah", "displayTitle": "Adah", "gender": "Female", "verses": ["recVerse3"]}},
+		{"id": "recFather"}, {"id": "recMother"}, {"id": "recPartner"}, {"id": "recSibling"},
+		{"id": "recHalf1"}, {"id": "recHalf2"}, {"id": "recHalf3"}
 	]`))
 	require.NoError(t, err)
 
@@ -42,6 +44,8 @@ func TestReadTheographicPeople(t *testing.T) {
 		{ID: "rec2", Fields: TheographicPersonFields{
 			Name: "Adah", DisplayTitle: "Adah", Gender: "Female", Verses: []string{"recVerse3"},
 		}},
+		{ID: "recFather"}, {ID: "recMother"}, {ID: "recPartner"}, {ID: "recSibling"},
+		{ID: "recHalf1"}, {ID: "recHalf2"}, {ID: "recHalf3"},
 	}, people)
 }
 
@@ -53,5 +57,13 @@ func TestReadTheographicPeople_Refuses(t *testing.T) {
 	} {
 		_, err := ReadTheographicPeople([]byte(file))
 		require.ErrorContains(t, err, "theographic-people.json", name)
+	}
+}
+
+func TestReadTheographicPeople_FamilyLinksAreToPeople(t *testing.T) {
+	for _, field := range []string{"father", "mother", "partners", "siblings", "halfSiblingsSameFather", "halfSiblingsSameMother"} {
+		_, err := ReadTheographicPeople([]byte(`[{"id": "rec1", "fields": {"` + field + `": ["rec2", "rec3"]}}, {"id": "rec2"}]`))
+		require.ErrorIs(t, err, errNoPerson, field)
+		require.EqualError(t, err, `theographic-people.json: rec1: family link to a person who is not in the file: "rec3"`, field)
 	}
 }

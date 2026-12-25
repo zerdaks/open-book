@@ -2,8 +2,12 @@ package source
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
+	"slices"
 )
+
+var errNoPerson = errors.New("family link to a person who is not in the file")
 
 // TheographicPerson is one person. Its lists hold other entries' IDs.
 type TheographicPerson struct {
@@ -38,5 +42,49 @@ func ReadTheographicPeople(file []byte) ([]TheographicPerson, error) {
 		return nil, fmt.Errorf("theographic-people.json: %w", err)
 	}
 
+	if err := theographicPeople(people).check(); err != nil {
+		return nil, fmt.Errorf("theographic-people.json: %w", err)
+	}
+
 	return people, nil
+}
+
+// theographicPeople is every person in the file.
+type theographicPeople []TheographicPerson
+
+// check returns the first rule that the people break.
+func (p theographicPeople) check() error {
+	rules := []func() error{
+		p.familyLinksAreToPeople,
+	}
+
+	for _, rule := range rules {
+		if err := rule(); err != nil {
+			return err
+		}
+	}
+
+	return nil
+}
+
+// familyLinksAreToPeople checks that every family link leads to a person in the file.
+func (p theographicPeople) familyLinksAreToPeople() error {
+	ids := make(map[string]bool, len(p))
+	for _, person := range p {
+		ids[person.ID] = true
+	}
+
+	for _, person := range p {
+		fields := person.Fields
+		family := slices.Concat(fields.Father, fields.Mother, fields.Partners, fields.Siblings,
+			fields.HalfSiblingsSameFather, fields.HalfSiblingsSameMother)
+
+		for _, id := range family {
+			if !ids[id] {
+				return fmt.Errorf("%s: %w: %q", person.ID, errNoPerson, id)
+			}
+		}
+	}
+
+	return nil
 }
