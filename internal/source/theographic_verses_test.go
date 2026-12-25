@@ -10,7 +10,7 @@ import (
 func TestReadTheographicVerses(t *testing.T) {
 	verses, err := ReadTheographicVerses([]byte(`[
 		{"id": "rec1", "createdTime": "not kept", "fields": {
-			"osisRef": "Gen.12.4", "people": ["recPerson1", "recPerson2"], "places": ["recPlace"], "event": ["recEvent"],
+			"osisRef": "Gen.12.4", "people": ["recPerson1", "recPerson2"], "peopleGroups": ["recGroup"], "places": ["recPlace"], "event": ["recEvent"],
 			"verseText": "not kept"}},
 		{"id": "rec2", "fields": {"osisRef": "Gen.12.5"}}
 	]`))
@@ -20,6 +20,7 @@ func TestReadTheographicVerses(t *testing.T) {
 		{ID: "rec1", Fields: TheographicVerseFields{
 			OSISRef: "Gen.12.4",
 			People:  []string{"recPerson1", "recPerson2"},
+			Groups:  []string{"recGroup"},
 			Places:  []string{"recPlace"},
 			Events:  []string{"recEvent"},
 		}},
