@@ -5,8 +5,7 @@ import (
 	"fmt"
 )
 
-// TheographicPerson is one person in Theographic. The lists hold the IDs of its
-// other entries, such as "recgQtoCtBjbsPwAw".
+// TheographicPerson is one person. Its lists hold other entries' IDs.
 type TheographicPerson struct {
 	ID     string                  `json:"id"` // "reccdFYIq50NyxNej"
 	Fields TheographicPersonFields `json:"fields"`
