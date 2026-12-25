@@ -14,9 +14,6 @@ type TIPNREntry struct {
 	OpenBibleName string // places only: "Abel-beth-maacah"
 	Summary       string // one sentence, with tags
 	Briefest      string // "High Priest"
-	Brief         string // "Moses' brother, first high priest of Israel"
-	Short         string // one sentence
-	Article       string // paragraphs, with <BR> between them
 	Tribe         string // people only: "Tribe of Levi"
 	Fathers       []TIPNRLink
 	Mothers       []TIPNRLink
@@ -147,12 +144,7 @@ func readTIPNREntry(text string) (TIPNREntry, error) {
 			entry.Forms = append(entry.Forms, form)
 		case label == "@Briefest":
 			entry.Briefest = value
-		case label == "@Brief":
-			entry.Brief = value
-		case label == "@Short":
-			entry.Short = value
-		case label == "@Article":
-			entry.Article = value
+		case label == "@Brief", label == "@Short", label == "@Article": // written by an AI, so not kept
 		case label == "@Ambiguity": // not kept
 		default:
 			return TIPNREntry{}, fmt.Errorf("%s: unknown line: %q", entry.ID, line)
@@ -244,7 +236,7 @@ func readTIPNRNames(text string) []TIPNRName {
 		name, translations, _ := strings.Cut(part, "=")
 
 		name = strings.TrimSpace(name)
-		if name == "" {
+		if name == "" || name == "[ ]" { // no name
 			continue
 		}
 
