@@ -24,7 +24,7 @@ func TestVerseLink(t *testing.T) {
 		{"Acts.7.2", "Acts.7.6", "[[acts-7#^v2|Acts 7:2–6]]"},
 		{"Gen.11.31", "Gen.12.3", "[[genesis-11#^v31|Genesis 11:31–12:3]]"},
 		{"Gen.50.26", "Exod.1.1", "[[genesis-50#^v26|Genesis 50:26–Exodus 1:1]]"},
-		{"Song.1.14", "Song.1.14", "[[song-of-songs-1#^v14|Song of Songs 1:14]]"},
+		{"Song.1.14", "Song.1.14", "[[song-of-solomon-1#^v14|Song of Solomon 1:14]]"},
 	} {
 		assert.Equal(t, test.want, verseLink(ref(t, test.from), ref(t, test.to)))
 	}

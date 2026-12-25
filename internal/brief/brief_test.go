@@ -40,7 +40,7 @@ func TestParseChapter(t *testing.T) {
 	for slug, want := range map[string]string{
 		"genesis-12":        "Gen 12",
 		"1-samuel-17":       "1Sam 17",
-		"song-of-songs-2":   "Song 2",
+		"song-of-solomon-2": "Song 2",
 		"psalm-23":          "Ps 23",
 		"1-thessalonians-5": "1Thess 5",
 	} {
@@ -49,7 +49,7 @@ func TestParseChapter(t *testing.T) {
 		assert.Equal(t, want, fmt.Sprintf("%s %d", book.OSIS, chapter), slug)
 	}
 
-	for _, bad := range []string{"genesis", "genesis-0", "genesis-x", "song-of-solomon-2", "Genesis-12", "gen-12"} {
+	for _, bad := range []string{"genesis", "genesis-0", "genesis-x", "song-of-songs-2", "Genesis-12", "gen-12"} {
 		_, _, err := ParseChapter(bad)
 		assert.ErrorIs(t, err, errChapter, bad)
 	}
