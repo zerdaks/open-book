@@ -13,7 +13,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-const testdata = "../../internal/sources/testdata"
+const testdata = "../../internal/library/testdata"
 
 // excerpt reads the inconsistencies of the excerpts in testdata.
 func excerpt(t *testing.T) io.Reader {
@@ -72,7 +72,7 @@ func TestImport_BrokenInconsistencies(t *testing.T) {
 		strings.NewReader("verses: ["))
 
 	assert.Equal(t, exitError, code)
-	assert.Contains(t, stderr.String(), "internal/sources/inconsistencies.yaml: inconsistencies")
+	assert.Contains(t, stderr.String(), "internal/library/inconsistencies.yaml: inconsistencies")
 }
 
 // a missing chapter or extra arguments print the usage.

@@ -1,5 +1,5 @@
-// Package sources downloads the files the vault is imported from.
-package sources
+// Package library downloads the files the vault is imported from.
+package library
 
 import (
 	"context"

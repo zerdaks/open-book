@@ -32,7 +32,7 @@ func TestChapter_HighlightErrors(t *testing.T) {
 		changed := strings.Replace(plain, test.old, test.replacement, 1)
 		require.NotEqual(t, plain, changed)
 
-		_, err := chapter(t, library(t), "genesis-12",
+		_, err := chapter(t, loadLibrary(t), "genesis-12",
 			map[string]string{"genesis-12": genesis12}, map[string]string{genesis12Path: changed})
 		require.ErrorContains(t, err, test.want)
 	}

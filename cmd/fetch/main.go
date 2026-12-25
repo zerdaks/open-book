@@ -18,7 +18,7 @@ import (
 	"os"
 	"time"
 
-	"github.com/zerdaks/open-book/internal/sources"
+	"github.com/zerdaks/open-book/internal/library"
 )
 
 // Exit codes, shared with the other commands.
@@ -33,14 +33,14 @@ const usage = "usage: fetch [folder]"
 type web struct {
 	client *http.Client
 	now    func() time.Time
-	files  []sources.File
+	files  []library.File
 }
 
 func main() {
 	os.Exit(run(context.Background(), os.Args[1:], os.Stdout, os.Stderr, web{
 		client: &http.Client{Timeout: 10 * time.Minute},
 		now:    time.Now,
-		files:  sources.Files,
+		files:  library.Files,
 	}))
 }
 
@@ -57,12 +57,12 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer, w web) in
 		dir = args[0]
 	}
 
-	records := make([]sources.Record, 0, len(w.files))
+	records := make([]library.Record, 0, len(w.files))
 
 	for _, f := range w.files {
-		record, err := sources.Fetch(ctx, w.client, f, dir, w.now())
+		record, err := library.Fetch(ctx, w.client, f, dir, w.now())
 		if err != nil {
-			printf(stderr, "fetch: %v\n%s/%s was not updated; run fetch again\n", err, dir, sources.ManifestName)
+			printf(stderr, "fetch: %v\n%s/%s was not updated; run fetch again\n", err, dir, library.ManifestName)
 
 			return exitError
 		}
@@ -72,13 +72,13 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer, w web) in
 		records = append(records, record)
 	}
 
-	if err := sources.WriteManifest(dir, records); err != nil {
+	if err := library.WriteManifest(dir, records); err != nil {
 		printf(stderr, "fetch: %v\n", err)
 
 		return exitError
 	}
 
-	printf(stdout, "%s: %s, recorded in %s\n", dir, count(len(records), "file"), sources.ManifestName)
+	printf(stdout, "%s: %s, recorded in %s\n", dir, count(len(records), "file"), library.ManifestName)
 
 	return exitOK
 }

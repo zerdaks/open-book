@@ -15,7 +15,7 @@ import (
 	"github.com/zerdaks/open-book/internal/vault"
 )
 
-const testdata = "../../internal/sources/testdata"
+const testdata = "../../internal/library/testdata"
 
 // excerpt reads the inconsistencies of the excerpts in testdata.
 func excerpt(t *testing.T) io.Reader {

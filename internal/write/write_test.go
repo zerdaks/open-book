@@ -11,35 +11,35 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/zerdaks/open-book/internal/brief"
-	"github.com/zerdaks/open-book/internal/sources"
+	"github.com/zerdaks/open-book/internal/library"
 	"github.com/zerdaks/open-book/internal/vault"
 )
 
-// library loads the source excerpts, whose only records are Abraham's, Haran
+// loadLibrary loads the source excerpts, whose only records are Abraham's, Haran
 // the city's and Abraham's entry into Canaan, and adds short records for the
 // people and verses those refer to.
-func library(t *testing.T) *sources.Library {
+func loadLibrary(t *testing.T) *library.Library {
 	t.Helper()
 
-	lib, err := sources.Load(os.DirFS("../sources/testdata"), nil)
+	lib, err := library.Load(os.DirFS("../library/testdata"), nil)
 	require.NoError(t, err)
 
 	lib.TheographicPeople = append(
 		lib.TheographicPeople,
-		sources.TheographicPerson{ID: "recXBYSWubfkpqNQm", Lookup: "terah_2841", Name: "Terah"},
-		sources.TheographicPerson{ID: "rechda7WMDuW1jBTq", Lookup: "sarah_2473", Name: "Sarah", AlsoCalled: "Sarai"},
-		sources.TheographicPerson{ID: "recH5aFqTzpwfDSRi", Lookup: "lot_1830", Name: "Lot"},
+		library.TheographicPerson{ID: "recXBYSWubfkpqNQm", Lookup: "terah_2841", Name: "Terah"},
+		library.TheographicPerson{ID: "rechda7WMDuW1jBTq", Lookup: "sarah_2473", Name: "Sarah", AlsoCalled: "Sarai"},
+		library.TheographicPerson{ID: "recH5aFqTzpwfDSRi", Lookup: "lot_1830", Name: "Lot"},
 	)
 	lib.TIPNR = append(
 		lib.TIPNR,
-		sources.TIPNREntity{ID: "Terah@Gen.11.24-Luk", Kind: "person"},
-		sources.TIPNREntity{ID: "Sarah@Gen.11.29-1Pe", Kind: "person"},
+		library.TIPNREntity{ID: "Terah@Gen.11.24-Luk", Kind: "person"},
+		library.TIPNREntity{ID: "Sarah@Gen.11.29-1Pe", Kind: "person"},
 	)
 	lib.TheographicVerses = append(
 		lib.TheographicVerses,
-		sources.TheographicVerse{ID: "recVgar4gTGR2K8Qh", OSIS: "Gen.12.1"},
-		sources.TheographicVerse{ID: "recSaKMEcqIIbKjhk", OSIS: "Gen.12.2"},
-		sources.TheographicVerse{ID: "recR3xG3sc4IibfJv", OSIS: "Gen.12.3"},
+		library.TheographicVerse{ID: "recVgar4gTGR2K8Qh", OSIS: "Gen.12.1"},
+		library.TheographicVerse{ID: "recSaKMEcqIIbKjhk", OSIS: "Gen.12.2"},
+		library.TheographicVerse{ID: "recR3xG3sc4IibfJv", OSIS: "Gen.12.3"},
 	)
 
 	return lib
@@ -108,7 +108,7 @@ func decide(t *testing.T, files map[string]string) (*Decisions, error) {
 }
 
 // chapter writes a chapter over a vault, given as paths and contents.
-func chapter(t *testing.T, lib *sources.Library, slug string, files, vaultFiles map[string]string) (Result, error) {
+func chapter(t *testing.T, lib *library.Library, slug string, files, vaultFiles map[string]string) (Result, error) {
 	t.Helper()
 
 	decisions, err := decide(t, files)
@@ -151,7 +151,7 @@ func contents(r Result) map[string]string {
 func writeGenesis12(t *testing.T, decisions string, vaultFiles map[string]string) Result {
 	t.Helper()
 
-	r, err := chapter(t, library(t), "genesis-12", map[string]string{"genesis-12": decisions}, vaultFiles)
+	r, err := chapter(t, loadLibrary(t), "genesis-12", map[string]string{"genesis-12": decisions}, vaultFiles)
 	require.NoError(t, err)
 
 	return r
@@ -257,7 +257,7 @@ var linkMarkup = regexp.MustCompile(`\[\[[^|\]]*\|([^\]]*)\]\]`)
 
 // the verse text is the Berean Standard Bible's, word for word.
 func TestChapter_VerseText(t *testing.T) {
-	lib := library(t)
+	lib := loadLibrary(t)
 	notes := read(t, contents(writeGenesis12(t, genesis12, nil)))
 
 	for _, n := range notes {
@@ -329,12 +329,12 @@ func TestChapter_PlainWord(t *testing.T) {
 
 // sources that disagree are listed until the decisions choose.
 func TestChapter_Conflict(t *testing.T) {
-	lib := library(t)
-	lib.TIPNR = append(lib.TIPNR, sources.TIPNREntity{ID: "Nahor@Gen.11.22-Luk", Kind: "person"})
+	lib := loadLibrary(t)
+	lib.TIPNR = append(lib.TIPNR, library.TIPNREntity{ID: "Nahor@Gen.11.22-Luk", Kind: "person"})
 
 	for i := range lib.TIPNR {
 		if lib.TIPNR[i].ID == "Abraham@Gen.11.26-1Pe" {
-			lib.TIPNR[i].Fathers = []sources.Relation{{ID: "Nahor@Gen.11.22-Luk"}}
+			lib.TIPNR[i].Fathers = []library.Relation{{ID: "Nahor@Gen.11.22-Luk"}}
 		}
 	}
 
@@ -363,11 +363,11 @@ func TestChapter_Conflict(t *testing.T) {
 // what the sources say of any of an entity's records reaches its one note,
 // and records that disagree wait for a decision.
 func TestChapter_SeveralRecords(t *testing.T) {
-	lib := library(t)
+	lib := loadLibrary(t)
 	lib.TheographicPlaces = append(lib.TheographicPlaces,
-		sources.TheographicPlace{ID: "recCharran", Lookup: "charran_1", KJVName: "Charran"})
+		library.TheographicPlace{ID: "recCharran", Lookup: "charran_1", KJVName: "Charran"})
 	lib.TheographicPeople = append(lib.TheographicPeople,
-		sources.TheographicPerson{ID: "recAbram", Lookup: "abram_1", Name: "Abram", BirthYear: "-1990"})
+		library.TheographicPerson{ID: "recAbram", Lookup: "abram_1", Name: "Abram", BirthYear: "-1990"})
 
 	for i := range lib.TheographicEvents {
 		if lib.TheographicEvents[i].ID == "rechJv1ksZ00ye38i" {
@@ -406,7 +406,7 @@ func TestChapter_SeveralRecords(t *testing.T) {
 // verse_count counts each verse once across an entity's Theographic records,
 // and is left out when they name no verse.
 func TestChapter_VerseCount(t *testing.T) {
-	lib := library(t)
+	lib := loadLibrary(t)
 
 	var shared string
 
@@ -417,8 +417,8 @@ func TestChapter_VerseCount(t *testing.T) {
 		}
 	}
 
-	lib.TheographicPeople = append(lib.TheographicPeople, sources.TheographicPerson{
-		ID: "recAbram", Lookup: "abram_1", Name: "Abram", Verses: sources.IDs{shared, "recOtherVerse"},
+	lib.TheographicPeople = append(lib.TheographicPeople, library.TheographicPerson{
+		ID: "recAbram", Lookup: "abram_1", Name: "Abram", Verses: library.IDs{shared, "recOtherVerse"},
 	})
 
 	decisions := with(t, "reccdFYIq50NyxNej", "[reccdFYIq50NyxNej, recAbram]")
@@ -456,7 +456,7 @@ func TestChapter_Blank(t *testing.T) {
 
 // a relative only one source gives is written, and listed.
 func TestChapter_OneSource(t *testing.T) {
-	lib := library(t)
+	lib := loadLibrary(t)
 
 	for i := range lib.TheographicPeople {
 		if lib.TheographicPeople[i].ID == "reccdFYIq50NyxNej" {
@@ -493,11 +493,11 @@ func TestChapter_MarkedRelations(t *testing.T) {
 		"?": {"Sarah: father: TIPNR is uncertain of Terah: choose it, or choose without it"},
 		"a": nil,
 	} {
-		lib := library(t)
+		lib := loadLibrary(t)
 
 		for i := range lib.TIPNR {
 			if lib.TIPNR[i].ID == "Sarah@Gen.11.29-1Pe" {
-				lib.TIPNR[i].Fathers = []sources.Relation{{ID: "Terah@Gen.11.24-Luk", Marks: marks}}
+				lib.TIPNR[i].Fathers = []library.Relation{{ID: "Terah@Gen.11.24-Luk", Marks: marks}}
 			}
 		}
 
@@ -510,9 +510,9 @@ func TestChapter_MarkedRelations(t *testing.T) {
 
 // several candidate sites wait for a decision.
 func TestChapter_Sites(t *testing.T) {
-	lib := library(t)
+	lib := loadLibrary(t)
 	lib.AncientPlaces[0].Identifications = append(lib.AncientPlaces[0].Identifications,
-		sources.Identification{ID: "m000001", LonLat: "1.50,2.25"})
+		library.Identification{ID: "m000001", LonLat: "1.50,2.25"})
 
 	r, err := chapter(t, lib, "genesis-12", map[string]string{"genesis-12": genesis12}, nil)
 	require.NoError(t, err)
@@ -533,7 +533,7 @@ func TestChapter_NoRename(t *testing.T) {
 	files["people/abram.md"] = files["people/abraham.md"]
 	delete(files, "people/abraham.md")
 
-	_, err := chapter(t, library(t), "genesis-12", map[string]string{"genesis-12": genesis12}, files)
+	_, err := chapter(t, loadLibrary(t), "genesis-12", map[string]string{"genesis-12": genesis12}, files)
 	require.ErrorContains(t, err, `genesis-12: "Abraham"'s note is people/abram.md, but the decisions name it people/abraham.md`)
 }
 
@@ -544,7 +544,7 @@ func TestChapter_OtherChapters(t *testing.T) {
 	people := "  Sarah: {theographic_id: rechda7WMDuW1jBTq, tipnr_id: Sarah@Gen.11.29-1Pe}\n"
 	decisions := strings.Replace(with(t, people, ""), "    - Sarai: Sarah\n", "", 1)
 
-	r, err := chapter(t, library(t), "genesis-12",
+	r, err := chapter(t, loadLibrary(t), "genesis-12",
 		map[string]string{"genesis-12": decisions, "genesis-11": "people:\n" + people},
 		map[string]string{"people/sarah.md": sarah})
 	require.NoError(t, err)
@@ -556,10 +556,10 @@ func TestChapter_OtherChapters(t *testing.T) {
 // an event in a period has a time_period; one in a larger event is part_of it.
 // Both are written with the chapter, since they cover its verses too.
 func TestChapter_LargerEventAndPeriod(t *testing.T) {
-	lib := library(t)
-	lib.TheographicEvents = append(lib.TheographicEvents, sources.TheographicEvent{
+	lib := loadLibrary(t)
+	lib.TheographicEvents = append(lib.TheographicEvents, library.TheographicEvent{
 		ID: "recc78JIsfuTy7cNu", Title: "Sojourn in Canaan and Egypt", StartDate: "-1920", Duration: "430Y",
-		Verses: sources.IDs{"recVgar4gTGR2K8Qh"},
+		Verses: library.IDs{"recVgar4gTGR2K8Qh"},
 	})
 
 	for section, want := range map[string]string{
@@ -589,10 +589,10 @@ func TestChapter_LargerEventAndPeriod(t *testing.T) {
 // a period's participants are written as an event's: one a decision names is
 // linked, and one none names is undecided.
 func TestChapter_PeriodParticipants(t *testing.T) {
-	lib := library(t)
-	lib.TheographicEvents = append(lib.TheographicEvents, sources.TheographicEvent{
+	lib := loadLibrary(t)
+	lib.TheographicEvents = append(lib.TheographicEvents, library.TheographicEvent{
 		ID: "recc78JIsfuTy7cNu", Title: "Sojourn in Canaan and Egypt", StartDate: "-1920", Duration: "430Y",
-		Participants: sources.IDs{"reccdFYIq50NyxNej", "recPharaoh"},
+		Participants: library.IDs{"reccdFYIq50NyxNej", "recPharaoh"},
 	})
 
 	decisions := strings.Replace(genesis12, "  recc78JIsfuTy7cNu: everywhere\n", "", 1) +
@@ -607,11 +607,11 @@ func TestChapter_PeriodParticipants(t *testing.T) {
 
 // a people TIPNR lists under its land has a note of its own, with the same ID.
 func TestChapter_GroupListedUnderPlace(t *testing.T) {
-	lib := library(t)
+	lib := loadLibrary(t)
 
 	for i := range lib.TIPNR {
 		if lib.TIPNR[i].ID == "Haran@Gen.11.31-Act" {
-			lib.TIPNR[i].Forms = append(lib.TIPNR[i].Forms, sources.TIPNRForm{Significance: "Group", Name: "Haranite"})
+			lib.TIPNR[i].Forms = append(lib.TIPNR[i].Forms, library.TIPNRForm{Significance: "Group", Name: "Haranite"})
 		}
 	}
 
@@ -628,7 +628,7 @@ func TestChapter_GroupListedUnderPlace(t *testing.T) {
 
 // a chapter that names nobody needs only an empty decisions file.
 func TestChapter_EmptyDecisions(t *testing.T) {
-	r, err := chapter(t, library(t), "1-samuel-1", map[string]string{"1-samuel-1": ""}, nil)
+	r, err := chapter(t, loadLibrary(t), "1-samuel-1", map[string]string{"1-samuel-1": ""}, nil)
 	require.NoError(t, err)
 	require.Len(t, r.Files, 1)
 	assert.Equal(t, "bible/1-samuel/1-samuel-1.md", r.Files[0].Path)
@@ -683,7 +683,7 @@ func TestChapter_Errors(t *testing.T) {
 		{"{theographic_id: rechJv1ksZ00ye38i}", "{wikipedia: Lech-Lecha, verses: [Gen.12.1-3, Gen.12.4-99], wikidata: Q1}",
 			"the Berean Standard Bible has no verse Gen.12.99"},
 	} {
-		_, err := chapter(t, library(t), "genesis-12",
+		_, err := chapter(t, loadLibrary(t), "genesis-12",
 			map[string]string{"genesis-12": with(t, test.old, test.replacement)}, nil)
 		require.ErrorContains(t, err, test.want, test.replacement)
 	}
@@ -696,15 +696,15 @@ func TestChapter_Errors(t *testing.T) {
 	require.NoError(t, err)
 
 	lothar := strings.Replace(renamed, "    - his nephew: Lothar\n", "", 1)
-	_, err = chapter(t, library(t), "genesis-12", map[string]string{"genesis-12": lothar}, nil)
+	_, err = chapter(t, loadLibrary(t), "genesis-12", map[string]string{"genesis-12": lothar}, nil)
 	assert.ErrorContains(t, err, `no source calls "Lothar" that: they have Lot`)
 }
 
 // a name TIPNR gives another entity anywhere in the Bible needs a qualifier,
 // and one no other entity has does not.
 func TestChapter_SharedName(t *testing.T) {
-	lib := library(t)
-	lib.TIPNR = append(lib.TIPNR, sources.TIPNREntity{ID: "Terah@Num.33.27-", Kind: "place"})
+	lib := loadLibrary(t)
+	lib.TIPNR = append(lib.TIPNR, library.TIPNREntity{ID: "Terah@Num.33.27-", Kind: "place"})
 
 	_, err := chapter(t, lib, "genesis-12", map[string]string{"genesis-12": genesis12}, nil)
 	require.ErrorContains(t, err, `genesis-12: "Terah" needs a qualifier: TIPNR also gives the name to Terah@Num.33.27-`)
@@ -713,7 +713,7 @@ func TestChapter_SharedName(t *testing.T) {
 	_, err = chapter(t, lib, "genesis-12", map[string]string{"genesis-12": qualified}, nil)
 	require.NoError(t, err, "a qualified name")
 
-	_, err = chapter(t, library(t), "genesis-12", map[string]string{"genesis-12": genesis12}, nil)
+	_, err = chapter(t, loadLibrary(t), "genesis-12", map[string]string{"genesis-12": genesis12}, nil)
 	require.NoError(t, err, "a name no other entity has")
 }
 
@@ -730,13 +730,13 @@ events:
 	require.NoError(t, err)
 	require.Len(t, d.entities, 1)
 
-	ref := func(chapter, verse int) sources.Ref { return sources.Ref{Book: "Exod", Chapter: chapter, Verse: verse} }
+	ref := func(chapter, verse int) library.Ref { return library.Ref{Book: "Exod", Chapter: chapter, Verse: verse} }
 
 	assert.Equal(t, []verseRange{
 		{ref(19, 1), ref(24, 11)}, {ref(34, 27), ref(34, 27)}, {ref(34, 10), ref(34, 12)},
 	}, d.entities[0].passage)
 
-	_, err = chapter(t, library(t), "genesis-12", map[string]string{"genesis-12": with(t,
+	_, err = chapter(t, loadLibrary(t), "genesis-12", map[string]string{"genesis-12": with(t,
 		"{theographic_id: rechJv1ksZ00ye38i}", "{theographic_id: rechJv1ksZ00ye38i}\n  Lech-Lecha: "+
 			"{wikipedia: Lech-Lecha, verses: Gen.12.1-3, wikidata: Q2}")}, nil)
 	require.NoError(t, err, "an event Theographic lacks, beside one it has")
@@ -745,10 +745,10 @@ events:
 // an event Theographic lacks is written from its decisions by every chapter its
 // passage touches, and comes out the same from each.
 func TestChapter_EventFromWikipedia(t *testing.T) {
-	lib := library(t)
+	lib := loadLibrary(t)
 	for _, v := range []struct{ chapter, verse int }{{19, 1}, {19, 2}, {20, 1}, {24, 1}, {24, 2}, {25, 1}} {
-		lib.Verses = append(lib.Verses, sources.Verse{
-			Ref: sources.Ref{Book: "Exod", Chapter: v.chapter, Verse: v.verse}, Text: "And it came to pass.",
+		lib.Verses = append(lib.Verses, library.Verse{
+			Ref: library.Ref{Book: "Exod", Chapter: v.chapter, Verse: v.verse}, Text: "And it came to pass.",
 		})
 	}
 
@@ -807,18 +807,18 @@ func TestReadDecisions_Errors(t *testing.T) {
 	_, err = decide(t, map[string]string{"abraham": lot})
 	require.ErrorContains(t, err, "not a chapter")
 
-	_, err = chapter(t, library(t), "genesis-12", map[string]string{"genesis-11": lot}, nil)
+	_, err = chapter(t, loadLibrary(t), "genesis-12", map[string]string{"genesis-11": lot}, nil)
 	require.ErrorContains(t, err, "genesis-12 has no decisions file")
 }
 
 // every spelling TIPNR gives a name is an alias, unless it is not a name.
 func TestChapter_OtherSpellings(t *testing.T) {
-	lib := library(t)
+	lib := loadLibrary(t)
 
 	for i := range lib.TIPNR {
 		if lib.TIPNR[i].ID == "Abraham@Gen.11.26-1Pe" {
 			lib.TIPNR[i].Forms = append(lib.TIPNR[i].Forms,
-				sources.TIPNRForm{Significance: "Named", Name: "Abraham", OtherNames: []string{"Avraham", "his father"}})
+				library.TIPNRForm{Significance: "Named", Name: "Abraham", OtherNames: []string{"Avraham", "his father"}})
 		}
 	}
 
@@ -833,7 +833,7 @@ func TestChapter_OtherSpellings(t *testing.T) {
 func TestChapter_PlaceLinks(t *testing.T) {
 	decisions := strings.Replace(genesis12, "    tipnr_id: Haran@Gen.11.31-Act\n    openbible: a6d9af3\n", "", 1)
 
-	r, err := chapter(t, library(t), "genesis-12", map[string]string{"genesis-12": decisions}, nil)
+	r, err := chapter(t, loadLibrary(t), "genesis-12", map[string]string{"genesis-12": decisions}, nil)
 	require.NoError(t, err)
 	assert.Empty(t, r.Undecided)
 	assert.Empty(t, r.Linked)
@@ -848,7 +848,7 @@ func TestChapter_PlaceLinks(t *testing.T) {
 func TestChapter_PlaceLinksDecided(t *testing.T) {
 	decisions := strings.Replace(genesis12, "    certainty: probable\n", "    certainty: probable\n    wikidata: Q3660711\n", 1)
 
-	r, err := chapter(t, library(t), "genesis-12", map[string]string{"genesis-12": decisions}, nil)
+	r, err := chapter(t, loadLibrary(t), "genesis-12", map[string]string{"genesis-12": decisions}, nil)
 	require.NoError(t, err)
 	assert.Empty(t, r.Undecided)
 	assert.Equal(t, []string{
@@ -863,7 +863,7 @@ func TestChapter_PlaceLinksDecided(t *testing.T) {
 func TestChapter_PlaceLinksSeveralOrNone(t *testing.T) {
 	decisions := strings.Replace(genesis12, "    tipnr_id: Haran@Gen.11.31-Act\n    openbible: a6d9af3\n", "", 1)
 
-	lib := library(t)
+	lib := loadLibrary(t)
 	lib.TheographicPlaces[0].OpenBibleURI = ""
 
 	r, err := chapter(t, lib, "genesis-12", map[string]string{"genesis-12": decisions}, nil)
@@ -876,11 +876,11 @@ func TestChapter_PlaceLinksSeveralOrNone(t *testing.T) {
 	}, nil)
 	require.ErrorContains(t, err, "has a site but no openbible, given or linked")
 
-	lib = library(t)
-	lib.TheographicPlaces = append(lib.TheographicPlaces, sources.TheographicPlace{
+	lib = loadLibrary(t)
+	lib.TheographicPlaces = append(lib.TheographicPlaces, library.TheographicPlace{
 		ID: "recHarran", OpenBibleURI: "https://www.openbible.info/geo/ancient/a6d9af4",
 	})
-	lib.AncientPlaces = append(lib.AncientPlaces, sources.AncientPlace{ID: "a6d9af4", Name: "Harran"})
+	lib.AncientPlaces = append(lib.AncientPlaces, library.AncientPlace{ID: "a6d9af4", Name: "Harran"})
 	decisions = strings.Replace(decisions, "theographic_id: recyuzIRhPm1IFEu0", "theographic_id: [recyuzIRhPm1IFEu0, recHarran]", 1)
 
 	r, err = chapter(t, lib, "genesis-12", map[string]string{"genesis-12": decisions}, nil)

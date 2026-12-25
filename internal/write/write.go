@@ -16,7 +16,7 @@ import (
 	"unicode/utf8"
 
 	"github.com/zerdaks/open-book/internal/brief"
-	"github.com/zerdaks/open-book/internal/sources"
+	"github.com/zerdaks/open-book/internal/library"
 	"github.com/zerdaks/open-book/internal/vault"
 )
 
@@ -65,7 +65,7 @@ func (w *writer) leavef(format string, args ...any) {
 // groups, events and periods it involves. notes is the vault as it is: a note
 // already there keeps its body, and a chapter its highlights. It returns an
 // error, and no notes, if a decision cannot be followed or a highlight kept.
-func Chapter(lib *sources.Library, b brief.Brief, decisions *Decisions, notes []vault.Note) (Result, error) {
+func Chapter(lib *library.Library, b brief.Brief, decisions *Decisions, notes []vault.Note) (Result, error) {
 	if _, ok := decisions.verses[b.Slug]; !ok {
 		return Result{}, fmt.Errorf("%w: %s has no decisions file", errDecision, b.Slug)
 	}

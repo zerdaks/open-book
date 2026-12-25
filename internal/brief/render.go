@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/zerdaks/open-book/internal/sources"
+	"github.com/zerdaks/open-book/internal/library"
 )
 
 // Markdown renders the brief for the agent to read: the verses, each with the
@@ -110,7 +110,7 @@ func (b Brief) tipnr(w *writer) {
 // sharing lists the other entities that share a name, each with its
 // description, such as "Shelah@Gen.38.5-1Ch (Man living at the time of Egypt
 // and Wilderness)".
-func sharing(others []sources.TIPNREntity) string {
+func sharing(others []library.TIPNREntity) string {
 	items := make([]string, 0, len(others))
 
 	for _, e := range others {
@@ -202,7 +202,7 @@ func (b Brief) geocoding(w *writer) {
 		return
 	}
 
-	modern := make(map[string]sources.ModernPlace, len(b.ModernPlaces))
+	modern := make(map[string]library.ModernPlace, len(b.ModernPlaces))
 	for _, m := range b.ModernPlaces {
 		modern[m.ID] = m
 	}
@@ -252,7 +252,7 @@ func (b Brief) list(ids []string) string {
 	return strings.Join(labelled, ", ")
 }
 
-func relations(rs []sources.Relation) string {
+func relations(rs []library.Relation) string {
 	out := make([]string, 0, len(rs))
 
 	for _, r := range rs {
@@ -292,7 +292,7 @@ func votes(n int) string {
 }
 
 // span writes a cross-reference's target, such as "Ps.45.10-Ps.45.11".
-func span(c sources.CrossReference) string {
+func span(c library.CrossReference) string {
 	if c.To == c.ToEnd {
 		return c.To.String()
 	}

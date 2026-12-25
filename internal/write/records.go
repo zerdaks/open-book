@@ -5,7 +5,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/zerdaks/open-book/internal/sources"
+	"github.com/zerdaks/open-book/internal/library"
 )
 
 // The sources' names, as CREDITS.md writes them.
@@ -20,38 +20,38 @@ const (
 
 // records looks up the sources' records by ID.
 type records struct {
-	lib *sources.Library
+	lib *library.Library
 
-	people  map[string]sources.TheographicPerson
-	groups  map[string]sources.TheographicGroup
-	places  map[string]sources.TheographicPlace
-	events  map[string]sources.TheographicEvent
+	people  map[string]library.TheographicPerson
+	groups  map[string]library.TheographicGroup
+	places  map[string]library.TheographicPlace
+	events  map[string]library.TheographicEvent
 	verses  map[string]string // each Theographic verse's reference
-	bsb     map[sources.Ref]bool
-	tipnr   map[string]sources.TIPNREntity
-	ancient map[string]sources.AncientPlace
+	bsb     map[library.Ref]bool
+	tipnr   map[string]library.TIPNREntity
+	ancient map[string]library.AncientPlace
 	tribes  map[string]bool
 	// names indexes TIPNR's entities by name, to find a name another entity
 	// shares.
-	names sources.TIPNRNames
+	names library.TIPNRNames
 	// mentioned holds the IDs another record names, such as a relative or
 	// a location, which may have no record of their own.
 	mentioned map[string]bool
 }
 
-func newRecords(lib *sources.Library) records {
+func newRecords(lib *library.Library) records {
 	r := records{
 		lib:     lib,
-		people:  index(lib.TheographicPeople, func(p sources.TheographicPerson) string { return p.ID }),
-		groups:  index(lib.TheographicGroups, func(g sources.TheographicGroup) string { return g.ID }),
-		places:  index(lib.TheographicPlaces, func(p sources.TheographicPlace) string { return p.ID }),
-		events:  index(lib.TheographicEvents, func(e sources.TheographicEvent) string { return e.ID }),
-		tipnr:   index(lib.TIPNR, func(e sources.TIPNREntity) string { return e.ID }),
-		ancient: index(lib.AncientPlaces, func(p sources.AncientPlace) string { return p.ID }),
+		people:  index(lib.TheographicPeople, func(p library.TheographicPerson) string { return p.ID }),
+		groups:  index(lib.TheographicGroups, func(g library.TheographicGroup) string { return g.ID }),
+		places:  index(lib.TheographicPlaces, func(p library.TheographicPlace) string { return p.ID }),
+		events:  index(lib.TheographicEvents, func(e library.TheographicEvent) string { return e.ID }),
+		tipnr:   index(lib.TIPNR, func(e library.TIPNREntity) string { return e.ID }),
+		ancient: index(lib.AncientPlaces, func(p library.AncientPlace) string { return p.ID }),
 		verses:  make(map[string]string, len(lib.TheographicVerses)),
-		bsb:     make(map[sources.Ref]bool, len(lib.Verses)),
+		bsb:     make(map[library.Ref]bool, len(lib.Verses)),
 		tribes:  map[string]bool{},
-		names:   sources.IndexTIPNRNames(lib.TIPNR),
+		names:   library.IndexTIPNRNames(lib.TIPNR),
 
 		mentioned: map[string]bool{},
 	}
@@ -82,7 +82,7 @@ func newRecords(lib *sources.Library) records {
 	}
 
 	for _, e := range lib.TIPNR {
-		for _, relations := range [][]sources.Relation{e.Fathers, e.Mothers, e.Siblings, e.Partners, e.Offspring} {
+		for _, relations := range [][]library.Relation{e.Fathers, e.Mothers, e.Siblings, e.Partners, e.Offspring} {
 			for _, rel := range relations {
 				r.mentioned[rel.ID] = true
 			}
@@ -117,10 +117,10 @@ func index[T any](list []T, id func(T) string) map[string]T {
 }
 
 // versesIn lists every verse of the Berean Standard Bible within the ranges.
-func (r records) versesIn(ranges []verseRange) []sources.Ref {
-	var refs []sources.Ref
+func (r records) versesIn(ranges []verseRange) []library.Ref {
+	var refs []library.Ref
 
-	position := func(ref sources.Ref) int { return ref.Chapter*1000 + ref.Verse }
+	position := func(ref library.Ref) int { return ref.Chapter*1000 + ref.Verse }
 
 	for _, v := range r.lib.Verses {
 		if slices.ContainsFunc(ranges, func(s verseRange) bool {
@@ -189,7 +189,7 @@ func (r records) check(e *entity) error {
 	}
 
 	for _, span := range e.passage {
-		for _, ref := range []sources.Ref{span.from, span.to} {
+		for _, ref := range []library.Ref{span.from, span.to} {
 			if !r.bsb[ref] {
 				return fmt.Errorf("%w: %s: %q: the %s has no verse %s", errDecision, e.chapter, e.name, bsbSource, ref)
 			}
@@ -264,7 +264,7 @@ func (r records) label(id string) string {
 
 // tribeOf returns the tribe or nation TIPNR gives a person, without its marks,
 // and whether TIPNR is certain of it.
-func tribeOf(e sources.TIPNREntity) (string, bool) {
+func tribeOf(e library.TIPNREntity) (string, bool) {
 	tribe := strings.TrimSpace(strings.TrimPrefix(e.Tribe, ">"))
 	plain, _, uncertain := strings.Cut(tribe, "(?)")
 
@@ -302,7 +302,7 @@ func theographicClaims(ids ...[]string) []claim {
 
 // tipnrClaims reads TIPNR's relations, except those it marks as an ancestor,
 // a founder, or a group's descent: they are not the relation itself.
-func tipnrClaims(relations []sources.Relation) []claim {
+func tipnrClaims(relations []library.Relation) []claim {
 	var claims []claim
 
 	for _, r := range relations {
@@ -319,20 +319,20 @@ func tipnrClaims(relations []sources.Relation) []claim {
 
 func (r records) spouses(e *entity) []claim {
 	return r.mutual(e,
-		func(p sources.TheographicPerson) [][]string { return [][]string{p.Partners} },
-		func(t sources.TIPNREntity) []sources.Relation { return t.Partners })
+		func(p library.TheographicPerson) [][]string { return [][]string{p.Partners} },
+		func(t library.TIPNREntity) []library.Relation { return t.Partners })
 }
 
 func (r records) siblings(e *entity) []claim {
 	return r.mutual(e,
-		func(p sources.TheographicPerson) [][]string {
+		func(p library.TheographicPerson) [][]string {
 			return [][]string{p.Siblings, p.HalfSiblingsSameFather, p.HalfSiblingsSameMother}
 		},
-		func(t sources.TIPNREntity) []sources.Relation { return t.Siblings })
+		func(t library.TIPNREntity) []library.Relation { return t.Siblings })
 }
 
-func (r records) mutual(e *entity, theographic func(sources.TheographicPerson) [][]string,
-	tipnr func(sources.TIPNREntity) []sources.Relation,
+func (r records) mutual(e *entity, theographic func(library.TheographicPerson) [][]string,
+	tipnr func(library.TIPNREntity) []library.Relation,
 ) []claim {
 	var claims []claim
 
