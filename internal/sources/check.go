@@ -17,6 +17,7 @@ var (
 	errNoEvent        = errors.New("link to an event that is not in Theographic's events")
 	errNoVerseEntry   = errors.New("link to a verse that is not in Theographic's verses")
 	errNoAncientPlace = errors.New("link to a place that is not in OpenBible.info's ancient places")
+	errNoSite         = errors.New("site is not in OpenBible.info's modern or ancient places")
 )
 
 // Check returns the first rule that the sources break.
@@ -40,6 +41,7 @@ func (s *Sources) Check() error {
 		s.versePlacesAreReal,
 		s.verseEventsAreReal,
 		s.openBibleLinksAreReal,
+		s.ancientPlaceSitesAreReal,
 	}
 
 	for _, rule := range rules {
@@ -262,6 +264,28 @@ func (s *Sources) openBibleLinksAreReal() error {
 	}
 
 	return linksAreReal("theographic-places.json", links, s.AncientPlaces, errNoAncientPlace)
+}
+
+// ancientPlaceSitesAreReal checks that every site of the ancient places is one of the modern
+// or ancient places. It skips sites with a label, such as "not_a_place", instead
+// of an ID.
+func (s *Sources) ancientPlaceSitesAreReal() error {
+	for _, id := range slices.Sorted(maps.Keys(s.AncientPlaces)) {
+		for _, site := range s.AncientPlaces[id].Sites {
+			if site.ID == "" && site.Special != "" {
+				continue
+			}
+
+			_, modern := s.ModernPlaces[site.ID]
+			_, ancient := s.AncientPlaces[site.ID]
+
+			if !modern && !ancient {
+				return fmt.Errorf("geocoding-ancient.jsonl: %s: %w: %q", id, errNoSite, site.ID)
+			}
+		}
+	}
+
+	return nil
 }
 
 // linksAreReal checks that each entry's links lead to one of the targets. missing is the

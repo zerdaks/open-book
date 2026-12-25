@@ -173,3 +173,22 @@ func TestCheck_OpenBibleLinksAreReal(t *testing.T) {
 	require.NoError(t, check(""), "no link")
 	require.ErrorIs(t, check("https://www.openbible.info/geo/ancient/a6d9af3"), errNoAncientPlace)
 }
+
+func TestCheck_AncientPlaceSitesAreReal(t *testing.T) {
+	check := func(site source.Site) error {
+		return (&Sources{
+			AncientPlaces: map[string]source.AncientPlace{
+				"a957c5b": {ID: "a957c5b", Sites: []source.Site{site}},
+				"a818a40": {ID: "a818a40"},
+			},
+			ModernPlaces: map[string]source.ModernPlace{"mc9a69d": {ID: "mc9a69d"}},
+		}).Check()
+	}
+
+	require.NoError(t, check(source.Site{ID: "mc9a69d"}), "a modern place")
+	require.NoError(t, check(source.Site{ID: "a818a40"}), "an ancient place")
+	require.NoError(t, check(source.Site{Special: "not_a_place"}), "a label")
+
+	require.ErrorIs(t, check(source.Site{ID: "missing"}), errNoSite, "a missing ID")
+	require.ErrorIs(t, check(source.Site{}), errNoSite, "no ID or label")
+}
