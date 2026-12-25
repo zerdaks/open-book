@@ -1,82 +1,58 @@
-// Command check reports every way the vault breaks the conventions in
-// agent/conventions.md, one problem per line, and changes nothing.
+// Command check checks the notes in vault, then the decisions in agent/decisions,
+// and changes nothing. It stops at the first problem.
 //
 // Usage:
 //
-//	check [vault]
+//	check
 //
-// vault defaults to "vault". It exits 1 if it finds problems, or 2 if it
-// cannot read the vault.
+// It exits 1 if it finds a problem, cannot read a file or is given arguments.
 package main
 
 import (
+	"errors"
 	"fmt"
 	"io"
 	"io/fs"
 	"os"
 
-	"github.com/zerdaks/open-book/internal/vault"
+	"github.com/zerdaks/open-book/internal/decisions"
+	"github.com/zerdaks/open-book/internal/notes"
 )
 
-// Exit codes, shared with the other commands.
-const (
-	exitOK       = 0
-	exitProblems = 1
-	exitError    = 2
-)
-
-const usage = "usage: check [vault]"
+var errUsage = errors.New("usage: check")
 
 func main() {
-	os.Exit(run(os.Args[1:], os.Stdout, os.Stderr, os.DirFS))
+	if err := run(os.Args[1:], os.Stdout, os.DirFS("vault"), os.DirFS("agent/decisions")); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
 }
 
-// run checks the vault and returns the exit code.
-func run(args []string, stdout, stderr io.Writer, open func(string) fs.FS) int {
-	if len(args) > 1 {
-		printf(stderr, "%s\n", usage)
-
-		return exitError
+// run returns the first problem in the notes, then in the decisions.
+func run(args []string, stdout io.Writer, vault, folder fs.FS) error {
+	if len(args) > 0 {
+		return errUsage
 	}
 
-	dir := "vault"
-	if len(args) == 1 {
-		dir = args[0]
-	}
-
-	notes, err := vault.ReadVault(open(dir))
+	allNotes, err := notes.Load(vault)
 	if err != nil {
-		printf(stderr, "check: %v\n", err)
-
-		return exitError
+		return fmt.Errorf("vault: %w", err)
 	}
 
-	problems := vault.Check(notes)
-	for _, p := range problems {
-		printf(stdout, "%s/%s\n", dir, p)
+	if err = allNotes.Check(); err != nil {
+		return fmt.Errorf("vault: %w", err)
 	}
 
-	if len(problems) == 0 {
-		printf(stdout, "%s: %s, no problems\n", dir, count(len(notes), "note"))
-
-		return exitOK
+	allDecisions, err := decisions.Load(folder)
+	if err != nil {
+		return fmt.Errorf("agent/decisions: %w", err)
 	}
 
-	printf(stdout, "%s: %s, %s\n", dir, count(len(notes), "note"), count(len(problems), "problem"))
-
-	return exitProblems
-}
-
-// count returns n and the noun, plural unless n is 1, such as "12 notes".
-func count(n int, noun string) string {
-	if n != 1 {
-		noun += "s"
+	if err = allDecisions.Check(); err != nil {
+		return fmt.Errorf("agent/decisions: %w", err)
 	}
 
-	return fmt.Sprintf("%d %s", n, noun)
-}
+	_, _ = fmt.Fprintln(stdout, "vault and agent/decisions: no problems")
 
-// printf writes to w, ignoring errors: a failed terminal write has nowhere to go.
-func printf(w io.Writer, format string, args ...any) {
-	_, _ = fmt.Fprintf(w, format, args...)
+	return nil
 }
