@@ -15,6 +15,7 @@ type TheographicVerse struct {
 type TheographicVerseFields struct {
 	OSISRef string   `json:"osisRef"` // "Gen.1.1"
 	People  []string `json:"people"`
+	Groups  []string `json:"peopleGroups"`
 	Places  []string `json:"places"`
 	Events  []string `json:"event"`
 }
