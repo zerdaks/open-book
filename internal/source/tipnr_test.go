@@ -23,6 +23,15 @@ const (
 		"– Greek\tAaron@Exo.4.14-Heb\tG0002\tAaron; [ ] =NIV\tLXX.Est.3.1; Num.13.8,16; Exo.1.13, Exo.1.19; Psa.52.0b; etc\n" +
 		tipnrDescriptions
 
+	// The entries that the others' family links lead to.
+	tipnrFamily = "$========== PERSON(s)\nAmram@Exo.6.18-1Ch=H1\t\t\t\t\t\t\t\n" +
+		"$========== PERSON(s)\nJochebed@Exo.6.20-Num=H1\t\t\t\t\t\t\t\n" +
+		"$========== PERSON(s)\nMoses@Exo.2.10-Rev=H1\t\t\t\t\t\t\t\n" +
+		"$========== PERSON(s)\nGazez@1Ch.2.46a=H1\t\t\t\t\t\t\t\n" +
+		"$========== PERSON(s)\nElisheba@Exo.6.23=H1\t\t\t\t\t\t\t\n" +
+		"$========== PERSON(s)\nNadab@Exo.6.23-1Ch=H1\t\t\t\t\t\t\t\n" +
+		"$========== PERSON(s)\nTehinnah@1Ch.4.12=H1\t\t\t\t\t\t\t\n"
+
 	tipnrPlacePerson = "$========== PLACE+PERSON\n" +
 		"Ir-nahash@1Ch.4.12=H5904\tIr-nahash\tTehinnah@1Ch.4.12=H8468 + \t\thttps://maps\thttps://maps\tJudea\t#A location\tPlace\n"
 
@@ -34,7 +43,7 @@ const (
 )
 
 func TestReadTIPNR(t *testing.T) {
-	entries, err := ReadTIPNR(tipnrFile(tipnrNotes + tipnrPerson + tipnrPlacePerson + tipnrPlace + tipnrOther))
+	entries, err := ReadTIPNR(tipnrFile(tipnrNotes + tipnrPerson + tipnrFamily + tipnrPlacePerson + tipnrPlace + tipnrOther))
 	require.NoError(t, err)
 
 	assert.Equal(t, []TIPNREntry{
@@ -62,6 +71,13 @@ func TestReadTIPNR(t *testing.T) {
 				},
 			},
 		},
+		{ID: "Amram@Exo.6.18-1Ch", Kind: "PERSON(s)"},
+		{ID: "Jochebed@Exo.6.20-Num", Kind: "PERSON(s)"},
+		{ID: "Moses@Exo.2.10-Rev", Kind: "PERSON(s)"},
+		{ID: "Gazez@1Ch.2.46a", Kind: "PERSON(s)"},
+		{ID: "Elisheba@Exo.6.23", Kind: "PERSON(s)"},
+		{ID: "Nadab@Exo.6.23-1Ch", Kind: "PERSON(s)"},
+		{ID: "Tehinnah@1Ch.4.12", Kind: "PERSON(s)"},
 		{
 			ID: "Ir-nahash@1Ch.4.12", Kind: "PLACE+PERSON", OpenBibleName: "Ir-nahash", Summary: "A location",
 			Fathers: []TIPNRLink{{ID: "Tehinnah@1Ch.4.12"}},
@@ -88,6 +104,31 @@ func TestReadTIPNR_Refuses(t *testing.T) {
 		_, err := ReadTIPNR(tipnrFile(file))
 		require.ErrorContains(t, err, "tipnr.txt: ", want)
 		require.ErrorContains(t, err, want)
+	}
+}
+
+func TestReadTIPNR_FamilyLinksAreToEntries(t *testing.T) {
+	// Each column holds a family link; the father and mother share one.
+	for name, columns := range map[string]string{
+		"father":    "%s + \t\t\t",
+		"mother":    " + %s\t\t\t",
+		"sibling":   "\t%s\t\t",
+		"partner":   "\t\t%s\t",
+		"offspring": "\t\t\t%s",
+	} {
+		read := func(link string) error {
+			_, err := ReadTIPNR(tipnrFile(tipnrNotes + "$========== PERSON(s)\n" +
+				"Hodiah@1Ch.4.19=H1\t\t" + strings.Replace(columns, "%s", link, 1) + "\t\t\n" + tipnrFamily))
+
+			return err
+		}
+
+		require.NoError(t, read("Moses@Exo.2.10-Rev"), name)
+		require.NoError(t, read("Maacathites@2Sa.23.34-Jer"), "%s: known to lead to no entry", name)
+
+		err := read("Miriam@Exo.15.20-Mic")
+		require.ErrorIs(t, err, errNoTIPNREntry, name)
+		require.EqualError(t, err, `tipnr.txt: Hodiah@1Ch.4.19: family link to an entry that is not in the file: "Miriam@Exo.15.20-Mic"`, name)
 	}
 }
 
