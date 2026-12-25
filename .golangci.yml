@@ -35,7 +35,7 @@ linters:
         text: cmd/
       - path: internal/sources/theographic.go # JSON keys are the sources' own, not ours to name
         linters: [tagliatelle]
-      - path: internal/source/theographic_people.go # the same
+      - path: internal/source/theographic_ # the same
         linters: [tagliatelle]
       - path: internal/vault/schema.go # the schemas' keys, such as x-derived, follow JSON Schema's
         linters: [tagliatelle]
