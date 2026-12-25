@@ -3,8 +3,11 @@ package source
 import (
 	"errors"
 	"fmt"
+	"slices"
 	"strings"
 )
+
+var errNoTIPNREntry = errors.New("family link to an entry that is not in the file")
 
 // TIPNREntry is one person, place or other name in TIPNR.
 type TIPNREntry struct {
@@ -70,7 +73,56 @@ func ReadTIPNR(file []byte) ([]TIPNREntry, error) {
 		entries = append(entries, entry)
 	}
 
+	if err := (tipnrEntries{entries, listed.Relations["tipnr"]}).check(); err != nil {
+		return nil, fmt.Errorf("tipnr.txt: %w", err)
+	}
+
 	return entries, nil
+}
+
+// tipnrEntries is every entry in the file, with the corrections to their family links.
+type tipnrEntries struct {
+	entries   []TIPNREntry
+	relations corrections
+}
+
+// check returns the first rule that the entries break.
+func (t tipnrEntries) check() error {
+	rules := []func() error{
+		t.familyLinksAreToEntries,
+	}
+
+	for _, rule := range rules {
+		if err := rule(); err != nil {
+			return err
+		}
+	}
+
+	return nil
+}
+
+// familyLinksAreToEntries checks that every family link leads to an entry in the file. It
+// allows a link that inconsistencies.yaml lists with "", which is known to lead to none.
+func (t tipnrEntries) familyLinksAreToEntries() error {
+	ids := make(map[string]bool, len(t.entries))
+	for _, entry := range t.entries {
+		ids[entry.ID] = true
+	}
+
+	for _, entry := range t.entries {
+		family := slices.Concat(entry.Fathers, entry.Mothers, entry.Siblings, entry.Partners, entry.Offspring)
+
+		for _, link := range family {
+			corrected, listed := t.relations[link.ID]
+			known := listed && corrected == ""
+
+			if !ids[link.ID] && !known {
+				return fmt.Errorf("%s: %w: %q", entry.ID, errNoTIPNREntry, link.ID)
+			}
+		}
+	}
+
+	return nil
 }
 
 // correctTIPNRLinks corrects an entry's family links in place.
