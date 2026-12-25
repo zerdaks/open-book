@@ -62,3 +62,24 @@ func TestCheck_AncientPlaceVersesAreReal(t *testing.T) {
 	require.NoError(t, check(source.PlaceVerse{OSIS: "Matt.17.20"}))
 	require.ErrorIs(t, check(source.PlaceVerse{OSIS: "Matt.17.20"}, source.PlaceVerse{OSIS: "Matt.17.28"}), errNoVerse)
 }
+
+func TestCheck_TIPNRVersesAreReal(t *testing.T) {
+	exodus7, err := bible.ParseChapter("exodus-7")
+	require.NoError(t, err)
+
+	check := func(verses ...string) error {
+		return (&Sources{
+			BibleText: []source.Verse{{Chapter: exodus7, Number: 10}},
+			TIPNR: map[string]source.TIPNREntry{
+				"Aaron@Exo.4.14-Heb": {Forms: []source.TIPNRForm{{Verses: verses}}},
+			},
+		}).Check()
+	}
+
+	require.NoError(t, check("Exo.7.10", "Exo.7.10b"))
+	require.NoError(t, check("LXX.Est.3.1"), "the Septuagint's")
+
+	require.ErrorIs(t, check("Exo.7.10", "Exo.7.28"), errNoVerse)
+	require.ErrorIs(t, check("Exo.7.28b"), errNoVerse, "with a letter")
+	require.ErrorIs(t, check("Exod.7.10"), errNoVerse, "not TIPNR's code")
+}
