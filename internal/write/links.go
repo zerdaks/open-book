@@ -5,7 +5,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/zerdaks/open-book/internal/sources"
+	"github.com/zerdaks/open-book/internal/library"
 )
 
 // placeIDs are the IDs of a place that the sources' links can give.
@@ -15,7 +15,7 @@ type placeIDs struct{ OpenBible, TIPNR, Wikidata string }
 // sources' links where its decision leaves them out: Theographic links to
 // OpenBible.info, and OpenBible.info to TIPNR and Wikidata.
 func (w *writer) linkPlaces() {
-	tipnrIDs := sources.IndexTIPNRIDs(w.records.lib.TIPNR)
+	tipnrIDs := library.IndexTIPNRIDs(w.records.lib.TIPNR)
 
 	for _, e := range w.decisions.entities {
 		if e.kind != place {

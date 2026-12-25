@@ -1,6 +1,6 @@
 package write
 
-import "github.com/zerdaks/open-book/internal/sources"
+import "github.com/zerdaks/open-book/internal/library"
 
 // BSB is the Berean Standard Bible's name, as a note's sources give it.
 const BSB = bsbSource
@@ -44,6 +44,6 @@ func (f *FrontMatter) Note(body string) (string, error) {
 
 // Passages links each run of consecutive verses, in canonical order, such as
 // "[[genesis-10#^v19|Genesis 10:19–20]]".
-func Passages(refs []sources.Ref) []string {
+func Passages(refs []library.Ref) []string {
 	return passages(refs)
 }

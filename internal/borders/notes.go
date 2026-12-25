@@ -7,7 +7,7 @@ import (
 	"strings"
 
 	"github.com/zerdaks/open-book/internal/brief"
-	"github.com/zerdaks/open-book/internal/sources"
+	"github.com/zerdaks/open-book/internal/library"
 	"github.com/zerdaks/open-book/internal/vault"
 	"github.com/zerdaks/open-book/internal/write"
 )
@@ -138,10 +138,10 @@ func lowestFree(used []int) int {
 }
 
 // borderNote writes one border's note.
-func borderNote(b Border, book sources.Book, chapter, style int, body string) (string, error) {
-	refs := make([]sources.Ref, 0, len(b.Verses))
+func borderNote(b Border, book library.Book, chapter, style int, body string) (string, error) {
+	refs := make([]library.Ref, 0, len(b.Verses))
 	for _, v := range b.Verses {
-		refs = append(refs, sources.Ref{Book: book.OSIS, Chapter: chapter, Verse: v})
+		refs = append(refs, library.Ref{Book: book.OSIS, Chapter: chapter, Verse: v})
 	}
 
 	verses := write.Passages(refs)

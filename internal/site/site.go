@@ -13,7 +13,7 @@ import (
 
 	"github.com/zerdaks/open-book/internal/brief"
 	"github.com/zerdaks/open-book/internal/graph"
-	"github.com/zerdaks/open-book/internal/sources"
+	"github.com/zerdaks/open-book/internal/library"
 	"github.com/zerdaks/open-book/internal/vault"
 )
 
@@ -115,8 +115,8 @@ func (s site) chapters() ([]vault.Note, error) {
 		chapter int
 	}
 
-	books := make(map[string]int, len(sources.Books))
-	for i, b := range sources.Books {
+	books := make(map[string]int, len(library.Books))
+	for i, b := range library.Books {
 		books[b.OSIS] = i
 	}
 

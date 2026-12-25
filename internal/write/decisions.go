@@ -13,7 +13,7 @@ import (
 	"go.yaml.in/yaml/v3"
 
 	"github.com/zerdaks/open-book/internal/brief"
-	"github.com/zerdaks/open-book/internal/sources"
+	"github.com/zerdaks/open-book/internal/library"
 	"github.com/zerdaks/open-book/internal/vault"
 )
 
@@ -125,7 +125,7 @@ type entity struct {
 }
 
 // verseRange is one range of verses within a book, from its first verse to its last.
-type verseRange struct{ from, to sources.Ref }
+type verseRange struct{ from, to library.Ref }
 
 var (
 	errTwoBooks  = errors.New("spans two books")
@@ -142,7 +142,7 @@ func (r verseRange) touches(book string, chapter int) bool {
 func parseRange(s string) (verseRange, error) {
 	first, last, ranged := strings.Cut(s, "-")
 
-	from, err := sources.ParseOSIS(first)
+	from, err := library.ParseOSIS(first)
 	if err != nil {
 		return verseRange{}, err
 	}
@@ -159,7 +159,7 @@ func parseRange(s string) (verseRange, error) {
 		last = from.Book + "." + last
 	}
 
-	to, err := sources.ParseOSIS(last)
+	to, err := library.ParseOSIS(last)
 
 	switch {
 	case err != nil:

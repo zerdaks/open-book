@@ -8,7 +8,7 @@ import (
 
 	"go.yaml.in/yaml/v3"
 
-	"github.com/zerdaks/open-book/internal/sources"
+	"github.com/zerdaks/open-book/internal/library"
 	"github.com/zerdaks/open-book/internal/vault"
 )
 
@@ -30,7 +30,7 @@ func (w *writer) annotation(e *entity, body string) (string, error) {
 		f.place()
 	case group:
 		groups := pick(w.records.groups, e.Theographic)
-		f.one("part_of", claimsOf(groups, func(g sources.TheographicGroup) []string { return g.PartOf }), group)
+		f.one("part_of", claimsOf(groups, func(g library.TheographicGroup) []string { return g.PartOf }), group)
 	case event, period:
 		f.event()
 	}
@@ -89,10 +89,10 @@ func (f *facts) undecidedf(property, format string, args ...any) {
 
 func (f *facts) person() {
 	people, t := pick(f.records.people, f.entity.Theographic), f.records.tipnr[f.entity.TIPNR]
-	claims := func(property func(sources.TheographicPerson) []string) []claim { return claimsOf(people, property) }
+	claims := func(property func(library.TheographicPerson) []string) []claim { return claimsOf(people, property) }
 
-	f.one("father", append(claims(func(p sources.TheographicPerson) []string { return p.Father }), tipnrClaims(t.Fathers)...), person)
-	f.one("mother", append(claims(func(p sources.TheographicPerson) []string { return p.Mother }), tipnrClaims(t.Mothers)...), person)
+	f.one("father", append(claims(func(p library.TheographicPerson) []string { return p.Father }), tipnrClaims(t.Fathers)...), person)
+	f.one("mother", append(claims(func(p library.TheographicPerson) []string { return p.Mother }), tipnrClaims(t.Mothers)...), person)
 	f.many("spouse", f.records.spouses(f.entity), person)
 	f.many("sibling", f.records.siblings(f.entity), person)
 
@@ -104,10 +104,10 @@ func (f *facts) person() {
 
 	f.year("date_of_birth", births)
 	f.year("date_of_death", deaths)
-	f.one("place_of_birth", claims(func(p sources.TheographicPerson) []string { return p.BirthPlace }), place)
-	f.one("place_of_death", claims(func(p sources.TheographicPerson) []string { return p.DeathPlace }), place)
+	f.one("place_of_birth", claims(func(p library.TheographicPerson) []string { return p.BirthPlace }), place)
+	f.one("place_of_death", claims(func(p library.TheographicPerson) []string { return p.DeathPlace }), place)
 
-	groups := claims(func(p sources.TheographicPerson) []string { return p.MemberOf })
+	groups := claims(func(p library.TheographicPerson) []string { return p.MemberOf })
 	if tribe, certain := tribeOf(t); tribe != "" {
 		groups = append(groups, claim{source: tipnrSource, id: tribe, certain: certain})
 	}
@@ -124,7 +124,7 @@ func (f *facts) person() {
 
 func (f *facts) place() {
 	places := pick(f.records.places, f.entity.Theographic)
-	f.one("located_in", claimsOf(places, func(p sources.TheographicPlace) []string { return p.PartOf }), place)
+	f.one("located_in", claimsOf(places, func(p library.TheographicPlace) []string { return p.PartOf }), place)
 	f.sameAs()
 
 	if types := f.records.ancient[f.entity.OpenBible].Types; len(types) > 0 {
@@ -214,12 +214,12 @@ func (f *facts) verseCount(records [][]string) {
 }
 
 // site returns the candidate site the decisions name, or the only one there is.
-func (f *facts) site() (sources.Identification, bool) {
-	var sites []sources.Identification
+func (f *facts) site() (library.Identification, bool) {
+	var sites []library.Identification
 
 	for _, i := range f.records.ancient[f.entity.OpenBible].Identifications {
 		// A site can be proposed more than once, the most likely first.
-		if !slices.ContainsFunc(sites, func(s sources.Identification) bool { return s.ID == i.ID }) {
+		if !slices.ContainsFunc(sites, func(s library.Identification) bool { return s.ID == i.ID }) {
 			sites = append(sites, i)
 		}
 	}
@@ -234,7 +234,7 @@ func (f *facts) site() (sources.Identification, bool) {
 		f.err = f.fail("has the site %s, which %s does not propose for %s", f.entity.Site, geocodingSource,
 			f.entity.OpenBible)
 
-		return sources.Identification{}, false
+		return library.Identification{}, false
 	}
 
 	if len(sites) == 1 {
@@ -245,28 +245,28 @@ func (f *facts) site() (sources.Identification, bool) {
 		f.undecidedf("coordinate_location", "%s proposes %d sites: name one as site, or choose []", geocodingSource, len(sites))
 	}
 
-	return sources.Identification{}, false
+	return library.Identification{}, false
 }
 
 func (f *facts) event() {
 	events := pick(f.records.events, f.entity.Theographic)
-	claims := func(property func(sources.TheographicEvent) []string) []claim { return claimsOf(events, property) }
+	claims := func(property func(library.TheographicEvent) []string) []claim { return claimsOf(events, property) }
 
 	// An event is part of a larger event, or lies in a period.
-	larger := claims(func(e sources.TheographicEvent) []string { return e.PartOf })
+	larger := claims(func(e library.TheographicEvent) []string { return e.PartOf })
 	if f.entity.kind == event {
 		f.one("part_of", larger, event)
 	}
 
-	people := claims(func(e sources.TheographicEvent) []string { return slices.Concat(e.Participants, e.Groups) })
+	people := claims(func(e library.TheographicEvent) []string { return slices.Concat(e.Participants, e.Groups) })
 	f.many("participant", people, person, group)
 
 	if f.entity.kind == event {
-		f.many("location", claims(func(e sources.TheographicEvent) []string { return e.Locations }), place)
+		f.many("location", claims(func(e library.TheographicEvent) []string { return e.Locations }), place)
 		f.one("time_period", larger, period)
 	}
 
-	f.one("follows", claims(func(e sources.TheographicEvent) []string { return e.Predecessor }), f.entity.kind)
+	f.one("follows", claims(func(e library.TheographicEvent) []string { return e.Predecessor }), f.entity.kind)
 
 	switch {
 	case len(f.entity.passage) > 0:
@@ -278,10 +278,10 @@ func (f *facts) event() {
 	f.times(events)
 }
 
-func (f *facts) verses(events []sources.TheographicEvent) {
+func (f *facts) verses(events []library.TheographicEvent) {
 	var (
 		ids  []string
-		refs []sources.Ref
+		refs []library.Ref
 	)
 
 	for _, e := range events {
@@ -289,7 +289,7 @@ func (f *facts) verses(events []sources.TheographicEvent) {
 	}
 
 	for _, id := range ids {
-		ref, err := sources.ParseOSIS(f.records.verses[id])
+		ref, err := library.ParseOSIS(f.records.verses[id])
 		if err != nil {
 			f.undecidedf("verses", "%s has no verse %s, so it is left out", theographicSource, id)
 
@@ -306,7 +306,7 @@ func (f *facts) verses(events []sources.TheographicEvent) {
 
 // times writes an event's year, or its first and last if it lasted a year or
 // more.
-func (f *facts) times(events []sources.TheographicEvent) {
+func (f *facts) times(events []library.TheographicEvent) {
 	type dates struct{ start, duration string }
 
 	var given []dates

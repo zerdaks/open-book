@@ -6,13 +6,13 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/zerdaks/open-book/internal/sources"
+	"github.com/zerdaks/open-book/internal/library"
 )
 
-func ref(t *testing.T, osis string) sources.Ref {
+func ref(t *testing.T, osis string) library.Ref {
 	t.Helper()
 
-	r, err := sources.ParseOSIS(osis)
+	r, err := library.ParseOSIS(osis)
 	require.NoError(t, err)
 
 	return r
@@ -32,7 +32,7 @@ func TestVerseLink(t *testing.T) {
 
 // each run of consecutive verses is one link, in canonical order.
 func TestPassages(t *testing.T) {
-	refs := []sources.Ref{
+	refs := []library.Ref{
 		ref(t, "Exod.1.1"), ref(t, "Gen.12.2"), ref(t, "Gen.12.1"), ref(t, "Gen.12.1"), ref(t, "Gen.12.4"), ref(t, "Gen.11.32"),
 	}
 

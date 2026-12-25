@@ -15,7 +15,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/zerdaks/open-book/internal/sources"
+	"github.com/zerdaks/open-book/internal/library"
 )
 
 // Brief is what the sources say about one chapter.
@@ -26,18 +26,18 @@ type Brief struct {
 	Verses     []Verse
 
 	// The records of every entity named in the chapter's verses.
-	TIPNR             []sources.TIPNREntity
-	TheographicPeople []sources.TheographicPerson
-	TheographicGroups []sources.TheographicGroup
-	TheographicPlaces []sources.TheographicPlace
-	TheographicEvents []sources.TheographicEvent
-	AncientPlaces     []sources.AncientPlace
-	ModernPlaces      []sources.ModernPlace
+	TIPNR             []library.TIPNREntity
+	TheographicPeople []library.TheographicPerson
+	TheographicGroups []library.TheographicGroup
+	TheographicPlaces []library.TheographicPlace
+	TheographicEvents []library.TheographicEvent
+	AncientPlaces     []library.AncientPlace
+	ModernPlaces      []library.ModernPlace
 
 	// SharedNames holds, by TIPNR unique name, the other entities anywhere in
 	// the Bible that TIPNR gives the same name, so that a shared name is
 	// qualified on its first import.
-	SharedNames map[string][]sources.TIPNREntity
+	SharedNames map[string][]library.TIPNREntity
 
 	// labels names Theographic records by their lookup or title, and verses
 	// by their reference, so the rendered brief can show more than record ids.
@@ -58,7 +58,7 @@ type Verse struct {
 	// AncientPlaces holds the ids of the OpenBible.info places it names.
 	AncientPlaces []string
 	// CrossReferences lists the verses it points to, most votes first.
-	CrossReferences []sources.CrossReference
+	CrossReferences []library.CrossReference
 }
 
 // Name is one use of a name that TIPNR records in a verse.
@@ -77,40 +77,40 @@ var errChapter = errors.New("not a chapter")
 
 // ParseChapter reads a chapter note's name, such as "genesis-12" or
 // "1-samuel-17", into its book and chapter number.
-func ParseChapter(slug string) (sources.Book, int, error) {
+func ParseChapter(slug string) (library.Book, int, error) {
 	i := strings.LastIndexByte(slug, '-')
 	if i < 0 {
-		return sources.Book{}, 0, fmt.Errorf("%w: %q", errChapter, slug)
+		return library.Book{}, 0, fmt.Errorf("%w: %q", errChapter, slug)
 	}
 
 	chapter, err := strconv.Atoi(slug[i+1:])
 	if err != nil || chapter < 1 {
-		return sources.Book{}, 0, fmt.Errorf("%w: %q", errChapter, slug)
+		return library.Book{}, 0, fmt.Errorf("%w: %q", errChapter, slug)
 	}
 
-	for _, b := range sources.Books {
+	for _, b := range library.Books {
 		if b.Slug() == slug[:i] {
 			return b, chapter, nil
 		}
 	}
 
-	return sources.Book{}, 0, fmt.Errorf("%w: unknown book in %q", errChapter, slug)
+	return library.Book{}, 0, fmt.Errorf("%w: unknown book in %q", errChapter, slug)
 }
 
 var (
 	errNoVerses = errors.New("no verses in the Berean Standard Bible")
-	errNotInBSB = errors.New("not a verse of the Berean Standard Bible; list it in internal/sources/inconsistencies.yaml")
+	errNotInBSB = errors.New("not a verse of the Berean Standard Bible; list it in internal/library/inconsistencies.yaml")
 )
 
 // Gather collects what lib says about one chapter of book.
-func Gather(lib *sources.Library, book sources.Book, chapter int) (Brief, error) {
+func Gather(lib *library.Library, book library.Book, chapter int) (Brief, error) {
 	b := Brief{
 		Name:   fmt.Sprintf("%s %d", book.Name(), chapter),
 		Slug:   fmt.Sprintf("%s-%d", book.Slug(), chapter),
 		labels: map[string]string{},
 	}
 
-	inChapter := func(r sources.Ref) bool { return r.Book == book.OSIS && r.Chapter == chapter }
+	inChapter := func(r library.Ref) bool { return r.Book == book.OSIS && r.Chapter == chapter }
 
 	byNumber := map[int]*Verse{}
 
@@ -143,7 +143,7 @@ func Gather(lib *sources.Library, book sources.Book, chapter int) (Brief, error)
 	}
 
 	for i := range b.Verses {
-		slices.SortStableFunc(b.Verses[i].CrossReferences, func(x, y sources.CrossReference) int {
+		slices.SortStableFunc(b.Verses[i].CrossReferences, func(x, y library.CrossReference) int {
 			return cmp.Compare(y.Votes, x.Votes)
 		})
 	}
@@ -153,10 +153,10 @@ func Gather(lib *sources.Library, book sources.Book, chapter int) (Brief, error)
 
 // unplaced reports references to verses the Berean Standard Bible lacks: in
 // the chapter, and cross-reference targets in chapters it has.
-func unplaced(lib *sources.Library, inChapter func(sources.Ref) bool, verses map[int]*Verse) error {
+func unplaced(lib *library.Library, inChapter func(library.Ref) bool, verses map[int]*Verse) error {
 	missing := map[string]bool{}
 
-	check := func(source string, r sources.Ref) {
+	check := func(source string, r library.Ref) {
 		if inChapter(r) && verses[r.Verse] == nil {
 			missing[source+": "+r.String()] = true
 		}
@@ -171,14 +171,14 @@ func unplaced(lib *sources.Library, inChapter func(sources.Ref) bool, verses map
 	}
 
 	for _, v := range lib.TheographicVerses {
-		if r, err := sources.ParseOSIS(v.OSIS); err == nil {
+		if r, err := library.ParseOSIS(v.OSIS); err == nil {
 			check("Theographic", r)
 		}
 	}
 
 	for _, p := range lib.AncientPlaces {
 		for _, osis := range p.Verses {
-			if r, err := sources.ParseOSIS(osis); err == nil {
+			if r, err := library.ParseOSIS(osis); err == nil {
 				check("OpenBible.info geocoding", r)
 			}
 		}
@@ -189,7 +189,7 @@ func unplaced(lib *sources.Library, inChapter func(sources.Ref) bool, verses map
 		number int
 	}
 
-	have, chapters := map[sources.Ref]bool{}, map[chapter]bool{}
+	have, chapters := map[library.Ref]bool{}, map[chapter]bool{}
 	for _, v := range lib.Verses {
 		have[v.Ref] = true
 		chapters[chapter{v.Ref.Book, v.Ref.Chapter}] = true
@@ -202,8 +202,8 @@ func unplaced(lib *sources.Library, inChapter func(sources.Ref) bool, verses map
 
 		check("cross-references", c.From)
 
-		for _, r := range []sources.Ref{c.To, c.ToEnd} {
-			if r != (sources.Ref{}) && !have[r] && chapters[chapter{r.Book, r.Chapter}] {
+		for _, r := range []library.Ref{c.To, c.ToEnd} {
+			if r != (library.Ref{}) && !have[r] && chapters[chapter{r.Book, r.Chapter}] {
 				missing["cross-references: "+r.String()] = true
 			}
 		}
@@ -218,7 +218,7 @@ func unplaced(lib *sources.Library, inChapter func(sources.Ref) bool, verses map
 
 // gatherTIPNR records each name TIPNR lists in the chapter, and the entities
 // they belong to.
-func gatherTIPNR(b *Brief, lib *sources.Library, inChapter func(sources.Ref) bool, verses map[int]*Verse) {
+func gatherTIPNR(b *Brief, lib *library.Library, inChapter func(library.Ref) bool, verses map[int]*Verse) {
 	for _, e := range lib.TIPNR {
 		named := false
 
@@ -236,12 +236,12 @@ func gatherTIPNR(b *Brief, lib *sources.Library, inChapter func(sources.Ref) boo
 		}
 	}
 
-	names := sources.IndexTIPNRNames(lib.TIPNR)
+	names := library.IndexTIPNRNames(lib.TIPNR)
 
 	for _, e := range b.TIPNR {
-		if others := names.Others(sources.UnifiedName(e.ID), e.ID); len(others) > 0 {
+		if others := names.Others(library.UnifiedName(e.ID), e.ID); len(others) > 0 {
 			if b.SharedNames == nil {
-				b.SharedNames = map[string][]sources.TIPNREntity{}
+				b.SharedNames = map[string][]library.TIPNREntity{}
 			}
 
 			b.SharedNames[e.ID] = others
@@ -257,13 +257,13 @@ func gatherTIPNR(b *Brief, lib *sources.Library, inChapter func(sources.Ref) boo
 
 // gatherTheographic records the Theographic people, places and events of each
 // verse, then their records and the groups the people belong to.
-func gatherTheographic(b *Brief, lib *sources.Library, inChapter func(sources.Ref) bool, verses map[int]*Verse) {
+func gatherTheographic(b *Brief, lib *library.Library, inChapter func(library.Ref) bool, verses map[int]*Verse) {
 	people, places, events := set{}, set{}, set{}
 
 	for _, tv := range lib.TheographicVerses {
 		b.labels[tv.ID] = tv.OSIS
 
-		ref, err := sources.ParseOSIS(tv.OSIS)
+		ref, err := library.ParseOSIS(tv.OSIS)
 		if err != nil || !inChapter(ref) {
 			continue
 		}
@@ -316,14 +316,14 @@ func gatherTheographic(b *Brief, lib *sources.Library, inChapter func(sources.Re
 
 // gatherGeocoding records the OpenBible.info places that list a verse of the
 // chapter, and the modern sites proposed for them.
-func gatherGeocoding(b *Brief, lib *sources.Library, inChapter func(sources.Ref) bool, verses map[int]*Verse) {
+func gatherGeocoding(b *Brief, lib *library.Library, inChapter func(library.Ref) bool, verses map[int]*Verse) {
 	sites := set{}
 
 	for _, place := range lib.AncientPlaces {
 		found := false
 
 		for _, osis := range place.Verses {
-			ref, err := sources.ParseOSIS(osis)
+			ref, err := library.ParseOSIS(osis)
 			if err != nil || !inChapter(ref) {
 				continue
 			}

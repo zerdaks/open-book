@@ -20,7 +20,7 @@ import (
 	"os"
 
 	"github.com/zerdaks/open-book/internal/brief"
-	"github.com/zerdaks/open-book/internal/sources"
+	"github.com/zerdaks/open-book/internal/library"
 	"github.com/zerdaks/open-book/internal/vault"
 	"github.com/zerdaks/open-book/internal/write"
 )
@@ -42,7 +42,7 @@ type dirs struct {
 func main() {
 	os.Exit(run(os.Args[1:], os.Stdout, os.Stderr,
 		dirs{sources: "tmp/sources", decisions: "agent/decisions", vault: "vault"},
-		sources.BuiltInInconsistencies()))
+		library.BuiltInInconsistencies()))
 }
 
 // run writes one chapter's notes, lists what needs attention, and returns the
@@ -103,8 +103,8 @@ func chapterNotes(slug string, d dirs, inc io.Reader) (write.Result, error) {
 		return write.Result{}, err
 	}
 
-	lib, err := sources.LoadChecked(os.DirFS(d.sources), inc)
-	if errors.Is(err, sources.ErrInconsistency) {
+	lib, err := library.LoadChecked(os.DirFS(d.sources), inc)
+	if errors.Is(err, library.ErrInconsistency) {
 		return write.Result{}, err
 	} else if err != nil {
 		return write.Result{}, fmt.Errorf("%s: %w", d.sources, err)

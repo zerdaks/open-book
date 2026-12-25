@@ -33,7 +33,7 @@ linters:
       - path: _test\.go # or in tests
         linters: [forbidigo]
         text: cmd/
-      - path: internal/sources/theographic.go # JSON keys are the sources' own, not ours to name
+      - path: internal/library/theographic.go # JSON keys are the sources' own, not ours to name
         linters: [tagliatelle]
       - path: internal/source/theographic_ # the same
         linters: [tagliatelle]
@@ -43,13 +43,13 @@ linters:
     depguard:
       rules:
         base: # standard library, and the module's own internal packages
-          files: ["$all", "!**/internal/model/*.go", "!**/internal/notes/*.go", "!**/internal/pages/*.go", "!**/internal/vault/*.go", "!**/internal/write/*.go", "!**/internal/borders/*.go", "!**/internal/decision/*.go", "!**/internal/decisions/*.go", "!**/internal/sources/inconsistencies.go", "!**/internal/source/inconsistencies.go", "!**/internal/site/kinds.go", "!**/cmd/**/*.go", "!$test"]
+          files: ["$all", "!**/internal/model/*.go", "!**/internal/notes/*.go", "!**/internal/pages/*.go", "!**/internal/vault/*.go", "!**/internal/write/*.go", "!**/internal/borders/*.go", "!**/internal/decision/*.go", "!**/internal/decisions/*.go", "!**/internal/library/inconsistencies.go", "!**/internal/source/inconsistencies.go", "!**/internal/site/kinds.go", "!**/cmd/**/*.go", "!$test"]
           allow: [$gostd, github.com/zerdaks/open-book/internal]
         kinds: # reads kinds.yaml
           files: ["**/internal/site/kinds.go"]
           allow: [$gostd, go.yaml.in/yaml/v3]
         inconsistencies: # reads inconsistencies.yaml
-          files: ["**/internal/sources/inconsistencies.go", "**/internal/source/inconsistencies.go"]
+          files: ["**/internal/library/inconsistencies.go", "**/internal/source/inconsistencies.go"]
           allow: [$gostd, go.yaml.in/yaml/v3]
         model: # reads schemas and notes' front matter, both YAML, checked against JSON Schemas; nothing of the module's own
           files: ["**/internal/model/*.go", "!$test"]

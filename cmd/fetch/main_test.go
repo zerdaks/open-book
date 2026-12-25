@@ -13,11 +13,11 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/zerdaks/open-book/internal/sources"
+	"github.com/zerdaks/open-book/internal/library"
 )
 
 // testWeb downloads from server at a fixed time.
-func testWeb(server *httptest.Server, files ...sources.File) web {
+func testWeb(server *httptest.Server, files ...library.File) web {
 	return web{
 		client: server.Client(),
 		now:    func() time.Time { return time.Date(2026, 12, 11, 15, 0, 0, 0, time.UTC) },
@@ -36,17 +36,17 @@ func TestFetch(t *testing.T) {
 	dir := t.TempDir()
 
 	code := run(t.Context(), []string{dir}, &stdout, &stderr, testWeb(server,
-		sources.File{Source: "A", Name: "a.txt", URL: server.URL + "/a"},
-		sources.File{Source: "B", Name: "b.txt", URL: server.URL + "/b"}))
+		library.File{Source: "A", Name: "a.txt", URL: server.URL + "/a"},
+		library.File{Source: "B", Name: "b.txt", URL: server.URL + "/b"}))
 
 	assert.Equal(t, exitOK, code, stderr.String())
 	assert.Contains(t, stdout.String(), dir+"/a.txt  sha256 ")
 	assert.Contains(t, stdout.String(), dir+": 2 files, recorded in manifest.json\n")
 
-	data, err := fs.ReadFile(os.DirFS(dir), sources.ManifestName)
+	data, err := fs.ReadFile(os.DirFS(dir), library.ManifestName)
 	require.NoError(t, err)
 
-	var records []sources.Record
+	var records []library.Record
 	require.NoError(t, json.Unmarshal(data, &records))
 	require.Len(t, records, 2)
 	assert.Equal(t, "b.txt", records[1].Name)
@@ -62,13 +62,13 @@ func TestFetch_Failure(t *testing.T) {
 	dir := t.TempDir()
 
 	code := run(t.Context(), []string{dir}, &stdout, &stderr,
-		testWeb(server, sources.File{Source: "A", Name: "a.txt", URL: server.URL + "/a"}))
+		testWeb(server, library.File{Source: "A", Name: "a.txt", URL: server.URL + "/a"}))
 
 	assert.Equal(t, exitError, code)
 	assert.Contains(t, stderr.String(), "a.txt: unexpected HTTP status 404")
 	assert.Contains(t, stderr.String(), "manifest.json was not updated; run fetch again")
 
-	_, err := fs.Stat(os.DirFS(dir), sources.ManifestName)
+	_, err := fs.Stat(os.DirFS(dir), library.ManifestName)
 	assert.ErrorIs(t, err, fs.ErrNotExist)
 }
 

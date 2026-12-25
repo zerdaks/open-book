@@ -1,4 +1,4 @@
-package sources
+package library
 
 import (
 	_ "embed" // for inconsistenciesYAML
@@ -45,7 +45,7 @@ var ErrInconsistency = errors.New("inconsistencies")
 const nameMarks = "()/"
 
 // InconsistenciesFile is the built-in file's path, as errors name it.
-const InconsistenciesFile = "internal/sources/inconsistencies.yaml"
+const InconsistenciesFile = "internal/library/inconsistencies.yaml"
 
 //go:embed inconsistencies.yaml
 var inconsistenciesYAML string

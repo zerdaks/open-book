@@ -7,7 +7,7 @@
 //	import <chapter>
 //
 // It changes nothing in the vault. It applies
-// internal/sources/inconsistencies.yaml, and fails on a stale entry, a
+// internal/library/inconsistencies.yaml, and fails on a stale entry, a
 // marked-up name or a TIPNR link to no record it does not list, or a verse of
 // the chapter the Berean Standard Bible lacks. It exits 2 if it cannot write
 // the brief.
@@ -21,7 +21,7 @@ import (
 	"path/filepath"
 
 	"github.com/zerdaks/open-book/internal/brief"
-	"github.com/zerdaks/open-book/internal/sources"
+	"github.com/zerdaks/open-book/internal/library"
 )
 
 // Exit codes, shared with the other commands.
@@ -39,7 +39,7 @@ type dirs struct {
 
 func main() {
 	os.Exit(run(os.Args[1:], os.Stdout, os.Stderr, dirs{sources: "tmp/sources", briefs: "tmp/briefs"},
-		sources.BuiltInInconsistencies()))
+		library.BuiltInInconsistencies()))
 }
 
 // run writes one chapter's brief and returns the exit code.
@@ -81,8 +81,8 @@ func gather(slug, dir string, inc io.Reader) (brief.Brief, error) {
 		return brief.Brief{}, err
 	}
 
-	lib, err := sources.LoadChecked(os.DirFS(dir), inc)
-	if errors.Is(err, sources.ErrInconsistency) {
+	lib, err := library.LoadChecked(os.DirFS(dir), inc)
+	if errors.Is(err, library.ErrInconsistency) {
 		return brief.Brief{}, err
 	} else if err != nil {
 		return brief.Brief{}, fmt.Errorf("%s: %w", dir, err)

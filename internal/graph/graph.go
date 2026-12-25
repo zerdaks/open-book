@@ -9,7 +9,7 @@ import (
 	"slices"
 
 	"github.com/zerdaks/open-book/internal/brief"
-	"github.com/zerdaks/open-book/internal/sources"
+	"github.com/zerdaks/open-book/internal/library"
 	"github.com/zerdaks/open-book/internal/vault"
 )
 
@@ -331,5 +331,5 @@ func chapterKey(name string) []int {
 		return []int{math.MaxInt}
 	}
 
-	return []int{slices.Index(sources.Books, book), chapter}
+	return []int{slices.Index(library.Books, book), chapter}
 }

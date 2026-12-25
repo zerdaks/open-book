@@ -10,7 +10,7 @@ import (
 
 	"go.yaml.in/yaml/v3"
 
-	"github.com/zerdaks/open-book/internal/sources"
+	"github.com/zerdaks/open-book/internal/library"
 	"github.com/zerdaks/open-book/internal/vault"
 )
 
@@ -71,15 +71,15 @@ func note(properties []property, body string) (string, error) {
 
 // verseLink links to the first verse of a passage and displays the whole
 // reference, such as "[[acts-7#^v2|Acts 7:2–6]]".
-func verseLink(from, to sources.Ref) string {
-	book, _ := sources.BookOf(from.Book) // a Ref always has a known book
+func verseLink(from, to library.Ref) string {
+	book, _ := library.BookOf(from.Book) // a Ref always has a known book
 
 	display := fmt.Sprintf("%s %d:%d", book.Name(), from.Chapter, from.Verse)
 
 	switch {
 	case to == from:
 	case to.Book != from.Book:
-		end, _ := sources.BookOf(to.Book)
+		end, _ := library.BookOf(to.Book)
 		display += fmt.Sprintf("–%s %d:%d", end.Name(), to.Chapter, to.Verse)
 	case to.Chapter != from.Chapter:
 		display += fmt.Sprintf("–%d:%d", to.Chapter, to.Verse)
@@ -91,14 +91,14 @@ func verseLink(from, to sources.Ref) string {
 }
 
 // passages writes one link per run of consecutive verses, in canonical order.
-func passages(refs []sources.Ref) []string {
-	order := make(map[string]int, len(sources.Books))
-	for i, b := range sources.Books {
+func passages(refs []library.Ref) []string {
+	order := make(map[string]int, len(library.Books))
+	for i, b := range library.Books {
 		order[b.OSIS] = i
 	}
 
 	refs = slices.Clone(refs)
-	slices.SortFunc(refs, func(x, y sources.Ref) int {
+	slices.SortFunc(refs, func(x, y library.Ref) int {
 		return cmp.Or(cmp.Compare(order[x.Book], order[y.Book]), cmp.Compare(x.Chapter, y.Chapter),
 			cmp.Compare(x.Verse, y.Verse))
 	})
@@ -109,7 +109,7 @@ func passages(refs []sources.Ref) []string {
 	for start := 0; start < len(refs); {
 		end := start
 
-		for end+1 < len(refs) && refs[end+1] == (sources.Ref{
+		for end+1 < len(refs) && refs[end+1] == (library.Ref{
 			Book: refs[end].Book, Chapter: refs[end].Chapter, Verse: refs[end].Verse + 1,
 		}) {
 			end++

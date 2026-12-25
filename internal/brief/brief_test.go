@@ -9,16 +9,16 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/zerdaks/open-book/internal/sources"
+	"github.com/zerdaks/open-book/internal/library"
 )
 
 // excerpts loads the short excerpts of each source kept for the readers'
 // tests: Genesis 12:1–5, 1 Samuel 1:1 and Psalm 3:1, with the records of
 // Abraham and Haran.
-func excerpts(t *testing.T) *sources.Library {
+func excerpts(t *testing.T) *library.Library {
 	t.Helper()
 
-	lib, err := sources.Load(os.DirFS("../sources/testdata"), nil)
+	lib, err := library.Load(os.DirFS("../library/testdata"), nil)
 	require.NoError(t, err)
 
 	return lib
@@ -135,26 +135,26 @@ func TestGather_Unplaced(t *testing.T) {
 	book, chapter, err := ParseChapter("genesis-12")
 	require.NoError(t, err)
 
-	gen := func(verse int) sources.Ref { return sources.Ref{Book: "Gen", Chapter: 12, Verse: verse} }
+	gen := func(verse int) library.Ref { return library.Ref{Book: "Gen", Chapter: 12, Verse: verse} }
 
 	for name, tc := range map[string]struct {
-		add  func(*sources.Library)
+		add  func(*library.Library)
 		want string
 	}{
-		"TIPNR": {func(lib *sources.Library) {
-			lib.TIPNR[0].Forms[0].Mentions = append(lib.TIPNR[0].Forms[0].Mentions, sources.Mention{Ref: gen(9)})
+		"TIPNR": {func(lib *library.Library) {
+			lib.TIPNR[0].Forms[0].Mentions = append(lib.TIPNR[0].Forms[0].Mentions, library.Mention{Ref: gen(9)})
 		}, "TIPNR: Gen.12.9"},
-		"Theographic": {func(lib *sources.Library) {
-			lib.TheographicVerses = append(lib.TheographicVerses, sources.TheographicVerse{OSIS: "Gen.12.9"})
+		"Theographic": {func(lib *library.Library) {
+			lib.TheographicVerses = append(lib.TheographicVerses, library.TheographicVerse{OSIS: "Gen.12.9"})
 		}, "Theographic: Gen.12.9"},
-		"geocoding": {func(lib *sources.Library) {
+		"geocoding": {func(lib *library.Library) {
 			lib.AncientPlaces[0].Verses = append(lib.AncientPlaces[0].Verses, "Gen.12.9")
 		}, "geocoding: Gen.12.9"},
-		"cross-reference from": {func(lib *sources.Library) {
-			lib.CrossReferences = append(lib.CrossReferences, sources.CrossReference{From: gen(9), To: gen(1), ToEnd: gen(1)})
+		"cross-reference from": {func(lib *library.Library) {
+			lib.CrossReferences = append(lib.CrossReferences, library.CrossReference{From: gen(9), To: gen(1), ToEnd: gen(1)})
 		}, "cross-references: Gen.12.9"},
-		"cross-reference to": {func(lib *sources.Library) {
-			lib.CrossReferences = append(lib.CrossReferences, sources.CrossReference{From: gen(1), To: gen(2), ToEnd: gen(8)})
+		"cross-reference to": {func(lib *library.Library) {
+			lib.CrossReferences = append(lib.CrossReferences, library.CrossReference{From: gen(1), To: gen(2), ToEnd: gen(8)})
 		}, "cross-references: Gen.12.8"},
 	} {
 		t.Run(name, func(t *testing.T) {
@@ -206,7 +206,7 @@ func TestMarkdown(t *testing.T) {
 // record, and a name no other entity has is not.
 func TestGather_SharedNames(t *testing.T) {
 	lib := excerpts(t)
-	lib.TIPNR = append(lib.TIPNR, sources.TIPNREntity{
+	lib.TIPNR = append(lib.TIPNR, library.TIPNREntity{
 		ID: "Haran@Gen.11.26-", Kind: "person", Description: "Man living at the time of the Patriarchs",
 	})
 
