@@ -4,17 +4,19 @@ import (
 	"errors"
 	"fmt"
 	"maps"
+	"path"
 	"slices"
 	"strings"
 )
 
 var (
-	errNoVerse      = errors.New("not a verse of the Bible text")
-	errNoPerson     = errors.New("link to a person who is not in Theographic's people")
-	errNoPlace      = errors.New("link to a place that is not in Theographic's places")
-	errNoGroup      = errors.New("link to a group that is not in Theographic's groups")
-	errNoEvent      = errors.New("link to an event that is not in Theographic's events")
-	errNoVerseEntry = errors.New("link to a verse that is not in Theographic's verses")
+	errNoVerse        = errors.New("not a verse of the Bible text")
+	errNoPerson       = errors.New("link to a person who is not in Theographic's people")
+	errNoPlace        = errors.New("link to a place that is not in Theographic's places")
+	errNoGroup        = errors.New("link to a group that is not in Theographic's groups")
+	errNoEvent        = errors.New("link to an event that is not in Theographic's events")
+	errNoVerseEntry   = errors.New("link to a verse that is not in Theographic's verses")
+	errNoAncientPlace = errors.New("link to a place that is not in OpenBible.info's ancient places")
 )
 
 // Check returns the first rule that the sources break.
@@ -37,6 +39,7 @@ func (s *Sources) Check() error {
 		s.verseGroupsAreReal,
 		s.versePlacesAreReal,
 		s.verseEventsAreReal,
+		s.openBibleLinksAreReal,
 	}
 
 	for _, rule := range rules {
@@ -245,6 +248,20 @@ func (s *Sources) verseEventsAreReal() error {
 	}
 
 	return linksAreReal("theographic-verses.json", links, s.TheographicEvents, errNoEvent)
+}
+
+// openBibleLinksAreReal checks that each of Theographic's places with an OpenBible.info link
+// leads to one of the ancient places. The link ends in the place's ID.
+func (s *Sources) openBibleLinksAreReal() error {
+	links := map[string][]string{}
+
+	for id, place := range s.TheographicPlaces {
+		if place.Fields.OpenBibleURI != "" {
+			links[id] = []string{path.Base(place.Fields.OpenBibleURI)}
+		}
+	}
+
+	return linksAreReal("theographic-places.json", links, s.AncientPlaces, errNoAncientPlace)
 }
 
 // linksAreReal checks that each entry's links lead to one of the targets. missing is the

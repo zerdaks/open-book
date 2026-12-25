@@ -158,3 +158,18 @@ func TestCheck_LinksAreReal(t *testing.T) {
 		}
 	}
 }
+
+func TestCheck_OpenBibleLinksAreReal(t *testing.T) {
+	check := func(link string) error {
+		return (&Sources{
+			TheographicPlaces: map[string]source.TheographicPlace{
+				"rec1": {ID: "rec1", Fields: source.TheographicPlaceFields{OpenBibleURI: link}},
+			},
+			AncientPlaces: map[string]source.AncientPlace{"aea17b7": {ID: "aea17b7"}},
+		}).Check()
+	}
+
+	require.NoError(t, check("https://www.openbible.info/geo/ancient/aea17b7"))
+	require.NoError(t, check(""), "no link")
+	require.ErrorIs(t, check("https://www.openbible.info/geo/ancient/a6d9af3"), errNoAncientPlace)
+}
