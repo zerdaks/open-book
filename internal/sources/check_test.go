@@ -83,3 +83,20 @@ func TestCheck_TIPNRVersesAreReal(t *testing.T) {
 	require.ErrorIs(t, check("Exo.7.28b"), errNoVerse, "with a letter")
 	require.ErrorIs(t, check("Exod.7.10"), errNoVerse, "not TIPNR's code")
 }
+
+func TestCheck_BirthAndDeathPlacesAreReal(t *testing.T) {
+	check := func(birth, death []string) error {
+		return (&Sources{
+			TheographicPeople: map[string]source.TheographicPerson{
+				"rec1": {ID: "rec1", Fields: source.TheographicPersonFields{BirthPlace: birth, DeathPlace: death}},
+			},
+			TheographicPlaces: map[string]source.TheographicPlace{"recUr": {ID: "recUr"}, "recHebron": {ID: "recHebron"}},
+		}).Check()
+	}
+
+	require.NoError(t, check([]string{"recUr"}, []string{"recHebron"}))
+	require.NoError(t, check(nil, nil), "neither is known")
+
+	require.ErrorIs(t, check([]string{"recHaran"}, []string{"recHebron"}), errNoPlace, "birth place")
+	require.ErrorIs(t, check([]string{"recUr"}, []string{"recHaran"}), errNoPlace, "death place")
+}

@@ -8,7 +8,10 @@ import (
 	"strings"
 )
 
-var errNoVerse = errors.New("not a verse of the Bible text")
+var (
+	errNoVerse = errors.New("not a verse of the Bible text")
+	errNoPlace = errors.New("link to a place that is not in Theographic's places")
+)
 
 // Check returns the first rule that the sources break.
 func (s *Sources) Check() error {
@@ -17,6 +20,7 @@ func (s *Sources) Check() error {
 		s.theographicVersesAreReal,
 		s.ancientPlaceVersesAreReal,
 		s.tipnrVersesAreReal,
+		s.birthAndDeathPlacesAreReal,
 	}
 
 	for _, rule := range rules {
@@ -101,6 +105,22 @@ func tipnrVerseID(verse string) string {
 	book, number, _ := strings.Cut(verse, ".")
 
 	return tipnrBooks[book] + "." + strings.TrimRight(number, "abcde")
+}
+
+// birthAndDeathPlacesAreReal checks that the birth place and death place of each of
+// Theographic's people are in Theographic's places.
+func (s *Sources) birthAndDeathPlacesAreReal() error {
+	for _, id := range slices.Sorted(maps.Keys(s.TheographicPeople)) {
+		person := s.TheographicPeople[id].Fields
+
+		for _, place := range slices.Concat(person.BirthPlace, person.DeathPlace) {
+			if _, ok := s.TheographicPlaces[place]; !ok {
+				return fmt.Errorf("theographic-people.json: %s: %w: %q", id, errNoPlace, place)
+			}
+		}
+	}
+
+	return nil
 }
 
 // verses returns the ID of every verse in the Bible text, such as "Gen.12.1".
