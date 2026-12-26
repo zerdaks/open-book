@@ -4,21 +4,21 @@ package brief
 import "github.com/zerdaks/open-book/internal/source"
 
 // Brief is what the sources say about one chapter: its verses, then the entry of
-// everyone and everything they name.
+// everyone and everything they name, by ID.
 type Brief struct {
-	Chapter     string            `yaml:"chapter"` // "Genesis 11"
-	Verses      []Verse           `yaml:"verses"`
-	Theographic Theographic       `yaml:"theographic"`
-	TIPNR       []TIPNREntry      `yaml:"tipnr"`
-	OpenBible   OpenBible         `yaml:"openbible"`
-	Names       map[string]string `yaml:"names"` // "Terah" or "Gen.11.26", by each Theographic ID in the brief
+	Chapter     string                `yaml:"chapter"` // "Genesis 11"
+	Verses      []Verse               `yaml:"verses"`
+	Theographic Theographic           `yaml:"theographic"`
+	TIPNR       map[string]TIPNREntry `yaml:"tipnr"`
+	OpenBible   OpenBible             `yaml:"openbible"`
+	Names       map[string]string     `yaml:"names"` // "Terah" or "Gen.11.26", by each Theographic ID in the brief
 }
 
 type Theographic struct {
-	People []source.TheographicPerson `yaml:"people"`
-	Places []source.TheographicPlace  `yaml:"places"`
-	Groups []source.TheographicGroup  `yaml:"groups"`
-	Events []source.TheographicEvent  `yaml:"events"`
+	People map[string]source.TheographicPerson `yaml:"people"`
+	Places map[string]source.TheographicPlace  `yaml:"places"`
+	Groups map[string]source.TheographicGroup  `yaml:"groups"`
+	Events map[string]source.TheographicEvent  `yaml:"events"`
 }
 
 type TIPNREntry struct {
@@ -35,8 +35,8 @@ type Namesake struct {
 }
 
 type OpenBible struct {
-	AncientPlaces []source.AncientPlace `yaml:"ancient_places"`
-	ModernPlaces  []source.ModernPlace  `yaml:"modern_places"`
+	AncientPlaces map[string]source.AncientPlace `yaml:"ancient_places"`
+	ModernPlaces  map[string]source.ModernPlace  `yaml:"modern_places"`
 }
 
 // Verse gives the IDs of the entries that the sources name in it.
