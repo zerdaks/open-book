@@ -1,0 +1,23 @@
+// What the pages of people, places, groups, events and periods share, from
+// internal/pages/link.go and mention.go.
+
+// It has no address if it has no note yet.
+export interface Link {
+  name: string;
+  href?: string;
+}
+
+// A row of facts, left out if it has neither text nor links.
+export interface Fact {
+  label: string;
+  text?: string;
+  // Small, after the text, such as "traditional chronology"
+  note?: string;
+  links?: Link[];
+}
+
+// A verse that names the page's person, place or group.
+export interface Mention {
+  verse: Link;
+  text: { text: string; named?: boolean }[];
+}

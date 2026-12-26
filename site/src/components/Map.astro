@@ -1,0 +1,58 @@
+---
+// A place's map, which its script opens over the page.
+import type { PlacePage } from "../lib/places";
+
+type Props = PlacePage;
+
+const { title, kind, certainty } = Astro.props;
+// The map's header, such as "Settlement · Probable location".
+const about = [kind, certainty ? `${certainty} location` : undefined]
+  .filter((part) => part !== undefined)
+  .map((part) => `${part[0].toUpperCase()}${part.slice(1)}`)
+  .join(" · ");
+---
+
+<dialog class="map" aria-label={`Map of ${title}`}>
+  <div class="bar">
+    <span>{about}</span>
+    <button
+      type="button"
+      class="modern"
+      aria-pressed="false"
+      title="Today's borders, countries and cities"
+    >
+      Modern
+    </button>
+    <button
+      type="button"
+      class="centre"
+      aria-label={`Back to ${title}`}
+      title={`Back to ${title}`}
+    >
+      <svg viewBox="0 0 16 16" aria-hidden="true">
+        <circle cx="8" cy="8" r="4.5" />
+        <path d="M8 1v3.5M8 11.5V15M1 8h3.5M11.5 8H15" />
+      </svg>
+    </button>
+    <button type="button" class="out" aria-label="Zoom out">
+      −
+    </button>
+    <button type="button" class="in" aria-label="Zoom in">
+      +
+    </button>
+    <button type="button" class="close">
+      Close
+    </button>
+  </div>
+  <div class="view" />
+  <p class="legend" hidden>
+    <svg viewBox="0 0 12 12" aria-hidden="true">
+      <circle cx="6" cy="6" r="4" />
+    </svg>
+    Possible location
+  </p>
+</dialog>
+
+<script>
+  import "../scripts/map";
+</script>

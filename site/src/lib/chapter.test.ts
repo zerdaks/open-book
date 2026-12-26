@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { byHighlight } from "./chapter";
+import { byHighlight, verseText } from "./chapter";
 
 describe("byHighlight", () => {
   it("keeps a highlight with a link inside it together", () => {
@@ -23,4 +23,8 @@ describe("byHighlight", () => {
   it("returns nothing for a verse with no text", () => {
     expect(byHighlight([])).toEqual([]);
   });
+});
+
+it("shows three dots as one character", () => {
+  expect(verseText("and live forever...”")).toBe("and live forever…”");
 });
