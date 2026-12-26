@@ -11,8 +11,14 @@ type DatedList struct {
 }
 
 type Century struct {
-	Name    string       `json:"name"` // "20th century BC", or "Undated"
-	Entries []DatedEntry `json:"entries"`
+	Name    string        `json:"name"` // "20th century BC", or "Undated"
+	Entries []ListedEntry `json:"entries"`
+}
+
+type ListedEntry struct {
+	DatedEntry
+
+	Parts []ListedEntry `json:"parts,omitempty"` // events that are part of this one, whatever their century
 }
 
 type DatedEntry struct {
@@ -25,7 +31,9 @@ func NewEvents(all *notes.Notes) DatedList {
 	list := DatedList{Centuries: []Century{}} // not nil, which JSON writes as null
 
 	for _, link := range all.EventsInOrder() {
-		list.add(all.Events[link.Note].Year(), datedEvent(all, link))
+		if !insideBiggerEvent(all, link.Note) {
+			list.add(all.Events[link.Note].Year(), listedEvent(all, link))
+		}
 	}
 
 	return list
@@ -35,10 +43,46 @@ func NewPeriods(all *notes.Notes) DatedList {
 	list := DatedList{Centuries: []Century{}}
 
 	for _, link := range all.PeriodsInOrder() {
-		list.add(all.Periods[link.Note].Year(), datedPeriod(all, link))
+		list.add(all.Periods[link.Note].Year(), ListedEntry{DatedEntry: datedPeriod(all, link)})
 	}
 
 	return list
+}
+
+func listedEvent(all *notes.Notes, link model.Link) ListedEntry {
+	entry := ListedEntry{DatedEntry: datedEvent(all, link)}
+
+	for _, part := range all.PartsOf(link.Note) {
+		if insideBiggerEvent(all, part.Note) {
+			entry.Parts = append(entry.Parts, listedEvent(all, part))
+		}
+	}
+
+	return entry
+}
+
+// insideBiggerEvent returns false if the bigger event has no note yet, or if
+// the events are part of each other in a loop, which would list none of them.
+func insideBiggerEvent(all *notes.Notes, file string) bool {
+	bigger, ok := all.Event(all.Events[file].PartOf)
+	if !ok {
+		return false
+	}
+
+	seen := map[string]bool{file: true, all.Events[file].PartOf.Note: true}
+
+	for {
+		next := bigger.PartOf
+		if bigger, ok = all.Event(next); !ok {
+			return true
+		}
+
+		if seen[next.Note] {
+			return false
+		}
+
+		seen[next.Note] = true
+	}
 }
 
 func datedEvent(all *notes.Notes, link model.Link) DatedEntry {
@@ -55,7 +99,7 @@ func datedPeriod(all *notes.Notes, link model.Link) DatedEntry {
 
 // add needs the entries in order. It starts a new century when the year is not
 // in the last one.
-func (l *DatedList) add(year model.Year, entry DatedEntry) {
+func (l *DatedList) add(year model.Year, entry ListedEntry) {
 	name := year.Century()
 	if year == 0 {
 		name = "Undated"
