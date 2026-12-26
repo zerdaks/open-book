@@ -32,7 +32,7 @@ vault/ --> internal/notes --> internal/pages   --> cmd/site --> JSON --> site/
 
 The header, footer, dark mode and privacy page stay as they are.
 
-Eleven differences from the old site are kept, and no others:
+Twelve differences from the old site are kept, and no others:
 
 - The events and periods of a person or group are two lists, not one.
 - The previous and next chapters are those of the Bible, without a link if they are not in
@@ -51,6 +51,8 @@ Eleven differences from the old site are kept, and no others:
   site they are in order of their file names.
 - The bar of a place's map shows every type of the place, such as "Region · Settlement". The old
   site shows one, and never "special".
+- On a phone, the words in that bar are on their own row, below its buttons. On the old site they
+  share a row, and long words squeeze the buttons.
 
 Left out: new features, such as the maps of events in `add-map-layer`, and the old code behind
 `just import`, `just write` and `just borders`.
