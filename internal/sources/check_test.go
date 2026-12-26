@@ -3,6 +3,7 @@ package sources
 import (
 	"testing"
 
+	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
 	"github.com/zerdaks/open-book/internal/bible"
@@ -82,6 +83,20 @@ func TestCheck_TIPNRVersesAreReal(t *testing.T) {
 	require.ErrorIs(t, check("Exo.7.10", "Exo.7.28"), errNoVerse)
 	require.ErrorIs(t, check("Exo.7.28b"), errNoVerse, "with a letter")
 	require.ErrorIs(t, check("Exod.7.10"), errNoVerse, "not TIPNR's code")
+	require.ErrorContains(t, check("Exo.7.28b"), `Aaron@Exo.4.14-Heb: `+errNoVerse.Error()+`: "Exo.7.28b"`)
+}
+
+func TestTIPNRVerse(t *testing.T) {
+	tests := map[string][2]string{
+		"Exo.7.10":    {"Exod.7.10", ""},
+		"Exo.7.10b":   {"Exod.7.10", "b"},
+		"LXX.Est.3.1": {".Est.3.1", ""}, // no verse of the Bible text
+	}
+
+	for verse, want := range tests {
+		id, occurrence := TIPNRVerse(verse)
+		assert.Equal(t, want, [2]string{id, occurrence}, verse)
+	}
 }
 
 func TestCheck_BirthAndDeathPlacesAreReal(t *testing.T) {

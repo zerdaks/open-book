@@ -111,7 +111,7 @@ func (s *Sources) tipnrVersesAreReal() error {
 					continue
 				}
 
-				if !verses[tipnrVerseID(verse)] {
+				if verseID, _ := TIPNRVerse(verse); !verses[verseID] {
 					return fmt.Errorf("tipnr.txt: %s: %w: %q", id, errNoVerse, verse)
 				}
 			}
@@ -121,11 +121,12 @@ func (s *Sources) tipnrVersesAreReal() error {
 	return nil
 }
 
-// tipnrVerseID returns "Exod.7.10" for TIPNR's "Exo.7.10b".
-func tipnrVerseID(verse string) string {
-	book, number, _ := strings.Cut(verse, ".")
+// TIPNRVerse returns "Exod.7.10" and "b" for TIPNR's "Exo.7.10b", its second use there.
+func TIPNRVerse(verse string) (string, string) {
+	book, rest, _ := strings.Cut(verse, ".")
+	number := strings.TrimRight(rest, "abcde")
 
-	return tipnrBooks[book] + "." + strings.TrimRight(number, "abcde")
+	return tipnrBooks[book] + "." + number, strings.TrimPrefix(rest, number)
 }
 
 // birthAndDeathPlacesAreReal checks that the birth place and death place of each of
