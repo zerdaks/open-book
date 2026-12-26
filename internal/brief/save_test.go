@@ -19,7 +19,7 @@ func TestSave(t *testing.T) {
 				Number: "28",
 				Text:   "Haran died in his native land, in Ur of the Chaldeans.",
 				Names: Names{
-					TIPNR:       []TIPNRName{{ID: "Haran@Gen.11.26-", Names: []source.TIPNRName{{Name: "Haran"}}, Occurrence: 1}},
+					TIPNR:       []TIPNRName{{ID: "Haran@Gen.11.26-", Names: []source.TIPNRName{{Name: "Haran"}}, Occurrence: "a"}},
 					Theographic: []string{"recHaran"},
 				},
 				Places:        Places{Theographic: []string{"recUr"}, OpenBible: []string{"a6cf75c"}},
@@ -61,7 +61,7 @@ func TestSave(t *testing.T) {
           - id: Haran@Gen.11.26-
             names:
               - name: Haran
-            occurrence: 1
+            occurrence: a
         theographic:
           - recHaran
       places:

@@ -58,7 +58,7 @@ type Names struct {
 type TIPNRName struct {
 	ID         string             `yaml:"id"`
 	Names      []source.TIPNRName `yaml:"names"`                // as the translations spell it here
-	Occurrence int                `yaml:"occurrence,omitempty"` // 2 for its second use in the verse, or 0 if TIPNR does not say
+	Occurrence string             `yaml:"occurrence,omitempty"` // "b" for its second use in the verse, or empty if TIPNR gives no letter
 }
 
 type Places struct {
