@@ -43,11 +43,6 @@ type Part struct {
 	Highlighted bool
 }
 
-// Highlighted reports whether the verse has a highlight.
-func (v Verse) Highlighted() bool {
-	return len(v.Highlights()) > 0
-}
-
 // Plain returns the text without the marks of its highlights.
 func (v Verse) Plain() string {
 	return strings.ReplaceAll(v.Text, highlightMark, "")
