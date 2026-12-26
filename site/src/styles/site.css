@@ -644,8 +644,8 @@ main > ul:has(a[href*="/bible/"]) + p {
   padding-left: var(--label-width);
 }
 
-/* A timeline: the dates in the labels' column, and the entry's own name in its
-   type's colour */
+/* A timeline: the dates in a column as wide as in the lists, and the entry's
+   own name in its type's colour */
 #timeline + p {
   margin: -0.5rem 0 0.7rem;
   font-size: 0.75rem;
@@ -653,6 +653,7 @@ main > ul:has(a[href*="/bible/"]) + p {
 }
 
 #timeline ~ ol {
+  --label-width: 11rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -675,11 +676,6 @@ main > ul:has(a[href*="/bible/"]) + p {
 #timeline ~ ol strong {
   font-weight: 450;
   color: var(--type);
-}
-
-/* Periods have two dates. */
-.entry[data-type="periods"] #timeline ~ ol {
-  --label-width: 11rem;
 }
 
 /* A person's family tree: the ancestors in one line, ending with the person,
@@ -965,10 +961,6 @@ main > ul:has(a[href*="/bible/"]) + p {
    periods start with their date, in a column on the left, as in a timeline. */
 
 .list {
-  --label-width: 6rem;
-}
-
-.list[data-type="periods"] {
   --label-width: 11rem;
 }
 
