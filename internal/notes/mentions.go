@@ -24,7 +24,7 @@ func (n *Notes) Mentions(note string) []Mention {
 		for _, verse := range chapter.Text.Verses {
 			for _, link := range verse.Links {
 				if link.Note == note {
-					text := fmt.Sprintf("%s:%d", chapter.Aliases.Name(), verse.Number)
+					text := fmt.Sprintf("%s:%s", chapter.Aliases.Name(), verse.Number)
 					mentions = append(mentions, Mention{model.Link{Note: name, Verse: verse.ID, Text: text}, verse})
 
 					break // a verse that names the note twice is listed once

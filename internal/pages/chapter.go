@@ -23,7 +23,7 @@ type ChapterPage struct {
 }
 
 type VerseText struct {
-	Number int         `json:"number"`
+	Number string      `json:"number"`
 	Text   []VersePart `json:"text"` // empty if the translation leaves the verse out
 }
 

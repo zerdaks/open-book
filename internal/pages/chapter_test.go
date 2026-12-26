@@ -19,9 +19,9 @@ func TestNewChapter(t *testing.T) {
 			"exodus-1":      {Aliases: model.Aliases{"Exodus 1"}},
 			"revelation-22": {Aliases: model.Aliases{"Revelation 22"}},
 			"genesis-9": {Aliases: model.Aliases{"Genesis 9"}, Text: model.ChapterText{Verses: []model.Verse{
-				{Number: 1, Text: "Then ==[[abraham|Abram]] left== [[ur-city|Ur]]"},
-				{Number: 2},
-				{Number: 3, Text: "with [[lot|Lot]]."},
+				{Number: "1", Text: "Then ==[[abraham|Abram]] left== [[ur-city|Ur]]"},
+				{Number: "2"},
+				{Number: "3", Text: "with [[lot|Lot]]."},
 			}}},
 		},
 	}
@@ -33,15 +33,15 @@ func TestNewChapter(t *testing.T) {
 		Previous:    &Link{Name: "Genesis 8"},
 		Next:        &Link{"Genesis 10", "/bible/genesis/10/"},
 		Verses: []VerseText{
-			{1, []VersePart{
+			{"1", []VersePart{
 				{Text: "Then "},
 				{Text: "Abram", Href: "/people/abraham/", Highlighted: true},
 				{Text: " left", Highlighted: true},
 				{Text: " "},
 				{Text: "Ur", Href: "/places/ur-city/"},
 			}},
-			{2, []VersePart{}},
-			{3, []VersePart{{Text: "with "}, {Text: "Lot"}, {Text: "."}}},
+			{"2", []VersePart{}},
+			{"3", []VersePart{{Text: "with "}, {Text: "Lot"}, {Text: "."}}},
 		},
 	}, NewChapter(all, "genesis-9"))
 

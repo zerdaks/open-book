@@ -3,6 +3,7 @@ package model
 import (
 	"errors"
 	"fmt"
+	"strconv"
 	"strings"
 )
 
@@ -59,8 +60,8 @@ func (t ChapterText) hasVerses() error {
 
 func (t ChapterText) versesAreInOrder() error {
 	for i, verse := range t.Verses {
-		if verse.Number != i+1 {
-			return fmt.Errorf("%w: verse %d is numbered %d", errVerseNumber, i+1, verse.Number)
+		if verse.Number != strconv.Itoa(i+1) {
+			return fmt.Errorf("%w: verse %d is numbered %q", errVerseNumber, i+1, verse.Number)
 		}
 	}
 
@@ -69,8 +70,8 @@ func (t ChapterText) versesAreInOrder() error {
 
 func (t ChapterText) versesEndWithTheirID() error {
 	for _, verse := range t.Verses {
-		if verse.ID != fmt.Sprintf("v%d", verse.Number) {
-			return fmt.Errorf("%w: verse %d has the ID %q", errVerseID, verse.Number, verse.ID)
+		if verse.ID != "v"+verse.Number {
+			return fmt.Errorf("%w: verse %s has the ID %q", errVerseID, verse.Number, verse.ID)
 		}
 	}
 
@@ -80,7 +81,7 @@ func (t ChapterText) versesEndWithTheirID() error {
 func (t ChapterText) highlightsAreClosed() error {
 	for _, verse := range t.Verses {
 		if strings.Count(verse.Text, highlightMark)%2 != 0 {
-			return fmt.Errorf("%w: verse %d", errHighlight, verse.Number)
+			return fmt.Errorf("%w: verse %s", errHighlight, verse.Number)
 		}
 	}
 
@@ -91,7 +92,7 @@ func (t ChapterText) highlightsStartAndEndWithAWord() error {
 	for _, verse := range t.Verses {
 		for _, words := range verse.Highlights() {
 			if words == "" || words != strings.TrimSpace(words) {
-				return fmt.Errorf("%w: verse %d, %q", errHighlightWord, verse.Number, words)
+				return fmt.Errorf("%w: verse %s, %q", errHighlightWord, verse.Number, words)
 			}
 		}
 	}
@@ -103,7 +104,7 @@ func (t ChapterText) highlightsAreOutsideLinks() error {
 	for _, verse := range t.Verses {
 		for _, link := range verse.Links {
 			if strings.Contains(link.Note+"#"+link.Verse+"|"+link.Text, highlightMark) {
-				return fmt.Errorf("%w: verse %d", errHighlightLink, verse.Number)
+				return fmt.Errorf("%w: verse %s", errHighlightLink, verse.Number)
 			}
 		}
 	}
@@ -153,7 +154,7 @@ func (t ChapterText) linksAreNotToHeadings() error {
 
 func (t ChapterText) crossReferencesNameTheirVerse() error {
 	for _, reference := range t.CrossReferences {
-		if reference.Verse == 0 {
+		if reference.Verse == "" {
 			return fmt.Errorf("%w: %q", errReferenceVerse, reference.Link.Text)
 		}
 	}
