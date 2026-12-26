@@ -1,0 +1,63 @@
+---
+// An event: its facts, verses and timeline.
+import type { GetStaticPaths } from "astro";
+import Links from "../../components/Links.astro";
+import Timeline from "../../components/Timeline.astro";
+import Entry from "../../layouts/Entry.astro";
+import type { Event } from "../../lib/event";
+
+export const getStaticPaths = (() => {
+  const events = import.meta.glob<Event>("../../data/events/*.json", {
+    eager: true,
+    import: "default",
+  });
+
+  return Object.entries(events).map(([file, event]) => ({
+    // Such as "../../data/events/exodus.json"
+    params: { name: file.split("/").at(-1)?.replace(".json", "") },
+    props: { event },
+  }));
+}) satisfies GetStaticPaths;
+
+const { event } = Astro.props;
+
+const facts = [
+  {
+    label: "Date",
+    text: event.when,
+    note: event.chronology && `${event.chronology} chronology`,
+  },
+  { label: "Participant", links: event.participants },
+  { label: "Location", links: event.locations },
+  { label: "Period", links: event.period && [event.period] },
+  { label: "Part of", links: event.part_of && [event.part_of] },
+  { label: "Has parts", links: event.parts },
+  { label: "Follows", links: event.follows && [event.follows] },
+  { label: "Followed by", links: event.followed_by },
+  { label: "Certainty", text: event.certainty },
+];
+---
+
+<Entry
+  name={event.name}
+  otherNames={event.other_names}
+  type="events"
+  label="Event"
+  facts={facts}
+  sources={event.sources}
+>
+  {event.verses.length > 0 && (
+    <>
+      <h2 id="verses">Verses</h2>
+      <p>
+        <Links links={event.verses} />
+      </p>
+    </>
+  )}
+  <Timeline
+    name={event.name}
+    when={event.when}
+    before={event.before}
+    after={event.after}
+  />
+</Entry>

@@ -43,7 +43,7 @@ commit also removes what only its old version needed.
 
 ## 9. Event and period
 
-- [ ] 9.1 Add the event and period pages, with their timelines; verify that they match
+- [x] 9.1 Add the event and period pages, with their timelines; verify that they match
 
 ## 10. Credits and the sitemap
 

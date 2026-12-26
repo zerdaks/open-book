@@ -1,0 +1,52 @@
+---
+// A period: its facts, events and timeline.
+import type { GetStaticPaths } from "astro";
+import LinkList from "../../components/LinkList.astro";
+import Timeline from "../../components/Timeline.astro";
+import Entry from "../../layouts/Entry.astro";
+import type { Period } from "../../lib/period";
+
+export const getStaticPaths = (() => {
+  const periods = import.meta.glob<Period>("../../data/periods/*.json", {
+    eager: true,
+    import: "default",
+  });
+
+  return Object.entries(periods).map(([file, period]) => ({
+    // Such as "../../data/periods/sojourn.json"
+    params: { name: file.split("/").at(-1)?.replace(".json", "") },
+    props: { period },
+  }));
+}) satisfies GetStaticPaths;
+
+const { period } = Astro.props;
+
+const facts = [
+  {
+    label: "Date",
+    text: period.when,
+    note: period.chronology && `${period.chronology} chronology`,
+  },
+  { label: "Participant", links: period.participants },
+  { label: "Follows", links: period.follows && [period.follows] },
+  { label: "Followed by", links: period.followed_by },
+  { label: "Certainty", text: period.certainty },
+];
+---
+
+<Entry
+  name={period.name}
+  otherNames={period.other_names}
+  type="periods"
+  label="Period"
+  facts={facts}
+  sources={period.sources}
+>
+  <LinkList id="events" heading="Events" links={period.events} />
+  <Timeline
+    name={period.name}
+    when={period.when}
+    before={period.before}
+    after={period.after}
+  />
+</Entry>
