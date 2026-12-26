@@ -25,3 +25,9 @@ To read or edit the notes, open `vault/` in Obsidian.
 ## Layout
 
 Go code follows the common [project layout](https://github.com/golang-standards/project-layout) convention.
+
+## Licence
+
+The code is licensed under the [MIT License](LICENSE), and the vault under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). See
+[CREDITS.md](CREDITS.md) for the vault's sources and their licences.
