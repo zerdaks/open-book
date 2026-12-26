@@ -24,8 +24,8 @@ func TestCheck_VerseLinksAreReal(t *testing.T) {
 		return &Notes{Chapters: map[string]model.Chapter{"genesis-11": {Text: text()}, "genesis-12": {Text: text(link)}}}
 	}
 
-	require.NoError(t, chapters(model.Link{Note: "genesis-11", Verse: "v1"}).Check())
-	require.NoError(t, chapters(model.Link{Note: "acts-7", Verse: "v4"}).Check(), "has no note yet")
+	require.NoError(t, chapters(model.Link{Note: "genesis-11", Verse: "v1", Text: "Genesis 11:1"}).Check())
+	require.NoError(t, chapters(model.Link{Note: "acts-7", Verse: "v4", Text: "Acts 7:4"}).Check(), "has no note yet")
 
 	event := chapters(model.Link{})
 	event.Events = map[string]model.Event{"babel": {Verses: []model.Link{{Note: "genesis-11", Verse: "v45", Text: "Genesis 11:45"}}}}
@@ -42,6 +42,43 @@ func TestCheck_VerseLinksAreReal(t *testing.T) {
 
 	for name, notes := range tests {
 		require.ErrorIs(t, notes.Check(), errVerseLink, name)
+	}
+}
+
+func TestCheck_VerseLinksShowTheirVerse(t *testing.T) {
+	tests := map[string]struct {
+		text string
+		want error
+	}{
+		"verse":           {"Genesis 11:3", nil},
+		"range":           {"Genesis 11:3–4", nil},
+		"another verse":   {"Genesis 11:2", errVerseText},
+		"longer number":   {"Genesis 11:31", errVerseText},
+		"another book":    {"Exodus 11:3", errVerseText},
+		"no text":         {"", errVerseText},
+		"verse not first": {"see Genesis 11:3", errVerseText},
+	}
+
+	for name, test := range tests {
+		// Genesis 11 has no note, so only the text can be wrong.
+		link := model.Link{Note: "genesis-11", Verse: "v3", Text: test.text}
+		verse := model.Verse{Number: "1", ID: "v1", Links: []model.Link{link}}
+
+		notes := map[string]*Notes{
+			"chapter": {Chapters: map[string]model.Chapter{"genesis-12": {Text: model.ChapterText{Verses: []model.Verse{verse}}}}},
+			"cross-reference": {Chapters: map[string]model.Chapter{"genesis-12": {Text: model.ChapterText{
+				CrossReferences: []model.CrossReference{{Verse: "1", Link: link}},
+			}}}},
+			"event": {Events: map[string]model.Event{"babel": {Verses: []model.Link{link}}}},
+			"border": {
+				Places:  map[string]model.Place{"shinar": {}},
+				Borders: map[string]model.Border{"shinar-genesis-11-3": {BorderOf: model.Link{Note: "shinar"}, Verses: []model.Link{link}}},
+			},
+		}
+
+		for kind, n := range notes {
+			require.ErrorIs(t, n.Check(), test.want, "%s: %s", kind, name)
+		}
 	}
 }
 
@@ -204,7 +241,7 @@ func TestCheck_NoOneIsTheirOwnAncestor(t *testing.T) {
 }
 
 func TestCheck_NoEventIsPartOfItself(t *testing.T) {
-	verses := []model.Link{{Note: "genesis-7", Verse: "v1"}}
+	verses := []model.Link{{Note: "genesis-7", Verse: "v1", Text: "Genesis 7:1"}}
 	event := func(partOf string) model.Event { return model.Event{PartOf: model.Link{Note: partOf}, Verses: verses} }
 
 	loops := map[string]map[string]model.Event{
