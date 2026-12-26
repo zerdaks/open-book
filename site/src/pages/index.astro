@@ -1,0 +1,52 @@
+---
+import Base from "../layouts/Base.astro";
+import type { Home } from "../lib/home";
+
+// A glob, since the file is not there until cmd/site writes it.
+const [home] = Object.values(
+  import.meta.glob<Home>("../data/home.json", {
+    eager: true,
+    import: "default",
+  }),
+);
+const { books, counts } = home;
+
+const lists = [
+  { count: counts.people, one: "person", many: "people" },
+  { count: counts.places, one: "place", many: "places" },
+  { count: counts.groups, one: "group", many: "groups" },
+  { count: counts.events, one: "event", many: "events" },
+  { count: counts.periods, one: "period", many: "periods" },
+];
+const separators = ["", ", ", ", ", ", ", " and "];
+---
+
+<Base
+  title="Chapters"
+  headTitle="Open Book: the Bible with its people, places and events"
+  description="Read the Bible with its people, places, groups, events, periods and cross-references shown beside the text."
+>
+  {books.length === 0 && <p>No chapters have been imported yet.</p>}
+  {books.map(({ name, chapters }) => (
+    <>
+      <h2 id={name.toLowerCase().replaceAll(" ", "-")}>{name}</h2>
+      <ul>
+        {chapters.map(({ number, href }) => (
+          <li>
+            <a href={href}>{number}</a>
+          </li>
+        ))}
+      </ul>
+    </>
+  ))}
+  <p>
+    Browse{" "}
+    {lists.map(({ count, one, many }, i) => (
+      <>
+        {separators[i]}
+        <a href={`/${many}/`}>{`${count} ${count === 1 ? one : many}`}</a>
+      </>
+    ))}
+    .
+  </p>
+</Base>
