@@ -39,7 +39,7 @@ commit also removes what only its old version needed.
 
 ## 8. Group
 
-- [ ] 8.1 Add the group page; verify that it matches
+- [x] 8.1 Add the group page; verify that it matches
 
 ## 9. Event and period
 
