@@ -1,3 +1,4 @@
+---
 aliases: [Isaac, Son of the promise]
 instance_of: person
 father: "[[abraham]]"
@@ -16,3 +17,4 @@ certainty: probable
 wikidata: Q1
 theographic_id: [recA1, recB2]
 tipnr_id: Isaac@Gen.17.19-1Pe
+---

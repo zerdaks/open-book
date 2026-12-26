@@ -1,15 +1,13 @@
-package notes
+package model
 
 import (
 	"testing"
 
 	"github.com/stretchr/testify/assert"
-
-	"github.com/zerdaks/open-book/internal/model"
 )
 
 func TestReadLink(t *testing.T) {
-	tests := map[string]model.Link{
+	tests := map[string]Link{
 		"acts-2#^v6|Acts 2:6": {Note: "acts-2", Verse: "v6", Text: "Acts 2:6"},
 		"shinar|Shinar":       {Note: "shinar", Text: "Shinar"},
 		"shinar":              {Note: "shinar"},
@@ -22,17 +20,17 @@ func TestReadLink(t *testing.T) {
 }
 
 func TestReadVerse(t *testing.T) {
-	tests := map[string]model.Verse{
+	tests := map[string]Verse{
 		"1 They settled. ^v1": {Number: 1, ID: "v1", Text: "They settled."},
 		"They settled. ^v1":   {ID: "v1", Text: "They settled."},
 		"1 They settled.":     {Number: 1, Text: "They settled."},
 		"1 [[a|A]] and [[b|B]] ^v1": {
 			Number: 1, ID: "v1", Text: "[[a|A]] and [[b|B]]",
-			Links: []model.Link{{Note: "a", Text: "A"}, {Note: "b", Text: "B"}},
+			Links: []Link{{Note: "a", Text: "A"}, {Note: "b", Text: "B"}},
 		},
 		"1 ![[a|A]] ^v1": {
 			Number: 1, ID: "v1", Text: "![[a|A]]",
-			Links: []model.Link{{Note: "a", Text: "A", Embed: true}},
+			Links: []Link{{Note: "a", Text: "A", Embed: true}},
 		},
 	}
 
@@ -42,13 +40,13 @@ func TestReadVerse(t *testing.T) {
 }
 
 func TestReadReferences(t *testing.T) {
-	a, b := model.Link{Note: "a", Text: "A"}, model.Link{Note: "b", Text: "B"}
+	a, b := Link{Note: "a", Text: "A"}, Link{Note: "b", Text: "B"}
 
-	tests := map[string][]model.CrossReference{
+	tests := map[string][]CrossReference{
 		"- Verse 1: [[a|A]] (24)":              {{Verse: 1, Link: a, Score: new(24)}},
 		"- Verse 1: [[a|A]] (0), [[b|B]] (-2)": {{Verse: 1, Link: a, Score: new(0)}, {Verse: 1, Link: b, Score: new(-2)}},
 		"- Verse 1: [[a|A]]":                   {{Verse: 1, Link: a}},
-		"- Verse 1: ![[a|A]] (24)":             {{Verse: 1, Link: model.Link{Note: "a", Text: "A", Embed: true}, Score: new(24)}},
+		"- Verse 1: ![[a|A]] (24)":             {{Verse: 1, Link: Link{Note: "a", Text: "A", Embed: true}, Score: new(24)}},
 		"- [[a|A]] (24)":                       {{Link: a, Score: new(24)}},
 	}
 

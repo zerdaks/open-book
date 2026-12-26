@@ -9,29 +9,77 @@ import (
 	"go.yaml.in/yaml/v3"
 )
 
-var errNote = errors.New("front matter")
+var (
+	errNote         = errors.New("front matter")
+	errNoProperties = errors.New(`no properties between two "---" lines`)
+	errText         = errors.New("text outside a chapter")
+)
 
-// LoadNote checks the schema first, since YAML loads 2.5 into an int as 2.
-func LoadNote[T any](schema Schema, frontMatter []byte) (*T, error) {
-	var properties any = map[string]any{}
-	if err := decode(frontMatter, &properties); err != nil && !errors.Is(err, io.EOF) {
-		return nil, fmt.Errorf("%w: %w", errNote, err)
-	}
-
-	if err := schema.compiled.Validate(properties); err != nil {
-		return nil, fmt.Errorf("%w: %w", errNote, err)
+// LoadNote reads a note's file: its properties, and the text of a chapter.
+func LoadNote[T any](schema Schema, file []byte) (*T, error) {
+	properties, text := split(file)
+	if properties == nil {
+		return nil, errNoProperties
 	}
 
 	var note T
-	if err := decode(frontMatter, &note); err != nil {
-		return nil, fmt.Errorf("%w: %w", errNote, err)
+
+	chapter, isChapter := any(&note).(*Chapter)
+	if !isChapter && len(bytes.TrimSpace(text)) > 0 {
+		return nil, errText
 	}
 
-	if err := validate.Struct(note); err != nil {
-		return nil, fmt.Errorf("%w: %w", errNote, err)
+	if err := loadProperties(schema, properties, &note); err != nil {
+		return nil, fmt.Errorf("properties: %w", err)
+	}
+
+	if isChapter {
+		chapter.Text = readText(text)
+		if err := chapter.Text.Check(); err != nil {
+			return nil, fmt.Errorf("text: %w", err)
+		}
 	}
 
 	return &note, nil
+}
+
+// split separates the properties, between "---" lines, from the text.
+func split(file []byte) ([]byte, []byte) {
+	file = bytes.ReplaceAll(file, []byte("\r\n"), []byte("\n"))
+
+	if !bytes.HasPrefix(file, []byte("---\n")) {
+		return nil, file
+	}
+
+	// The last line may have no newline.
+	properties, text, closed := bytes.Cut(append(file[len("---"):], '\n'), []byte("\n---\n"))
+	if !closed {
+		return nil, file
+	}
+
+	return properties, text
+}
+
+// loadProperties checks the schema first, since YAML loads 2.5 into an int as 2.
+func loadProperties(schema Schema, frontMatter []byte, note any) error {
+	var properties any = map[string]any{}
+	if err := decode(frontMatter, &properties); err != nil && !errors.Is(err, io.EOF) {
+		return fmt.Errorf("%w: %w", errNote, err)
+	}
+
+	if err := schema.compiled.Validate(properties); err != nil {
+		return fmt.Errorf("%w: %w", errNote, err)
+	}
+
+	if err := decode(frontMatter, note); err != nil {
+		return fmt.Errorf("%w: %w", errNote, err)
+	}
+
+	if err := validate.Struct(note); err != nil {
+		return fmt.Errorf("%w: %w", errNote, err)
+	}
+
+	return nil
 }
 
 // SaveNote returns the note as Markdown, without its empty properties.

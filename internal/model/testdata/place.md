@@ -1,3 +1,4 @@
+---
 aliases: [Haran (city), Charran]
 instance_of: place
 located_in: "[[mesopotamia]]"
@@ -11,3 +12,4 @@ certainty: possible
 wikidata: Q2
 theographic_id: [recC3]
 tipnr_id: Haran@Gen.11.31-Act
+---

@@ -2,7 +2,6 @@
 package notes
 
 import (
-	"bytes"
 	"fmt"
 	"io/fs"
 	"path"
@@ -59,7 +58,7 @@ func Load(vault fs.FS) (*Notes, error) {
 			return fmt.Errorf("reading note: %w", err)
 		}
 
-		note := newNoteFile(file, data)
+		note := newNoteFile(file)
 		note.sameName = files[note.name]
 		files[note.name] = file
 
@@ -67,7 +66,7 @@ func Load(vault fs.FS) (*Notes, error) {
 			return fmt.Errorf("%s: %w", file, err)
 		}
 
-		if err := notes.add(schemas, note); err != nil {
+		if err := notes.add(schemas, note, data); err != nil {
 			return fmt.Errorf("%s: %w", file, err)
 		}
 
@@ -80,90 +79,52 @@ func Load(vault fs.FS) (*Notes, error) {
 	return notes, nil
 }
 
-func (n *Notes) add(schemas *model.Schemas, note noteFile) error {
+func (n *Notes) add(schemas *model.Schemas, note noteFile, data []byte) error {
 	switch note.folder {
 	case "bible":
-		return n.addChapter(schemas.Chapter, note)
+		return addNote(n.Chapters, schemas.Chapter, note.name, data)
 	case "people":
-		return addNote(n.People, schemas.Person, note)
+		return addNote(n.People, schemas.Person, note.name, data)
 	case "places":
-		return addNote(n.Places, schemas.Place, note)
+		return addNote(n.Places, schemas.Place, note.name, data)
 	case "groups":
-		return addNote(n.Groups, schemas.Group, note)
+		return addNote(n.Groups, schemas.Group, note.name, data)
 	case "events":
-		return addNote(n.Events, schemas.Event, note)
+		return addNote(n.Events, schemas.Event, note.name, data)
 	case "periods":
-		return addNote(n.Periods, schemas.Period, note)
+		return addNote(n.Periods, schemas.Period, note.name, data)
 	case "borders":
-		return addNote(n.Borders, schemas.Border, note)
+		return addNote(n.Borders, schemas.Border, note.name, data)
 	}
 
 	return errFolder
 }
 
-func (n *Notes) addChapter(schema model.Schema, note noteFile) error {
-	if err := addNote(n.Chapters, schema, note); err != nil {
+func addNote[T any](notes map[string]T, schema model.Schema, name string, data []byte) error {
+	note, err := model.LoadNote[T](schema, data)
+	if err != nil {
 		return err
 	}
 
-	chapter := n.Chapters[note.name]
-	chapter.Text = readText(note.text)
-	n.Chapters[note.name] = chapter
-
-	if err := chapter.Text.Check(); err != nil {
-		return fmt.Errorf("text: %w", err)
-	}
+	notes[name] = *note
 
 	return nil
 }
 
-func addNote[T any](notes map[string]T, schema model.Schema, note noteFile) error {
-	loaded, err := model.LoadNote[T](schema, note.properties)
-	if err != nil {
-		return fmt.Errorf("properties: %w", err)
-	}
-
-	notes[note.name] = *loaded
-
-	return nil
-}
-
-// noteFile is a note's file, before it is loaded into its struct.
+// noteFile says where a note's file is.
 type noteFile struct {
-	path       string // "people/abraham.md"
-	folder     string // "people"
-	name       string // "abraham"
-	sameName   string // the path of another note with this name
-	properties []byte // nil if they are not between two "---" lines
-	text       []byte
+	path     string // "people/abraham.md"
+	folder   string // "people"
+	name     string // "abraham"
+	sameName string // the path of another note with this name
 }
 
-func newNoteFile(file string, data []byte) noteFile {
+func newNoteFile(file string) noteFile {
 	folder, _, _ := strings.Cut(file, "/")
-	properties, text := split(data)
 
 	return noteFile{
-		path:       file,
-		folder:     folder,
-		name:       strings.TrimSuffix(path.Base(file), ".md"),
-		properties: properties,
-		text:       text,
+		path:   file,
+		folder: folder,
+		name:   strings.TrimSuffix(path.Base(file), ".md"),
 	}
-}
-
-// split separates the properties, between "---" lines, from the text.
-func split(data []byte) ([]byte, []byte) {
-	data = bytes.ReplaceAll(data, []byte("\r\n"), []byte("\n"))
-
-	if !bytes.HasPrefix(data, []byte("---\n")) {
-		return nil, data
-	}
-
-	// The last line may have no newline.
-	properties, text, closed := bytes.Cut(append(data[len("---"):], '\n'), []byte("\n---\n"))
-	if !closed {
-		return nil, data
-	}
-
-	return properties, text
 }

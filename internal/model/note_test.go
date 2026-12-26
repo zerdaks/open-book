@@ -37,7 +37,7 @@ func TestNoteRules(t *testing.T) {
 }
 
 func TestLoadNote_UnknownProperty(t *testing.T) {
-	data := append(readTestdata(t, "person.yaml"), "\nnickname: Abe\n"...)
+	data := bytes.Replace(readTestdata(t, "person.md"), []byte("---\n"), []byte("---\nnickname: Abe\n"), 1)
 
 	_, err := LoadNote[Person](readSchemas(t).Person, data)
 	require.ErrorContains(t, err, "nickname")
@@ -45,7 +45,7 @@ func TestLoadNote_UnknownProperty(t *testing.T) {
 
 func TestLoadNote_Names(t *testing.T) {
 	load := func(name string) error {
-		_, err := LoadNote[Group](readSchemas(t).Group, []byte("aliases: ["+name+"]\ninstance_of: group\nsources: [TIPNR]\n"))
+		_, err := LoadNote[Group](readSchemas(t).Group, []byte("---\naliases: ["+name+"]\ninstance_of: group\nsources: [TIPNR]\n---\n"))
 
 		return err
 	}
@@ -53,6 +53,24 @@ func TestLoadNote_Names(t *testing.T) {
 	require.NoError(t, load("Haran"))
 	require.NoError(t, load("Haran (city)"))
 	require.ErrorContains(t, load("Haran (city) north"), "aliases")
+}
+
+func TestLoadNote_File(t *testing.T) {
+	tests := map[string]struct {
+		file string
+		want error
+	}{
+		"has properties":          {"Terah was 130.\n", errNoProperties},
+		"properties are closed":   {"---\naliases:\n  - Terah\n", errNoProperties},
+		"only chapters have text": {"---\n---\nTerah was 130.\n", errText},
+	}
+
+	for rule, test := range tests {
+		t.Run(rule, func(t *testing.T) {
+			_, err := LoadNote[Person](readSchemas(t).Person, []byte(test.file))
+			require.ErrorIs(t, err, test.want)
+		})
+	}
 }
 
 func TestSaveNote_RealNotes(t *testing.T) {
@@ -79,7 +97,7 @@ func checkSaved[T Person | Place | Group | Event | Period | Border](t *testing.T
 		data, err := fs.ReadFile(vault, file)
 		require.NoError(t, err)
 
-		note, err := LoadNote[T](schema, frontMatter(data))
+		note, err := LoadNote[T](schema, data)
 		require.NoError(t, err, file)
 
 		saved, err := SaveNote(*note)
@@ -92,15 +110,15 @@ func checkSaved[T Person | Place | Group | Event | Period | Border](t *testing.T
 func TestSaveNote_Testdata(t *testing.T) {
 	schemas := readSchemas(t)
 
-	checkReloaded[Person](t, schemas.Person, "person.yaml")
-	checkReloaded[Place](t, schemas.Place, "place.yaml")
-	checkReloaded[Place](t, schemas.Place, "place-no-site.yaml")
-	checkReloaded[Group](t, schemas.Group, "group.yaml")
-	checkReloaded[Event](t, schemas.Event, "event.yaml")
-	checkReloaded[Event](t, schemas.Event, "event-span.yaml")
-	checkReloaded[Period](t, schemas.Period, "period.yaml")
-	checkReloaded[Period](t, schemas.Period, "period-span.yaml")
-	checkReloaded[Border](t, schemas.Border, "border.yaml")
+	checkReloaded[Person](t, schemas.Person, "person.md")
+	checkReloaded[Place](t, schemas.Place, "place.md")
+	checkReloaded[Place](t, schemas.Place, "place-no-site.md")
+	checkReloaded[Group](t, schemas.Group, "group.md")
+	checkReloaded[Event](t, schemas.Event, "event.md")
+	checkReloaded[Event](t, schemas.Event, "event-span.md")
+	checkReloaded[Period](t, schemas.Period, "period.md")
+	checkReloaded[Period](t, schemas.Period, "period-span.md")
+	checkReloaded[Border](t, schemas.Border, "border.md")
 }
 
 // checkReloaded loads, saves and loads a note, and compares the two it loaded.
@@ -113,13 +131,13 @@ func checkReloaded[T Person | Place | Group | Event | Period | Border](t *testin
 	saved, err := SaveNote(*note)
 	require.NoError(t, err, file)
 
-	reloaded, err := LoadNote[T](schema, frontMatter(saved))
+	reloaded, err := LoadNote[T](schema, saved)
 	require.NoError(t, err, file)
 	assert.Equal(t, note, reloaded, file)
 }
 
 func TestSaveNote_Border(t *testing.T) {
-	border, err := LoadNote[Border](readSchemas(t).Border, readTestdata(t, "border.yaml"))
+	border, err := LoadNote[Border](readSchemas(t).Border, readTestdata(t, "border.md"))
 	require.NoError(t, err)
 
 	saved, err := SaveNote(*border)
@@ -140,11 +158,6 @@ sources:
   - Berean Standard Bible
 ---
 `, string(saved))
-}
-
-// frontMatter returns what is between a note's "---" lines.
-func frontMatter(note []byte) []byte {
-	return bytes.TrimSuffix(bytes.TrimPrefix(note, []byte("---\n")), []byte("---\n"))
 }
 
 func readSchemas(t *testing.T) *Schemas {

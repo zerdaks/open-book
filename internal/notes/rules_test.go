@@ -24,9 +24,6 @@ func TestLoad_Rules(t *testing.T) {
 		"chapter is not 0":        {"bible/genesis-0.md", empty, errChapter},
 		"chapter has no zeros":    {"bible/genesis-011.md", empty, errChapter},
 		"chapter is in its book":  {"bible/genesis-99.md", empty, errChapter},
-		"has properties":          {"people/terah.md", "Terah was 130.\n", errNoProperties},
-		"properties are closed":   {"people/terah.md", "---\naliases:\n  - Terah\n", errNoProperties},
-		"only chapters have text": {"people/terah.md", empty + "Terah was 130.\n", errText},
 	}
 
 	for rule, test := range tests {
