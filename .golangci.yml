@@ -43,7 +43,7 @@ linters:
     depguard:
       rules:
         base: # standard library, and the module's own internal packages
-          files: ["$all", "!**/internal/model/*.go", "!**/internal/notes/*.go", "!**/internal/pages/*.go", "!**/internal/vault/*.go", "!**/internal/write/*.go", "!**/internal/borders/*.go", "!**/internal/brief/*.go", "!**/internal/decision/*.go", "!**/internal/decisions/*.go", "!**/internal/library/inconsistencies.go", "!**/internal/source/inconsistencies.go", "!**/cmd/**/*.go", "!$test"]
+          files: ["$all", "!**/internal/model/*.go", "!**/internal/notes/*.go", "!**/internal/pages/*.go", "!**/internal/vault/*.go", "!**/internal/write/*.go", "!**/internal/brief/*.go", "!**/internal/decision/*.go", "!**/internal/decisions/*.go", "!**/internal/library/inconsistencies.go", "!**/internal/source/inconsistencies.go", "!**/cmd/**/*.go", "!$test"]
           allow: [$gostd, github.com/zerdaks/open-book/internal]
         inconsistencies: # reads inconsistencies.yaml
           files: ["**/internal/library/inconsistencies.go", "**/internal/source/inconsistencies.go"]
@@ -60,9 +60,6 @@ linters:
         vault: # reads notes: YAML front matter, Markdown body, checked against JSON Schemas
           files: ["**/internal/vault/*.go", "!$test"]
           allow: [$gostd, github.com/zerdaks/open-book/internal/model, go.yaml.in/yaml/v3, github.com/yuin/goldmark, go.abhg.dev/goldmark/wikilink, go.abhg.dev/goldmark/hashtag, github.com/santhosh-tekuri/jsonschema/v6]
-        borders: # reads borders files, YAML
-          files: ["**/internal/borders/*.go", "!$test"]
-          allow: [$gostd, go.yaml.in/yaml/v3, github.com/zerdaks/open-book/internal]
         brief: # gathers briefs from internal/sources, and writes them as YAML
           files: ["**/internal/brief/*.go", "!$test"]
           allow: [$gostd, go.yaml.in/yaml/v3, github.com/zerdaks/open-book/internal/source, github.com/zerdaks/open-book/internal/sources, github.com/zerdaks/open-book/internal/bible]

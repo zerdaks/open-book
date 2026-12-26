@@ -7,26 +7,22 @@ argument-hint: "<book>-<chapter>"
 
 # Add borders
 
-Write only to `agent/borders/` and `agent/reports/`.
+Write only to `vault/borders/` and `docs/borders.md`.
 
-1. Read the note of the chapter $ARGUMENTS. If missing, say to run `/add-chapter` and stop.
-2. Read the chapter's borders file and report, if any. Keep their decisions.
-3. Find each border description.
-4. Write them to `agent/borders/<chapter>.yaml`, shaped like `internal/borders/borders.schema.yaml`.
-   If there are none, write no file.
-5. Run `just borders <chapter>`. Fix what it lists. If it cannot run, show why and stop.
-6. Run `just check`. Fix what it lists.
-7. Write `agent/reports/<chapter>-borders.md`, shaped like
-   `agent/schemas/borders-report.md`, even with no borders.
-8. Show each description and conflict.
-9. Leave everything uncommitted.
+1. Read `vault/bible/*/$ARGUMENTS.md`. If missing, say to run `/add-chapter $ARGUMENTS` and
+   stop.
+2. Read `docs/borders.md`. Skip any border already logged.
+3. Write a note for each border description left, following
+   `internal/model/border.schema.yaml`. Name it `canaan-land-numbers-34-3.md`, after the
+   region's note, the chapter and the first verse, and title it `Canaan (Numbers 34:3–12)`.
+4. Run `just check` until it finds no problem.
+5. Log each border in `docs/borders.md`, with any doubts, such as a place left out because
+   it has no note.
+6. Show the new lines, or say only `No borders found.`
+7. If the user changes or rejects a border, fix or delete its note and log that with the
+   reason.
+8. Leave everything uncommitted.
 
 A border description names places along a region's edge, such as Joshua 15:1-12. A town
-list or a journey is not one.
-
-- List places in the order the border runs.
-- Use the names the decisions files use.
-- Leave out a description with fewer than three places, or one with a place not yet
-  imported.
-- Give a region described twice two entries.
-- Don't choose a style or edit a border note.
+list or a journey is not one. Take the places and their order from the passage alone, never
+from your own knowledge of where they are.
