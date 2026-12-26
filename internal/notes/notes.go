@@ -19,6 +19,9 @@ type Notes struct {
 	Events   map[string]model.Event
 	Periods  map[string]model.Period
 	Borders  map[string]model.Border
+
+	// Sorted the first time they are needed, so the notes must not change after that.
+	eventOrder, periodOrder []model.Link
 }
 
 // Load stops at the first bad note.
