@@ -45,6 +45,39 @@ func TestPeriodsInOrder(t *testing.T) {
 	assert.Equal(t, []string{"oldest", "a", "b", "no-year"}, names(all.PeriodsInOrder()))
 }
 
+func TestEventsInOrder_AfterTheOneItFollows(t *testing.T) {
+	verse := func(chapter string) []model.Link { return []model.Link{{Note: chapter, Verse: "v1"}} }
+	herod := model.Link{Note: "wise-men-visit-herod"}
+	jesus := model.Link{Note: "birth-of-jesus"}
+	all := &Notes{Events: map[string]model.Event{
+		"birth-of-jesus":       {PointInTime: -4, Verses: verse("luke-2")},
+		"flight-to-egypt":      {PointInTime: -3, Follows: herod, Verses: verse("matthew-2")},
+		"undated-a":            {Follows: model.Link{Note: "undated-b"}, Verses: verse("genesis-1")},
+		"undated-b":            {Verses: verse("genesis-2")},
+		"wise-men-visit-herod": {PointInTime: -4, Follows: jesus, Location: []model.Link{{Note: "jerusalem"}}, Verses: verse("matthew-2")},
+		"wise-men-visit-jesus": {PointInTime: -4, Follows: herod, Location: []model.Link{{Note: "jerusalem"}}, Verses: verse("matthew-1")},
+	}}
+
+	want := []string{"birth-of-jesus", "wise-men-visit-herod", "wise-men-visit-jesus", "flight-to-egypt", "undated-a", "undated-b"}
+	assert.Equal(t, want, names(all.EventsInOrder()))
+	assert.Equal(t, []string{"wise-men-visit-herod", "wise-men-visit-jesus"}, names(all.EventsAt("jerusalem")))
+
+	loop := &Notes{Events: map[string]model.Event{
+		"a": {PointInTime: -4, Follows: model.Link{Note: "b"}, Verses: verse("luke-2")},
+		"b": {PointInTime: -4, Follows: model.Link{Note: "a"}, Verses: verse("luke-2")},
+	}}
+	assert.Len(t, loop.EventsInOrder(), 2, "each event once")
+}
+
+func TestPeriodsInOrder_AfterTheOneItFollows(t *testing.T) {
+	all := &Notes{Periods: map[string]model.Period{
+		"a": {StartTime: -1491, EndTime: -1451, Follows: model.Link{Note: "b"}},
+		"b": {StartTime: -1491, EndTime: -1490},
+	}}
+
+	assert.Equal(t, []string{"b", "a"}, names(all.PeriodsInOrder()))
+}
+
 func TestEventsOf(t *testing.T) {
 	abraham, hebrews := model.Link{Note: "abraham"}, model.Link{Note: "hebrews"}
 	verses := []model.Link{{Note: "genesis-11", Verse: "v26"}}
