@@ -32,7 +32,7 @@ vault/ --> internal/notes --> internal/pages   --> cmd/site --> JSON --> site/
 
 The header, footer, dark mode and privacy page stay as they are.
 
-Ten differences from the old site are kept, and no others:
+Eleven differences from the old site are kept, and no others:
 
 - The events and periods of a person or group are two lists, not one.
 - The previous and next chapters are those of the Bible, without a link if they are not in
@@ -49,6 +49,8 @@ Ten differences from the old site are kept, and no others:
   and can overlap the next one.
 - Events or periods beside the same verse are in order of date, as in their lists. On the old
   site they are in order of their file names.
+- The bar of a place's map shows every type of the place, such as "Region · Settlement". The old
+  site shows one, and never "special".
 
 Left out: new features, such as the maps of events in `add-map-layer`, and the old code behind
 `just import`, `just write` and `just borders`.
@@ -66,7 +68,7 @@ None.
 ## Impact
 
 - Rewritten: `cmd/site` and the pages in `site/`.
-- Added to `internal/pages`: the chapter margin, and the type that the map's bar shows.
+- Added to `internal/pages`: the chapter margin.
 - Deleted: `internal/site` and `internal/graph`. `internal/vault`, `internal/library` and
   `internal/legacybrief` stay, since importing and writing chapters use them.
 - `justfile`, CI, the deploy workflow and the dependencies stay as they are.

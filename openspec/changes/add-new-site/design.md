@@ -45,9 +45,8 @@ beside it, by the old site's rules:
 
 Astro decides how many to show before "+12", since that is about space.
 
-**The map's bar shows one type, and `internal/pages` chooses it**: settlement, then region,
-then the first that is not "special". `Place` gets it as `Type`, in place of `Types`, since no
-page shows the others.
+**The map's bar shows every type of the place**, as its note has them, such as "Region ·
+Settlement". `Place` already has them as `Types`.
 
 **Credits comes straight from `CREDITS.md`**, which Astro renders. It needs no JSON.
 
