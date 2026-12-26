@@ -83,7 +83,7 @@ func loadProperties(schema Schema, frontMatter []byte, note any) error {
 }
 
 // SaveNote leaves out empty properties.
-func SaveNote[T Person | Place | Group | Event | Period | Border](note T) ([]byte, error) {
+func SaveNote[T Chapter | Person | Place | Group | Event | Period | Border](note T) ([]byte, error) {
 	var markdown bytes.Buffer
 
 	markdown.WriteString("---\n")
@@ -100,6 +100,10 @@ func SaveNote[T Person | Place | Group | Event | Period | Border](note T) ([]byt
 	}
 
 	markdown.WriteString("---\n")
+
+	if chapter, ok := any(note).(Chapter); ok {
+		markdown.WriteString(chapter.Text.write())
+	}
 
 	return markdown.Bytes(), nil
 }

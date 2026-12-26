@@ -76,6 +76,7 @@ func TestLoadNote_File(t *testing.T) {
 func TestSaveNote_RealNotes(t *testing.T) {
 	schemas := readSchemas(t)
 
+	checkSaved[Chapter](t, schemas.Chapter, "bible/*")
 	checkSaved[Person](t, schemas.Person, "people")
 	checkSaved[Place](t, schemas.Place, "places")
 	checkSaved[Group](t, schemas.Group, "groups")
@@ -83,7 +84,7 @@ func TestSaveNote_RealNotes(t *testing.T) {
 	checkSaved[Period](t, schemas.Period, "periods")
 }
 
-func checkSaved[T Person | Place | Group | Event | Period | Border](t *testing.T, schema Schema, folder string) {
+func checkSaved[T Chapter | Person | Place | Group | Event | Period | Border](t *testing.T, schema Schema, folder string) {
 	t.Helper()
 
 	vault := os.DirFS("../../vault")
@@ -109,6 +110,7 @@ func checkSaved[T Person | Place | Group | Event | Period | Border](t *testing.T
 func TestSaveNote_Testdata(t *testing.T) {
 	schemas := readSchemas(t)
 
+	checkReloaded[Chapter](t, schemas.Chapter, "chapter.md")
 	checkReloaded[Person](t, schemas.Person, "person.md")
 	checkReloaded[Place](t, schemas.Place, "place.md")
 	checkReloaded[Place](t, schemas.Place, "place-no-site.md")
@@ -120,7 +122,7 @@ func TestSaveNote_Testdata(t *testing.T) {
 	checkReloaded[Border](t, schemas.Border, "border.md")
 }
 
-func checkReloaded[T Person | Place | Group | Event | Period | Border](t *testing.T, schema Schema, file string) {
+func checkReloaded[T Chapter | Person | Place | Group | Event | Period | Border](t *testing.T, schema Schema, file string) {
 	t.Helper()
 
 	note, err := LoadNote[T](schema, readTestdata(t, file))
@@ -132,6 +134,46 @@ func checkReloaded[T Person | Place | Group | Event | Period | Border](t *testin
 	reloaded, err := LoadNote[T](schema, saved)
 	require.NoError(t, err, file)
 	assert.Equal(t, note, reloaded, file)
+}
+
+func TestSaveNote_NewChapter(t *testing.T) {
+	acts, isaiah := Link{Note: "acts-2", Verse: "v6", Text: "Acts 2:6"}, Link{Note: "isaiah-19", Verse: "v18", Text: "Isaiah 19:18"}
+	chapter := Chapter{Aliases: Aliases{"Genesis 11"}, Text: ChapterText{Verses: []Verse{
+		{Number: "1", ID: "v1", Text: "Now ==the whole world== of [[shinar|Shinar]]"},
+		{Number: "2", ID: "v2"}, // left out of the BSB
+	}}}
+
+	const verses = `---
+aliases:
+  - Genesis 11
+---
+
+1 Now ==the whole world== of [[shinar|Shinar]] ^v1
+
+2  ^v2
+`
+
+	saved, err := SaveNote(chapter)
+	require.NoError(t, err)
+	assert.Equal(t, verses, string(saved))
+
+	chapter.Text.CrossReferences = []CrossReference{
+		{Verse: "1", Link: acts, Score: new(24)}, {Verse: "1", Link: isaiah, Score: new(-2)}, {Verse: "2", Link: acts, Score: new(0)},
+	}
+
+	saved, err = SaveNote(chapter)
+	require.NoError(t, err)
+	assert.Equal(t, verses+`
+## Cross-references
+
+- Verse 1: [[acts-2#^v6|Acts 2:6]] (24), [[isaiah-19#^v18|Isaiah 19:18]] (-2)
+- Verse 2: [[acts-2#^v6|Acts 2:6]] (0)
+`, string(saved))
+
+	loaded, err := LoadNote[Chapter](readSchemas(t).Chapter, saved)
+	require.NoError(t, err)
+	assert.Empty(t, loaded.Text.Verses[1].Text)
+	assert.Equal(t, chapter.Text.CrossReferences, loaded.Text.CrossReferences)
 }
 
 func TestSaveNote_Border(t *testing.T) {

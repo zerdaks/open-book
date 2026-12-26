@@ -6,8 +6,8 @@ import "strings"
 const highlightMark = "=="
 
 type Chapter struct {
-	Aliases Aliases     `yaml:"aliases"`
-	Text    ChapterText `validate:"-"   yaml:"-"`
+	Aliases Aliases     `yaml:"aliases,omitempty"`
+	Text    ChapterText `validate:"-"             yaml:"-"`
 }
 
 type ChapterText struct {
