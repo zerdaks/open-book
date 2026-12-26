@@ -1,15 +1,18 @@
 package model
 
 import (
+	"fmt"
 	"strconv"
 	"strings"
 )
+
+const crossReferencesHeading = "\n## Cross-references\n"
 
 // readText keeps mistakes as they are, for ChapterText.Check to find.
 func readText(text []byte) ChapterText {
 	chapter := ChapterText{Source: string(text)}
 
-	verses, references, _ := strings.Cut(chapter.Source, "\n## Cross-references\n")
+	verses, references, _ := strings.Cut(chapter.Source, crossReferencesHeading)
 
 	for line := range strings.Lines(verses) {
 		if line = strings.TrimSpace(line); line != "" {
@@ -88,4 +91,45 @@ func readLink(text string) Link {
 	_ = link.UnmarshalText([]byte("[[" + text + "]]"))
 
 	return link
+}
+
+// write does not use Source, which a new chapter does not have.
+func (t ChapterText) write() string {
+	var text strings.Builder
+
+	for _, verse := range t.Verses {
+		fmt.Fprintf(&text, "\n%s %s ^%s\n", verse.Number, verse.Text, verse.ID)
+	}
+
+	if len(t.CrossReferences) == 0 {
+		return text.String()
+	}
+
+	text.WriteString(crossReferencesHeading)
+
+	verse := ""
+
+	for _, reference := range t.CrossReferences {
+		if reference.Verse == verse {
+			text.WriteString(", ")
+		} else {
+			text.WriteString("\n- Verse " + reference.Verse + ": ")
+		}
+
+		text.WriteString(reference.write())
+
+		verse = reference.Verse
+	}
+
+	return text.String() + "\n"
+}
+
+// write returns "[[acts-2#^v6|Acts 2:6]] (24)".
+func (r CrossReference) write() string {
+	link, _ := r.Link.MarshalText() // cannot fail
+	if r.Score == nil {
+		return string(link)
+	}
+
+	return fmt.Sprintf("%s (%d)", link, *r.Score)
 }
