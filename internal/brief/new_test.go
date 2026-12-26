@@ -108,21 +108,21 @@ func TestNew(t *testing.T) {
 			},
 		},
 		Theographic: Theographic{
-			People: []source.TheographicPerson{recAaron},
-			Places: []source.TheographicPlace{recEgypt},
-			Groups: []source.TheographicGroup{recNation, recLevi}, // the verse's, then Aaron's
-			Events: []source.TheographicEvent{recPlagues},
+			People: map[string]source.TheographicPerson{"recAaron": recAaron},
+			Places: map[string]source.TheographicPlace{"recEgypt": recEgypt},
+			Groups: map[string]source.TheographicGroup{"recNation": recNation, "recLevi": recLevi}, // the verse's, and Aaron's
+			Events: map[string]source.TheographicEvent{"recPlagues": recPlagues},
 		},
-		TIPNR: []TIPNREntry{
-			{TIPNREntry: aaron, SharesNameWith: []Namesake{
+		TIPNR: map[string]TIPNREntry{
+			"Aaron@Exo.4.14-Heb": {TIPNREntry: aaron, SharesNameWith: []Namesake{
 				{ID: "Aaron@1Ch.12.27", Description: "Levite"},
 				{ID: "Aaron@Num.33.38", Description: "Mount Aaron"},
 			}},
-			{TIPNREntry: nile},
+			"Nile@Gen.41.1-Zec": {TIPNREntry: nile},
 		},
 		OpenBible: OpenBible{
-			AncientPlaces: []source.AncientPlace{egypt, goshen}, // goshen is a site, and its own sites are left out
-			ModernPlaces:  []source.ModernPlace{{ID: "m1"}},
+			AncientPlaces: map[string]source.AncientPlace{"a1": egypt, "a2": goshen}, // goshen is a site, and its own sites are left out
+			ModernPlaces:  map[string]source.ModernPlace{"m1": {ID: "m1"}},
 		},
 		Names: map[string]string{
 			"recAaron":   "Aaron (brother of Moses)",

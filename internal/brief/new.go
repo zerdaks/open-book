@@ -93,87 +93,59 @@ func ancientPlaceIDs(all *sources.Sources) map[string][]string {
 	return ids
 }
 
-// newTheographic lists each entry when a verse first names it, then the other groups that
-// the people are members of.
+// newTheographic adds the groups that the people are members of.
 func newTheographic(all *sources.Sources, verses []Verse) Theographic {
-	var theographic Theographic
-
-	seen := map[string]bool{}
+	people, places := map[string]source.TheographicPerson{}, map[string]source.TheographicPlace{}
+	groups, events := map[string]source.TheographicGroup{}, map[string]source.TheographicEvent{}
 
 	for _, verse := range verses {
 		for _, id := range verse.Names.Theographic {
-			if seen[id] {
-				continue
-			}
-
-			seen[id] = true
-
 			if person, ok := all.TheographicPeople[id]; ok {
-				theographic.People = append(theographic.People, person)
+				people[id] = person
 			} else {
-				theographic.Groups = append(theographic.Groups, all.TheographicGroups[id])
+				groups[id] = all.TheographicGroups[id]
 			}
 		}
 
 		for _, id := range verse.Places.Theographic {
-			if !seen[id] {
-				seen[id] = true
-				theographic.Places = append(theographic.Places, all.TheographicPlaces[id])
-			}
+			places[id] = all.TheographicPlaces[id]
 		}
 
 		for _, id := range verse.Events {
-			if !seen[id] {
-				seen[id] = true
-				theographic.Events = append(theographic.Events, all.TheographicEvents[id])
-			}
+			events[id] = all.TheographicEvents[id]
 		}
 	}
 
-	for _, person := range theographic.People {
+	for _, person := range people {
 		for _, id := range person.Fields.MemberOf {
-			if !seen[id] {
-				seen[id] = true
-				theographic.Groups = append(theographic.Groups, all.TheographicGroups[id])
-			}
+			groups[id] = all.TheographicGroups[id]
 		}
 	}
 
-	return theographic
+	return Theographic{People: people, Places: places, Groups: groups, Events: events}
 }
 
-// newTIPNREntries lists each entry when a verse first names it, with the others that have
-// the same name.
-func newTIPNREntries(all *sources.Sources, verses []Verse) []TIPNREntry {
-	namesakes := map[string][]Namesake{}
-
-	for _, id := range slices.Sorted(maps.Keys(all.TIPNR)) {
-		entry := all.TIPNR[id]
-		name := tipnrName(id)
-		namesakes[name] = append(namesakes[name], Namesake{id, cmp.Or(entry.Description, entry.OpenBibleName)})
-	}
-
-	var entries []TIPNREntry
-
-	seen := map[string]bool{}
+// newTIPNREntries gives each entry the others with the same name.
+func newTIPNREntries(all *sources.Sources, verses []Verse) map[string]TIPNREntry {
+	entries := map[string]TIPNREntry{}
 
 	for _, verse := range verses {
 		for _, name := range verse.Names.TIPNR {
-			if seen[name.ID] {
-				continue
-			}
-
-			seen[name.ID] = true
-			entry := TIPNREntry{TIPNREntry: all.TIPNR[name.ID]}
-
-			for _, namesake := range namesakes[tipnrName(name.ID)] {
-				if namesake.ID != name.ID {
-					entry.SharesNameWith = append(entry.SharesNameWith, namesake)
-				}
-			}
-
-			entries = append(entries, entry)
+			entries[name.ID] = TIPNREntry{TIPNREntry: all.TIPNR[name.ID]}
 		}
+	}
+
+	ids := slices.Sorted(maps.Keys(all.TIPNR))
+
+	for id, entry := range entries {
+		for _, other := range ids {
+			if other != id && tipnrName(other) == tipnrName(id) {
+				description := cmp.Or(all.TIPNR[other].Description, all.TIPNR[other].OpenBibleName)
+				entry.SharesNameWith = append(entry.SharesNameWith, Namesake{other, description})
+			}
+		}
+
+		entries[id] = entry
 	}
 
 	return entries
@@ -186,41 +158,34 @@ func tipnrName(id string) string {
 	return name
 }
 
-// newOpenBible lists each place when a verse first names it, then their possible sites,
-// which can be ancient places too. It does not add the sites of those.
+// newOpenBible adds the possible sites of the places in the verses, which can be ancient
+// places too. It does not add the sites of those.
 func newOpenBible(all *sources.Sources, verses []Verse) OpenBible {
-	var named, ancientSites []source.AncientPlace
-
-	var modernSites []source.ModernPlace
-
-	seen := map[string]bool{}
+	named := map[string]source.AncientPlace{}
 
 	for _, verse := range verses {
 		for _, id := range verse.Places.OpenBible {
-			if !seen[id] {
-				seen[id] = true
-				named = append(named, all.AncientPlaces[id])
-			}
+			named[id] = all.AncientPlaces[id]
 		}
 	}
+
+	ancient, modern := maps.Clone(named), map[string]source.ModernPlace{}
 
 	for _, place := range named {
 		for _, site := range place.Sites {
-			if site.ID == "" || seen[site.ID] { // a label, such as "not_a_place", has no ID
+			if site.ID == "" { // it has a label, such as "not_a_place"
 				continue
 			}
 
-			seen[site.ID] = true
-
-			if modern, ok := all.ModernPlaces[site.ID]; ok {
-				modernSites = append(modernSites, modern)
+			if place, ok := all.ModernPlaces[site.ID]; ok {
+				modern[site.ID] = place
 			} else {
-				ancientSites = append(ancientSites, all.AncientPlaces[site.ID])
+				ancient[site.ID] = all.AncientPlaces[site.ID]
 			}
 		}
 	}
 
-	return OpenBible{AncientPlaces: slices.Concat(named, ancientSites), ModernPlaces: modernSites}
+	return OpenBible{AncientPlaces: ancient, ModernPlaces: modern}
 }
 
 // newNames names the entries, and everyone and everything they link to. It leaves out the
