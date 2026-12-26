@@ -1,63 +1,58 @@
 # Tasks
 
-It is all one pull request, with one commit for each numbered group. "Matches the old site"
-means the same text, links, addresses and looks, but for the eight differences in proposal.md.
-`just lint` and `just test` pass for every commit. They do not cover `new-site/` until it becomes
-`site/`, so its own lint, type check, format check and tests are run in its folder before each
-commit too.
+One pull request, with one commit for each numbered group. "Matches" means the same text,
+links, addresses and looks as `master`, for the vault and the made-up one, but for the eight
+differences in proposal.md. `just lint` and `just test` pass for every commit.
 
 ## 1. Data
 
-- [ ] 1.1 Add `cmd/pages`, which checks the vault and writes a JSON file for each page, and `places.json`, and ignore the written files in `.gitignore`; verify with tests for a made-up vault, a vault with a problem and a deleted note, and that `places.json` holds the same data as the old site's, and that `git status` shows none of the written files after a run
-- [ ] 1.2 Add the comparison script and the made-up vault in `compare/`; verify that the made-up vault passes `Check`, that its `places.json` matches the old site's, and that the script reports a text, a link and an address changed on purpose
+- [x] 1.1 Rewrite `cmd/site` to check the vault and write a JSON file for each page, and `places.json`; verify with tests for a made-up vault, a vault with a problem and a deleted note, and that `places.json` holds the same data as before
+- [x] 1.2 Delete `internal/site` and `internal/graph`; verify that nothing outside `openspec/` mentions them
+- [x] 1.3 Write the comparison script and the made-up vault in `tmp/compare/`; verify that it reports a text, a link and an address changed on purpose
 
-## 2. Frame
+## 2. Home
 
-- [ ] 2.1 Create `new-site/` with the header, footer, fonts, colours, dark mode and tags for search engines; verify on an empty page that they match the old site, and that dark mode is remembered
+- [ ] 2.1 Add the home page; verify that it matches
 
-## 3. Home
+## 3. Lists
 
-- [ ] 3.1 Add the home page; verify that it matches the old site
+- [ ] 3.1 Add the lists of people, places and groups, with search and sorting; verify that they match
+- [ ] 3.2 Add the lists of events and periods, with parts inside their bigger events; verify that they match
 
-## 4. Lists
+## 4. Chapter
 
-- [ ] 4.1 Add the lists of people, places and groups, with search and sorting; verify that they match the old site
-- [ ] 4.2 Add the lists of events and periods, with parts inside their bigger events; verify the same, and with nested events from the made-up vault
+- [ ] 4.1 Add the chapter page: verses, links, highlights, and the previous and next chapters; verify that it matches apart from the margin, and that a verse with no text says so
 
-## 5. Chapter
+## 5. Chapter margin
 
-- [ ] 5.1 Add the chapter page: verses, links, highlights, and the previous and next chapters; verify that Genesis 11 matches the old site apart from the margin, and that a verse with no text says so
+- [ ] 5.1 Add each verse's periods, events and related verses to `ChapterPage`; verify with tests of a range, a passage in two parts, a period with several events, and a related verse whose chapter is not in the vault
+- [ ] 5.2 Show the margin, the full list behind "+12", and the show and hide buttons; verify that it matches, and that hidden kinds stay hidden on the next page
 
-## 6. Chapter margin
+## 6. Person
 
-- [ ] 6.1 Add each verse's periods, events and related verses to `ChapterPage`; verify with tests of a range, a passage in two parts, a period with several events, and a related verse whose chapter is not in the vault
-- [ ] 6.2 Show the margin, the full list behind "+12", and the show and hide buttons; verify that Genesis 11 matches the old site, wide and narrow, and that hidden kinds stay hidden on the next page
+- [ ] 6.1 Add the person page, with the family tree and its folds; verify that it matches
 
-## 7. Person
+## 7. Place
 
-- [ ] 7.1 Add the person page, with the family tree and its folds; verify that all 16 match the old site
+- [ ] 7.1 Give `Place` in `internal/pages` the one type that the map's bar shows; verify with tests of a settlement among other types, a region, another type, and only "special"
+- [ ] 7.2 Add the place page and its map; verify that it matches, that the map's buttons work, and that a region shows its borders
 
-## 8. Place
+## 8. Group
 
-- [ ] 8.1 Give `Place` in `internal/pages` the one type that the map's bar shows; verify with tests of a settlement among other types, a region, another type, and only "special"
-- [ ] 8.2 Add the place page and its map; verify that all 5 match the old site, that the map's buttons work, and that a region from the made-up vault shows its borders
+- [ ] 8.1 Add the group page; verify that it matches
 
-## 9. Group
+## 9. Event and period
 
-- [ ] 9.1 Add the group page; verify that Chaldeans matches the old site, and a made-up group with subgroups and events
+- [ ] 9.1 Add the event and period pages, with their timelines; verify that they match
 
-## 10. Event and period
+## 10. Credits and the sitemap
 
-- [ ] 10.1 Add the event and period pages, with their timelines; verify that all 20 events and 11 periods match the old site
+- [ ] 10.1 Add the credits page, and list every page in `sitemap.xml`; verify that both match
 
-## 11. Credits, privacy and the sitemap
+## 11. Finish
 
-- [ ] 11.1 Add the credits and privacy pages, `sitemap.xml` and `robots.txt`; verify that they match the old site, and that the sitemap lists every page
-
-## 12. Switch
-
-- [ ] 12.1 Compare every page of both sites, for the vault and for the made-up one; verify that only the eight differences remain
-- [ ] 12.2 Delete `site/`, `cmd/site`, `internal/site`, `internal/graph` and `compare/`, rename `new-site/` to `site/`, and update `justfile`, `.gitignore` and `.golangci.yml`; verify that `just run`, `just build`, `just lint`, `just test` and `just check` work, and that nothing mentions the deleted code outside `openspec/`
+- [ ] 11.1 Delete the layouts, settings and comments that only the Markdown pages needed; verify that `just run` and `just build` work
+- [ ] 11.2 Compare every page with `master`; verify that only the eight differences remain
 
 ## Workflow follow-up
 

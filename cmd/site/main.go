@@ -1,177 +1,132 @@
-// Command site writes the reading site's pages from vault, which defaults to
-// "vault", and from CREDITS.md, into site/src/pages as plain Markdown.
+// Command site checks the notes in vault, then writes the data of the site's pages
+// and maps. If the notes have a problem, it keeps the old files.
 //
 // Usage:
 //
-//	site [vault]
+//	site
 //
-// It first removes every Markdown file in that folder, since they are all
-// generated, and leaves other files alone. It also writes
-// site/public/places.json, the places the site's maps draw. It exits 2 if it
-// cannot.
+// It exits 1 if it finds a problem, cannot read or write a file, or is given arguments.
 package main
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"io/fs"
 	"os"
 	"path"
-	"path/filepath"
+	"strings"
 
-	"github.com/zerdaks/open-book/internal/site"
-	"github.com/zerdaks/open-book/internal/vault"
+	"github.com/zerdaks/open-book/internal/mapdata"
+	"github.com/zerdaks/open-book/internal/notes"
+	"github.com/zerdaks/open-book/internal/pages"
 )
 
-// Exit codes, shared with the other commands.
-const (
-	exitOK    = 0
-	exitError = 2
-)
-
-const usage = "usage: site [vault]"
-
-// files are what site reads and writes besides the vault.
-type files struct {
-	creditsFile, pagesDir string
-	// placesFile is served as is, as /places.json.
-	placesFile string
-}
+var errUsage = errors.New("usage: site")
 
 func main() {
-	os.Exit(run(os.Args[1:], os.Stdout, os.Stderr, files{
-		creditsFile: "CREDITS.md",
-		pagesDir:    "site/src/pages",
-		placesFile:  "site/public/places.json",
-	}))
+	if err := run(os.Args[1:], os.Stdout, os.DirFS("vault"), "site"); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
 }
 
-// run writes the pages and places, and returns the exit code.
-func run(args []string, stdout, stderr io.Writer, f files) int {
-	if len(args) > 1 {
-		printf(stderr, "%s\n", usage)
-
-		return exitError
+func run(args []string, stdout io.Writer, vault fs.FS, dir string) error {
+	if len(args) > 0 {
+		return errUsage
 	}
 
-	dir := "vault"
-	if len(args) == 1 {
-		dir = args[0]
-	}
-
-	pages, places, notes, err := generate(dir, f.creditsFile)
-	if err == nil {
-		err = writePages(f.pagesDir, pages)
-	}
-
-	if err == nil {
-		err = writePlaces(f.placesFile, places)
-	}
-
+	all, err := notes.Load(vault)
 	if err != nil {
-		printf(stderr, "site: %v\n", err)
-
-		return exitError
+		return fmt.Errorf("vault: %w", err)
 	}
 
-	printf(stdout, "%s: %s from %s\n", f.pagesDir, count(len(pages), "page"), count(notes, "note"))
-	printf(stdout, "%s: %s\n", f.placesFile, count(len(places), "place"))
-
-	return exitOK
-}
-
-// generate works out the pages and places, and counts the notes.
-func generate(dir, credits string) ([]site.Page, []site.Place, int, error) {
-	notes, err := vault.ReadVault(os.DirFS(dir))
-	if err != nil {
-		return nil, nil, 0, err
-	}
-
-	text, err := os.ReadFile(credits) //nolint:gosec // the path is main's, not a user's
-	if err != nil {
-		return nil, nil, 0, err //nolint:wrapcheck // the error names the file
-	}
-
-	pages, err := site.Pages(notes, string(text))
-	if err != nil {
-		return nil, nil, 0, err
-	}
-
-	places, err := site.Places(notes)
-	if err != nil {
-		return nil, nil, 0, err
-	}
-
-	return pages, places, len(notes), nil
-}
-
-// writePages replaces the Markdown files in dir with the pages.
-func writePages(dir string, pages []site.Page) error {
-	if err := os.MkdirAll(dir, 0o750); err != nil {
-		return err //nolint:wrapcheck // the error names the folder
+	if err = all.Check(); err != nil {
+		return fmt.Errorf("vault: %w", err)
 	}
 
 	root, err := os.OpenRoot(dir)
 	if err != nil {
-		return err //nolint:wrapcheck // the error names the folder
+		return fmt.Errorf("open folder: %w", err)
 	}
 	defer func() { _ = root.Close() }()
 
-	if err := removeMarkdown(root); err != nil {
-		return err
+	// A deleted note must leave no page.
+	if err = root.RemoveAll("src/data"); err != nil {
+		return fmt.Errorf("remove old pages: %w", err)
 	}
 
-	for _, p := range pages {
-		if err := root.MkdirAll(path.Dir(p.Path), 0o750); err != nil {
-			return err //nolint:wrapcheck // the error names the folder
-		}
-
-		if err := root.WriteFile(p.Path, []byte(p.Contents), 0o600); err != nil {
-			return err //nolint:wrapcheck // the error names the file
+	data := dataOf(all)
+	for page, shows := range data {
+		if err = save(root, "src/data/"+page+".json", shows); err != nil {
+			return fmt.Errorf("%s: %w", page, err)
 		}
 	}
+
+	places := mapdata.Places(all)
+	if err = save(root, "public/places.json", places); err != nil {
+		return fmt.Errorf("places.json: %w", err)
+	}
+
+	_, _ = fmt.Fprintf(stdout, "%s/src/data: pages: %d\n", dir, len(data))
+	_, _ = fmt.Fprintf(stdout, "%s/public/places.json: places: %d\n", dir, len(places))
 
 	return nil
 }
 
-// removeMarkdown removes every Markdown file under root.
-func removeMarkdown(root *os.Root) error {
-	//nolint:wrapcheck // the errors name the file
-	return fs.WalkDir(root.FS(), ".", func(p string, d fs.DirEntry, err error) error {
-		if err != nil || d.IsDir() || path.Ext(p) != ".md" {
-			return err
-		}
+// dataOf returns what each page shows, by its address, such as "people/abraham".
+func dataOf(all *notes.Notes) map[string]any {
+	data := map[string]any{
+		"home":    pages.NewHome(all),
+		"people":  pages.NewPeople(all.People),
+		"places":  pages.NewPlaces(all.Places),
+		"groups":  pages.NewGroups(all.Groups),
+		"events":  pages.NewEvents(all),
+		"periods": pages.NewPeriods(all),
+	}
 
-		return root.Remove(p)
-	})
+	for file := range all.Chapters {
+		dash := strings.LastIndex(file, "-") // "1-samuel-3" is "bible/1-samuel/3"
+		data["bible/"+file[:dash]+"/"+file[dash+1:]] = pages.NewChapter(all, file)
+	}
+
+	for file := range all.People {
+		data["people/"+file] = pages.NewPerson(all, file)
+	}
+
+	for file := range all.Places {
+		data["places/"+file] = pages.NewPlace(all, file)
+	}
+
+	for file := range all.Groups {
+		data["groups/"+file] = pages.NewGroup(all, file)
+	}
+
+	for file := range all.Events {
+		data["events/"+file] = pages.NewEvent(all, file)
+	}
+
+	for file := range all.Periods {
+		data["periods/"+file] = pages.NewPeriod(all, file)
+	}
+
+	return data
 }
 
-// writePlaces writes the places as JSON.
-func writePlaces(file string, places []site.Place) error {
-	data, err := json.Marshal(places)
+func save(root *os.Root, file string, contents any) error {
+	data, err := json.Marshal(contents)
 	if err != nil {
-		return fmt.Errorf("places: %w", err)
+		return fmt.Errorf("write JSON: %w", err)
 	}
 
-	if err := os.MkdirAll(filepath.Dir(file), 0o750); err != nil {
-		return err //nolint:wrapcheck // the error names the folder
+	if err = root.MkdirAll(path.Dir(file), 0o750); err != nil {
+		return fmt.Errorf("create folder: %w", err)
 	}
 
-	//nolint:wrapcheck,gosec // the error names the file; the path is main's
-	return os.WriteFile(file, append(data, '\n'), 0o600)
-}
-
-// count returns n and the noun, plural unless n is 1, such as "12 notes".
-func count(n int, noun string) string {
-	if n != 1 {
-		noun += "s"
+	if err = root.WriteFile(file, append(data, '\n'), 0o644); err != nil {
+		return fmt.Errorf("save: %w", err)
 	}
 
-	return fmt.Sprintf("%d %s", n, noun)
-}
-
-// printf writes to w, ignoring errors: a failed terminal write has nowhere to go.
-func printf(w io.Writer, format string, args ...any) {
-	_, _ = fmt.Fprintf(w, format, args...)
+	return nil
 }

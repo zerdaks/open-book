@@ -43,11 +43,8 @@ linters:
     depguard:
       rules:
         base: # standard library, and the module's own internal packages
-          files: ["$all", "!**/internal/model/*.go", "!**/internal/notes/*.go", "!**/internal/pages/*.go", "!**/internal/vault/*.go", "!**/internal/write/*.go", "!**/internal/borders/*.go", "!**/internal/brief/*.go", "!**/internal/decision/*.go", "!**/internal/decisions/*.go", "!**/internal/library/inconsistencies.go", "!**/internal/source/inconsistencies.go", "!**/internal/site/kinds.go", "!**/cmd/**/*.go", "!$test"]
+          files: ["$all", "!**/internal/model/*.go", "!**/internal/notes/*.go", "!**/internal/pages/*.go", "!**/internal/vault/*.go", "!**/internal/write/*.go", "!**/internal/borders/*.go", "!**/internal/brief/*.go", "!**/internal/decision/*.go", "!**/internal/decisions/*.go", "!**/internal/library/inconsistencies.go", "!**/internal/source/inconsistencies.go", "!**/cmd/**/*.go", "!$test"]
           allow: [$gostd, github.com/zerdaks/open-book/internal]
-        kinds: # reads kinds.yaml
-          files: ["**/internal/site/kinds.go"]
-          allow: [$gostd, go.yaml.in/yaml/v3]
         inconsistencies: # reads inconsistencies.yaml
           files: ["**/internal/library/inconsistencies.go", "**/internal/source/inconsistencies.go"]
           allow: [$gostd, go.yaml.in/yaml/v3]

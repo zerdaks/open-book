@@ -3,41 +3,34 @@
 ## Why
 
 `internal/pages` and `internal/mapdata` work out what almost every page of the site shows,
-but nothing uses them. The live site still comes from the old code, which writes Markdown.
-A new site built from the new packages lets us delete that code.
+but nothing uses them. The site still comes from old code, which writes Markdown. Building it
+from the new packages lets us delete that code.
 
 ## What Changes
 
-The new site is built in its own folder, `new-site/`, beside `site/`. It has the same
-addresses, looks and behaviour as the old one, and remembers a reader's dark mode and hidden
-annotations under the same names.
-
-It is all one pull request. Merging it is the switch: the live site does not change until then.
+The site is rewritten in place, on one branch, with a commit for each group of tasks. It keeps
+its addresses, looks and behaviour. The live site is built from `master`, so it does not change
+until the pull request is merged.
 
 ```
-vault/ --> internal/notes --> internal/pages   --> cmd/pages --> JSON --> new-site/
+vault/ --> internal/notes --> internal/pages   --> cmd/site --> JSON --> site/
                           --> internal/mapdata -->
 ```
 
-Each of these is a group of tasks, with a commit of its own:
+1. **Data**: `cmd/site` checks the vault, then writes a JSON file for each page, and
+   `places.json` for the maps. The old code is deleted.
+2. **Home**
+3. **Lists**, with search and sorting
+4. **Chapter**
+5. **Chapter margin**: related verses, events and periods, and the show and hide buttons
+6. **Person**, with the family tree
+7. **Place**, with the map
+8. **Group**
+9. **Event and period**
+10. **Credits and the sitemap**
+11. **Finish**: compare every page with `master`, and delete what is left of the Markdown pages
 
-1. **Data**: a new command, `cmd/pages`, checks the vault, then writes a JSON file for each
-   page, and `places.json` for the maps. The script that compares the two sites, and a
-   made-up vault for it, come with it.
-2. **Frame**: the header, footer, colours and dark mode that every page shares.
-3. **Home**
-4. **Lists**: people, places and groups, then events and periods, with search and sorting.
-5. **Chapter**: the verses, with their links and highlights, and the previous and next
-   chapters.
-6. **Chapter margin**: related verses, events and periods, and the show and hide buttons.
-   `internal/pages` gets the margin's data first.
-7. **Person**, with the family tree.
-8. **Place**, with the map. `internal/pages` chooses the type that the map's bar shows.
-9. **Group**
-10. **Event and period**
-11. **Credits, privacy and the sitemap**
-12. **Switch**: compare every page with the old site, then delete the old code, the
-    comparison script and the made-up vault. `new-site/` becomes `site/`.
+The header, footer, dark mode and privacy page stay as they are.
 
 Eight differences from the old site are kept, and no others:
 
@@ -52,17 +45,8 @@ Eight differences from the old site are kept, and no others:
   different order.
 - An event or period with no date is last. The old site puts it right after the one it follows.
 
-The styles and scripts are copied from the old site a page at a time, changing only what the
-new pages need.
-
-The comparison covers the text, links and addresses of every page, and how each kind of page
-looks: light and dark, wide and narrow. The vault has one chapter, no borders and no event
-that is part of another, so a made-up vault with those is compared too.
-
-Left out:
-
-- New features, such as the maps of events in `add-map-layer`.
-- The old code behind `just import`, `just write` and `just borders`.
+Left out: new features, such as the maps of events in `add-map-layer`, and the old code behind
+`just import`, `just write` and `just borders`.
 
 ## Capabilities
 
@@ -76,12 +60,8 @@ None.
 
 ## Impact
 
-- New: `cmd/pages`, `new-site/`, and the chapter margin and the map bar's type in
-  `internal/pages`.
-- New until the last task: `compare/`, with the comparison script and the made-up vault.
-- Deleted in the last task: the old `site/`, `cmd/site`, `internal/site` and `internal/graph`,
-  which only `internal/site` uses. `internal/vault`, `internal/library` and
+- Rewritten: `cmd/site` and the pages in `site/`.
+- Added to `internal/pages`: the chapter margin, and the type that the map's bar shows.
+- Deleted: `internal/site` and `internal/graph`. `internal/vault`, `internal/library` and
   `internal/legacybrief` stay, since importing and writing chapters use them.
-- Changed: `justfile`, `.gitignore` and `.golangci.yml`. CI and the deploy workflow stay as they
-  are, since the new site ends up in the same folder.
-- Dependencies: none new. `new-site/` uses the old site's.
+- `justfile`, CI, the deploy workflow and the dependencies stay as they are.
