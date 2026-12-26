@@ -55,6 +55,10 @@ func TestCheck_VerseRangesAreReal(t *testing.T) {
 		"backwards":               {model.Link{Note: "genesis-11", Verse: "v2", Text: "Genesis 11:2–1"}, errBackwards},
 		"no note yet":             {model.Link{Note: "acts-7", Verse: "v2", Text: "Acts 7:2–99"}, nil},
 		"no note yet, backwards":  {model.Link{Note: "acts-7", Verse: "v4", Text: "Acts 7:4–2"}, errBackwards},
+		"next chapter":            {model.Link{Note: "genesis-10", Verse: "v1", Text: "Genesis 10:1–11:2"}, nil},
+		"next chapter, missing":   {model.Link{Note: "genesis-10", Verse: "v1", Text: "Genesis 10:1–11:99"}, errVerseLink},
+		"next chapter, no note":   {model.Link{Note: "genesis-11", Verse: "v1", Text: "Genesis 11:1–12:99"}, nil},
+		"another book":            {model.Link{Note: "genesis-11", Verse: "v1", Text: "Genesis 11:1–Exodus 1:99"}, nil},
 	}
 
 	chapter := model.Chapter{Text: model.ChapterText{Verses: []model.Verse{{ID: "v1"}, {ID: "v2"}}}}

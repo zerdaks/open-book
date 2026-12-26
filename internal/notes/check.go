@@ -4,7 +4,9 @@ import (
 	"errors"
 	"fmt"
 	"maps"
+	"regexp"
 	"slices"
+	"strings"
 
 	"github.com/zerdaks/open-book/internal/bible"
 	"github.com/zerdaks/open-book/internal/model"
@@ -52,12 +54,13 @@ func (n *Notes) Check() error {
 	return nil
 }
 
-// verseLinksAreReal allows a link to a chapter that has no note yet.
+// verseLinksAreReal allows a link to a chapter that has no note yet, and a range that
+// ends in another book.
 func (n *Notes) verseLinksAreReal() error {
 	links := n.verseLinks()
 
 	for _, name := range slices.Sorted(maps.Keys(links)) {
-		for _, link := range links[name] {
+		for _, link := range withRangeEnds(links[name]) {
 			first, last := link.Verses()
 			if last < first {
 				return fmt.Errorf("%s: %w: %q", name, errBackwards, link.Text)
@@ -79,6 +82,23 @@ func (n *Notes) verseLinksAreReal() error {
 	}
 
 	return nil
+}
+
+// chapterEnd finds "–12:3" in "Genesis 11:31–12:3".
+var chapterEnd = regexp.MustCompile(`–(\d+):(\d+)$`)
+
+// withRangeEnds adds a link to 12:3 for "Genesis 11:31–12:3", which links to 11:31.
+func withRangeEnds(links []model.Link) []model.Link {
+	all := slices.Clone(links)
+
+	for _, link := range links {
+		if end := chapterEnd.FindStringSubmatch(link.Text); end != nil {
+			book := link.Note[:strings.LastIndex(link.Note, "-")+1]
+			all = append(all, model.Link{Note: book + end[1], Verse: "v" + end[2]})
+		}
+	}
+
+	return all
 }
 
 // verseLinks returns each note's links to verses.
