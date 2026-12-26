@@ -15,6 +15,7 @@ var (
 	errFollows   = errors.New("dated before what it follows")
 	errWrongType = errors.New("link to the wrong type of note")
 	errLoop      = errors.New("is their own ancestor")
+	errPartLoop  = errors.New("is part of itself")
 	errOneSided  = errors.New("missing on the other note")
 	errNoPlace   = errors.New("border place has no note")
 	errStyle     = errors.New("style is already used")
@@ -33,6 +34,7 @@ func (n *Notes) Check() error {
 		n.periodLinksAreToPeriods,
 		n.participantsArePeopleOrGroups,
 		n.noOneIsTheirOwnAncestor,
+		n.noEventIsPartOfItself,
 		n.spousesAreOnBothNotes,
 		n.siblingsAreOnBothNotes,
 		n.samePlacesAreOnBothNotes,
@@ -259,8 +261,14 @@ func (n *Notes) participantsArePeopleOrGroups() error {
 }
 
 func (n *Notes) noOneIsTheirOwnAncestor() error {
+	parents := func(name string) []model.Link {
+		person := n.People[name]
+
+		return []model.Link{person.Father, person.Mother}
+	}
+
 	for _, name := range slices.Sorted(maps.Keys(n.People)) {
-		if slices.Contains(n.ancestors(name), name) {
+		if isInLoop(name, parents) {
 			return fmt.Errorf("%s: %w", name, errLoop)
 		}
 	}
@@ -268,25 +276,41 @@ func (n *Notes) noOneIsTheirOwnAncestor() error {
 	return nil
 }
 
-// ancestors returns everyone above a person, through fathers and mothers, each
-// once. In a loop, that includes the person.
-func (n *Notes) ancestors(person string) []string {
-	var found []string
+func (n *Notes) noEventIsPartOfItself() error {
+	bigger := func(name string) []model.Link {
+		return []model.Link{n.Events[name].PartOf}
+	}
 
-	next := []string{person}
-	for len(next) > 0 {
-		child := n.People[next[0]]
-		next = next[1:]
-
-		for _, parent := range []string{child.Father.Note, child.Mother.Note} {
-			if parent != "" && !slices.Contains(found, parent) {
-				found = append(found, parent)
-				next = append(next, parent)
-			}
+	for _, name := range slices.Sorted(maps.Keys(n.Events)) {
+		if isInLoop(name, bigger) {
+			return fmt.Errorf("%s: %w", name, errPartLoop)
 		}
 	}
 
-	return found
+	return nil
+}
+
+// isInLoop follows a note's links up, such as to parents, and returns true if
+// they lead back to it.
+func isInLoop(name string, up func(string) []model.Link) bool {
+	seen := map[string]bool{}
+
+	next := up(name)
+	for len(next) > 0 {
+		link := next[0]
+		next = next[1:]
+
+		if link.Note == name {
+			return true
+		}
+
+		if link.Note != "" && !seen[link.Note] {
+			seen[link.Note] = true
+			next = append(next, up(link.Note)...)
+		}
+	}
+
+	return false
 }
 
 func (n *Notes) spousesAreOnBothNotes() error {
