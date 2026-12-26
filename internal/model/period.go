@@ -3,18 +3,18 @@ package model
 import "cmp"
 
 type Period struct {
-	Aliases       Aliases  `yaml:"aliases"`
-	InstanceOf    string   `yaml:"instance_of"`
-	Participant   []Link   `yaml:"participant"`
-	Follows       Link     `yaml:"follows"`
-	PointInTime   Year     `yaml:"point_in_time"`
-	StartTime     Year     `yaml:"start_time"`
-	EndTime       Year     `validate:"omitempty,gtefield=StartTime" yaml:"end_time"`
-	Chronology    string   `yaml:"chronology"`
-	Sources       []string `yaml:"sources"`
-	Certainty     string   `yaml:"certainty"`
-	Wikidata      string   `yaml:"wikidata"`
-	TheographicID []string `yaml:"theographic_id"`
+	Aliases       Aliases  `yaml:"aliases,omitempty"`
+	InstanceOf    string   `yaml:"instance_of,omitempty"`
+	Participant   []Link   `yaml:"participant,omitempty"`
+	Follows       Link     `yaml:"follows,omitempty"`
+	PointInTime   Year     `yaml:"point_in_time,omitempty"`
+	StartTime     Year     `yaml:"start_time,omitempty"`
+	EndTime       Year     `validate:"omitempty,gtefield=StartTime" yaml:"end_time,omitempty"`
+	Chronology    string   `yaml:"chronology,omitempty"`
+	Sources       []string `yaml:"sources,omitempty"`
+	Certainty     string   `yaml:"certainty,omitempty"`
+	Wikidata      string   `yaml:"wikidata,omitempty"`
+	TheographicID []string `yaml:"theographic_id,omitempty"`
 }
 
 // Year returns when it happened or started, or 0 if it has no date.

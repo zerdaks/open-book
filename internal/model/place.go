@@ -1,19 +1,28 @@
 package model
 
 type Place struct {
-	Aliases              Aliases   `yaml:"aliases"`
-	InstanceOf           string    `yaml:"instance_of"`
-	LocatedIn            Link      `yaml:"located_in"`
-	SaidToBeTheSameAs    []Link    `yaml:"said_to_be_the_same_as"`
-	PlaceType            []string  `yaml:"place_type"`
-	CoordinateLocation   []float64 `yaml:"coordinate_location"`
-	CoordinateConfidence int       `yaml:"coordinate_confidence"`
-	VerseCount           int       `yaml:"verse_count"`
-	Sources              []string  `yaml:"sources"`
-	Certainty            string    `yaml:"certainty"`
-	Wikidata             string    `yaml:"wikidata"`
-	TheographicID        []string  `yaml:"theographic_id"`
-	TIPNRID              string    `yaml:"tipnr_id"`
+	Aliases              Aliases     `yaml:"aliases,omitempty"`
+	InstanceOf           string      `yaml:"instance_of,omitempty"`
+	LocatedIn            Link        `yaml:"located_in,omitempty"`
+	SaidToBeTheSameAs    []Link      `yaml:"said_to_be_the_same_as,omitempty"`
+	PlaceType            []string    `yaml:"place_type,omitempty"`
+	CoordinateLocation   Coordinates `yaml:"coordinate_location,omitempty,flow"`
+	CoordinateConfidence int         `yaml:"coordinate_confidence,omitempty"`
+	VerseCount           int         `yaml:"verse_count,omitempty"`
+	Sources              []string    `yaml:"sources,omitempty"`
+	Certainty            string      `yaml:"certainty,omitempty"`
+	Wikidata             string      `yaml:"wikidata,omitempty"`
+	TheographicID        []string    `yaml:"theographic_id,omitempty"`
+	TIPNRID              string      `yaml:"tipnr_id,omitempty"`
+}
+
+// Coordinates holds a latitude and a longitude. It is empty for a place with no
+// site, and nil if the note does not say.
+type Coordinates []float64
+
+// IsZero makes YAML leave out nil, but not empty.
+func (c Coordinates) IsZero() bool {
+	return c == nil
 }
 
 // HasSite reports whether the place has coordinates.
