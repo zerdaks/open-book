@@ -777,10 +777,6 @@ main > ul:has(a[href*="/bible/"]) + p {
   color: var(--places);
 }
 
-.map .bar span:empty {
-  visibility: hidden;
-}
-
 .map .bar button {
   min-width: 1.5rem;
   padding: 0;
