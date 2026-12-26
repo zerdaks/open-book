@@ -3,4 +3,4 @@
 set -e
 
 betterleaks git --no-banner
-just lint test
+just lint test build
