@@ -20,9 +20,9 @@ import (
 	"os"
 
 	"github.com/zerdaks/open-book/internal/legacybrief"
+	"github.com/zerdaks/open-book/internal/legacywrite"
 	"github.com/zerdaks/open-book/internal/library"
 	"github.com/zerdaks/open-book/internal/vault"
-	"github.com/zerdaks/open-book/internal/write"
 )
 
 // Exit codes, shared with the other commands.
@@ -63,7 +63,7 @@ func run(args []string, stdout, stderr io.Writer, d dirs, inc io.Reader) int {
 		return exitError
 	}
 
-	written, err := write.Save(d.vault, result.Files)
+	written, err := legacywrite.Save(d.vault, result.Files)
 	if err != nil {
 		printf(stderr, "write: %v\n", err)
 
@@ -97,35 +97,35 @@ func run(args []string, stdout, stderr io.Writer, d dirs, inc io.Reader) int {
 }
 
 // chapterNotes works out a chapter's notes without changing the vault.
-func chapterNotes(slug string, d dirs, inc io.Reader) (write.Result, error) {
+func chapterNotes(slug string, d dirs, inc io.Reader) (legacywrite.Result, error) {
 	book, chapter, err := legacybrief.ParseChapter(slug)
 	if err != nil {
-		return write.Result{}, err
+		return legacywrite.Result{}, err
 	}
 
 	lib, err := library.LoadChecked(os.DirFS(d.sources), inc)
 	if errors.Is(err, library.ErrInconsistency) {
-		return write.Result{}, err
+		return legacywrite.Result{}, err
 	} else if err != nil {
-		return write.Result{}, fmt.Errorf("%s: %w", d.sources, err)
+		return legacywrite.Result{}, fmt.Errorf("%s: %w", d.sources, err)
 	}
 
 	b, err := legacybrief.Gather(lib, book, chapter)
 	if err != nil {
-		return write.Result{}, err
+		return legacywrite.Result{}, err
 	}
 
-	decisions, err := write.ReadDecisions(os.DirFS(d.decisions))
+	decisions, err := legacywrite.ReadDecisions(os.DirFS(d.decisions))
 	if err != nil {
-		return write.Result{}, fmt.Errorf("%s: %w", d.decisions, err)
+		return legacywrite.Result{}, fmt.Errorf("%s: %w", d.decisions, err)
 	}
 
 	notes, err := vault.ReadVault(os.DirFS(d.vault))
 	if err != nil {
-		return write.Result{}, err
+		return legacywrite.Result{}, err
 	}
 
-	return write.Chapter(lib, b, decisions, notes)
+	return legacywrite.Chapter(lib, b, decisions, notes)
 }
 
 // count returns n and the noun, plural unless n is 1, such as "12 notes".

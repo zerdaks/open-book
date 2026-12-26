@@ -1,4 +1,4 @@
-package write
+package legacywrite
 
 import (
 	_ "embed"
