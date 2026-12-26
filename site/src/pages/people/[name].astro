@@ -1,0 +1,75 @@
+---
+// A person: their facts, family tree, events, periods and verses.
+import type { GetStaticPaths } from "astro";
+import Descendants from "../../components/Descendants.astro";
+import LinkList from "../../components/LinkList.astro";
+import Links from "../../components/Links.astro";
+import Mentions from "../../components/Mentions.astro";
+import Entry from "../../layouts/Entry.astro";
+import { curly } from "../../lib/curly";
+import type { Person } from "../../lib/person";
+
+export const getStaticPaths = (() => {
+  const people = import.meta.glob<Person>("../../data/people/*.json", {
+    eager: true,
+    import: "default",
+  });
+
+  return Object.entries(people).map(([file, person]) => ({
+    // Such as "../../data/people/abraham.json"
+    params: { name: file.split("/").at(-1)?.replace(".json", "") },
+    props: { person },
+  }));
+}) satisfies GetStaticPaths;
+
+const { person } = Astro.props;
+const { ancestors, descendants } = person.family_tree;
+const chronology = person.chronology && `${person.chronology} chronology`;
+
+const facts = [
+  { label: "Born", text: person.born, note: person.born && chronology },
+  { label: "Died", text: person.died, note: person.died && chronology },
+  { label: "Father", links: person.father && [person.father] },
+  { label: "Mother", links: person.mother && [person.mother] },
+  { label: "Spouse", links: person.spouses },
+  { label: "Sibling", links: person.siblings },
+  { label: "Children", links: person.children },
+  { label: "Born in", links: person.place_of_birth && [person.place_of_birth] },
+  { label: "Died in", links: person.place_of_death && [person.place_of_death] },
+  { label: "Member of", links: person.member_of },
+  { label: "Certainty", text: person.certainty },
+];
+---
+
+<Entry
+  name={person.name}
+  otherNames={person.other_names}
+  type="people"
+  label="Person"
+  facts={facts}
+  sources={person.sources}
+>
+  {ancestors.length + descendants.length > 0 && (
+    <>
+      <h2 id="family-tree">Family tree</h2>
+      <ol>
+        {ancestors.map((ancestor) => (
+          <li>
+            <Links links={[ancestor]} />
+          </li>
+        ))}
+        <li>
+          <strong>{curly(person.name)}</strong>
+        </li>
+      </ol>
+      <Descendants descendants={descendants} />
+    </>
+  )}
+  <LinkList id="events" heading="Events" links={person.events} />
+  <LinkList id="periods" heading="Periods" links={person.periods} />
+  <Mentions mentions={person.mentions} />
+</Entry>
+
+<script>
+  import "../../scripts/tree";
+</script>

@@ -1,78 +1,54 @@
 ---
-// The layout of an entry page: one person, place, group, event or period.
-import type { PlacePage } from "../lib/places";
-import { annotationTypes } from "../lib/toggles";
+// The layout of the page of one person, place, group, event or period: what it
+// is, its facts, its sections and its sources.
+import Links from "../components/Links.astro";
+import { curly } from "../lib/curly";
+import type { Fact } from "../lib/entry";
+import { annotationTypes, type AnnotationType } from "../lib/toggles";
 import Base from "./Base.astro";
 
 interface Props {
-  // Its type, such as "places", gives its colour.
-  frontmatter: PlacePage & { description: string; type: string };
+  name: string;
+  otherNames: string[];
+  // Such as "people", which gives its colour and the list in the site's header
+  type: AnnotationType;
+  // Such as "Person"
+  label: string;
+  facts: Fact[];
+  sources: string[];
 }
 
-const { frontmatter } = Astro.props;
-const { title, description, type, map, kind, certainty } = frontmatter;
-// The list of its type, named in the site's header.
+const { name, otherNames, type, label, sources } = Astro.props;
+const facts = Astro.props.facts.filter(
+  ({ text, links }) => text || links?.length,
+);
 const list = annotationTypes.find(({ key }) => key === type);
-const section = list && {
-  name: list.label,
-  href: `${import.meta.env.BASE_URL}${list.key}/`,
-};
-// The map's header, such as "Settlement · Probable location".
-const about = [kind, certainty ? `${certainty} location` : undefined]
-  .filter((part) => part !== undefined)
-  .map((part) => `${part[0].toUpperCase()}${part.slice(1)}`)
-  .join(" · ");
 ---
 
-<Base title={title} description={description} section={section}>
+<Base
+  title={name}
+  description={`${name}: facts, relationships and verses.`}
+  section={list && { name: list.label, href: `/${type}/` }}
+>
   <article class="entry" data-type={type}>
+    <p>
+      <strong>{label}</strong>{" "}
+      {otherNames.length > 0 && `Also called ${curly(otherNames.join(", "))}`}
+    </p>
+    {facts.length > 0 && (
+      <ul>
+        {facts.map(({ label, text, note, links = [] }) => (
+          <li>
+            <strong>{label}</strong> {text} {note && <em>{note}</em>}
+            <Links links={links} />
+          </li>
+        ))}
+      </ul>
+    )}
     <slot />
+    <h2 id="sources">Sources</h2>
+    <p>
+      <Links links={sources.map((name) => ({ name, href: "/credits/" }))} />
+    </p>
   </article>
-  {map && (
-    <dialog class="map" aria-label={`Map of ${title}`}>
-      <div class="bar">
-        <span>{about}</span>
-        <button
-          type="button"
-          class="modern"
-          aria-pressed="false"
-          title="Today's borders, countries and cities"
-        >
-          Modern
-        </button>
-        <button
-          type="button"
-          class="centre"
-          aria-label={`Back to ${title}`}
-          title={`Back to ${title}`}
-        >
-          <svg viewBox="0 0 16 16" aria-hidden="true">
-            <circle cx="8" cy="8" r="4.5" />
-            <path d="M8 1v3.5M8 11.5V15M1 8h3.5M11.5 8H15" />
-          </svg>
-        </button>
-        <button type="button" class="out" aria-label="Zoom out">
-          −
-        </button>
-        <button type="button" class="in" aria-label="Zoom in">
-          +
-        </button>
-        <button type="button" class="close">
-          Close
-        </button>
-      </div>
-      <div class="view" />
-      <p class="legend" hidden>
-        <svg viewBox="0 0 12 12" aria-hidden="true">
-          <circle cx="6" cy="6" r="4" />
-        </svg>
-        Possible location
-      </p>
-    </dialog>
-  )}
 </Base>
-
-<script>
-  import "../scripts/map";
-  import "../scripts/tree";
-</script>

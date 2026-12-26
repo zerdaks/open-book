@@ -1,0 +1,22 @@
+---
+// A person's children in the family tree, each with their own below.
+import type { Descendant } from "../lib/person";
+import Links from "./Links.astro";
+
+interface Props {
+  descendants: Descendant[];
+}
+
+const { descendants } = Astro.props;
+---
+
+{descendants.length > 0 && (
+  <ul>
+    {descendants.map((descendant) => (
+      <li>
+        <Links links={[descendant]} />{" "}
+        <Astro.self descendants={descendant.children} />
+      </li>
+    ))}
+  </ul>
+)}

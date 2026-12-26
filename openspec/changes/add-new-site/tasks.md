@@ -31,7 +31,7 @@ commit also removes what only its old version needed.
 
 ## 6. Person
 
-- [ ] 6.1 Add the person page, with the family tree and its folds; verify that it matches
+- [x] 6.1 Add the person page, with the family tree and its folds; verify that it matches
 
 ## 7. Place
 

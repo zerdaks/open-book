@@ -1,0 +1,27 @@
+---
+// The verses that name the page's person, place or group, its name in bold.
+import { verseText } from "../lib/chapter";
+import type { Mention } from "../lib/entry";
+
+interface Props {
+  mentions: Mention[];
+}
+
+const { mentions } = Astro.props;
+---
+
+{mentions.length > 0 && (
+  <>
+    <h2 id="mentioned-in">Mentioned in</h2>
+    <ul>
+      {mentions.map(({ verse, text }) => (
+        <li>
+          <a href={verse.href}>{verse.name}</a>{" "}
+          {text.map(({ text, named }) =>
+            named ? <strong>{verseText(text)}</strong> : verseText(text),
+          )}
+        </li>
+      ))}
+    </ul>
+  </>
+)}

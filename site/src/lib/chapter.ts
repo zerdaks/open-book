@@ -38,3 +38,8 @@ export function byHighlight(parts: VersePart[]): VersePart[][] {
   }
   return runs;
 }
+
+// Returns a verse's text with "…" for "...", as in Genesis 3:22.
+export function verseText(text: string): string {
+  return text.replaceAll("...", "…");
+}

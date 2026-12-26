@@ -1,0 +1,27 @@
+---
+// A section with a link on each line, such as "Events". It is left out if it
+// has none.
+import type { Link } from "../lib/entry";
+import Links from "./Links.astro";
+
+interface Props {
+  id: string;
+  heading: string;
+  links: Link[];
+}
+
+const { id, heading, links } = Astro.props;
+---
+
+{links.length > 0 && (
+  <>
+    <h2 id={id}>{heading}</h2>
+    <ul>
+      {links.map((link) => (
+        <li>
+          <Links links={[link]} />
+        </li>
+      ))}
+    </ul>
+  </>
+)}

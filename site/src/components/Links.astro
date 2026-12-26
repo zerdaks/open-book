@@ -1,0 +1,16 @@
+---
+// Links in a sentence, such as "Hagar, Sarah".
+import { curly } from "../lib/curly";
+import type { Link } from "../lib/entry";
+
+interface Props {
+  links: Link[];
+}
+---
+
+{Astro.props.links.map(({ name, href }, i) => (
+  <>
+    {i > 0 && ", "}
+    {href ? <a href={href}>{curly(name)}</a> : curly(name)}
+  </>
+))}
