@@ -79,10 +79,10 @@ and not the claim that links them.
    | read    | `agent/conventions.md`           | `agent/claims.md`                 |
    | search  | none                             | agent, in the fetched works       |
    | confirm | none                             | you choose which matches to add   |
-   | decide  | `agent/decisions/<chapter>.yaml` | `agent/claims/<claim>.yaml`       |
+   | decide  | `docs/decisions/<chapter>.yaml`  | `agent/claims/<claim>.yaml`       |
    | write   | `just write <chapter>`           | `just write-claims <claim>`       |
    | check   | `just check`                     | `just check`                      |
-   | report  | `agent/reports/<chapter>.md`     | `agent/claims/reports/<claim>.md` |
+   | report  | `docs/reports/<chapter>.md`      | `agent/claims/reports/<claim>.md` |
    | review  | you, uncommitted                 | you, uncommitted                  |
 
 7. **The reading site:**

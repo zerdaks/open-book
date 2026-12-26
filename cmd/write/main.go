@@ -5,7 +5,7 @@
 //
 //	write <chapter>
 //
-// It works from the downloaded sources and the decisions in agent/decisions,
+// It works from the downloaded sources and the decisions in docs/decisions,
 // and keeps the body of a note that exists. It lists whatever the sources say
 // that no decision covers, which the notes leave out, and then exits 1. It also
 // lists the family facts that only one source gives, the facts left blank, and
@@ -41,7 +41,7 @@ type dirs struct {
 
 func main() {
 	os.Exit(run(os.Args[1:], os.Stdout, os.Stderr,
-		dirs{sources: "tmp/sources", decisions: "agent/decisions", vault: "vault"},
+		dirs{sources: "tmp/sources", decisions: "docs/decisions", vault: "vault"},
 		library.BuiltInInconsistencies()))
 }
 
