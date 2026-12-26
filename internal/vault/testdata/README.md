@@ -1,7 +1,7 @@
 # Test fixtures
 
-`vault/` is a small, hand-written vault that follows `agent/conventions.md`. Tests for
-the vault checker and the site generator run against it.
+`vault/` is a small, hand-written vault. Tests for the vault checker and the site
+generator run against it.
 
 It is not imported and not published. Its names are real so that tests read naturally,
 but its facts, dates and source IDs are illustrative, not taken from the sources, and

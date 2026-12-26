@@ -7,6 +7,6 @@ argument-hint: "<book>-<chapter>"
 
 # Add a chapter
 
-Add the chapter $ARGUMENTS by following `agent/conventions.md`, which explains each step.
+Add the chapter $ARGUMENTS by following `conventions.md`, which explains each step.
 
 Leave everything uncommitted, and show the user each conflict as the report has it.

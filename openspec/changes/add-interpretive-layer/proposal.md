@@ -71,19 +71,19 @@ and not the claim that links them.
    it. The pipeline is its own, beside the chapter import's, with its own Go package,
    and shares only `just check`, which checks the whole vault.
 
-   | Step    | Chapters                         | Claims                            |
-   | ------- | -------------------------------- | --------------------------------- |
-   | fetch   | `just fetch`                     | `just fetch-works`                |
-   | input   | `/add-chapter <chapter>`         | `/add-claim "<sentence>"`         |
-   | gather  | `just import <chapter>`          | none                              |
-   | read    | `agent/conventions.md`           | `agent/claims.md`                 |
-   | search  | none                             | agent, in the fetched works       |
-   | confirm | none                             | you choose which matches to add   |
-   | decide  | `docs/decisions/<chapter>.yaml`  | `agent/claims/<claim>.yaml`       |
-   | write   | `just write <chapter>`           | `just write-claims <claim>`       |
-   | check   | `just check`                     | `just check`                      |
-   | report  | `docs/reports/<chapter>.md`      | `agent/claims/reports/<claim>.md` |
-   | review  | you, uncommitted                 | you, uncommitted                  |
+   | Step    | Chapters                        | Claims                            |
+   | ------- | ------------------------------- | --------------------------------- |
+   | fetch   | `just fetch`                    | `just fetch-works`                |
+   | input   | `/add-chapter <chapter>`        | `/add-claim "<sentence>"`         |
+   | gather  | `just import <chapter>`         | none                              |
+   | read    | the `/add-chapter` skill        | `agent/claims.md`                 |
+   | search  | none                            | agent, in the fetched works       |
+   | confirm | none                            | you choose which matches to add   |
+   | decide  | `docs/decisions/<chapter>.yaml` | `agent/claims/<claim>.yaml`       |
+   | write   | `just write <chapter>`          | `just write-claims <claim>`       |
+   | check   | `just check`                    | `just check`                      |
+   | report  | `docs/reports/<chapter>.md`     | `agent/claims/reports/<claim>.md` |
+   | review  | you, uncommitted                | you, uncommitted                  |
 
 7. **The reading site:**
    - Claims sit in the margin beside their verse, stacked with the other notes, with
