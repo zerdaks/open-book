@@ -86,7 +86,7 @@ write chapter:
     echo "{{RED}}{{BOLD}}Writing {{chapter}}...{{RESET}}"
     go run ./cmd/write {{chapter}}
 
-# Check the vault against the conventions
+# Check the vault and the decisions
 [group('vault')]
 check:
     echo "{{RED}}{{BOLD}}Checking the vault...{{RESET}}"
