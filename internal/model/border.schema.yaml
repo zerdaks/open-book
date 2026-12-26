@@ -16,8 +16,8 @@ properties:
       - "One value, where P31 takes several."
   verses:
     description: >-
-      Links to verses, one for each run, such as "[[numbers-34#^v3|Numbers 34:3–12]]". A
-      chapter's events and borders are derived, never stored.
+      Links to verses, such as "[[numbers-34#^v3|Numbers 34:3–12]]". A chapter's events and
+      borders are derived, never stored.
     $ref: common.schema.yaml#/$defs/verses
     x-wikidata: P958
     x-gap:
@@ -27,20 +27,19 @@ properties:
       borders: Borders
   border_of:
     description: >-
-      The region whose border the note traces, a place with a note. The project's own.
+      The region whose border the note traces, a place with a note.
     $ref: common.schema.yaml#/$defs/item
     x-derived:
       borders: Borders
   border_places:
     description: >-
       The places the border passes, each with a note and listed once, in order along one
-      line around the region, the last joining back to the first. Not location, since a
-      border is no event. The project's own.
+      line around the region, the last joining back to the first.
     $ref: common.schema.yaml#/$defs/outline
   style:
     description: >-
       The border's line on the map, kept for good and not shared with another border of
-      its region. The project's own.
+      its region.
     $ref: common.schema.yaml#/$defs/count
   sources:
     description: The names of the sources the note is built from.
