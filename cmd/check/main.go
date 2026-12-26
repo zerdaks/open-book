@@ -1,4 +1,4 @@
-// Command check checks the notes in vault, then the decisions in agent/decisions,
+// Command check checks the notes in vault, then the decisions in docs/decisions,
 // and changes nothing. It stops at the first problem.
 //
 // Usage:
@@ -22,7 +22,7 @@ import (
 var errUsage = errors.New("usage: check")
 
 func main() {
-	if err := run(os.Args[1:], os.Stdout, os.DirFS("vault"), os.DirFS("agent/decisions")); err != nil {
+	if err := run(os.Args[1:], os.Stdout, os.DirFS("vault"), os.DirFS("docs/decisions")); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
@@ -45,14 +45,14 @@ func run(args []string, stdout io.Writer, vault, folder fs.FS) error {
 
 	allDecisions, err := decisions.Load(folder)
 	if err != nil {
-		return fmt.Errorf("agent/decisions: %w", err)
+		return fmt.Errorf("docs/decisions: %w", err)
 	}
 
 	if err = allDecisions.Check(); err != nil {
-		return fmt.Errorf("agent/decisions: %w", err)
+		return fmt.Errorf("docs/decisions: %w", err)
 	}
 
-	_, _ = fmt.Fprintln(stdout, "vault and agent/decisions: no problems")
+	_, _ = fmt.Fprintln(stdout, "vault and docs/decisions: no problems")
 
 	return nil
 }

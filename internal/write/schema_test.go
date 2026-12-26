@@ -14,7 +14,7 @@ import (
 
 // every chapter's decisions file passes the form.
 func TestDecisionsForm_AgentFiles(t *testing.T) {
-	fsys := os.DirFS("../../agent/decisions")
+	fsys := os.DirFS("../../docs/decisions")
 
 	names, err := fs.Glob(fsys, "*.yaml")
 	require.NoError(t, err)

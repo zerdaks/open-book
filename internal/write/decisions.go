@@ -17,7 +17,7 @@ import (
 	"github.com/zerdaks/open-book/internal/vault"
 )
 
-// file is one chapter's decisions file, agent/decisions/<book>-<chapter>.yaml,
+// file is one chapter's decisions file, docs/decisions/<book>-<chapter>.yaml,
 // in the form of decisions.schema.yaml. An entity is decided in one file, and every
 // other file refers to it by its readable name.
 type file struct {
@@ -207,7 +207,7 @@ type Decisions struct {
 var errDecision = errors.New("decision")
 
 // ReadDecisions reads every chapter's decisions file in fsys, the
-// agent/decisions folder.
+// docs/decisions folder.
 func ReadDecisions(fsys fs.FS) (*Decisions, error) {
 	names, err := fs.Glob(fsys, "*.yaml")
 	if err != nil {

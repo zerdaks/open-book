@@ -13,14 +13,14 @@ The agent imports one chapter at a time. For Genesis 12, from the repository roo
 2. `just import genesis-12` writes the brief, `tmp/briefs/genesis-12.yaml`: each verse's
    text, the names and cross-references the sources record in it, and the record of
    every entity involved.
-3. Record the decisions in `agent/decisions/genesis-12.yaml` (see
+3. Record the decisions in `docs/decisions/genesis-12.yaml` (see
    [The decisions file](#the-decisions-file)).
 4. `just write genesis-12` writes the chapter's notes into the vault, and lists what the
    sources say that no decision covers. Decide each item, or report it as a conflict,
    and run it again until only conflicts are left. It also lists the family facts
    that only one source gives, to settle, and the facts left blank, for the report's gaps.
 5. `just check` checks the whole vault. Fix every problem by correcting a decision.
-6. Write the report, `agent/reports/genesis-12.md` (see [The report](#the-report)), and
+6. Write the report, `docs/reports/genesis-12.md` (see [The report](#the-report)), and
    leave everything uncommitted for review.
 
 The agent writes the decisions and the report, and never a note but a border's, which
@@ -51,7 +51,7 @@ could not run; `write` then changes nothing. Each command's own documentation, i
 
 ## The decisions file
 
-`agent/decisions/<book>-<chapter>.yaml` holds the chapter's decisions, in the form of
+`docs/decisions/<book>-<chapter>.yaml` holds the chapter's decisions, in the form of
 [internal/write/decisions.schema.yaml](../internal/write/decisions.schema.yaml), which says what each field
 holds and which `just write` checks. Every imported chapter has one, empty if the
 chapter names nobody.
@@ -187,7 +187,7 @@ not the agent.
 
 ## The report
 
-Every import writes a report to `agent/reports/<book>-<chapter>.md`, in the form below,
+Every import writes a report to `docs/reports/<book>-<chapter>.md`, in the form below,
 committed with the chapter, so the reasons for its decisions remain on record. It is the
 agent's only prose for a chapter. `/add-borders` writes no report: it logs each border,
 with any doubts, in `docs/borders.md`.

@@ -13,8 +13,8 @@ import (
 func TestRun_RealFiles(t *testing.T) {
 	var stdout bytes.Buffer
 
-	require.NoError(t, run(nil, &stdout, os.DirFS("../../vault"), os.DirFS("../../agent/decisions")))
-	assert.Equal(t, "vault and agent/decisions: no problems\n", stdout.String())
+	require.NoError(t, run(nil, &stdout, os.DirFS("../../vault"), os.DirFS("../../docs/decisions")))
+	assert.Equal(t, "vault and docs/decisions: no problems\n", stdout.String())
 }
 
 func TestRun_Usage(t *testing.T) {
@@ -44,12 +44,12 @@ func TestRun_Problems(t *testing.T) {
 		"bad decisions": {
 			note:      lot + "---\n",
 			decisions: "people: {Lot: {theographic_id: rec1, nickname: L}}",
-			want:      []string{"agent/decisions: genesis-11.yaml", "'nickname' not allowed"},
+			want:      []string{"docs/decisions: genesis-11.yaml", "'nickname' not allowed"},
 		},
 		"decisions that disagree": {
 			note:      lot + "---\n",
 			decisions: "links: {4: [Abram: Abrham]}",
-			want:      []string{`agent/decisions: genesis-11: verse 4: no entry for the name: "Abrham"`},
+			want:      []string{`docs/decisions: genesis-11: verse 4: no entry for the name: "Abrham"`},
 		},
 	}
 

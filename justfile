@@ -80,7 +80,7 @@ import chapter:
     echo "{{RED}}{{BOLD}}Gathering {{chapter}}...{{RESET}}"
     go run ./cmd/import {{chapter}}
 
-# Write one chapter's notes, such as genesis-12, from the sources and agent/decisions
+# Write one chapter's notes, such as genesis-12, from the sources and docs/decisions
 [group('vault')]
 write chapter:
     echo "{{RED}}{{BOLD}}Writing {{chapter}}...{{RESET}}"
