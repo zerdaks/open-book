@@ -14,7 +14,8 @@ it. Its scripts and some of its styles find things by the shape of that Markdown
 
 - Go decides what a page shows and in what order. Astro decides how it looks and writes the
   fixed words, such as "Mentioned in".
-- Every commit passes lint and tests, and both sites build until the last one.
+- Every commit passes lint and tests, those of `new-site/` too, and both sites build until the
+  last one.
 
 **Non-Goals:**
 
@@ -75,8 +76,10 @@ narrow.
   several chapters with a gap between them, borders, nested events, and a verse with no text.
 - [The old site changes on `master` while the new one is built] -> the branch is brought up to
   date before the last comparison, which finds it.
-- [One pull request is a lot to review] -> it has one commit per task, to review one at a time.
-- [Lint, tests and CI cover two sites for a while] -> the last task removes one.
+- [One pull request is a lot to review] -> it has one commit for each group of tasks,
+  to review one at a time.
+- [`just` and CI do not cover `new-site/` until it becomes `site/`] -> its own lint, type check,
+  format check and tests are run in its folder before each commit.
 
 ## Migration Plan
 

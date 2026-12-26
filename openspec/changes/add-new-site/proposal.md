@@ -19,13 +19,12 @@ vault/ --> internal/notes --> internal/pages   --> cmd/pages --> JSON --> new-si
                           --> internal/mapdata -->
 ```
 
-Each of these is a task, with a commit of its own:
+Each of these is a group of tasks, with a commit of its own:
 
 1. **Data**: a new command, `cmd/pages`, checks the vault, then writes a JSON file for each
    page, and `places.json` for the maps. The script that compares the two sites, and a
    made-up vault for it, come with it.
-2. **Frame**: the header, footer, colours and dark mode that every page shares. `just` and
-   CI also lint, check and test `new-site/` from here on.
+2. **Frame**: the header, footer, colours and dark mode that every page shares.
 3. **Home**
 4. **Lists**: people, places and groups, then events and periods, with search and sorting.
 5. **Chapter**: the verses, with their links and highlights, and the previous and next
@@ -83,6 +82,6 @@ None.
 - Deleted in the last task: the old `site/`, `cmd/site`, `internal/site` and `internal/graph`,
   which only `internal/site` uses. `internal/vault`, `internal/library` and
   `internal/legacybrief` stay, since importing and writing chapters use them.
-- Changed: `justfile`, CI, `.gitignore` and `.golangci.yml`. The deploy workflow stays as it
-  is, since the new site ends up in the same folder.
+- Changed: `justfile`, `.gitignore` and `.golangci.yml`. CI and the deploy workflow stay as they
+  are, since the new site ends up in the same folder.
 - Dependencies: none new. `new-site/` uses the old site's.
