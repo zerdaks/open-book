@@ -111,7 +111,6 @@ func addNote[T any](notes map[string]T, schema model.Schema, name string, data [
 	return nil
 }
 
-// noteFile says where a note's file is.
 type noteFile struct {
 	path     string // "people/abraham.md"
 	folder   string // "people"

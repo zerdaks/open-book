@@ -54,8 +54,7 @@ func (e Event) checkVerses() error {
 	return nil
 }
 
-// passage is a range of verses, such as "Gen.15.7-21". Its first and last verse are
-// the same if it is one verse.
+// passage is a range of verses, such as "Gen.15.7-21", or one verse twice.
 type passage struct {
 	first, last verse
 }

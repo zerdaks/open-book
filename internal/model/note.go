@@ -15,7 +15,7 @@ var (
 	errText         = errors.New("text outside a chapter")
 )
 
-// LoadNote reads a note's file: its properties, and the text of a chapter.
+// LoadNote reads a note's whole file.
 func LoadNote[T any](schema Schema, file []byte) (*T, error) {
 	properties, text := split(file)
 	if properties == nil {
@@ -82,7 +82,7 @@ func loadProperties(schema Schema, frontMatter []byte, note any) error {
 	return nil
 }
 
-// SaveNote returns the note as Markdown, without its empty properties.
+// SaveNote leaves out empty properties.
 func SaveNote[T Person | Place | Group | Event | Period | Border](note T) ([]byte, error) {
 	var markdown bytes.Buffer
 

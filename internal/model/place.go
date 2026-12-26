@@ -16,8 +16,7 @@ type Place struct {
 	TIPNRID              string      `yaml:"tipnr_id,omitempty"`
 }
 
-// Coordinates holds a latitude and a longitude. It is empty for a place with no
-// site, and nil if the note does not say.
+// Coordinates is empty for a place with no site, and nil if the note does not say.
 type Coordinates []float64
 
 // IsZero makes YAML leave out nil, but not empty.

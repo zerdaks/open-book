@@ -19,7 +19,7 @@ var (
 // validName matches a name such as "terah-son-of-nahor".
 var validName = regexp.MustCompile(`^[a-z0-9]+(-[a-z0-9]+)*$`)
 
-// check returns the first rule that the file's name or folder breaks.
+// check returns the first rule that the file breaks.
 func (n noteFile) check() error {
 	rules := []func() error{
 		n.nameIsValid,
