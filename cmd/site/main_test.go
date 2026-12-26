@@ -2,79 +2,179 @@ package main
 
 import (
 	"bytes"
-	"encoding/json"
+	"io/fs"
+	"maps"
 	"os"
 	"path/filepath"
+	"slices"
 	"testing"
+	"testing/fstest"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-
-	"github.com/zerdaks/open-book/internal/site"
 )
 
-const fixture = "../../internal/vault/testdata/vault"
+const sources = "sources: [TIPNR]\n---\n"
 
-// site replaces the Markdown in the pages folder with the pages generated from
-// the vault, keeps files written by hand, and writes the list of places.
-func TestSite(t *testing.T) {
-	var stdout, stderr bytes.Buffer
-	f := files{
-		creditsFile: filepath.Join("..", "..", "CREDITS.md"),
-		pagesDir:    filepath.Join(t.TempDir(), "pages"),
-		placesFile:  filepath.Join(t.TempDir(), "public", "places.json"),
+func madeUp() fstest.MapFS {
+	return fstest.MapFS{
+		"bible/1-samuel/1-samuel-3.md": {Data: []byte("---\naliases: [1 Samuel 3]\n---\n\n1 [[samuel|Samuel]] was in [[shiloh|Shiloh]]. ^v1\n")},
+		"people/samuel.md":             {Data: []byte("---\naliases: [Samuel]\ninstance_of: person\n" + sources)},
+		"places/shiloh.md":             {Data: []byte("---\naliases: [Shiloh]\ninstance_of: place\nplace_type: [settlement]\ncoordinate_location: [32.05, 35.28]\ncoordinate_confidence: 500\n" + sources)},
+		"places/eden.md":               {Data: []byte("---\naliases: [Eden]\ninstance_of: place\ncoordinate_location: []\n" + sources)},
+		"groups/levites.md":            {Data: []byte("---\naliases: [Levites]\ninstance_of: group\n" + sources)},
+		"events/call-of-samuel.md":     {Data: []byte("---\naliases: [Call of Samuel]\ninstance_of: event\nverses: [\"[[1-samuel-3#^v1|1 Samuel 3:1]]\"]\n" + sources)},
+		"periods/time-of-judges.md":    {Data: []byte("---\naliases: [Time of Judges]\ninstance_of: period\n" + sources)},
+	}
+}
+
+// contents returns what each file in dir holds, by path.
+func contents(t *testing.T, dir string) map[string]string {
+	t.Helper()
+
+	files := map[string]string{}
+
+	require.NoError(t, fs.WalkDir(os.DirFS(dir), ".", func(file string, entry fs.DirEntry, err error) error {
+		if err != nil || entry.IsDir() {
+			return err
+		}
+
+		data, err := fs.ReadFile(os.DirFS(dir), file)
+		require.NoError(t, err)
+
+		files[file] = string(data)
+
+		return nil
+	}))
+
+	return files
+}
+
+func TestRun_RealFiles(t *testing.T) {
+	require.NoError(t, run(nil, &bytes.Buffer{}, os.DirFS("../../vault"), t.TempDir()))
+}
+
+func TestRun(t *testing.T) {
+	var stdout bytes.Buffer
+
+	dir := t.TempDir()
+	require.NoError(t, run(nil, &stdout, madeUp(), dir))
+	assert.Equal(t, dir+"/src/data: pages: 13\n"+dir+"/public/places.json: places: 1\n", stdout.String())
+
+	files := contents(t, dir)
+	assert.Equal(t, []string{
+		"public/places.json",
+		"src/data/bible/1-samuel/3.json",
+		"src/data/events.json",
+		"src/data/events/call-of-samuel.json",
+		"src/data/groups.json",
+		"src/data/groups/levites.json",
+		"src/data/home.json",
+		"src/data/people.json",
+		"src/data/people/samuel.json",
+		"src/data/periods.json",
+		"src/data/periods/time-of-judges.json",
+		"src/data/places.json",
+		"src/data/places/eden.json",
+		"src/data/places/shiloh.json",
+	}, slices.Sorted(maps.Keys(files)))
+
+	want := map[string]string{ // each page shows its own notes
+		"home":                   `"href":"/bible/1-samuel/3/"`,
+		"people":                 `"href":"/people/samuel/"`,
+		"places":                 `"href":"/places/shiloh/"`,
+		"groups":                 `"href":"/groups/levites/"`,
+		"events":                 `"href":"/events/call-of-samuel/"`,
+		"periods":                `"href":"/periods/time-of-judges/"`,
+		"bible/1-samuel/3":       `"name":"1 Samuel 3"`,
+		"people/samuel":          `"name":"Samuel"`,
+		"places/shiloh":          `"name":"Shiloh"`,
+		"groups/levites":         `"name":"Levites"`,
+		"events/call-of-samuel":  `"name":"Call of Samuel"`,
+		"periods/time-of-judges": `"name":"Time of Judges"`,
+	}
+	for page, text := range want {
+		assert.Contains(t, files["src/data/"+page+".json"], text)
 	}
 
-	stale := filepath.Join(f.pagesDir, "people", "old.md")
-	require.NoError(t, os.MkdirAll(filepath.Dir(stale), 0o750))
-	require.NoError(t, os.WriteFile(stale, []byte("old"), 0o600))
+	assert.JSONEq(t, `[{
+		"name": "Shiloh",
+		"coordinate_location": [32.05, 35.28],
+		"href": "/places/shiloh/",
+		"kind": "settlement",
+		"view": {"zoom": 7.3}
+	}]`, files["public/places.json"])
+}
 
-	byHand := filepath.Join(f.pagesDir, "sitemap.xml.ts")
+func TestRun_DeletedNote(t *testing.T) {
+	dir := t.TempDir()
+	byHand := filepath.Join(dir, "src", "pages", "index.astro")
+	require.NoError(t, os.MkdirAll(filepath.Dir(byHand), 0o750))
 	require.NoError(t, os.WriteFile(byHand, []byte("by hand"), 0o600))
 
-	code := run([]string{fixture}, &stdout, &stderr, f)
+	vault := madeUp()
+	require.NoError(t, run(nil, &bytes.Buffer{}, vault, dir))
+	require.Contains(t, contents(t, dir), "src/data/places/eden.json")
 
-	assert.Equal(t, exitOK, code)
-	assert.Empty(t, stderr.String())
-	assert.Equal(t, f.pagesDir+": 19 pages from 12 notes\n"+f.placesFile+": 1 place\n", stdout.String())
-	assert.NoFileExists(t, stale)
-	assert.FileExists(t, byHand)
+	delete(vault, "places/eden.md")
+	require.NoError(t, run(nil, &bytes.Buffer{}, vault, dir))
 
-	for _, page := range []string{"index.md", "credits.md", "bible/genesis/12.md", "people/index.md"} {
-		assert.FileExists(t, filepath.Join(f.pagesDir, page))
-	}
-
-	data, err := os.ReadFile(f.placesFile)
-	require.NoError(t, err)
-
-	var places []site.Place
-	require.NoError(t, json.Unmarshal(data, &places))
-	require.Len(t, places, 1)
-	assert.Equal(t, "/places/haran-city/", places[0].Href)
+	files := contents(t, dir)
+	assert.NotContains(t, files, "src/data/places/eden.json")
+	assert.Contains(t, files, "src/data/places/shiloh.json")
+	assert.Equal(t, "by hand", files["src/pages/index.astro"])
 }
 
-// site stops with an error when it cannot read the credits.
-func TestSite_NoCredits(t *testing.T) {
-	var stdout, stderr bytes.Buffer
-	f := files{
-		creditsFile: filepath.Join(t.TempDir(), "CREDITS.md"),
-		pagesDir:    filepath.Join(t.TempDir(), "pages"),
-		placesFile:  filepath.Join(t.TempDir(), "places.json"),
+func TestRun_Problems(t *testing.T) {
+	tests := map[string]struct {
+		samuel, want string
+	}{
+		"a bad note":          {samuel: "Samuel\n", want: "vault: loading notes: people/samuel.md"},
+		"notes that disagree": {samuel: "---\naliases: [Samuel]\ninstance_of: person\nfather: \"[[samuel]]\"\n" + sources, want: "vault: samuel: is their own ancestor"},
 	}
 
-	code := run([]string{fixture}, &stdout, &stderr, f)
+	for name, test := range tests {
+		t.Run(name, func(t *testing.T) {
+			dir := t.TempDir()
+			require.NoError(t, run(nil, &bytes.Buffer{}, madeUp(), dir))
+			before := contents(t, dir)
 
-	assert.Equal(t, exitError, code)
-	assert.Empty(t, stdout.String())
-	assert.Contains(t, stderr.String(), "CREDITS.md")
-	assert.NoDirExists(t, f.pagesDir)
-	assert.NoFileExists(t, f.placesFile)
+			vault := madeUp()
+			vault["people/samuel.md"] = &fstest.MapFile{Data: []byte(test.samuel)}
+			delete(vault, "places/eden.md")
+
+			var stdout bytes.Buffer
+
+			require.ErrorContains(t, run(nil, &stdout, vault, dir), test.want)
+			assert.Empty(t, stdout.String())
+			assert.Equal(t, before, contents(t, dir), "the old files are kept")
+		})
+	}
 }
 
-// more than one argument prints the usage.
-func TestSite_Usage(t *testing.T) {
-	var stdout, stderr bytes.Buffer
+func TestRun_CannotWrite(t *testing.T) {
+	tests := map[string]struct {
+		folder, want string // the folder is read-only
+	}{
+		"pages":  {folder: "src", want: ": create folder: "},
+		"places": {folder: "public", want: "places.json: save: "},
+	}
 
-	assert.Equal(t, exitError, run([]string{"a", "b"}, &stdout, &stderr, files{}))
-	assert.Equal(t, usage+"\n", stderr.String())
+	for name, test := range tests {
+		t.Run(name, func(t *testing.T) {
+			dir := t.TempDir()
+			require.NoError(t, os.Mkdir(filepath.Join(dir, test.folder), 0o500))
+
+			var stdout bytes.Buffer
+
+			require.ErrorContains(t, run(nil, &stdout, madeUp(), dir), test.want)
+			assert.Empty(t, stdout.String())
+		})
+	}
+
+	require.ErrorContains(t, run(nil, nil, madeUp(), filepath.Join(t.TempDir(), "site")), "open folder: ")
+}
+
+func TestRun_Usage(t *testing.T) {
+	require.ErrorIs(t, run([]string{"vault"}, nil, nil, ""), errUsage)
 }

@@ -1,6 +1,6 @@
 import type { Outline } from "./outlines";
 
-// What a map draws a place as, from internal/site/kinds.yaml. A region or water
+// What a map draws a place as, from internal/mapdata/kinds.go. A region or water
 // is shown as a name alone, since one point can't mark it; any other kind has a
 // dot.
 export type Kind =

@@ -12,7 +12,7 @@ site/node_modules/
 site/dist/
 site/.astro/
 # written by just build
-site/src/pages/**/*.md
+site/src/data/
 site/public/places.json
 
 # Obsidian: share only vault-wide settings
