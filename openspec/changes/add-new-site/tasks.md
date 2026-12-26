@@ -22,7 +22,7 @@ commit also removes what only its old version needed.
 
 ## 4. Chapter
 
-- [ ] 4.1 Add the chapter page: verses, links, highlights, and the previous and next chapters; verify that it matches apart from the margin, and that a verse with no text says so
+- [x] 4.1 Add the chapter page: verses, links, highlights, and the previous and next chapters; verify that it matches apart from the margin, and that a verse with no text says so
 
 ## 5. Chapter margin
 
