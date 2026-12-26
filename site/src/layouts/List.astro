@@ -5,20 +5,21 @@
 import Base from "./Base.astro";
 
 interface Props {
+  title: string;
+  description: string;
   // Its type, such as "people", gives its colour and its own order.
-  frontmatter: { title: string; description: string; type: string };
+  type: string;
 }
 
-const { frontmatter } = Astro.props;
-const { type } = frontmatter;
+const { title, description, type } = Astro.props;
 ---
 
-<Base title={frontmatter.title} description={frontmatter.description}>
+<Base title={title} description={description}>
   <form class="filter" role="search" hidden>
     <input
       type="search"
       placeholder="Filter by name"
-      aria-label={`Filter ${frontmatter.title.toLowerCase()} by name`}
+      aria-label={`Filter ${title.toLowerCase()} by name`}
       autocomplete="off"
       spellcheck="false"
     />

@@ -1,0 +1,20 @@
+---
+// Events or periods in a list, each event with its parts inside it.
+import { curly } from "../lib/curly";
+import type { DatedEntry } from "../lib/list";
+
+interface Props {
+  entries: DatedEntry[];
+}
+
+const { entries } = Astro.props;
+---
+
+<ul>
+  {entries.map(({ name, href, when, parts }) => (
+    <li>
+      {when && <em>{when}</em>} <a href={href}>{curly(name)}</a>
+      {parts && <Astro.self entries={parts} />}
+    </li>
+  ))}
+</ul>

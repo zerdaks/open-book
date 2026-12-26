@@ -28,7 +28,7 @@ vault/ --> internal/notes --> internal/pages   --> cmd/site --> JSON --> site/
 8. **Group**
 9. **Event and period**
 10. **Credits and the sitemap**
-11. **Finish**: compare every page with `master`, and delete what is left of the Markdown pages
+11. **Finish**: compare every page with `master`, and delete anything that no page uses any more
 
 The header, footer, dark mode and privacy page stay as they are.
 

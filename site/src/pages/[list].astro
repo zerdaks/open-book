@@ -1,0 +1,79 @@
+---
+// The lists of every person, place, group, event and period.
+import type { GetStaticPaths } from "astro";
+import DatedEntries from "../components/DatedEntries.astro";
+import List from "../layouts/List.astro";
+import { curly } from "../lib/curly";
+import type { DatedList, List as CountedList } from "../lib/list";
+
+export const getStaticPaths = (() => {
+  const data = import.meta.glob<CountedList & DatedList>("../data/*.json", {
+    eager: true,
+    import: "default",
+  });
+  const lists = [
+    {
+      type: "people",
+      title: "People",
+      description: "Every person in Open Book, the most named first.",
+    },
+    {
+      type: "places",
+      title: "Places",
+      description: "Every place in Open Book, the most named first.",
+    },
+    {
+      type: "groups",
+      title: "Groups",
+      description: "Every group in Open Book, by name.",
+    },
+    {
+      type: "events",
+      title: "Events",
+      description: "Every event in Open Book, in order of date.",
+    },
+    {
+      type: "periods",
+      title: "Periods",
+      description: "Every period in Open Book, in order of date.",
+    },
+  ];
+
+  return lists.map((list) => ({
+    params: { list: list.type },
+    props: { ...list, data: data[`../data/${list.type}.json`] },
+  }));
+}) satisfies GetStaticPaths;
+
+const { type, title, description, data } = Astro.props;
+const { entries = [], centuries = [] } = data;
+const empty = entries.length + centuries.length === 0;
+---
+
+<List type={type} title={title} description={description}>
+  {empty && <p>No {type} have been imported yet.</p>}
+  {entries.length > 0 && type !== "groups" && (
+    <p>
+      Most named first, by the number of verses that name them in the whole
+      Bible, according to <a href="/credits/">Theographic Bible Metadata</a>.
+    </p>
+  )}
+  {entries.length > 0 && (
+    <ul>
+      {entries.map(({ name, href, verses }) => (
+        <li>
+          <a href={href}>{curly(name)}</a> {verses && <em>{verses}</em>}
+        </li>
+      ))}
+    </ul>
+  )}
+  {centuries.length > 0 && <p>Traditional chronology</p>}
+  {centuries.map((century) => (
+    <>
+      <h2 id={century.name.toLowerCase().replaceAll(" ", "-")}>
+        {century.name}
+      </h2>
+      <DatedEntries entries={century.entries} />
+    </>
+  ))}
+</List>
