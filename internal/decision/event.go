@@ -6,11 +6,14 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+
+	"github.com/zerdaks/open-book/internal/bible"
 )
 
 var (
 	errTwoBooks  = errors.New("verses span two books")
 	errBackwards = errors.New("verses run backwards")
+	errNoChapter = errors.New("verses name a chapter that does not exist")
 )
 
 type Event struct {
@@ -35,24 +38,26 @@ type EventChoice struct {
 	EndTime     []string `yaml:"end_time"`
 }
 
-// checkVerses checks what the schema cannot, since it compares the ends of a passage.
+// checkVerses checks what the schema cannot.
 func (e Event) checkVerses() error {
-	for _, passage := range e.Verses {
-		first, last, err := ends(passage)
+	for _, text := range e.Verses {
+		passage, err := newPassage(text)
 		if err != nil {
 			return err
 		}
 
-		if first.book != last.book {
-			return fmt.Errorf("%w: %q", errTwoBooks, passage)
-		}
-
-		if last.chapter < first.chapter || last.chapter == first.chapter && last.number < first.number {
-			return fmt.Errorf("%w: %q", errBackwards, passage)
+		if err := passage.check(); err != nil {
+			return fmt.Errorf("%w: %q", err, text)
 		}
 	}
 
 	return nil
+}
+
+// passage is a range of verses, such as "Gen.15.7-21". Its first and last verse are
+// the same if it is one verse.
+type passage struct {
+	first, last verse
 }
 
 // verse is one end of a passage, such as "Gen.15.7".
@@ -62,10 +67,60 @@ type verse struct {
 	number  int
 }
 
-// ends returns the first and last verse of a passage, which are the same if it is
-// one verse. The schema has checked its form.
-func ends(passage string) (verse, verse, error) {
-	from, to, ranged := strings.Cut(passage, "-")
+// check returns the first rule that the passage breaks.
+func (p passage) check() error {
+	rules := []func() error{
+		p.isInOneBook,
+		p.runsForwards,
+		p.chaptersExist,
+	}
+
+	for _, rule := range rules {
+		if err := rule(); err != nil {
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (p passage) isInOneBook() error {
+	if p.first.book != p.last.book {
+		return errTwoBooks
+	}
+
+	return nil
+}
+
+func (p passage) runsForwards() error {
+	if p.last.chapter < p.first.chapter || p.last.chapter == p.first.chapter && p.last.number < p.first.number {
+		return errBackwards
+	}
+
+	return nil
+}
+
+func (p passage) chaptersExist() error {
+	if !p.first.chapterExists() || !p.last.chapterExists() {
+		return errNoChapter
+	}
+
+	return nil
+}
+
+func (v verse) chapterExists() bool {
+	for _, chapter := range bible.Chapters {
+		if chapter.Book.Code == v.book && chapter.Number == v.chapter {
+			return true
+		}
+	}
+
+	return false
+}
+
+// newPassage reads "Gen.15.7-21". The schema has checked its form.
+func newPassage(text string) (passage, error) {
+	from, to, ranged := strings.Cut(text, "-")
 	if !ranged {
 		to = from
 	}
@@ -77,12 +132,12 @@ func ends(passage string) (verse, verse, error) {
 
 	first, err := newVerse(start)
 	if err != nil {
-		return verse{}, verse{}, err
+		return passage{}, err
 	}
 
 	last, err := newVerse(end)
 
-	return first, last, err
+	return passage{first, last}, err
 }
 
 // newVerse takes a book, a chapter and a verse number.
