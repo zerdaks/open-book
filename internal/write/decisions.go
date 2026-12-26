@@ -12,7 +12,7 @@ import (
 
 	"go.yaml.in/yaml/v3"
 
-	"github.com/zerdaks/open-book/internal/brief"
+	"github.com/zerdaks/open-book/internal/legacybrief"
 	"github.com/zerdaks/open-book/internal/library"
 	"github.com/zerdaks/open-book/internal/vault"
 )
@@ -229,7 +229,7 @@ func ReadDecisions(fsys fs.FS) (*Decisions, error) {
 	for _, name := range names {
 		slug := strings.TrimSuffix(path.Base(name), ".yaml")
 
-		if _, _, err := brief.ParseChapter(slug); err != nil {
+		if _, _, err := legacybrief.ParseChapter(slug); err != nil {
 			return nil, fmt.Errorf("%s: %w", name, err)
 		}
 

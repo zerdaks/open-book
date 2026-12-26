@@ -7,7 +7,7 @@ import (
 
 	"go.yaml.in/yaml/v3"
 
-	"github.com/zerdaks/open-book/internal/brief"
+	"github.com/zerdaks/open-book/internal/legacybrief"
 	"github.com/zerdaks/open-book/internal/write"
 )
 
@@ -39,7 +39,7 @@ type description struct {
 // or the problems that stop them being written. It fails if the chapter is
 // not imported or has no borders file.
 func Read(fsys fs.FS, chapter string, decisions *write.Decisions) ([]Border, []string, error) {
-	if _, _, err := brief.ParseChapter(chapter); err != nil {
+	if _, _, err := legacybrief.ParseChapter(chapter); err != nil {
 		return nil, nil, fmt.Errorf("%w: %w", errChapter, err)
 	}
 

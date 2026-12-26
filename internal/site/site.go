@@ -11,8 +11,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/zerdaks/open-book/internal/brief"
 	"github.com/zerdaks/open-book/internal/graph"
+	"github.com/zerdaks/open-book/internal/legacybrief"
 	"github.com/zerdaks/open-book/internal/library"
 	"github.com/zerdaks/open-book/internal/vault"
 )
@@ -127,7 +127,7 @@ func (s site) chapters() ([]vault.Note, error) {
 			continue
 		}
 
-		book, chapter, err := brief.ParseChapter(n.Name)
+		book, chapter, err := legacybrief.ParseChapter(n.Name)
 		if err != nil {
 			return nil, fmt.Errorf("%s: %w", n.Path, err)
 		}
@@ -156,7 +156,7 @@ func (s site) chapters() ([]vault.Note, error) {
 // name repeats: "bible/genesis/12.md" for the note genesis-12.
 func pagePath(n vault.Note) string {
 	if n.IsChapter() {
-		if book, chapter, err := brief.ParseChapter(n.Name); err == nil {
+		if book, chapter, err := legacybrief.ParseChapter(n.Name); err == nil {
 			return fmt.Sprintf("bible/%s/%d.md", book.Slug(), chapter)
 		}
 	}
@@ -570,7 +570,7 @@ func (s site) indexPage(chapters []vault.Note) (Page, error) {
 	var current string
 
 	for _, c := range chapters {
-		book, chapter, err := brief.ParseChapter(c.Name)
+		book, chapter, err := legacybrief.ParseChapter(c.Name)
 		if err != nil {
 			return Page{}, fmt.Errorf("%s: %w", c.Path, err)
 		}

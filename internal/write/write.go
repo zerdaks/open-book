@@ -15,7 +15,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"github.com/zerdaks/open-book/internal/brief"
+	"github.com/zerdaks/open-book/internal/legacybrief"
 	"github.com/zerdaks/open-book/internal/library"
 	"github.com/zerdaks/open-book/internal/vault"
 )
@@ -43,7 +43,7 @@ type File struct {
 }
 
 type writer struct {
-	brief     brief.Brief
+	brief     legacybrief.Brief
 	records   records
 	decisions *Decisions
 	// existing holds the vault's note of each entity that has one.
@@ -65,7 +65,7 @@ func (w *writer) leavef(format string, args ...any) {
 // groups, events and periods it involves. notes is the vault as it is: a note
 // already there keeps its body, and a chapter its highlights. It returns an
 // error, and no notes, if a decision cannot be followed or a highlight kept.
-func Chapter(lib *library.Library, b brief.Brief, decisions *Decisions, notes []vault.Note) (Result, error) {
+func Chapter(lib *library.Library, b legacybrief.Brief, decisions *Decisions, notes []vault.Note) (Result, error) {
 	if _, ok := decisions.verses[b.Slug]; !ok {
 		return Result{}, fmt.Errorf("%w: %s has no decisions file", errDecision, b.Slug)
 	}
@@ -194,7 +194,7 @@ func (w *writer) entitiesToWrite() []*entity {
 	}
 
 	// An event Theographic lacks is in every chapter its passage touches.
-	book, number, _ := brief.ParseChapter(w.brief.Slug) // ReadDecisions has read the slug
+	book, number, _ := legacybrief.ParseChapter(w.brief.Slug) // ReadDecisions has read the slug
 	for _, e := range w.decisions.entities {
 		if slices.ContainsFunc(e.passage, func(r verseRange) bool { return r.touches(book.OSIS, number) }) {
 			involved[e] = true
@@ -225,7 +225,7 @@ func (w *writer) entitiesToWrite() []*entity {
 // decisions link and the words the user highlighted, then its
 // cross-references.
 func (w *writer) chapterNote() (File, error) {
-	book, _, err := brief.ParseChapter(w.brief.Slug)
+	book, _, err := legacybrief.ParseChapter(w.brief.Slug)
 	if err != nil {
 		return File{}, err
 	}
@@ -303,7 +303,7 @@ type span struct{ start, end int }
 
 // verse writes one verse's text with its links, each on the next use of its
 // word after the link before it.
-func (w *writer) verse(v brief.Verse, links []link) (string, error) {
+func (w *writer) verse(v legacybrief.Verse, links []link) (string, error) {
 	var b strings.Builder
 
 	decided := make([]span, 0, len(links))
@@ -362,7 +362,7 @@ func wordsIn(s, words string) []span {
 
 // listUndecidedWords lists the uses of a word the verse links elsewhere that
 // have no decision of their own, such as a second "Abram".
-func (w *writer) listUndecidedWords(v brief.Verse, links []link, decided []span) {
+func (w *writer) listUndecidedWords(v legacybrief.Verse, links []link, decided []span) {
 	for _, l := range links {
 		for _, use := range wordsIn(v.Text, l.text) {
 			if !slices.ContainsFunc(decided, func(d span) bool { return use.start < d.end && d.start < use.end }) {
@@ -398,7 +398,7 @@ func (w *writer) checkSkips() error {
 
 // listUndecidedRecords lists the entities the sources record in a verse that
 // it neither links to nor skips.
-func (w *writer) listUndecidedRecords(v brief.Verse, links []link) {
+func (w *writer) listUndecidedRecords(v legacybrief.Verse, links []link) {
 	covered := func(id string) bool {
 		return w.decisions.everywhere[id] != "" || slices.Contains(w.decisions.skips[w.brief.Slug][id], v.Number) ||
 			slices.ContainsFunc(links, func(l link) bool {

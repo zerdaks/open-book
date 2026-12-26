@@ -19,7 +19,7 @@ import (
 	"io"
 	"os"
 
-	"github.com/zerdaks/open-book/internal/brief"
+	"github.com/zerdaks/open-book/internal/legacybrief"
 	"github.com/zerdaks/open-book/internal/library"
 	"github.com/zerdaks/open-book/internal/vault"
 	"github.com/zerdaks/open-book/internal/write"
@@ -98,7 +98,7 @@ func run(args []string, stdout, stderr io.Writer, d dirs, inc io.Reader) int {
 
 // chapterNotes works out a chapter's notes without changing the vault.
 func chapterNotes(slug string, d dirs, inc io.Reader) (write.Result, error) {
-	book, chapter, err := brief.ParseChapter(slug)
+	book, chapter, err := legacybrief.ParseChapter(slug)
 	if err != nil {
 		return write.Result{}, err
 	}
@@ -110,7 +110,7 @@ func chapterNotes(slug string, d dirs, inc io.Reader) (write.Result, error) {
 		return write.Result{}, fmt.Errorf("%s: %w", d.sources, err)
 	}
 
-	b, err := brief.Gather(lib, book, chapter)
+	b, err := legacybrief.Gather(lib, book, chapter)
 	if err != nil {
 		return write.Result{}, err
 	}
