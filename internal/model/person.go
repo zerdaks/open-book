@@ -1,22 +1,22 @@
 package model
 
 type Person struct {
-	Aliases       Aliases  `yaml:"aliases"`
-	InstanceOf    string   `yaml:"instance_of"`
-	Father        Link     `yaml:"father"`
-	Mother        Link     `validate:"omitempty,nefield=Father"                                 yaml:"mother"`
-	Spouse        []Link   `yaml:"spouse"`
-	Sibling       []Link   `yaml:"sibling"`
-	DateOfBirth   Year     `yaml:"date_of_birth"`
-	DateOfDeath   Year     `validate:"omitempty,gtefield=DateOfBirth|excluded_with=DateOfBirth" yaml:"date_of_death"`
-	PlaceOfBirth  Link     `yaml:"place_of_birth"`
-	PlaceOfDeath  Link     `yaml:"place_of_death"`
-	MemberOf      []Link   `yaml:"member_of"`
-	VerseCount    int      `yaml:"verse_count"`
-	Chronology    string   `yaml:"chronology"`
-	Sources       []string `yaml:"sources"`
-	Certainty     string   `yaml:"certainty"`
-	Wikidata      string   `yaml:"wikidata"`
-	TheographicID []string `yaml:"theographic_id"`
-	TIPNRID       string   `yaml:"tipnr_id"`
+	Aliases       Aliases  `yaml:"aliases,omitempty"`
+	InstanceOf    string   `yaml:"instance_of,omitempty"`
+	Father        Link     `yaml:"father,omitempty"`
+	Mother        Link     `validate:"omitempty,nefield=Father"                                 yaml:"mother,omitempty"`
+	Spouse        []Link   `yaml:"spouse,omitempty"`
+	Sibling       []Link   `yaml:"sibling,omitempty"`
+	DateOfBirth   Year     `yaml:"date_of_birth,omitempty"`
+	DateOfDeath   Year     `validate:"omitempty,gtefield=DateOfBirth|excluded_with=DateOfBirth" yaml:"date_of_death,omitempty"`
+	PlaceOfBirth  Link     `yaml:"place_of_birth,omitempty"`
+	PlaceOfDeath  Link     `yaml:"place_of_death,omitempty"`
+	MemberOf      []Link   `yaml:"member_of,omitempty"`
+	VerseCount    int      `yaml:"verse_count,omitempty"`
+	Chronology    string   `yaml:"chronology,omitempty"`
+	Sources       []string `yaml:"sources,omitempty"`
+	Certainty     string   `yaml:"certainty,omitempty"`
+	Wikidata      string   `yaml:"wikidata,omitempty"`
+	TheographicID []string `yaml:"theographic_id,omitempty"`
+	TIPNRID       string   `yaml:"tipnr_id,omitempty"`
 }

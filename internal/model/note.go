@@ -1,9 +1,12 @@
 package model
 
 import (
+	"bytes"
 	"errors"
 	"fmt"
 	"io"
+
+	"go.yaml.in/yaml/v3"
 )
 
 var errNote = errors.New("front matter")
@@ -29,4 +32,26 @@ func LoadNote[T any](schema Schema, frontMatter []byte) (*T, error) {
 	}
 
 	return &note, nil
+}
+
+// SaveNote returns the note as Markdown, without its empty properties.
+func SaveNote[T Person | Place | Group | Event | Period | Border](note T) ([]byte, error) {
+	var markdown bytes.Buffer
+
+	markdown.WriteString("---\n")
+
+	encoder := yaml.NewEncoder(&markdown)
+	encoder.SetIndent(2)
+
+	if err := encoder.Encode(note); err != nil {
+		return nil, fmt.Errorf("%w: %w", errNote, err)
+	}
+
+	if err := encoder.Close(); err != nil {
+		return nil, fmt.Errorf("%w: %w", errNote, err)
+	}
+
+	markdown.WriteString("---\n")
+
+	return markdown.Bytes(), nil
 }

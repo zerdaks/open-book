@@ -1,11 +1,11 @@
 package model
 
 type Group struct {
-	Aliases       Aliases  `yaml:"aliases"`
-	InstanceOf    string   `yaml:"instance_of"`
-	PartOf        Link     `yaml:"part_of"`
-	Sources       []string `yaml:"sources"`
-	Certainty     string   `yaml:"certainty"`
-	Wikidata      string   `yaml:"wikidata"`
-	TheographicID []string `yaml:"theographic_id"`
+	Aliases       Aliases  `yaml:"aliases,omitempty"`
+	InstanceOf    string   `yaml:"instance_of,omitempty"`
+	PartOf        Link     `yaml:"part_of,omitempty"`
+	Sources       []string `yaml:"sources,omitempty"`
+	Certainty     string   `yaml:"certainty,omitempty"`
+	Wikidata      string   `yaml:"wikidata,omitempty"`
+	TheographicID []string `yaml:"theographic_id,omitempty"`
 }

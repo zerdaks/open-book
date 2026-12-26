@@ -5,6 +5,8 @@ import (
 	"fmt"
 	"strconv"
 	"strings"
+
+	"go.yaml.in/yaml/v3"
 )
 
 var errLink = errors.New("not a link")
@@ -77,4 +79,14 @@ func (l Link) MarshalText() ([]byte, error) {
 	}
 
 	return []byte(link), nil
+}
+
+// MarshalYAML writes a link in double quotes, as notes do.
+func (l Link) MarshalYAML() (any, error) {
+	text, err := l.MarshalText()
+	if err != nil {
+		return nil, err
+	}
+
+	return &yaml.Node{Kind: yaml.ScalarNode, Style: yaml.DoubleQuotedStyle, Value: string(text)}, nil
 }
