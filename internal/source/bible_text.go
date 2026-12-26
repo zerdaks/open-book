@@ -13,7 +13,7 @@ import (
 // Verse is one verse of the Berean Standard Bible.
 type Verse struct {
 	Chapter bible.Chapter // holds the book too
-	Number  int
+	Number  string
 	Text    string // empty if the BSB leaves the verse out
 }
 
@@ -53,10 +53,9 @@ func readVerse(line string) (Verse, error) {
 		return Verse{}, err
 	}
 
-	verse, err := strconv.Atoi(number)
-	if err != nil {
+	if _, err := strconv.Atoi(number); err != nil {
 		return Verse{}, fmt.Errorf("verse number: %w", err)
 	}
 
-	return Verse{Chapter: chapter, Number: verse, Text: fields[1]}, nil
+	return Verse{Chapter: chapter, Number: number, Text: fields[1]}, nil
 }
