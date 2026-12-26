@@ -2,11 +2,6 @@
 
 tmp
 
-# Go build output
-/bin/
-*.test
-*.out
-
 # Site
 site/node_modules/
 site/dist/
