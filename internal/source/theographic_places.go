@@ -11,22 +11,22 @@ var errNoPlace = errors.New("link to a place that is not in the file")
 
 // TheographicPlace is one place. Its lists hold other entries' IDs.
 type TheographicPlace struct {
-	ID     string                 `json:"id"` // "recgQtoCtBjbsPwAw"
-	Fields TheographicPlaceFields `json:"fields"`
+	ID     string                 `json:"id"     yaml:"id"` // "recgQtoCtBjbsPwAw"
+	Fields TheographicPlaceFields `json:"fields" yaml:"fields"`
 }
 
 type TheographicPlaceFields struct {
-	DisplayTitle string   `json:"displayTitle"` // "Abana"
-	ESVName      string   `json:"esvName"`
-	KJVName      string   `json:"kjvName"`
-	Aliases      string   `json:"aliases"`      // "Zion, Jebus, Salem, City of God"
-	OtherNames   []string `json:"otherNames"`   // places that are this one under another name
-	FeatureType  string   `json:"featureType"`  // "Water"
-	Latitude     string   `json:"latitude"`     // "33.514135"
-	Longitude    string   `json:"longitude"`    // "36.294504"
-	PartOf       []string `json:"partOf"`       // places
-	OpenBibleURI string   `json:"openBibleUri"` // "https://www.openbible.info/geo/ancient/aea17b7"
-	Verses       []string `json:"verses"`
+	DisplayTitle string   `json:"displayTitle" yaml:"display_title,omitempty"` // "Abana"
+	ESVName      string   `json:"esvName"      yaml:"esv_name,omitempty"`
+	KJVName      string   `json:"kjvName"      yaml:"kjv_name,omitempty"`
+	Aliases      string   `json:"aliases"      yaml:"aliases,omitempty"`       // "Zion, Jebus, Salem, City of God"
+	OtherNames   []string `json:"otherNames"   yaml:"other_names,omitempty"`   // places that are this one under another name
+	FeatureType  string   `json:"featureType"  yaml:"feature_type,omitempty"`  // "Water"
+	Latitude     string   `json:"latitude"     yaml:"latitude,omitempty"`      // "33.514135"
+	Longitude    string   `json:"longitude"    yaml:"longitude,omitempty"`     // "36.294504"
+	PartOf       []string `json:"partOf"       yaml:"part_of,omitempty"`       // places
+	OpenBibleURI string   `json:"openBibleUri" yaml:"openbible_uri,omitempty"` // "https://www.openbible.info/geo/ancient/aea17b7"
+	Verses       []string `json:"verses"       yaml:"-"`
 }
 
 // ReadTheographicPlaces reads theographic-places.json: a list of places.

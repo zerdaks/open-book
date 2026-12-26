@@ -1,0 +1,118 @@
+package brief
+
+import (
+	"testing"
+
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+
+	"github.com/zerdaks/open-book/internal/source"
+)
+
+func TestSave(t *testing.T) {
+	verses := []string{"left out"}
+
+	saved, err := Save(Brief{
+		Chapter: "Genesis 11",
+		Verses: []Verse{
+			{
+				Number: "28",
+				Text:   "Haran died in his native land, in Ur of the Chaldeans.",
+				Names: Names{
+					TIPNR:       []TIPNRName{{ID: "Haran@Gen.11.26-", Names: []source.TIPNRName{{Name: "Haran"}}, Occurrence: 1}},
+					Theographic: []string{"recHaran"},
+				},
+				Places:        Places{Theographic: []string{"recUr"}, OpenBible: []string{"a6cf75c"}},
+				Events:        []string{"recLifetime"},
+				RelatedVerses: []source.CrossReference{{From: "Gen.11.28", ToFirst: "Acts.7.2", ToLast: "Acts.7.4", Votes: 0}},
+			},
+			{Number: "29"},
+		},
+		Theographic: Theographic{
+			People: []source.TheographicPerson{{ID: "recHaran", Fields: source.TheographicPersonFields{Name: "Haran", BirthYear: "-2055", Verses: verses}}},
+			Places: []source.TheographicPlace{{ID: "recUr", Fields: source.TheographicPlaceFields{ESVName: "Ur", Verses: verses}}},
+			Events: []source.TheographicEvent{{ID: "recLifetime", Fields: source.TheographicEventFields{Title: "Lifetime of Terah", Verses: []string{"recVerse"}}}},
+		},
+		TIPNR: []source.TIPNREntry{{
+			ID: "Haran@Gen.11.26-", Kind: "PERSON(s)",
+			Fathers: []source.TIPNRLink{{ID: "Terah@Gen.11.24-Luk"}},
+			Forms:   []source.TIPNRForm{{Significance: "Named", Names: []source.TIPNRName{{Name: "Haran"}}, Verses: verses}},
+		}},
+		OpenBible: OpenBible{
+			AncientPlaces: []source.AncientPlace{{
+				ID: "a6cf75c", Name: "Ur 1", Verses: []source.PlaceVerse{{OSIS: "left out"}},
+				Sites: []source.Site{{ID: "m240af5", Locations: []source.Location{{LonLat: "38.784444,37.147778"}}}},
+			}},
+			ModernPlaces: []source.ModernPlace{{ID: "m240af5", Name: "Urfa", LonLat: "38.784444,37.147778"}},
+		},
+	})
+	require.NoError(t, err)
+	assert.Equal(t, `brief:
+  chapter: Genesis 11
+  verses:
+    - number: "28"
+      text: Haran died in his native land, in Ur of the Chaldeans.
+      names:
+        tipnr:
+          - id: Haran@Gen.11.26-
+            names:
+              - name: Haran
+            occurrence: 1
+        theographic:
+          - recHaran
+      places:
+        theographic:
+          - recUr
+        openbible:
+          - a6cf75c
+      events:
+        - recLifetime
+      related_verses:
+        - from: Gen.11.28
+          to_first: Acts.7.2
+          to_last: Acts.7.4
+          votes: 0
+    - number: "29"
+      text: ""
+  theographic:
+    people:
+      - id: recHaran
+        fields:
+          name: Haran
+          birth_year: "-2055"
+    places:
+      - id: recUr
+        fields:
+          esv_name: Ur
+    groups: []
+    events:
+      - id: recLifetime
+        fields:
+          title: Lifetime of Terah
+          verses:
+            - recVerse
+  tipnr:
+    - id: Haran@Gen.11.26-
+      kind: PERSON(s)
+      fathers:
+        - id: Terah@Gen.11.24-Luk
+      forms:
+        - significance: Named
+          names:
+            - name: Haran
+  openbible:
+    ancient_places:
+      - id: a6cf75c
+        name: Ur 1
+        sites:
+          - id: m240af5
+            score:
+              total: 0
+            locations:
+              - lonlat: 38.784444,37.147778
+    modern_places:
+      - id: m240af5
+        name: Urfa
+        lonlat: 38.784444,37.147778
+`, string(saved))
+}

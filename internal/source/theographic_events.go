@@ -11,20 +11,20 @@ var errNoEvent = errors.New("link to an event that is not in the file")
 
 // TheographicEvent is one event. Its lists hold other entries' IDs.
 type TheographicEvent struct {
-	ID     string                 `json:"id"` // "recSFDBpbT8HGEtyd"
-	Fields TheographicEventFields `json:"fields"`
+	ID     string                 `json:"id"     yaml:"id"` // "recSFDBpbT8HGEtyd"
+	Fields TheographicEventFields `json:"fields" yaml:"fields"`
 }
 
 type TheographicEventFields struct {
-	Title        string          `json:"title"` // "Creation of all things"
-	StartDate    TheographicDate `json:"startDate"`
-	Duration     string          `json:"duration"`     // "7D", in days, weeks, months or years
-	Participants []string        `json:"participants"` // people
-	Groups       []string        `json:"groups"`
-	Locations    []string        `json:"locations"`   // places
-	PartOf       []string        `json:"partOf"`      // events
-	Predecessor  []string        `json:"predecessor"` // the event before it
-	Verses       []string        `json:"verses"`
+	Title        string          `json:"title"        yaml:"title,omitempty"` // "Creation of all things"
+	StartDate    TheographicDate `json:"startDate"    yaml:"start_date,omitempty"`
+	Duration     string          `json:"duration"     yaml:"duration,omitempty"`     // "7D", in days, weeks, months or years
+	Participants []string        `json:"participants" yaml:"participants,omitempty"` // people
+	Groups       []string        `json:"groups"       yaml:"groups,omitempty"`
+	Locations    []string        `json:"locations"    yaml:"locations,omitempty"`   // places
+	PartOf       []string        `json:"partOf"       yaml:"part_of,omitempty"`     // events
+	Predecessor  []string        `json:"predecessor"  yaml:"predecessor,omitempty"` // the event before it
+	Verses       []string        `json:"verses"       yaml:"verses,omitempty"`
 }
 
 // ReadTheographicEvents reads theographic-events.json: a list of events.
