@@ -35,7 +35,7 @@ commit also removes what only its old version needed.
 
 ## 7. Place
 
-- [ ] 7.1 Add the place page and its map; verify that it matches, that the map's bar shows every type, that the map's buttons work, and that a region shows its borders
+- [x] 7.1 Add the place page and its map; verify that it matches, that the map's bar shows every type, that the map's buttons work, and that a region shows its borders
 
 ## 8. Group
 

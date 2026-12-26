@@ -1,18 +1,19 @@
 ---
 // A place's map, which its script opens over the page.
-import type { PlacePage } from "../lib/places";
+interface Props {
+  name: string;
+  types: string[];
+  certainty?: string;
+}
 
-type Props = PlacePage;
-
-const { title, kind, certainty } = Astro.props;
-// The map's header, such as "Settlement · Probable location".
-const about = [kind, certainty ? `${certainty} location` : undefined]
-  .filter((part) => part !== undefined)
+const { name, types, certainty } = Astro.props;
+// Such as "Region · Settlement · Probable location"
+const about = [...types, ...(certainty ? [`${certainty} location`] : [])]
   .map((part) => `${part[0].toUpperCase()}${part.slice(1)}`)
   .join(" · ");
 ---
 
-<dialog class="map" aria-label={`Map of ${title}`}>
+<dialog class="map" aria-label={`Map of ${name}`}>
   <div class="bar">
     <span>{about}</span>
     <button
@@ -26,8 +27,8 @@ const about = [kind, certainty ? `${certainty} location` : undefined]
     <button
       type="button"
       class="centre"
-      aria-label={`Back to ${title}`}
-      title={`Back to ${title}`}
+      aria-label={`Back to ${name}`}
+      title={`Back to ${name}`}
     >
       <svg viewBox="0 0 16 16" aria-hidden="true">
         <circle cx="8" cy="8" r="4.5" />

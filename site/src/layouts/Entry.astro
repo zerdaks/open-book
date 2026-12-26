@@ -51,4 +51,5 @@ const list = annotationTypes.find(({ key }) => key === type);
       <Links links={sources.map((name) => ({ name, href: "/credits/" }))} />
     </p>
   </article>
+  <slot name="map" />
 </Base>
