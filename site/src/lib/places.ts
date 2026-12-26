@@ -29,13 +29,3 @@ export interface View {
   zoom?: number;
   bounds?: [[number, number], [number, number]];
 }
-
-// The front matter of a place's page, as far as its map needs it: whether it
-// has one, and the words of the map's bar.
-export interface PlacePage {
-  title: string;
-  map?: boolean;
-  // What OpenBible.info calls it, such as "settlement" or "region".
-  kind?: string;
-  certainty?: "probable" | "possible";
-}

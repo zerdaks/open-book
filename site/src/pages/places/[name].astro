@@ -1,0 +1,70 @@
+---
+// A place: its facts, events and verses, and its map.
+import type { GetStaticPaths } from "astro";
+import LinkList from "../../components/LinkList.astro";
+import Map from "../../components/Map.astro";
+import Mentions from "../../components/Mentions.astro";
+import Entry from "../../layouts/Entry.astro";
+import type { Place } from "../../lib/place";
+
+export const getStaticPaths = (() => {
+  const places = import.meta.glob<Place>("../../data/places/*.json", {
+    eager: true,
+    import: "default",
+  });
+
+  return Object.entries(places).map(([file, place]) => ({
+    // Such as "../../data/places/ur-city.json"
+    params: { name: file.split("/").at(-1)?.replace(".json", "") },
+    props: { place },
+  }));
+}) satisfies GetStaticPaths;
+
+const { place } = Astro.props;
+const confidence = place.coordinate_confidence?.toString();
+const [latitude, longitude] = place.coordinate_location ?? [];
+const openStreetMap = `https://www.openstreetmap.org/?mlat=${latitude}&mlon=${longitude}#map=8/${latitude}/${longitude}`;
+
+const facts = [
+  { label: "Located in", links: place.located_in && [place.located_in] },
+  { label: "Contains", links: place.places_in },
+  { label: "Possibly", links: place.said_to_be_the_same_as },
+  { label: "Born here", links: place.born_here },
+  { label: "Died here", links: place.died_here },
+  { label: "Borders", links: place.borders },
+  {
+    label: "Coordinates",
+    text: place.coordinate_location && `${latitude}, ${longitude} ·`,
+    // The map's script opens the map from this link.
+    links: place.coordinate_location && [
+      { name: "View map", href: openStreetMap },
+    ],
+  },
+  {
+    label: "Confidence",
+    text: confidence && `${confidence} out of 1000`,
+    note: "from OpenBible.info",
+  },
+  { label: "Certainty", text: place.certainty },
+];
+---
+
+<Entry
+  name={place.name}
+  otherNames={place.other_names}
+  type="places"
+  label="Place"
+  facts={facts}
+  sources={place.sources}
+>
+  <LinkList id="events" heading="Events" links={place.events} />
+  <Mentions mentions={place.mentions} />
+  {place.coordinate_location && (
+    <Map
+      slot="map"
+      name={place.name}
+      types={place.types}
+      certainty={place.certainty}
+    />
+  )}
+</Entry>
