@@ -45,6 +45,29 @@ func TestCheck_VerseLinksAreReal(t *testing.T) {
 	}
 }
 
+func TestCheck_VerseRangesAreReal(t *testing.T) {
+	tests := map[string]struct {
+		link model.Link
+		want error
+	}{
+		"real":                    {model.Link{Note: "genesis-11", Verse: "v1", Text: "Genesis 11:1–2"}, nil},
+		"ends on a missing verse": {model.Link{Note: "genesis-11", Verse: "v1", Text: "Genesis 11:1–99"}, errVerseLink},
+		"backwards":               {model.Link{Note: "genesis-11", Verse: "v2", Text: "Genesis 11:2–1"}, errBackwards},
+		"no note yet":             {model.Link{Note: "acts-7", Verse: "v2", Text: "Acts 7:2–99"}, nil},
+		"no note yet, backwards":  {model.Link{Note: "acts-7", Verse: "v4", Text: "Acts 7:4–2"}, errBackwards},
+	}
+
+	chapter := model.Chapter{Text: model.ChapterText{Verses: []model.Verse{{ID: "v1"}, {ID: "v2"}}}}
+
+	for name, test := range tests {
+		notes := &Notes{
+			Chapters: map[string]model.Chapter{"genesis-11": chapter},
+			Events:   map[string]model.Event{"babel": {Verses: []model.Link{test.link}}},
+		}
+		require.ErrorIs(t, notes.Check(), test.want, name)
+	}
+}
+
 func TestCheck_EventsFollowInOrder(t *testing.T) {
 	events := func(year model.Year) *Notes {
 		return &Notes{Events: map[string]model.Event{

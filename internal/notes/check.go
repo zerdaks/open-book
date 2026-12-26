@@ -12,6 +12,7 @@ import (
 
 var (
 	errVerseLink = errors.New("link to a verse that does not exist")
+	errBackwards = errors.New("verse range runs backwards")
 	errFollows   = errors.New("dated before what it follows")
 	errWrongType = errors.New("link to the wrong type of note")
 	errLoop      = errors.New("is their own ancestor")
@@ -57,6 +58,11 @@ func (n *Notes) verseLinksAreReal() error {
 
 	for _, name := range slices.Sorted(maps.Keys(links)) {
 		for _, link := range links[name] {
+			first, last := link.Verses()
+			if last < first {
+				return fmt.Errorf("%s: %w: %q", name, errBackwards, link.Text)
+			}
+
 			chapter, ok := n.Chapters[link.Note]
 			if _, err := bible.ParseChapter(link.Note); !ok && err == nil {
 				continue
@@ -64,6 +70,10 @@ func (n *Notes) verseLinksAreReal() error {
 
 			if !slices.ContainsFunc(chapter.Text.Verses, func(v model.Verse) bool { return v.ID == link.Verse }) {
 				return fmt.Errorf("%s: %w: %q", name, errVerseLink, link.Note+"#^"+link.Verse)
+			}
+
+			if last > len(chapter.Text.Verses) {
+				return fmt.Errorf("%s: %w: %q", name, errVerseLink, link.Text)
 			}
 		}
 	}
