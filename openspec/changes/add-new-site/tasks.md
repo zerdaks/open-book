@@ -1,7 +1,7 @@
 # Tasks
 
 One pull request, with one commit for each numbered group. "Matches" means the same text,
-links, addresses and looks as `master`, for the vault and the made-up one, but for the ten
+links, addresses and looks as `master`, for the vault and the made-up one, but for the eleven
 differences in proposal.md. `just lint` and `just test` pass for every commit. Each page's
 commit also removes what only its old version needed.
 
@@ -35,8 +35,7 @@ commit also removes what only its old version needed.
 
 ## 7. Place
 
-- [ ] 7.1 Give `Place` in `internal/pages` the one type that the map's bar shows; verify with tests of a settlement among other types, a region, another type, and only "special"
-- [ ] 7.2 Add the place page and its map; verify that it matches, that the map's buttons work, and that a region shows its borders
+- [ ] 7.1 Add the place page and its map; verify that it matches, that the map's bar shows every type, that the map's buttons work, and that a region shows its borders
 
 ## 8. Group
 
@@ -53,7 +52,7 @@ commit also removes what only its old version needed.
 ## 11. Finish
 
 - [ ] 11.1 Delete the layouts, styles, scripts, settings and comments that no page uses any more; verify that `just run` and `just build` work
-- [ ] 11.2 Compare every page with `master`; verify that only the ten differences remain
+- [ ] 11.2 Compare every page with `master`; verify that only the eleven differences remain
 
 ## Workflow follow-up
 
