@@ -33,10 +33,13 @@ func TestSave(t *testing.T) {
 			Places: []source.TheographicPlace{{ID: "recUr", Fields: source.TheographicPlaceFields{ESVName: "Ur", Verses: verses}}},
 			Events: []source.TheographicEvent{{ID: "recLifetime", Fields: source.TheographicEventFields{Title: "Lifetime of Terah", Verses: []string{"recVerse"}}}},
 		},
-		TIPNR: []source.TIPNREntry{{
-			ID: "Haran@Gen.11.26-", Kind: "PERSON(s)",
-			Fathers: []source.TIPNRLink{{ID: "Terah@Gen.11.24-Luk"}},
-			Forms:   []source.TIPNRForm{{Significance: "Named", Names: []source.TIPNRName{{Name: "Haran"}}, Verses: verses}},
+		TIPNR: []TIPNREntry{{
+			TIPNREntry: source.TIPNREntry{
+				ID: "Haran@Gen.11.26-", Kind: "PERSON(s)",
+				Fathers: []source.TIPNRLink{{ID: "Terah@Gen.11.24-Luk"}},
+				Forms:   []source.TIPNRForm{{Significance: "Named", Names: []source.TIPNRName{{Name: "Haran"}}, Verses: verses}},
+			},
+			SharesNameWith: []Namesake{{ID: "Haran@1Ch.23.9", Description: "Levite living at the time of Divided Monarchy"}},
 		}},
 		OpenBible: OpenBible{
 			AncientPlaces: []source.AncientPlace{{
@@ -101,6 +104,9 @@ func TestSave(t *testing.T) {
         - significance: Named
           names:
             - name: Haran
+      shares_name_with:
+        - id: Haran@1Ch.23.9
+          description: Levite living at the time of Divided Monarchy
   openbible:
     ancient_places:
       - id: a6cf75c

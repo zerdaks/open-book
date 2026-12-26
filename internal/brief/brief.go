@@ -6,12 +6,12 @@ import "github.com/zerdaks/open-book/internal/source"
 // Brief is what the sources say about one chapter: its verses, then the entry of
 // everyone and everything they name.
 type Brief struct {
-	Chapter     string              `yaml:"chapter"` // "Genesis 11"
-	Verses      []Verse             `yaml:"verses"`
-	Theographic Theographic         `yaml:"theographic"`
-	TIPNR       []source.TIPNREntry `yaml:"tipnr"`
-	OpenBible   OpenBible           `yaml:"openbible"`
-	Names       map[string]string   `yaml:"names"` // "Terah" or "Gen.11.26", by each Theographic ID in the brief
+	Chapter     string            `yaml:"chapter"` // "Genesis 11"
+	Verses      []Verse           `yaml:"verses"`
+	Theographic Theographic       `yaml:"theographic"`
+	TIPNR       []TIPNREntry      `yaml:"tipnr"`
+	OpenBible   OpenBible         `yaml:"openbible"`
+	Names       map[string]string `yaml:"names"` // "Terah" or "Gen.11.26", by each Theographic ID in the brief
 }
 
 type Theographic struct {
@@ -19,6 +19,19 @@ type Theographic struct {
 	Places []source.TheographicPlace  `yaml:"places"`
 	Groups []source.TheographicGroup  `yaml:"groups"`
 	Events []source.TheographicEvent  `yaml:"events"`
+}
+
+type TIPNREntry struct {
+	source.TIPNREntry `yaml:",inline"`
+
+	SharesNameWith []Namesake `yaml:"shares_name_with,omitempty"`
+}
+
+// Namesake is another TIPNR entry with the same name, whatever its kind: the
+// place "Haran@Gen.11.31-Act" for the person "Haran@Gen.11.26-".
+type Namesake struct {
+	ID          string `yaml:"id"`
+	Description string `yaml:"description,omitempty"` // a place has none, so its OpenBibleName
 }
 
 type OpenBible struct {
