@@ -10,14 +10,14 @@ var errNoGroup = errors.New("link to a group that is not in the file")
 
 // TheographicGroup is one group of people. Its lists hold other entries' IDs.
 type TheographicGroup struct {
-	ID     string                 `json:"id"` // "rechHR2dYztVvgNWa"
-	Fields TheographicGroupFields `json:"fields"`
+	ID     string                 `json:"id"     yaml:"id"` // "rechHR2dYztVvgNWa"
+	Fields TheographicGroupFields `json:"fields" yaml:"fields"`
 }
 
 type TheographicGroupFields struct {
-	Name    string   `json:"groupName"` // "Tribe of Levi"
-	Members []string `json:"members"`   // people
-	PartOf  []string `json:"partOf"`    // groups
+	Name    string   `json:"groupName" yaml:"name,omitempty"`    // "Tribe of Levi"
+	Members []string `json:"members"   yaml:"members,omitempty"` // people
+	PartOf  []string `json:"partOf"    yaml:"part_of,omitempty"` // groups
 }
 
 // ReadTheographicGroups reads theographic-people-groups.json: a list of groups.

@@ -1,0 +1,53 @@
+// Package brief holds what the sources say about one chapter, and writes it as YAML.
+package brief
+
+import "github.com/zerdaks/open-book/internal/source"
+
+// Brief is what the sources say about one chapter: its verses, then the entry of
+// everyone and everything they name.
+type Brief struct {
+	Chapter     string              `yaml:"chapter"` // "Genesis 11"
+	Verses      []Verse             `yaml:"verses"`
+	Theographic Theographic         `yaml:"theographic"`
+	TIPNR       []source.TIPNREntry `yaml:"tipnr"`
+	OpenBible   OpenBible           `yaml:"openbible"`
+}
+
+type Theographic struct {
+	People []source.TheographicPerson `yaml:"people"`
+	Places []source.TheographicPlace  `yaml:"places"`
+	Groups []source.TheographicGroup  `yaml:"groups"`
+	Events []source.TheographicEvent  `yaml:"events"`
+}
+
+type OpenBible struct {
+	AncientPlaces []source.AncientPlace `yaml:"ancient_places"`
+	ModernPlaces  []source.ModernPlace  `yaml:"modern_places"`
+}
+
+// Verse gives the IDs of the entries that the sources name in it.
+type Verse struct {
+	Number        string                  `yaml:"number"`
+	Text          string                  `yaml:"text"` // empty if the BSB leaves the verse out
+	Names         Names                   `yaml:"names,omitempty"`
+	Places        Places                  `yaml:"places,omitempty"`
+	Events        []string                `yaml:"events,omitempty"` // Theographic's
+	RelatedVerses []source.CrossReference `yaml:"related_verses,omitempty"`
+}
+
+type Names struct {
+	TIPNR       []TIPNRName `yaml:"tipnr,omitempty"`       // places too
+	Theographic []string    `yaml:"theographic,omitempty"` // people and groups
+}
+
+// TIPNRName is one use of a name in a verse.
+type TIPNRName struct {
+	ID         string             `yaml:"id"`
+	Names      []source.TIPNRName `yaml:"names"`                // as the translations spell it here
+	Occurrence int                `yaml:"occurrence,omitempty"` // 2 for its second use in the verse, or 0 if TIPNR does not say
+}
+
+type Places struct {
+	Theographic []string `yaml:"theographic,omitempty"`
+	OpenBible   []string `yaml:"openbible,omitempty"` // ancient places
+}

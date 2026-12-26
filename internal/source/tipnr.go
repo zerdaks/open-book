@@ -18,39 +18,39 @@ var capitalized = regexp.MustCompile(`^\P{L}*\p{Lu}`)
 
 // TIPNREntry is one person, place or other name in TIPNR.
 type TIPNREntry struct {
-	ID            string // "Aaron@Exo.4.14-Heb"
-	Kind          string // "PERSON(s)", "PLACE", "PLACE+PERSON", "OTHER" or "EXCLUDED OTHER"
-	Description   string // "High Priest living at the time of Egypt and Wilderness"
-	OpenBibleName string // places only: "Abel-beth-maacah"
-	Summary       string // one sentence, with tags
-	Briefest      string // "High Priest"
-	Ambiguity     string // a link to TIPNR's notes on an unclear family link, or empty
-	Tribe         string // people only: "Tribe of Levi"
-	Fathers       []TIPNRLink
-	Mothers       []TIPNRLink
-	Siblings      []TIPNRLink
-	Partners      []TIPNRLink
-	Offspring     []TIPNRLink
-	Forms         []TIPNRForm
+	ID            string      `yaml:"id"`                       // "Aaron@Exo.4.14-Heb"
+	Kind          string      `yaml:"kind,omitempty"`           // "PERSON(s)", "PLACE", "PLACE+PERSON", "OTHER" or "EXCLUDED OTHER"
+	Description   string      `yaml:"description,omitempty"`    // "High Priest living at the time of Egypt and Wilderness"
+	OpenBibleName string      `yaml:"openbible_name,omitempty"` // places only: "Abel-beth-maacah"
+	Summary       string      `yaml:"summary,omitempty"`        // one sentence, with tags
+	Briefest      string      `yaml:"briefest,omitempty"`       // "High Priest"
+	Ambiguity     string      `yaml:"ambiguity,omitempty"`      // a link to TIPNR's notes on an unclear family link, or empty
+	Tribe         string      `yaml:"tribe,omitempty"`          // people only: "Tribe of Levi"
+	Fathers       []TIPNRLink `yaml:"fathers,omitempty"`
+	Mothers       []TIPNRLink `yaml:"mothers,omitempty"`
+	Siblings      []TIPNRLink `yaml:"siblings,omitempty"`
+	Partners      []TIPNRLink `yaml:"partners,omitempty"`
+	Offspring     []TIPNRLink `yaml:"offspring,omitempty"`
+	Forms         []TIPNRForm `yaml:"forms,omitempty"`
 }
 
 // TIPNRLink is a link to a relative.
 type TIPNRLink struct {
-	ID   string // "Canaan@Gen.9.18-1Ch"
-	Mark string // "a" ancestor, "d" of a group, "f" founder, "?" uncertain
+	ID   string `yaml:"id"`             // "Canaan@Gen.9.18-1Ch"
+	Mark string `yaml:"mark,omitempty"` // "a" ancestor, "d" of a group, "f" founder, "?" uncertain
 }
 
 // TIPNRForm is one form of an entry's name.
 type TIPNRForm struct {
-	Significance string // "Named", "Greek"
-	Names        []TIPNRName
-	Verses       []string // "Exo.7.10b" is its second use there; "LXX." is the Septuagint
+	Significance string      `yaml:"significance,omitempty"` // "Named", "Greek"
+	Names        []TIPNRName `yaml:"names,omitempty"`
+	Verses       []string    `yaml:"-"` // "Exo.7.10b" is its second use there; "LXX." is the Septuagint
 }
 
 // TIPNRName is one spelling of a form of a name.
 type TIPNRName struct {
-	Name         string // "Abiah"
-	Translations string // "KJV" or "ESV,NIV", or empty if they all agree
+	Name         string `yaml:"name,omitempty"`         // "Abiah"
+	Translations string `yaml:"translations,omitempty"` // "KJV" or "ESV,NIV", or empty if they all agree
 }
 
 // ReadTIPNR reads tipnr.txt: notes, then the entries, then more notes.

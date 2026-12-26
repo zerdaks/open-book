@@ -12,10 +12,10 @@ import (
 
 // CrossReference points from one verse to another, or to a range of verses.
 type CrossReference struct {
-	From    string // "Gen.12.1"
-	ToFirst string
-	ToLast  string // the same as ToFirst when it points to one verse
-	Votes   int    // how relevant readers find it; can be negative
+	From    string `yaml:"from,omitempty"` // "Gen.12.1"
+	ToFirst string `yaml:"to_first,omitempty"`
+	ToLast  string `yaml:"to_last,omitempty"` // the same as ToFirst when it points to one verse
+	Votes   int    `yaml:"votes"`             // how relevant readers find it; can be negative
 }
 
 // ReadCrossReferences reads cross-references.zip: a header, then one cross-reference per line.

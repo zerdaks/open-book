@@ -11,28 +11,28 @@ var errNoPerson = errors.New("family link to a person who is not in the file")
 
 // TheographicPerson is one person. Its lists hold other entries' IDs.
 type TheographicPerson struct {
-	ID     string                  `json:"id"` // "reccdFYIq50NyxNej"
-	Fields TheographicPersonFields `json:"fields"`
+	ID     string                  `json:"id"     yaml:"id"` // "reccdFYIq50NyxNej"
+	Fields TheographicPersonFields `json:"fields" yaml:"fields"`
 }
 
 type TheographicPersonFields struct {
-	Name                   string          `json:"name"`         // "Abiram"
-	DisplayTitle           string          `json:"displayTitle"` // "Abiram (son of Eliab)"
-	AlsoCalled             string          `json:"alsoCalled"`   // "Ner,Jehiel"
-	Surname                string          `json:"surname"`      // "Iscariot"
-	Gender                 string          `json:"gender"`       // "Male"
-	BirthYear              TheographicDate `json:"birthYear"`
-	DeathYear              TheographicDate `json:"deathYear"`
-	BirthPlace             []string        `json:"birthPlace"`
-	DeathPlace             []string        `json:"deathPlace"`
-	Father                 []string        `json:"father"`
-	Mother                 []string        `json:"mother"`
-	Partners               []string        `json:"partners"`
-	Siblings               []string        `json:"siblings"`
-	HalfSiblingsSameFather []string        `json:"halfSiblingsSameFather"`
-	HalfSiblingsSameMother []string        `json:"halfSiblingsSameMother"`
-	MemberOf               []string        `json:"memberOf"` // groups
-	Verses                 []string        `json:"verses"`
+	Name                   string          `json:"name"                   yaml:"name,omitempty"`          // "Abiram"
+	DisplayTitle           string          `json:"displayTitle"           yaml:"display_title,omitempty"` // "Abiram (son of Eliab)"
+	AlsoCalled             string          `json:"alsoCalled"             yaml:"also_called,omitempty"`   // "Ner,Jehiel"
+	Surname                string          `json:"surname"                yaml:"surname,omitempty"`       // "Iscariot"
+	Gender                 string          `json:"gender"                 yaml:"gender,omitempty"`        // "Male"
+	BirthYear              TheographicDate `json:"birthYear"              yaml:"birth_year,omitempty"`
+	DeathYear              TheographicDate `json:"deathYear"              yaml:"death_year,omitempty"`
+	BirthPlace             []string        `json:"birthPlace"             yaml:"birth_place,omitempty"`
+	DeathPlace             []string        `json:"deathPlace"             yaml:"death_place,omitempty"`
+	Father                 []string        `json:"father"                 yaml:"father,omitempty"`
+	Mother                 []string        `json:"mother"                 yaml:"mother,omitempty"`
+	Partners               []string        `json:"partners"               yaml:"partners,omitempty"`
+	Siblings               []string        `json:"siblings"               yaml:"siblings,omitempty"`
+	HalfSiblingsSameFather []string        `json:"halfSiblingsSameFather" yaml:"half_siblings_same_father,omitempty"`
+	HalfSiblingsSameMother []string        `json:"halfSiblingsSameMother" yaml:"half_siblings_same_mother,omitempty"`
+	MemberOf               []string        `json:"memberOf"               yaml:"member_of,omitempty"` // groups
+	Verses                 []string        `json:"verses"                 yaml:"-"`
 }
 
 // ReadTheographicPeople reads theographic-people.json: a list of people.
