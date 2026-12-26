@@ -8,7 +8,7 @@ import (
 	"strings"
 )
 
-// Problem is one way a note breaks the conventions in agent/conventions.md.
+// Problem is one thing wrong with a note.
 type Problem struct {
 	// Path is the note's path within the vault.
 	Path string

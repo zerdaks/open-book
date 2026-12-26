@@ -52,7 +52,7 @@ could not run; `write` then changes nothing. Each command's own documentation, i
 ## The decisions file
 
 `docs/decisions/<book>-<chapter>.yaml` holds the chapter's decisions, in the form of
-[internal/write/decisions.schema.yaml](../internal/write/decisions.schema.yaml), which says what each field
+[internal/write/decisions.schema.yaml](../../../internal/write/decisions.schema.yaml), which says what each field
 holds and which `just write` checks. Every imported chapter has one, empty if the
 chapter names nobody.
 
@@ -175,7 +175,7 @@ an article about that happening; if not, leave it out. The article decides what 
 not the agent.
 
 - Name the event as the article is titled, and give it `wikipedia`, `verses` and
-  `wikidata`, in the form of [decisions.schema.yaml](../internal/write/decisions.schema.yaml). Check the
+  `wikidata`, in the form of [decisions.schema.yaml](../../../internal/write/decisions.schema.yaml). Check the
   passage against the Berean Standard Bible. Genesis 15:7–21 has no Theographic event;
   Wikipedia's "Covenant of the pieces" covers it.
 - If a Theographic event already covers the happening, give it the article's `wikidata`
@@ -264,7 +264,7 @@ change, like a first import.
 
 `just write` writes the notes, except border notes, which the agent writes, and
 `just check` enforces their form. Each note type has a JSON Schema in
-[internal/model](../internal/model), such as `person.schema.yaml`, that lists every
+[internal/model](../../../internal/model), such as `person.schema.yaml`, that lists every
 property its notes can have, with its Wikidata property; `just check` validates each
 note against it. The example notes in
 `internal/vault/testdata/vault/` show one of each type but a border.
