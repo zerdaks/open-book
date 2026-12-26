@@ -25,4 +25,5 @@ A border description names places along a region's edge, such as Joshua 15:1-12.
 list or a journey is not one. The text need not close the border: the map does. Take the
 places and their order from the passage alone, not from your own knowledge.
 
-Skip a border if you are unsure the passage gives enough to draw it.
+Skip a border if you are unsure the passage gives enough to draw it, such as Issachar's in
+Joshua 19:22, which gives only one stretch.
