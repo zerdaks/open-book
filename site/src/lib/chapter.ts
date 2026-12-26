@@ -1,10 +1,10 @@
-// What a chapter's page shows, from internal/pages/chapter.go.
+// What a chapter's page shows, from internal/pages/chapter.go and margin.go.
 export interface Chapter {
   name: string;
   description: string;
   previous?: ChapterLink;
   next?: ChapterLink;
-  verses: { number: string; text: VersePart[] }[];
+  verses: { number: string; text: VersePart[]; margin?: Margin }[];
 }
 
 // It has no address if the chapter is not in the vault.
@@ -17,6 +17,14 @@ export interface VersePart {
   text: string;
   href?: string;
   highlighted?: boolean;
+}
+
+// What stands beside a verse.
+export interface Margin {
+  periods?: { name: string; href: string }[];
+  events?: { name: string; href: string }[];
+  // A verse has no address if its chapter is not in the vault.
+  related?: { name: string; href?: string; score?: number }[];
 }
 
 // Returns a verse's parts, with neighbours that are highlighted alike together,

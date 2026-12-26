@@ -1,0 +1,50 @@
+---
+// What stands beside a verse: its periods, its events and its related verses.
+import type { Margin } from "../lib/chapter";
+import { curly } from "../lib/curly";
+
+interface Props {
+  margin: Margin;
+}
+
+const { periods = [], events = [], related = [] } = Astro.props.margin;
+
+// Fewer where periods or events already take the room beside a short verse
+const room = periods.length + events.length > 0 ? 1 : 3;
+const hidden = Math.max(related.length - room, 0);
+---
+
+<ul>
+  {periods.map(({ name, href }) => (
+    <li>
+      <a href={href} title="Period">
+        {curly(name)}
+      </a>
+    </li>
+  ))}
+  {events.map(({ name, href }) => (
+    <li>
+      <a href={href} title="Event">
+        {curly(name)}
+      </a>
+    </li>
+  ))}
+  {related.slice(0, room).map(({ name, href, score }) => (
+    <li>
+      {href ? <a href={href}>{name}</a> : <em>{name}</em>}
+      {hidden === 0 && score !== undefined && ` (${score})`}
+    </li>
+  ))}{" "}
+  {hidden > 0 && (
+    <li>
+      +{hidden}
+      <ul>
+        {related.map(({ name, href, score }) => (
+          <li>
+            {href ? <a href={href}>{name}</a> : <em>{name}</em>} {score}
+          </li>
+        ))}
+      </ul>
+    </li>
+  )}
+</ul>
