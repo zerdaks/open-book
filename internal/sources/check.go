@@ -307,7 +307,7 @@ func (s *Sources) verses() map[string]bool {
 	verses := make(map[string]bool, len(s.BibleText))
 
 	for _, verse := range s.BibleText {
-		verses[fmt.Sprintf("%s.%d.%d", verse.Chapter.Book.Code, verse.Chapter.Number, verse.Number)] = true
+		verses[fmt.Sprintf("%s.%d.%s", verse.Chapter.Book.Code, verse.Chapter.Number, verse.Number)] = true
 	}
 
 	return verses

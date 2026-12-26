@@ -16,8 +16,8 @@ func TestCheck_CrossReferenceVersesAreReal(t *testing.T) {
 	check := func(from, first, last string) error {
 		return (&Sources{
 			BibleText: []source.Verse{
-				{Chapter: matthew17, Number: 20, Text: "Because you have so little faith"},
-				{Chapter: matthew17, Number: 21},
+				{Chapter: matthew17, Number: "20", Text: "Because you have so little faith"},
+				{Chapter: matthew17, Number: "21"},
 			},
 			CrossReferences: map[string][]source.CrossReference{from: {{From: from, ToFirst: first, ToLast: last}}},
 		}).Check()
@@ -37,7 +37,7 @@ func TestCheck_TheographicVersesAreReal(t *testing.T) {
 
 	check := func(verse string) error {
 		return (&Sources{
-			BibleText: []source.Verse{{Chapter: matthew17, Number: 20}},
+			BibleText: []source.Verse{{Chapter: matthew17, Number: "20"}},
 			TheographicVerses: map[string]source.TheographicVerse{
 				"rec1": {ID: "rec1", Fields: source.TheographicVerseFields{OSISRef: verse}},
 			},
@@ -54,7 +54,7 @@ func TestCheck_AncientPlaceVersesAreReal(t *testing.T) {
 
 	check := func(verses ...source.PlaceVerse) error {
 		return (&Sources{
-			BibleText:     []source.Verse{{Chapter: matthew17, Number: 20}},
+			BibleText:     []source.Verse{{Chapter: matthew17, Number: "20"}},
 			AncientPlaces: map[string]source.AncientPlace{"a1": {ID: "a1", Verses: verses}},
 		}).Check()
 	}
@@ -69,7 +69,7 @@ func TestCheck_TIPNRVersesAreReal(t *testing.T) {
 
 	check := func(verses ...string) error {
 		return (&Sources{
-			BibleText: []source.Verse{{Chapter: exodus7, Number: 10}},
+			BibleText: []source.Verse{{Chapter: exodus7, Number: "10"}},
 			TIPNR: map[string]source.TIPNREntry{
 				"Aaron@Exo.4.14-Heb": {Forms: []source.TIPNRForm{{Verses: verses}}},
 			},
@@ -105,7 +105,7 @@ func TestCheck_LinksAreReal(t *testing.T) {
 	genesis12, err := bible.ParseChapter("genesis-12")
 	require.NoError(t, err)
 
-	bibleText := []source.Verse{{Chapter: genesis12, Number: 1}}
+	bibleText := []source.Verse{{Chapter: genesis12, Number: "1"}}
 	person, place, group, event, verse := []string{"recPerson"}, []string{"recPlace"}, []string{"recGroup"}, []string{"recEvent"}, []string{"recVerse"}
 
 	good := &Sources{

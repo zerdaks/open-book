@@ -25,8 +25,8 @@ func TestLoad(t *testing.T) {
 
 	assert.Equal(t, &Sources{
 		BibleText: []source.Verse{
-			{Chapter: genesis12, Number: 1, Text: "Then the LORD said"},
-			{Chapter: genesis12, Number: 2, Text: "I will make you"},
+			{Chapter: genesis12, Number: "1", Text: "Then the LORD said"},
+			{Chapter: genesis12, Number: "2", Text: "I will make you"},
 		},
 		TheographicPeople: map[string]source.TheographicPerson{
 			"rec1": {ID: "rec1", Fields: source.TheographicPersonFields{Name: "Abraham"}},
