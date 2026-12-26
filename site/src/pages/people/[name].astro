@@ -10,15 +10,17 @@ import { curly } from "../../lib/curly";
 import type { Person } from "../../lib/person";
 
 export const getStaticPaths = (() => {
-  const people = import.meta.glob<Person>("../../data/people/*.json", {
+  // Read as text, since Vite cannot parse a family tree of over about 62 generations.
+  const people = import.meta.glob<string>("../../data/people/*.json", {
     eager: true,
     import: "default",
+    query: "?raw",
   });
 
-  return Object.entries(people).map(([file, person]) => ({
+  return Object.entries(people).map(([file, json]) => ({
     // Such as "../../data/people/abraham.json"
     params: { name: file.split("/").at(-1)?.replace(".json", "") },
-    props: { person },
+    props: { person: JSON.parse(json) as Person },
   }));
 }) satisfies GetStaticPaths;
 
