@@ -47,7 +47,7 @@ commit also removes what only its old version needed.
 
 ## 10. Credits and the sitemap
 
-- [ ] 10.1 Add the credits page, and list every page in `sitemap.xml`; verify that both match
+- [x] 10.1 Add the credits page, and list every page in `sitemap.xml`; verify that both match
 
 ## 11. Finish
 
