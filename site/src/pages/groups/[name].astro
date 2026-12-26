@@ -1,0 +1,43 @@
+---
+// A group: its facts, events, periods and verses.
+import type { GetStaticPaths } from "astro";
+import LinkList from "../../components/LinkList.astro";
+import Mentions from "../../components/Mentions.astro";
+import Entry from "../../layouts/Entry.astro";
+import type { Group } from "../../lib/group";
+
+export const getStaticPaths = (() => {
+  const groups = import.meta.glob<Group>("../../data/groups/*.json", {
+    eager: true,
+    import: "default",
+  });
+
+  return Object.entries(groups).map(([file, group]) => ({
+    // Such as "../../data/groups/hebrews.json"
+    params: { name: file.split("/").at(-1)?.replace(".json", "") },
+    props: { group },
+  }));
+}) satisfies GetStaticPaths;
+
+const { group } = Astro.props;
+
+const facts = [
+  { label: "Members", links: group.members },
+  { label: "Part of", links: group.part_of && [group.part_of] },
+  { label: "Has parts", links: group.subgroups },
+  { label: "Certainty", text: group.certainty },
+];
+---
+
+<Entry
+  name={group.name}
+  otherNames={group.other_names}
+  type="groups"
+  label="Group"
+  facts={facts}
+  sources={group.sources}
+>
+  <LinkList id="events" heading="Events" links={group.events} />
+  <LinkList id="periods" heading="Periods" links={group.periods} />
+  <Mentions mentions={group.mentions} />
+</Entry>
