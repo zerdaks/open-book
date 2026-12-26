@@ -1,3 +1,4 @@
+// Package library reads the files the vault is imported from.
 package library
 
 import (

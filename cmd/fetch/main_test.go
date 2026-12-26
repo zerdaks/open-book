@@ -2,80 +2,96 @@ package main
 
 import (
 	"bytes"
-	"encoding/json"
 	"io/fs"
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"path/filepath"
 	"testing"
-	"time"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-
-	"github.com/zerdaks/open-book/internal/library"
 )
 
-// testWeb downloads from server at a fixed time.
-func testWeb(server *httptest.Server, files ...library.File) web {
-	return web{
-		client: server.Client(),
-		now:    func() time.Time { return time.Date(2026, 12, 11, 15, 0, 0, 0, time.UTC) },
-		files:  files,
-	}
-}
+// serve returns the address of a server with /good, /cut-off, which ends
+// early, and nothing else.
+func serve(t *testing.T) string {
+	t.Helper()
 
-// fetch downloads every file, prints its checksum, and writes the manifest.
-func TestFetch(t *testing.T) {
-	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
-		_, _ = w.Write([]byte("contents"))
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/good":
+			_, _ = w.Write([]byte("new"))
+		case "/cut-off":
+			w.Header().Set("Content-Length", "100")
+			_, _ = w.Write([]byte("new"))
+		default:
+			http.NotFound(w, r)
+		}
 	}))
 	t.Cleanup(server.Close)
 
-	var stdout, stderr bytes.Buffer
-	dir := t.TempDir()
+	return server.URL
+}
 
-	code := run(t.Context(), []string{dir}, &stdout, &stderr, testWeb(server,
-		library.File{Source: "A", Name: "a.txt", URL: server.URL + "/a"},
-		library.File{Source: "B", Name: "b.txt", URL: server.URL + "/b"}))
+// contents returns what each file in dir holds, by name.
+func contents(t *testing.T, dir string) map[string]string {
+	t.Helper()
 
-	assert.Equal(t, exitOK, code, stderr.String())
-	assert.Contains(t, stdout.String(), dir+"/a.txt  sha256 ")
-	assert.Contains(t, stdout.String(), dir+": 2 files, recorded in manifest.json\n")
-
-	data, err := fs.ReadFile(os.DirFS(dir), library.ManifestName)
+	entries, err := os.ReadDir(dir)
 	require.NoError(t, err)
 
-	var records []library.Record
-	require.NoError(t, json.Unmarshal(data, &records))
-	require.Len(t, records, 2)
-	assert.Equal(t, "b.txt", records[1].Name)
-	assert.Equal(t, "2026-12-11", records[1].Downloaded)
+	got := map[string]string{}
+
+	for _, entry := range entries {
+		data, err := fs.ReadFile(os.DirFS(dir), entry.Name())
+		require.NoError(t, err)
+
+		got[entry.Name()] = string(data)
+	}
+
+	return got
 }
 
-// fetch stops at a failed download and leaves the manifest alone.
-func TestFetch_Failure(t *testing.T) {
-	server := httptest.NewServer(http.NotFoundHandler())
-	t.Cleanup(server.Close)
+func TestRun(t *testing.T) {
+	url := serve(t)
+	dir := filepath.Join(t.TempDir(), "tmp", "sources")
 
-	var stdout, stderr bytes.Buffer
-	dir := t.TempDir()
+	for range 2 { // into a new folder, then over the old files
+		var stdout bytes.Buffer
 
-	code := run(t.Context(), []string{dir}, &stdout, &stderr,
-		testWeb(server, library.File{Source: "A", Name: "a.txt", URL: server.URL + "/a"}))
-
-	assert.Equal(t, exitError, code)
-	assert.Contains(t, stderr.String(), "a.txt: unexpected HTTP status 404")
-	assert.Contains(t, stderr.String(), "manifest.json was not updated; run fetch again")
-
-	_, err := fs.Stat(os.DirFS(dir), library.ManifestName)
-	assert.ErrorIs(t, err, fs.ErrNotExist)
+		require.NoError(t, run(t.Context(), nil, &stdout, dir, []file{{"a.txt", url + "/good"}, {"b.txt", url + "/good"}}))
+		assert.Equal(t, dir+"/a.txt\n"+dir+"/b.txt\n", stdout.String())
+		assert.Equal(t, map[string]string{"a.txt": "new", "b.txt": "new"}, contents(t, dir))
+	}
 }
 
-// more than one argument prints the usage.
-func TestFetch_Usage(t *testing.T) {
-	var stdout, stderr bytes.Buffer
+func TestRun_Usage(t *testing.T) {
+	require.ErrorIs(t, run(t.Context(), []string{"tmp"}, nil, "", nil), errUsage)
+}
 
-	assert.Equal(t, exitError, run(t.Context(), []string{"a", "b"}, &stdout, &stderr, web{}))
-	assert.Equal(t, usage+"\n", stderr.String())
+func TestRun_FailedDownload(t *testing.T) {
+	tests := map[string]struct {
+		path, want string
+	}{
+		"missing": {path: "/missing", want: "b.txt: download: 404 Not Found from "},
+		"cut off": {path: "/cut-off", want: "b.txt: download: unexpected EOF"},
+	}
+
+	for name, test := range tests {
+		t.Run(name, func(t *testing.T) {
+			url := serve(t)
+			dir := t.TempDir()
+
+			for _, old := range []string{"a.txt", "b.txt", "c.txt"} {
+				require.NoError(t, os.WriteFile(filepath.Join(dir, old), []byte("old"), 0o600))
+			}
+
+			err := run(t.Context(), nil, &bytes.Buffer{}, dir,
+				[]file{{"a.txt", url + "/good"}, {"b.txt", url + test.path}, {"c.txt", url + "/good"}})
+
+			require.ErrorContains(t, err, test.want)
+			assert.Equal(t, map[string]string{"a.txt": "new", "b.txt": "old", "c.txt": "old"}, contents(t, dir))
+		})
+	}
 }

@@ -1,10 +1,8 @@
-<!-- The download date and checksum come from tmp/sources/manifest.json. A section with
-nothing in it holds "None.". -->
+<!-- A section with nothing in it holds "None.". -->
 
 # <Chapter>
 
-Imported <date> from <sources>. Verse text from the <translation>, `<file>` downloaded <date>,
-SHA-256 `<checksum>`.
+Imported <date> from <sources>. Verse text from the <translation>.
 
 ## Conflicts
 

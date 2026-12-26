@@ -2,7 +2,7 @@
 
 Imported 2026-12-13 from Theographic Bible Metadata, OpenBible.info Bible Geocoding,
 OpenBible.info Cross References and TIPNR, with item IDs from Wikidata. Verse text from the
-Berean Standard Bible, `bsb.txt` downloaded 2026-12-11, SHA-256 `2ac3af1d…`.
+Berean Standard Bible.
 
 ## Conflicts
 
