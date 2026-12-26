@@ -3,11 +3,13 @@ import { sitemap } from "./sitemap";
 
 test("lists every page at its full address", () => {
   const files = [
-    "./index.md",
-    "./credits.md",
+    "../data/home.json",
+    "../data/people.json",
+    "../data/bible/genesis/12.json",
+    "./[list].astro",
+    "./credits.astro",
+    "./index.astro",
     "./privacy.astro",
-    "./bible/genesis/12.md",
-    "./people/index.md",
   ];
 
   expect(sitemap(files, new URL("https://example.com"))).toBe(

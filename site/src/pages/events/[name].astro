@@ -46,14 +46,10 @@ const facts = [
   facts={facts}
   sources={event.sources}
 >
-  {event.verses.length > 0 && (
-    <>
-      <h2 id="verses">Verses</h2>
-      <p>
-        <Links links={event.verses} />
-      </p>
-    </>
-  )}
+  <h2 id="verses">Verses</h2>
+  <p>
+    <Links links={event.verses} />
+  </p>
   <Timeline
     name={event.name}
     when={event.when}

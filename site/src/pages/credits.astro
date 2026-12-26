@@ -1,0 +1,15 @@
+---
+// The credits page, from CREDITS.md.
+import { compiledContent } from "../../../CREDITS.md";
+import Base from "../layouts/Base.astro";
+
+// Without its own heading, which Base writes
+const credits = (await compiledContent()).replace(/<h1.*?<\/h1>/s, "");
+---
+
+<Base
+  title="Credits"
+  description="The sources Open Book is built from, with their authors, licences and links."
+>
+  <Fragment set:html={credits} />
+</Base>
