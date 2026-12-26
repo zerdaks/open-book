@@ -20,17 +20,8 @@ just install
 just run
 ```
 
+To read or edit the notes, open `vault/` in Obsidian.
+
 ## Layout
 
 Go code follows the common [project layout](https://github.com/golang-standards/project-layout) convention.
-
-| Path        | Holds                                     |
-| ----------- | ----------------------------------------- |
-| `vault/`    | the Obsidian vault: open it in Obsidian   |
-| `site/`     | the Astro reading site                    |
-| `cmd/`      | one command per `just` recipe             |
-| `internal/` | Go code the commands share                |
-| `agent/`    | import rules, schemas, decisions, reports |
-| `hooks/`    | the git pre-push hook                     |
-| `.claude/`  | Claude settings, hooks and skills         |
-| `openspec/` | specs and changes                         |
