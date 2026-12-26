@@ -1,0 +1,35 @@
+---
+// An event among the events around it, or a period among the periods. It is left
+// out if there are no others.
+import { curly } from "../lib/curly";
+import type { DatedEntry } from "../lib/list";
+
+interface Props {
+  name: string;
+  when?: string;
+  before: DatedEntry[];
+  after: DatedEntry[];
+}
+
+const { name, when, before, after } = Astro.props;
+const entries = [...before, { name, when, href: undefined }, ...after];
+---
+
+{entries.length > 1 && (
+  <>
+    <h2 id="timeline">Timeline</h2>
+    {entries.some(({ when }) => when) && <p>Traditional chronology</p>}
+    <ol>
+      {entries.map(({ name, when, href }) => (
+        <li>
+          {when && <em>{when}</em>}{" "}
+          {href ? (
+            <a href={href}>{curly(name)}</a>
+          ) : (
+            <strong>{curly(name)}</strong>
+          )}
+        </li>
+      ))}
+    </ol>
+  </>
+)}
