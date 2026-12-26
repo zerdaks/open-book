@@ -14,6 +14,7 @@ import (
 
 var (
 	errVerseLink = errors.New("link to a verse that does not exist")
+	errVerseText = errors.New("link text does not start with its verse")
 	errBackwards = errors.New("verse range runs backwards")
 	errFollows   = errors.New("dated before what it follows")
 	errWrongType = errors.New("link to the wrong type of note")
@@ -28,6 +29,7 @@ var (
 func (n *Notes) Check() error {
 	rules := []func() error{
 		n.verseLinksAreReal,
+		n.verseLinksShowTheirVerse,
 		n.eventsFollowInOrder,
 		n.periodsFollowInOrder,
 		n.familyLinksAreToPeople,
@@ -100,6 +102,27 @@ func withRangeEnds(links []model.Link) []model.Link {
 
 	return all
 }
+
+// verseLinksShowTheirVerse allows more after the verse, such as the end of a range.
+func (n *Notes) verseLinksShowTheirVerse() error {
+	links := n.verseLinks()
+
+	for _, name := range slices.Sorted(maps.Keys(links)) {
+		for _, link := range links[name] {
+			chapter, _ := bible.ParseChapter(link.Note) // verseLinksAreReal refuses a link to no chapter
+			verse := fmt.Sprintf("%s %d:%s", chapter.Book.Name, chapter.Number, strings.TrimPrefix(link.Verse, "v"))
+
+			rest, ok := strings.CutPrefix(link.Text, verse)
+			if !ok || startsWithDigit.MatchString(rest) { // "Genesis 11:31" is not verse 3
+				return fmt.Errorf("%s: %w: %q, not %q", name, errVerseText, link.Text, verse)
+			}
+		}
+	}
+
+	return nil
+}
+
+var startsWithDigit = regexp.MustCompile(`^\d`)
 
 // verseLinks returns each note's links to verses.
 func (n *Notes) verseLinks() map[string][]model.Link {
