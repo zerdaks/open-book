@@ -38,6 +38,8 @@ beside it, by the old site's rules:
 - An event is beside the first verse of each passage it covers in the chapter, with its range,
   such as "Tower of Babel (1–9)".
 - A period is beside the first verse that any of its events covers.
+- Several events or periods beside a verse are in the order of `EventsInOrder` and
+  `PeriodsInOrder`, which the old site did not do.
 - Related verses keep the note's order, each with its score, and with no link if the chapter
   is not in the vault.
 

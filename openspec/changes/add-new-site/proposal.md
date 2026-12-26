@@ -32,7 +32,7 @@ vault/ --> internal/notes --> internal/pages   --> cmd/site --> JSON --> site/
 
 The header, footer, dark mode and privacy page stay as they are.
 
-Nine differences from the old site are kept, and no others:
+Ten differences from the old site are kept, and no others:
 
 - The events and periods of a person or group are two lists, not one.
 - The previous and next chapters are those of the Bible, without a link if they are not in
@@ -47,6 +47,8 @@ Nine differences from the old site are kept, and no others:
 - The column of dates is as wide for events as for periods, in the lists and the timelines. On
   the old site it is narrower for events, so a date such as "1491 BC to 1490 BC" takes two lines
   and can overlap the next one.
+- Events or periods beside the same verse are in order of date, as in their lists. On the old
+  site they are in order of their file names.
 
 Left out: new features, such as the maps of events in `add-map-layer`, and the old code behind
 `just import`, `just write` and `just borders`.
