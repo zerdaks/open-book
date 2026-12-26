@@ -1,97 +1,99 @@
+set quiet
+
 BOLD := `printf "\033[1m"`
 RED := `printf "\033[31m"`
 RESET := `printf "\033[0m"`
 
 [private]
 default:
-    @just --list
+    just --list
 
 # Install dependencies
 [group('setup')]
 install: githooks
-    @brew install go
-    @brew install betterleaks # the pre-push hook's secret scan
-    @brew install shellcheck # run by `just lint`
-    @brew install jq # run by .claude/hooks/openspec-summary.sh
-    @brew install node # runs the site, its checks and its tests, and provides npm for openspec
-    @npm install -g @fission-ai/openspec
-    @go install github.com/mfridman/tparse@latest
-    @curl -sSfL https://golangci-lint.run/install.sh | sh -s -- -b $(go env GOPATH)/bin v2.15.0
-    @cd site && npm ci
+    brew install go
+    brew install betterleaks # the pre-push hook's secret scan
+    brew install shellcheck # run by `just lint`
+    brew install jq # run by .claude/hooks/openspec-summary.sh
+    brew install node # runs the site, its checks and its tests, and provides npm for openspec
+    npm install -g @fission-ai/openspec
+    go install github.com/mfridman/tparse@latest
+    curl -sSfL https://golangci-lint.run/install.sh | sh -s -- -b $(go env GOPATH)/bin v2.15.0
+    cd site && npm ci
 
 # Install Git hooks
 [group('setup')]
 [private]
 githooks:
-    @git config core.hooksPath hooks
+    git config core.hooksPath hooks
 
 # Update dependencies
 [group('setup')]
 update:
-    @echo "{{RED}}{{BOLD}}Updating dependencies...{{RESET}}"
-    @go get -u -t ./... # -t includes test-only dependencies such as testify
-    @go mod tidy
-    @cd site && npm update
+    echo "{{RED}}{{BOLD}}Updating dependencies...{{RESET}}"
+    go get -u -t ./... # -t includes test-only dependencies such as testify
+    go mod tidy
+    cd site && npm update
 
 # Run tests
 [group('dev')]
 test:
-    @echo "{{RED}}{{BOLD}}Running Go tests...{{RESET}}"
-    @go test -count=1 -cover ./... -json | tparse -progress -format plain # -count=1 disables test caching
-    @echo "{{RED}}{{BOLD}}Running TypeScript tests...{{RESET}}"
-    @cd site && npm test -- --coverage
+    echo "{{RED}}{{BOLD}}Running Go tests...{{RESET}}"
+    go test -count=1 -cover ./... -json | tparse -progress -format plain # -count=1 disables test caching
+    echo "{{RED}}{{BOLD}}Running TypeScript tests...{{RESET}}"
+    cd site && npm test -- --coverage
 
 # Lint, type-check and check formatting
 [group('dev')]
 lint:
-    @echo "{{RED}}{{BOLD}}Linting code...{{RESET}}"
-    @# golangci-lint runs go vet among its defaults.
-    @golangci-lint run ./...
-    @cd site && npm run lint
-    @cd site && npm run check
-    @cd site && npx prettier --check src eslint.config.js astro.config.mjs vitest.config.ts
-    @git ls-files '*.sh' '*.bash' '*hooks/*' | xargs shellcheck
+    echo "{{RED}}{{BOLD}}Linting code...{{RESET}}"
+    # golangci-lint runs go vet among its defaults.
+    golangci-lint run ./...
+    cd site && npm run lint
+    cd site && npm run check
+    cd site && npx prettier --check src eslint.config.js astro.config.mjs vitest.config.ts
+    git ls-files '*.sh' '*.bash' '*hooks/*' | xargs shellcheck
 
 # Write the site's pages from the vault, then run the site locally
 [group('dev')]
 run:
-    @echo "{{RED}}{{BOLD}}Writing the site's pages...{{RESET}}"
-    @go run ./cmd/site
-    @cd site && ASTRO_TELEMETRY_DISABLED=1 npm run start
+    echo "{{RED}}{{BOLD}}Writing the site's pages...{{RESET}}"
+    go run ./cmd/site
+    cd site && ASTRO_TELEMETRY_DISABLED=1 npm run start
 
 # Write the site's pages from the vault, then build the site into site/dist
 [group('dev')]
 build:
-    @echo "{{RED}}{{BOLD}}Writing the site's pages...{{RESET}}"
-    @go run ./cmd/site
-    @cd site && ASTRO_TELEMETRY_DISABLED=1 npm run build
+    echo "{{RED}}{{BOLD}}Writing the site's pages...{{RESET}}"
+    go run ./cmd/site
+    cd site && ASTRO_TELEMETRY_DISABLED=1 npm run build
 
 # Download every source into tmp/sources
 [group('vault')]
 fetch:
-    @echo "{{RED}}{{BOLD}}Fetching sources...{{RESET}}"
-    @go run ./cmd/fetch
+    echo "{{RED}}{{BOLD}}Fetching sources...{{RESET}}"
+    go run ./cmd/fetch
 
 # Gather what the sources say about one chapter, such as genesis-12, into tmp/briefs
 [group('vault')]
 import chapter:
-    @echo "{{RED}}{{BOLD}}Gathering {{chapter}}...{{RESET}}"
-    @go run ./cmd/import {{chapter}}
+    echo "{{RED}}{{BOLD}}Gathering {{chapter}}...{{RESET}}"
+    go run ./cmd/import {{chapter}}
 
 # Write one chapter's notes, such as genesis-12, from the sources and agent/decisions
 [group('vault')]
 write chapter:
-    @echo "{{RED}}{{BOLD}}Writing {{chapter}}...{{RESET}}"
-    @go run ./cmd/write {{chapter}}
+    echo "{{RED}}{{BOLD}}Writing {{chapter}}...{{RESET}}"
+    go run ./cmd/write {{chapter}}
 
 # Write one imported chapter's border notes, such as genesis-10, from agent/borders
 [group('vault')]
 borders chapter:
-    @echo "{{RED}}{{BOLD}}Writing the borders of {{chapter}}...{{RESET}}"
-    @go run ./cmd/borders {{chapter}}
+    echo "{{RED}}{{BOLD}}Writing the borders of {{chapter}}...{{RESET}}"
+    go run ./cmd/borders {{chapter}}
 
 # Check the vault against the conventions
 [group('vault')]
 check:
-    @echo "{{RED}}{{BOLD}}Checking the vault...{{RESET}}"
-    @go run ./cmd/check
+    echo "{{RED}}{{BOLD}}Checking the vault...{{RESET}}"
+    go run ./cmd/check
