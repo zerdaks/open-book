@@ -86,12 +86,6 @@ write chapter:
     echo "{{RED}}{{BOLD}}Writing {{chapter}}...{{RESET}}"
     go run ./cmd/write {{chapter}}
 
-# Write one imported chapter's border notes, such as genesis-10, from agent/borders
-[group('vault')]
-borders chapter:
-    echo "{{RED}}{{BOLD}}Writing the borders of {{chapter}}...{{RESET}}"
-    go run ./cmd/borders {{chapter}}
-
 # Check the vault against the conventions
 [group('vault')]
 check:

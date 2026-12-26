@@ -83,7 +83,8 @@ properties:
       followed_by: Followed by
   verses:
     description: >-
-      Links to verses. A chapter's events and borders are derived, never stored.
+      Links to verses, one for each run, such as "[[numbers-34#^v3|Numbers 34:3–12]]". A
+      chapter's events and borders are derived, never stored.
     $ref: common.schema.yaml#/$defs/verses
     x-wikidata: P958
     x-gap:

@@ -176,9 +176,7 @@ func (s *Schema) problems(err *jsonschema.ValidationError, doc any) []SchemaProb
 	}
 
 	if !isGroup(err.ErrorKind) {
-		if f := s.formAt(err.SchemaURL); f != "" && len(at) == 0 {
-			return []SchemaProblem{{nil, "the file must be " + f}}
-		} else if f != "" {
+		if f := s.formAt(err.SchemaURL); f != "" {
 			return []SchemaProblem{s.formProblem(at, f, doc)}
 		}
 	}

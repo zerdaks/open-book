@@ -23,8 +23,9 @@ The agent imports one chapter at a time. For Genesis 12, from the repository roo
 6. Write the report, `agent/reports/genesis-12.md` (see [The report](#the-report)), and
    leave everything uncommitted for review.
 
-The agent writes the decisions and the report, and never a note. Every fact comes from
-the sources below, through `just write`: the agent never adds one from its own
+The agent writes the decisions and the report, and never a note but a border's, which
+`/add-borders` has it write once the chapter is imported. Every other note's facts come
+from the sources below, through `just write`: the agent never adds one from its own
 knowledge, even one it is sure of.
 
 `just write` and `just check` exit with 1 when they list something, and with 2 when they
@@ -188,9 +189,8 @@ not the agent.
 
 Every import writes a report to `agent/reports/<book>-<chapter>.md`, in the form of
 [schemas/report.md](schemas/report.md), committed with the chapter, so the reasons for its
-decisions remain on record. It is the agent's only prose. `/add-borders` writes its own,
-`agent/reports/<book>-<chapter>-borders.md`, in the form of
-[schemas/borders-report.md](schemas/borders-report.md).
+decisions remain on record. It is the agent's only prose for a chapter. `/add-borders`
+writes no report: it logs each border, with any doubts, in `docs/borders.md`.
 
 Show the user each conflict in the same form, up to what wiki says. The user can overrule
 anything the agent settled.
@@ -201,10 +201,10 @@ An import is reviewed as one change: the notes, the decisions file and the repor
 together, uncommitted, or on a branch if the user asks. The agent commits nothing itself.
 
 A correction is a changed decision, never an edit to a note's properties or verses, which
-the next `just write` would undo. The user corrects the decisions file, or asks the
-agent to, runs `just write` again, and the report records the correction or the
-conflict's decision with its reason. The user's commit accepts the chapter; only committed
-content is part of the vault.
+the next `just write` would undo. Only a border note is corrected in the note itself. The
+user corrects the decisions file, or asks the agent to, runs `just write` again, and the
+report records the correction or the conflict's decision with its reason. The user's
+commit accepts the chapter; only committed content is part of the vault.
 
 ## Importing a chapter again
 
@@ -217,7 +217,8 @@ change, like a first import.
 
 ## The notes
 
-`just write` writes the notes and `just check` enforces their form. Each note type has a JSON Schema in
+`just write` writes the notes, except border notes, which the agent writes, and
+`just check` enforces their form. Each note type has a JSON Schema in
 [internal/model](../internal/model), such as `person.schema.yaml`, that lists every
 property its notes can have, with its Wikidata property; `just check` validates each
 note against it. The example notes in

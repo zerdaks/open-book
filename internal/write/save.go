@@ -34,21 +34,3 @@ func Save(dir string, files []File) (int, error) {
 
 	return written, nil
 }
-
-// Remove removes notes, by their paths within the vault at dir. It cannot
-// remove a file outside the vault.
-func Remove(dir string, paths []string) error {
-	root, err := os.OpenRoot(dir)
-	if err != nil {
-		return err //nolint:wrapcheck // the error names the folder
-	}
-	defer func() { _ = root.Close() }()
-
-	for _, p := range paths {
-		if err := root.Remove(p); err != nil {
-			return err //nolint:wrapcheck // the error names the file
-		}
-	}
-
-	return nil
-}

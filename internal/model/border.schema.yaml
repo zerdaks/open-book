@@ -16,7 +16,8 @@ properties:
       - "One value, where P31 takes several."
   verses:
     description: >-
-      Links to verses. A chapter's events and borders are derived, never stored.
+      Links to verses, one for each run, such as "[[numbers-34#^v3|Numbers 34:3–12]]". A
+      chapter's events and borders are derived, never stored.
     $ref: common.schema.yaml#/$defs/verses
     x-wikidata: P958
     x-gap:
@@ -32,8 +33,9 @@ properties:
       borders: Borders
   border_places:
     description: >-
-      The places the border passes, each with a note, in the order the text names them.
-      Not location, since a border is no event. The project's own.
+      The places the border passes, each with a note and listed once, in order along one
+      line around the region, the last joining back to the first. Not location, since a
+      border is no event. The project's own.
     $ref: common.schema.yaml#/$defs/outline
   style:
     description: >-
