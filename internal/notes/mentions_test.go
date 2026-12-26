@@ -10,13 +10,13 @@ import (
 
 func TestMentions(t *testing.T) {
 	levi, judah := model.Link{Note: "levi"}, model.Link{Note: "judah"}
-	genesis4 := model.Verse{Number: 1, ID: "v1", Links: []model.Link{levi}}
+	genesis4 := model.Verse{Number: "1", ID: "v1", Links: []model.Link{levi}}
 	genesis34 := []model.Verse{
-		{Number: 25, ID: "v25", Links: []model.Link{levi, judah, levi}},
-		{Number: 26, ID: "v26", Links: []model.Link{judah}},
-		{Number: 30, ID: "v30", Links: []model.Link{levi}},
+		{Number: "25", ID: "v25", Links: []model.Link{levi, judah, levi}},
+		{Number: "26", ID: "v26", Links: []model.Link{judah}},
+		{Number: "30", ID: "v30", Links: []model.Link{levi}},
 	}
-	exodus2 := model.Verse{Number: 1, ID: "v1", Text: "a daughter of [[levi|Levi]]", Links: []model.Link{levi}}
+	exodus2 := model.Verse{Number: "1", ID: "v1", Text: "a daughter of [[levi|Levi]]", Links: []model.Link{levi}}
 	all := &Notes{Chapters: map[string]model.Chapter{
 		"exodus-2":   {Aliases: model.Aliases{"Exodus 2"}, Text: model.ChapterText{Verses: []model.Verse{exodus2}}},
 		"genesis-34": {Aliases: model.Aliases{"Genesis 34"}, Text: model.ChapterText{Verses: genesis34}},

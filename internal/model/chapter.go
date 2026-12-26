@@ -17,7 +17,7 @@ type ChapterText struct {
 }
 
 type Verse struct {
-	Number int
+	Number string
 	ID     string // such as "v1"
 	Text   string
 	Links  []Link
@@ -87,7 +87,7 @@ func (v Verse) Parts() []Part {
 
 // CrossReference is a link such as "- Verse 1: [[acts-2#^v6|Acts 2:6]] (24)".
 type CrossReference struct {
-	Verse int
+	Verse string
 	Link  Link
 	Score *int // nil if it has none
 }

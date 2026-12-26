@@ -42,7 +42,7 @@ func TestNewPlace(t *testing.T) {
 		Chapters: map[string]model.Chapter{
 			"genesis-10": {},
 			"genesis-11": {Aliases: model.Aliases{"Genesis 11"}, Text: model.ChapterText{Verses: []model.Verse{
-				{Number: 31, ID: "v31", Text: "to go to [[canaan-land|Canaan]]", Links: []model.Link{canaan}},
+				{Number: "31", ID: "v31", Text: "to go to [[canaan-land|Canaan]]", Links: []model.Link{canaan}},
 			}}},
 		},
 	}

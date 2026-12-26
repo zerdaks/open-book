@@ -29,8 +29,8 @@ func readVerse(line string) Verse {
 	var verse Verse
 
 	first, rest, _ := strings.Cut(line, " ")
-	if number, err := strconv.Atoi(first); err == nil {
-		verse.Number = number
+	if _, err := strconv.Atoi(first); err == nil {
+		verse.Number = first
 		line = rest
 	}
 
@@ -56,7 +56,11 @@ func readVerse(line string) Verse {
 // readReferences reads "- Verse 1: [[acts-2#^v6|Acts 2:6]] (24), [[...]] (3)".
 func readReferences(line string) []CrossReference {
 	row, _, _ := strings.Cut(line, ":")
-	verse, _ := strconv.Atoi(strings.TrimPrefix(row, "- Verse "))
+
+	verse := strings.TrimPrefix(row, "- Verse ")
+	if number, _ := strconv.Atoi(verse); number == 0 {
+		verse = "" // not a verse number
+	}
 
 	parts := strings.Split(line, "[[")
 	references := make([]CrossReference, 0, len(parts)-1)

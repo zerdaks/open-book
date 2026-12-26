@@ -32,7 +32,7 @@ func TestNewGroup(t *testing.T) {
 		},
 		Chapters: map[string]model.Chapter{
 			"genesis-14": {Aliases: model.Aliases{"Genesis 14"}, Text: model.ChapterText{Verses: []model.Verse{
-				{Number: 13, ID: "v13", Text: "Abram the [[hebrews|Hebrew]]", Links: []model.Link{{Note: "hebrews"}}},
+				{Number: "13", ID: "v13", Text: "Abram the [[hebrews|Hebrew]]", Links: []model.Link{{Note: "hebrews"}}},
 			}}},
 		},
 	}

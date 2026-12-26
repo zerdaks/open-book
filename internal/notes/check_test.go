@@ -17,7 +17,7 @@ func TestCheck(t *testing.T) {
 
 func TestCheck_VerseLinksAreReal(t *testing.T) {
 	text := func(links ...model.Link) model.ChapterText {
-		return model.ChapterText{Verses: []model.Verse{{Number: 1, ID: "v1", Links: links}}}
+		return model.ChapterText{Verses: []model.Verse{{Number: "1", ID: "v1", Links: links}}}
 	}
 
 	chapters := func(link model.Link) *Notes {
