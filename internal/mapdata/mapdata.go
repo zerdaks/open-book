@@ -3,7 +3,6 @@ package mapdata
 
 import (
 	"cmp"
-	"fmt"
 	"slices"
 
 	"github.com/zerdaks/open-book/internal/model"
@@ -39,7 +38,7 @@ const (
 )
 
 // Places returns every place that has coordinates, by address.
-func Places(all *notes.Notes) ([]Place, error) {
+func Places(all *notes.Notes) []Place {
 	places := make([]Place, 0, len(all.Places)) // not nil
 
 	for file, place := range all.Places {
@@ -47,11 +46,7 @@ func Places(all *notes.Notes) ([]Place, error) {
 			continue
 		}
 
-		kind, err := kindOf(place.PlaceType)
-		if err != nil {
-			return nil, fmt.Errorf("%s: %w", file, err)
-		}
-
+		kind := kindOf(place.PlaceType)
 		outlines := outlinesOf(all, file)
 
 		places = append(places, Place{
@@ -68,7 +63,7 @@ func Places(all *notes.Notes) ([]Place, error) {
 
 	slices.SortFunc(places, func(a, b Place) int { return cmp.Compare(a.Href, b.Href) })
 
-	return places, nil
+	return places
 }
 
 // outlinesOf leaves out a border with a place that has no coordinates.

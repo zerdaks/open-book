@@ -1,6 +1,9 @@
 package pages
 
-import "github.com/zerdaks/open-book/internal/notes"
+import (
+	"github.com/zerdaks/open-book/internal/model"
+	"github.com/zerdaks/open-book/internal/notes"
+)
 
 // Mention is a verse that names the page's person, place or group.
 type Mention struct {
@@ -20,7 +23,7 @@ func newMentions(all *notes.Notes, file string) []Mention {
 	mentions := make([]Mention, 0, len(found)) // not nil
 
 	for _, mention := range found {
-		parts := mention.Verse.Parts()
+		parts := model.Verse{Text: mention.Verse.Plain()}.Parts() // a mention shows no highlights
 		text := make([]MentionPart, 0, len(parts))
 
 		for _, part := range parts {

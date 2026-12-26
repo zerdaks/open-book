@@ -24,9 +24,7 @@ func TestKindOf(t *testing.T) {
 		{[]string{"tree", "special"}, Other},
 	}
 	for _, tt := range tests {
-		got, err := kindOf(tt.types)
-		require.NoError(t, err)
-		assert.Equal(t, tt.want, got, tt.types)
+		assert.Equal(t, tt.want, kindOf(tt.types), tt.types)
 	}
 }
 
