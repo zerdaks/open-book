@@ -54,17 +54,17 @@ lint:
     cd site && npx prettier --check src eslint.config.js astro.config.mjs vitest.config.ts
     git ls-files '*.sh' '*.bash' '*hooks/*' | xargs shellcheck
 
-# Write the site's pages from the vault, then run the site locally
+# Write the site's page data from the vault, then run the site locally
 [group('dev')]
 run:
-    echo "{{RED}}{{BOLD}}Writing the site's pages...{{RESET}}"
+    echo "{{RED}}{{BOLD}}Writing the site's page data...{{RESET}}"
     go run ./cmd/site
     cd site && ASTRO_TELEMETRY_DISABLED=1 npm run start
 
-# Write the site's pages from the vault, then build the site into site/dist
+# Write the site's page data from the vault, then build the site into site/dist
 [group('dev')]
 build:
-    echo "{{RED}}{{BOLD}}Writing the site's pages...{{RESET}}"
+    echo "{{RED}}{{BOLD}}Writing the site's page data...{{RESET}}"
     go run ./cmd/site
     cd site && ASTRO_TELEMETRY_DISABLED=1 npm run build
 
@@ -89,5 +89,5 @@ write chapter:
 # Check the vault and the decisions
 [group('vault')]
 check:
-    echo "{{RED}}{{BOLD}}Checking the vault...{{RESET}}"
+    echo "{{RED}}{{BOLD}}Checking the vault and the decisions...{{RESET}}"
     go run ./cmd/check
