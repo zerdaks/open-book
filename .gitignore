@@ -6,7 +6,7 @@ tmp
 site/node_modules/
 site/dist/
 site/.astro/
-# written by just build
+# written by just run and just build
 site/src/data/
 site/public/places.json
 
