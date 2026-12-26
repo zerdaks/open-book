@@ -187,13 +187,58 @@ not the agent.
 
 ## The report
 
-Every import writes a report to `agent/reports/<book>-<chapter>.md`, in the form of
-[schemas/report.md](schemas/report.md), committed with the chapter, so the reasons for its
-decisions remain on record. It is the agent's only prose for a chapter. `/add-borders`
-writes no report: it logs each border, with any doubts, in `docs/borders.md`.
+Every import writes a report to `agent/reports/<book>-<chapter>.md`, in the form below,
+committed with the chapter, so the reasons for its decisions remain on record. It is the
+agent's only prose for a chapter. `/add-borders` writes no report: it logs each border,
+with any doubts, in `docs/borders.md`.
 
 Show the user each conflict in the same form, up to what wiki says. The user can overrule
 anything the agent settled.
+
+A section with nothing in it holds "None.".
+
+```markdown
+# <Chapter>
+
+Imported <date> from <sources>. Verse text from the <translation>.
+
+## Conflicts
+
+### <number>. <verse>
+
+> <the passage, with the word in bold>
+
+<What is open, and a question.>
+
+- **A:** <choice> ← my pick
+- **B:** <choice>
+
+**Wiki:** <what it says, with links>
+
+**Sources:** <what each source says>
+
+**Decision:** <the user's answer, or _undecided_>
+
+## Settled
+
+- <note or name>, <property or verse>: <what differs>. <What the agent chose, and why.>
+
+## Gaps
+
+- <note>, <property>: no source states it. Checked: <sources>.
+
+## Lookups
+
+- <note>, <verse>: settled by <link to the page>.
+
+## Events from Wikipedia
+
+- <event>, <passage>: [<article title>](<link to the article>).
+
+## Corrections
+
+- <note>, <property>: was <old>, now <new>. Reason: <why>.
+```
 
 ## Review
 
