@@ -1,98 +1,117 @@
-// Command fetch downloads every source file into folder, which defaults to
-// "tmp/sources", and records each file's download day and SHA-256 checksum in
-// its manifest.json.
+// Command fetch downloads the source files into tmp/sources. It stops at the
+// first download that fails, and keeps the old copy of that file.
 //
 // Usage:
 //
-//	fetch [folder]
+//	fetch
 //
-// It stops at the first failure, leaving the manifest of the last complete
-// fetch, and exits 2.
+// It exits 1 if it cannot download or write a file, or is given arguments.
 package main
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
 	"os"
 	"time"
-
-	"github.com/zerdaks/open-book/internal/library"
 )
 
-// Exit codes, shared with the other commands.
 const (
-	exitOK    = 0
-	exitError = 2
+	stepBible   = "https://raw.githubusercontent.com/STEPBible/STEPBible-Data/master/"
+	theographic = "https://raw.githubusercontent.com/robertrouse/theographic-bible-metadata/master/json/"
+	geocoding   = "https://raw.githubusercontent.com/openbibleinfo/Bible-Geocoding-Data/main/data/"
 )
 
-const usage = "usage: fetch [folder]"
-
-// web is what fetch downloads with.
-type web struct {
-	client *http.Client
-	now    func() time.Time
-	files  []library.File
+// file is a source file: its name in tmp/sources and where it is published.
+type file struct {
+	name, url string
 }
+
+var files = []file{
+	{"bsb.txt", "https://bereanbible.com/bsb.txt"},
+	{"tipnr.txt", stepBible + "Proper%20Nouns/TIPNR%20-%20Translators%20Individualised%20Proper%20Names" +
+		"%20with%20all%20References%20-%20STEPBible.org%20CC%20BY.txt"},
+	{"theographic-people.json", theographic + "people.json"},
+	{"theographic-people-groups.json", theographic + "peopleGroups.json"},
+	{"theographic-places.json", theographic + "places.json"},
+	{"theographic-events.json", theographic + "events.json"},
+	{"theographic-verses.json", theographic + "verses.json"},
+	{"cross-references.zip", "https://a.openbible.info/data/cross-references.zip"},
+	{"geocoding-ancient.jsonl", geocoding + "ancient.jsonl"},
+	{"geocoding-modern.jsonl", geocoding + "modern.jsonl"},
+}
+
+var errUsage = errors.New("usage: fetch")
 
 func main() {
-	os.Exit(run(context.Background(), os.Args[1:], os.Stdout, os.Stderr, web{
-		client: &http.Client{Timeout: 10 * time.Minute},
-		now:    time.Now,
-		files:  library.Files,
-	}))
+	if err := run(context.Background(), os.Args[1:], os.Stdout, "tmp/sources", files); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
 }
 
-// run downloads the files and writes the manifest.
-func run(ctx context.Context, args []string, stdout, stderr io.Writer, w web) int {
-	if len(args) > 1 {
-		printf(stderr, "%s\n", usage)
-
-		return exitError
+// run downloads the files into dir, in order, up to the first that fails.
+func run(ctx context.Context, args []string, stdout io.Writer, dir string, files []file) error {
+	if len(args) > 0 {
+		return errUsage
 	}
 
-	dir := "tmp/sources"
-	if len(args) == 1 {
-		dir = args[0]
+	if err := os.MkdirAll(dir, 0o750); err != nil {
+		return fmt.Errorf("create folder: %w", err)
 	}
 
-	records := make([]library.Record, 0, len(w.files))
+	root, err := os.OpenRoot(dir)
+	if err != nil {
+		return fmt.Errorf("open folder: %w", err)
+	}
+	defer func() { _ = root.Close() }()
 
-	for _, f := range w.files {
-		record, err := library.Fetch(ctx, w.client, f, dir, w.now())
-		if err != nil {
-			printf(stderr, "fetch: %v\n%s/%s was not updated; run fetch again\n", err, dir, library.ManifestName)
+	client := &http.Client{Timeout: 10 * time.Minute}
 
-			return exitError
+	for _, f := range files {
+		if err = download(ctx, client, root, f); err != nil {
+			return fmt.Errorf("%s: %w", f.name, err)
 		}
 
-		printf(stdout, "%s/%s  sha256 %s\n", dir, f.Name, record.SHA256)
-
-		records = append(records, record)
+		_, _ = fmt.Fprintf(stdout, "%s/%s\n", dir, f.name)
 	}
 
-	if err := library.WriteManifest(dir, records); err != nil {
-		printf(stderr, "fetch: %v\n", err)
-
-		return exitError
-	}
-
-	printf(stdout, "%s: %s, recorded in %s\n", dir, count(len(records), "file"), library.ManifestName)
-
-	return exitOK
+	return nil
 }
 
-// count returns n and the noun, plural unless n is 1, such as "12 files".
-func count(n int, noun string) string {
-	if n != 1 {
-		noun += "s"
+// download replaces the old copy of f only once the new one is complete.
+func download(ctx context.Context, client *http.Client, root *os.Root, f file) error {
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, f.url, nil)
+	if err != nil {
+		return fmt.Errorf("request: %w", err)
 	}
 
-	return fmt.Sprintf("%d %s", n, noun)
-}
+	resp, err := client.Do(req)
+	if err != nil {
+		return fmt.Errorf("download: %w", err)
+	}
+	defer func() { _ = resp.Body.Close() }()
 
-// printf writes to w, ignoring errors: a failed terminal write has nowhere to go.
-func printf(w io.Writer, format string, args ...any) {
-	_, _ = fmt.Fprintf(w, format, args...)
+	if resp.StatusCode != http.StatusOK {
+		return fmt.Errorf("download: %s from %s", resp.Status, f.url)
+	}
+
+	data, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return fmt.Errorf("download: %w", err)
+	}
+
+	part := f.name + ".part"
+
+	if err = root.WriteFile(part, data, 0o644); err != nil {
+		return fmt.Errorf("save: %w", err)
+	}
+
+	if err = root.Rename(part, f.name); err != nil {
+		return fmt.Errorf("save: %w", err)
+	}
+
+	return nil
 }
