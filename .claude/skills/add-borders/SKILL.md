@@ -19,8 +19,8 @@ Write only to `vault/borders/` and `docs/borders.md`.
 5. Log each border in `docs/borders.md`, with any doubts, such as a place left out because
    it has no note.
 6. Show the new lines, or say only `No borders found.`
-7. If the user changes or rejects a border, fix or delete its note and log that with the
-   reason.
+7. If a border changes, fix its note and log it as added, with `Changed: <what and why>` as
+   the reason. If it is rejected, delete its note and log it as rejected, with the reason.
 8. Leave everything uncommitted.
 
 A border description names places along a region's edge, such as Joshua 15:1-12. A town
