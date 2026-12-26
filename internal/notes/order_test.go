@@ -69,6 +69,41 @@ func TestEventsInOrder_AfterTheOneItFollows(t *testing.T) {
 	assert.Len(t, loop.EventsInOrder(), 2, "each event once")
 }
 
+func TestEventsAt_AfterOneFollowedThroughAnother(t *testing.T) {
+	verse := func(chapter string) []model.Link { return []model.Link{{Note: chapter, Verse: "v1"}} }
+	bethlehem := []model.Link{{Note: "bethlehem"}}
+	all := &Notes{Events: map[string]model.Event{
+		"birth-of-jesus":       {PointInTime: -4, Location: bethlehem, Verses: verse("luke-2")},
+		"wise-men-visit-herod": {PointInTime: -4, Follows: model.Link{Note: "birth-of-jesus"}, Verses: verse("matthew-2")},
+		"wise-men-visit-jesus": {PointInTime: -4, Follows: model.Link{Note: "wise-men-visit-herod"}, Location: bethlehem, Verses: verse("matthew-2")},
+	}}
+
+	assert.Equal(t, []string{"birth-of-jesus", "wise-men-visit-jesus"}, names(all.EventsAt("bethlehem")))
+}
+
+func TestInOrder_UndatedStayLast(t *testing.T) {
+	verses := []model.Link{{Note: "genesis-11", Verse: "v1"}}
+	undated := model.Link{Note: "undated-b"}
+	all := &Notes{
+		Events: map[string]model.Event{
+			"dated":     {PointInTime: -1996, Follows: undated, Verses: verses},
+			"later":     {PointInTime: -1921, Verses: verses},
+			"undated-a": {Follows: undated, Verses: verses},
+			"undated-b": {Verses: verses},
+		},
+		Periods: map[string]model.Period{
+			"dated":     {StartTime: -1996, Follows: undated},
+			"later":     {StartTime: -1921},
+			"undated-a": {Follows: undated},
+			"undated-b": {},
+		},
+	}
+
+	want := []string{"dated", "later", "undated-a", "undated-b"}
+	assert.Equal(t, want, names(all.EventsInOrder()))
+	assert.Equal(t, want, names(all.PeriodsInOrder()))
+}
+
 func TestPeriodsInOrder_AfterTheOneItFollows(t *testing.T) {
 	all := &Notes{Periods: map[string]model.Period{
 		"a": {StartTime: -1491, EndTime: -1451, Follows: model.Link{Note: "b"}},
