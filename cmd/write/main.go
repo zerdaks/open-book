@@ -1,143 +1,164 @@
 // Command write writes one chapter's note, and the notes of the people, places,
-// groups, events and periods it involves, into the vault.
+// groups, events and periods it involves, into vault. It makes them from the sources in
+// tmp/sources, the decisions in docs/decisions, and the chapter's current note, if there
+// is one. If any of these has a problem, it writes nothing. It does not read the vault's
+// other notes.
+//
+// It makes no notes yet: internal/write is only a skeleton.
 //
 // Usage:
 //
 //	write <chapter>
 //
-// It works from the downloaded sources and the decisions in docs/decisions,
-// and keeps the body of a note that exists. It lists whatever the sources say
-// that no decision covers, which the notes leave out, and then exits 1. It also
-// lists the family facts that only one source gives, the facts left blank, and
-// the place IDs a decision repeats or overrides from the sources' links. If a
-// decision cannot be followed, it writes nothing and exits 2.
+// The chapter is the name of its note, such as genesis-12. It exits 1 if it finds a
+// problem, cannot read or write a file, or is not given one chapter.
 package main
 
 import (
 	"errors"
 	"fmt"
 	"io"
+	"io/fs"
 	"os"
+	"path"
+	"strings"
 
-	"github.com/zerdaks/open-book/internal/legacybrief"
-	"github.com/zerdaks/open-book/internal/legacywrite"
-	"github.com/zerdaks/open-book/internal/library"
-	"github.com/zerdaks/open-book/internal/vault"
+	"github.com/zerdaks/open-book/internal/bible"
+	"github.com/zerdaks/open-book/internal/decisions"
+	"github.com/zerdaks/open-book/internal/model"
+	"github.com/zerdaks/open-book/internal/notes"
+	"github.com/zerdaks/open-book/internal/sources"
+	"github.com/zerdaks/open-book/internal/write"
 )
 
-// Exit codes, shared with the other commands.
-const (
-	exitOK       = 0
-	exitProblems = 1
-	exitError    = 2
-)
-
-const usage = "usage: write <chapter>"
-
-// dirs are the sources, decisions and vault folders.
-type dirs struct {
-	sources, decisions, vault string
-}
+var errUsage = errors.New("usage: write <chapter>")
 
 func main() {
-	os.Exit(run(os.Args[1:], os.Stdout, os.Stderr,
-		dirs{sources: "tmp/sources", decisions: "docs/decisions", vault: "vault"},
-		library.BuiltInInconsistencies()))
+	if err := run(os.Args[1:], os.Stdout, os.DirFS("tmp/sources"), os.DirFS("docs/decisions"), "vault"); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
 }
 
-// run writes one chapter's notes, lists what needs attention, and returns the
-// exit code.
-func run(args []string, stdout, stderr io.Writer, d dirs, inc io.Reader) int {
+// run writes the chapter's notes into the vault in dir.
+func run(args []string, stdout io.Writer, sourcesFolder, decisionsFolder fs.FS, dir string) error {
 	if len(args) != 1 {
-		printf(stderr, "%s\n", usage)
-
-		return exitError
+		return errUsage
 	}
 
-	slug := args[0]
-
-	result, err := chapterNotes(slug, d, inc)
+	chapter, err := bible.ParseChapter(args[0])
 	if err != nil {
-		printf(stderr, "write: %v\n", err)
-
-		return exitError
+		return err
 	}
 
-	written, err := legacywrite.Save(d.vault, result.Files)
+	allSources, err := sources.Load(sourcesFolder)
 	if err != nil {
-		printf(stderr, "write: %v\n", err)
-
-		return exitError
+		return fmt.Errorf("tmp/sources: %w", err)
 	}
 
-	for _, u := range result.Undecided {
-		printf(stdout, "%s: %s\n", slug, u)
+	if err = allSources.Check(); err != nil {
+		return fmt.Errorf("tmp/sources: %w", err)
 	}
 
-	for _, o := range result.OneSource {
-		printf(stdout, "only %s\n", o)
+	allDecisions, err := decisions.Load(decisionsFolder)
+	if err != nil {
+		return fmt.Errorf("docs/decisions: %w", err)
 	}
 
-	for _, l := range result.Linked {
-		printf(stdout, "linked: %s\n", l)
+	if err = allDecisions.Check(); err != nil {
+		return fmt.Errorf("docs/decisions: %w", err)
 	}
 
-	for _, b := range result.Blank {
-		printf(stdout, "blank: %s\n", b)
+	current, err := notes.LoadChapter(os.DirFS(dir), chapter)
+	if err != nil {
+		return fmt.Errorf("vault: %w", err)
 	}
 
-	printf(stdout, "%s: %s written, %d unchanged, %d undecided\n",
-		d.vault, count(written, "note"), len(result.Files)-written, len(result.Undecided))
-
-	if len(result.Undecided) > 0 {
-		return exitProblems
+	made, err := write.NewNotes(allSources, allDecisions, current, chapter)
+	if err != nil {
+		return fmt.Errorf("%s: %w", chapter, err)
 	}
 
-	return exitOK
+	root, err := os.OpenRoot(dir)
+	if err != nil {
+		return fmt.Errorf("open folder: %w", err)
+	}
+	defer func() { _ = root.Close() }()
+
+	saved, err := saveNotes(root, made)
+	if err != nil {
+		return err
+	}
+
+	_, _ = fmt.Fprintf(stdout, "%s: notes: %d\n", dir, saved)
+
+	return nil
 }
 
-// chapterNotes works out a chapter's notes without changing the vault.
-func chapterNotes(slug string, d dirs, inc io.Reader) (legacywrite.Result, error) {
-	book, chapter, err := legacybrief.ParseChapter(slug)
-	if err != nil {
-		return legacywrite.Result{}, err
+// saveNotes saves every note, and returns how many there are.
+func saveNotes(root *os.Root, made *notes.Notes) (int, error) {
+	for name, chapter := range made.Chapters {
+		dash := strings.LastIndex(name, "-") // "1-samuel-3" is in "bible/1-samuel"
+		file := "bible/" + name[:dash] + "/" + name + ".md"
+		if err := save(root, file, chapter); err != nil {
+			return 0, fmt.Errorf("%s: %w", file, err)
+		}
 	}
 
-	lib, err := library.LoadChecked(os.DirFS(d.sources), inc)
-	if errors.Is(err, library.ErrInconsistency) {
-		return legacywrite.Result{}, err
-	} else if err != nil {
-		return legacywrite.Result{}, fmt.Errorf("%s: %w", d.sources, err)
+	for name, person := range made.People {
+		file := "people/" + name + ".md"
+		if err := save(root, file, person); err != nil {
+			return 0, fmt.Errorf("%s: %w", file, err)
+		}
 	}
 
-	b, err := legacybrief.Gather(lib, book, chapter)
-	if err != nil {
-		return legacywrite.Result{}, err
+	for name, place := range made.Places {
+		file := "places/" + name + ".md"
+		if err := save(root, file, place); err != nil {
+			return 0, fmt.Errorf("%s: %w", file, err)
+		}
 	}
 
-	decisions, err := legacywrite.ReadDecisions(os.DirFS(d.decisions))
-	if err != nil {
-		return legacywrite.Result{}, fmt.Errorf("%s: %w", d.decisions, err)
+	for name, group := range made.Groups {
+		file := "groups/" + name + ".md"
+		if err := save(root, file, group); err != nil {
+			return 0, fmt.Errorf("%s: %w", file, err)
+		}
 	}
 
-	notes, err := vault.ReadVault(os.DirFS(d.vault))
-	if err != nil {
-		return legacywrite.Result{}, err
+	for name, event := range made.Events {
+		file := "events/" + name + ".md"
+		if err := save(root, file, event); err != nil {
+			return 0, fmt.Errorf("%s: %w", file, err)
+		}
 	}
 
-	return legacywrite.Chapter(lib, b, decisions, notes)
+	for name, period := range made.Periods {
+		file := "periods/" + name + ".md"
+		if err := save(root, file, period); err != nil {
+			return 0, fmt.Errorf("%s: %w", file, err)
+		}
+	}
+
+	return len(made.Chapters) + len(made.People) + len(made.Places) +
+		len(made.Groups) + len(made.Events) + len(made.Periods), nil
 }
 
-// count returns n and the noun, plural unless n is 1, such as "12 notes".
-func count(n int, noun string) string {
-	if n != 1 {
-		noun += "s"
+func save[T model.Chapter | model.Person | model.Place | model.Group | model.Event | model.Period](
+	root *os.Root, file string, note T,
+) error {
+	data, err := model.SaveNote(note)
+	if err != nil {
+		return err
 	}
 
-	return fmt.Sprintf("%d %s", n, noun)
-}
+	if err = root.MkdirAll(path.Dir(file), 0o750); err != nil {
+		return fmt.Errorf("create folder: %w", err)
+	}
 
-// printf writes to w, ignoring errors: a failed terminal write has nowhere to go.
-func printf(w io.Writer, format string, args ...any) {
-	_, _ = fmt.Fprintf(w, format, args...)
+	if err = root.WriteFile(file, data, 0o644); err != nil {
+		return fmt.Errorf("save: %w", err)
+	}
+
+	return nil
 }

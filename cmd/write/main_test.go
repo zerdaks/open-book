@@ -1,99 +1,215 @@
 package main
 
 import (
+	"archive/zip"
 	"bytes"
-	"io"
 	"io/fs"
 	"os"
 	"path/filepath"
-	"strings"
 	"testing"
+	"testing/fstest"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/zerdaks/open-book/internal/vault"
+	"github.com/zerdaks/open-book/internal/model"
+	"github.com/zerdaks/open-book/internal/notes"
 )
 
-const testdata = "../../internal/library/testdata"
+const genesis12 = "---\naliases: [Genesis 12]\n---\n\n1 Then ==the LORD== said to Abram ^v1\n"
 
-// excerpt reads the inconsistencies of the excerpts in testdata.
-func excerpt(t *testing.T) io.Reader {
+// madeUp returns the ten source files, for one verse that names Abram.
+func madeUp(t *testing.T) fstest.MapFS {
 	t.Helper()
 
-	data, err := os.ReadFile(testdata + "/inconsistencies.yaml")
-	require.NoError(t, err)
+	files := fstest.MapFS{}
 
-	return bytes.NewReader(data)
-}
-
-// write writes the chapter's notes into the vault, lists what is undecided,
-// and changes nothing the second time.
-func TestWrite(t *testing.T) {
-	var stdout, stderr bytes.Buffer
-	d := dirs{sources: testdata, decisions: t.TempDir(), vault: t.TempDir()}
-
-	old := filepath.Join(d.vault, "people", "abraham.md")
-	require.NoError(t, os.MkdirAll(filepath.Dir(old), 0o750))
-	require.NoError(t, os.WriteFile(old, []byte("---\ntipnr_id: Abraham@Gen.11.26-1Pe\n---\n\nBody.\n"), 0o600))
-	require.NoError(t, os.WriteFile(filepath.Join(d.decisions, "genesis-12.yaml"),
-		[]byte("people:\n  Abraham: {tipnr_id: Abraham@Gen.11.26-1Pe}\nlinks:\n  1: [Abram: Abraham]\n"), 0o600))
-
-	code := run([]string{"genesis-12"}, &stdout, &stderr, d, excerpt(t))
-
-	assert.Equal(t, exitProblems, code)
-	assert.Empty(t, stderr.String())
-	assert.Contains(t, stdout.String(), "genesis-12: verse 4: TIPNR records \"Haran\", Haran@Gen.11.31-Act\n")
-	assert.Contains(t, stdout.String(), "blank: people: date_of_birth: Abraham\n")
-	assert.Contains(t, stdout.String(), d.vault+": 2 notes written, 0 unchanged, ")
-	assert.FileExists(t, filepath.Join(d.vault, "bible", "genesis", "genesis-12.md"))
-	abraham, err := fs.ReadFile(os.DirFS(d.vault), "people/abraham.md")
-	require.NoError(t, err)
-	assert.True(t, strings.HasSuffix(string(abraham), "\n---\n\nBody.\n"))
-
-	stdout.Reset()
-	run([]string{"genesis-12"}, &stdout, &stderr, d, excerpt(t))
-	assert.Contains(t, stdout.String(), d.vault+": 0 notes written, 2 unchanged, ")
-
-	notes, err := vault.ReadVault(os.DirFS(d.vault))
-	require.NoError(t, err)
-	assert.Empty(t, vault.Check(notes))
-}
-
-// write changes nothing when a decision cannot be followed.
-// write lists a place ID a decision repeats, without changing the exit code.
-func TestWrite_Linked(t *testing.T) {
-	var stdout, stderr bytes.Buffer
-	d := dirs{sources: testdata, decisions: t.TempDir(), vault: t.TempDir()}
-
-	require.NoError(t, os.WriteFile(filepath.Join(d.decisions, "genesis-12.yaml"),
-		[]byte("places:\n  Haran (city): {theographic_id: recyuzIRhPm1IFEu0, openbible: a6d9af3}\n"), 0o600))
-
-	code := run([]string{"genesis-12"}, &stdout, &stderr, d, excerpt(t))
-
-	assert.Equal(t, exitProblems, code, "what no decision covers is still listed")
-	assert.Empty(t, stderr.String())
-	assert.Contains(t, stdout.String(), "linked: Haran (city): openbible: a6d9af3 is linked already: remove it\n")
-}
-
-func TestWrite_Error(t *testing.T) {
-	var stdout, stderr bytes.Buffer
-	d := dirs{sources: testdata, decisions: t.TempDir(), vault: t.TempDir()}
-
-	code := run([]string{"genesis-12"}, &stdout, &stderr, d, excerpt(t))
-
-	assert.Equal(t, exitError, code)
-	assert.Empty(t, stdout.String())
-	assert.Contains(t, stderr.String(), "genesis-12 has no decisions file")
-	assert.NoDirExists(t, filepath.Join(d.vault, "bible"))
-}
-
-// a missing chapter or extra arguments print the usage.
-func TestWrite_Usage(t *testing.T) {
-	for _, args := range [][]string{{}, {"a", "b"}} {
-		var stdout, stderr bytes.Buffer
-
-		assert.Equal(t, exitError, run(args, &stdout, &stderr, dirs{}, nil), args)
-		assert.Equal(t, usage+"\n", stderr.String(), args)
+	for name, data := range map[string]string{
+		"bsb.txt":                        "Verse\tBerean Standard Bible\r\nGenesis 12:1\tThen the LORD said to Abram\r\n",
+		"theographic-people.json":        `[{"id": "recAbraham", "fields": {"name": "Abraham", "displayTitle": "Abraham"}}]`,
+		"theographic-places.json":        `[]`,
+		"theographic-people-groups.json": `[]`,
+		"theographic-events.json":        `[]`,
+		"theographic-verses.json":        `[{"id": "recVerse", "fields": {"osisRef": "Gen.12.1", "people": ["recAbraham"]}}]`,
+		"tipnr.txt":                      "\n$========== OTHER\nAbib@Exo.13.4-Est=H0024G\tA month\t\t\t\t\t>\t#Name of a month\tTime\n",
+		"geocoding-ancient.jsonl":        "",
+		"geocoding-modern.jsonl":         "",
+		"cross-references.zip":           zipped(t, "From Verse\tTo Verse\tVotes\n"),
+	} {
+		files[name] = &fstest.MapFile{Data: []byte(data)}
 	}
+
+	return files
+}
+
+// zipped returns the cross-references' archive.
+func zipped(t *testing.T, text string) string {
+	t.Helper()
+
+	var archive bytes.Buffer
+
+	writer := zip.NewWriter(&archive)
+
+	file, err := writer.Create("cross_references.txt")
+	require.NoError(t, err)
+
+	_, err = file.Write([]byte(text))
+	require.NoError(t, err)
+	require.NoError(t, writer.Close())
+
+	return archive.String()
+}
+
+// newVault returns a vault that holds only Lot's note.
+func newVault(t *testing.T, note string) string {
+	t.Helper()
+
+	dir := t.TempDir()
+	require.NoError(t, os.Mkdir(filepath.Join(dir, "people"), 0o750))
+	require.NoError(t, os.WriteFile(filepath.Join(dir, "people", "lot.md"), []byte(note), 0o600))
+
+	return dir
+}
+
+// contents returns what each file in dir holds, by path.
+func contents(t *testing.T, dir string) map[string]string {
+	t.Helper()
+
+	files := map[string]string{}
+
+	require.NoError(t, fs.WalkDir(os.DirFS(dir), ".", func(file string, entry fs.DirEntry, err error) error {
+		if err != nil || entry.IsDir() {
+			return err
+		}
+
+		data, err := fs.ReadFile(os.DirFS(dir), file)
+		require.NoError(t, err)
+
+		files[file] = string(data)
+
+		return nil
+	}))
+
+	return files
+}
+
+func TestRun(t *testing.T) {
+	var stdout bytes.Buffer
+
+	dir := newVault(t, "a bad note") // the vault's other notes are not read
+	require.NoError(t, run([]string{"genesis-12"}, &stdout, madeUp(t), fstest.MapFS{}, dir))
+	assert.Equal(t, dir+": notes: 0\n", stdout.String()) // no notes are made yet
+	assert.Equal(t, map[string]string{"people/lot.md": "a bad note"}, contents(t, dir))
+}
+
+func TestRun_Problems(t *testing.T) {
+	tests := map[string]struct {
+		people, decisions, current string
+		want                       string
+	}{
+		"a bad source": {
+			people: "Abraham",
+			want:   "tmp/sources: theographic-people.json: ",
+		},
+		"sources that disagree": {
+			people: "[]",
+			want:   "tmp/sources: theographic-verses.json: recVerse: link to a person who is not in Theographic's people",
+		},
+		"bad decisions": {
+			decisions: "people: {Lot: {theographic_id: rec1, nickname: L}}",
+			want:      "docs/decisions: genesis-12.yaml",
+		},
+		"decisions that disagree": {
+			decisions: "links: {4: [Abram: Abrham]}",
+			want:      `docs/decisions: genesis-12: verse 4: no entry for the name: "Abrham"`,
+		},
+		"a bad current note": {
+			current: "Genesis 12\n",
+			want:    "vault: bible/genesis/genesis-12.md: no properties",
+		},
+	}
+
+	for name, test := range tests {
+		t.Run(name, func(t *testing.T) {
+			files := madeUp(t)
+			if test.people != "" {
+				files["theographic-people.json"].Data = []byte(test.people)
+			}
+
+			current := genesis12
+			if test.current != "" {
+				current = test.current
+			}
+
+			dir := t.TempDir()
+			require.NoError(t, os.MkdirAll(filepath.Join(dir, "bible", "genesis"), 0o750))
+			require.NoError(t, os.WriteFile(filepath.Join(dir, "bible", "genesis", "genesis-12.md"), []byte(current), 0o600))
+
+			var stdout bytes.Buffer
+
+			err := run([]string{"genesis-12"}, &stdout, files, fstest.MapFS{"genesis-12.yaml": {Data: []byte(test.decisions)}}, dir)
+			require.ErrorContains(t, err, test.want)
+			assert.Empty(t, stdout.String())
+			assert.Equal(t, map[string]string{"bible/genesis/genesis-12.md": current}, contents(t, dir), "nothing is written")
+		})
+	}
+}
+
+func TestRun_NotAChapter(t *testing.T) {
+	for _, chapter := range []string{"genesis", "genesis-99", "Genesis 12"} {
+		require.ErrorContains(t, run([]string{chapter}, nil, nil, nil, ""), "not a chapter", chapter)
+	}
+}
+
+func TestRun_Usage(t *testing.T) {
+	require.ErrorIs(t, run(nil, nil, nil, nil, ""), errUsage)
+	require.ErrorIs(t, run([]string{"genesis-11", "genesis-12"}, nil, nil, nil, ""), errUsage)
+}
+
+func TestSaveNotes(t *testing.T) {
+	dir := newVault(t, "old")
+
+	root, err := os.OpenRoot(dir)
+	require.NoError(t, err)
+
+	defer func() { _ = root.Close() }()
+
+	saved, err := saveNotes(root, &notes.Notes{
+		Chapters: map[string]model.Chapter{"1-samuel-3": {Aliases: model.Aliases{"1 Samuel 3"}}},
+		People:   map[string]model.Person{"lot": {Aliases: model.Aliases{"Lot"}}},
+		Places:   map[string]model.Place{"shiloh": {Aliases: model.Aliases{"Shiloh"}}},
+		Groups:   map[string]model.Group{"levites": {Aliases: model.Aliases{"Levites"}}},
+		Events:   map[string]model.Event{"call-of-samuel": {Aliases: model.Aliases{"Call of Samuel"}}},
+		Periods:  map[string]model.Period{"time-of-judges": {Aliases: model.Aliases{"Time of Judges"}}},
+	})
+	require.NoError(t, err)
+
+	assert.Equal(t, 6, saved)
+
+	files := contents(t, dir)
+	assert.Len(t, files, 6)
+
+	for file, name := range map[string]string{
+		"bible/1-samuel/1-samuel-3.md": "1 Samuel 3",
+		"people/lot.md":                "Lot",
+		"places/shiloh.md":             "Shiloh",
+		"groups/levites.md":            "Levites",
+		"events/call-of-samuel.md":     "Call of Samuel",
+		"periods/time-of-judges.md":    "Time of Judges",
+	} {
+		assert.Contains(t, files[file], "- "+name+"\n", file)
+	}
+}
+
+func TestSaveNotes_CannotWrite(t *testing.T) {
+	dir := t.TempDir()
+	require.NoError(t, os.MkdirAll(filepath.Join(dir, "people", "lot.md"), 0o750))
+
+	root, err := os.OpenRoot(dir)
+	require.NoError(t, err)
+
+	defer func() { _ = root.Close() }()
+
+	_, err = saveNotes(root, &notes.Notes{People: map[string]model.Person{"lot": {}}})
+	require.ErrorContains(t, err, "people/lot.md: save: ")
 }
