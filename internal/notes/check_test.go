@@ -176,6 +176,24 @@ func TestCheck_NoOneIsTheirOwnAncestor(t *testing.T) {
 	require.NoError(t, twice.Check())
 }
 
+func TestCheck_NoEventIsPartOfItself(t *testing.T) {
+	verses := []model.Link{{Note: "genesis-7", Verse: "v1"}}
+	event := func(partOf string) model.Event { return model.Event{PartOf: model.Link{Note: partOf}, Verses: verses} }
+
+	loops := map[string]map[string]model.Event{
+		"itself":          {"flood": event("flood")},
+		"each other":      {"flood": event("ark"), "ark": event("flood")},
+		"longer":          {"flood": event("altar"), "ark": event("flood"), "altar": event("ark")},
+		"above the first": {"altar": event("ark"), "ark": event("flood"), "flood": event("ark")},
+	}
+	for name, events := range loops {
+		require.ErrorIs(t, (&Notes{Events: events}).Check(), errPartLoop, name)
+	}
+
+	right := &Notes{Events: map[string]model.Event{"flood": event("no-note-yet"), "ark": event("flood"), "altar": event("ark")}}
+	require.NoError(t, right.Check())
+}
+
 func TestCheck_LinksAreOnBothNotes(t *testing.T) {
 	abraham := model.Person{Spouse: []model.Link{{Note: "sarah"}}}
 	sarah := model.Person{Spouse: []model.Link{{Note: "abraham"}}}

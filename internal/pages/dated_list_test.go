@@ -41,9 +41,6 @@ func TestNewEventsInsideBiggerOnes(t *testing.T) {
 		"leaving-the-ark": event("Leaving the Ark", -2300, "the-great-flood"),
 		"noahs-altar":     event("Noah's Altar", -2300, "leaving-the-ark"),
 		"plagues":         event("Plagues", -1491, "exodus"),
-		"loop-a":          event("Loop A", -1400, "loop-b"),
-		"loop-b":          event("Loop B", -1400, "loop-a"),
-		"part-of-loop":    event("Part of Loop", -1400, "loop-a"),
 	}}
 
 	assert.Equal(t, DatedList{[]Century{
@@ -56,11 +53,6 @@ func TestNewEventsInsideBiggerOnes(t *testing.T) {
 		}}},
 		{"15th century BC", []ListedEntry{
 			{DatedEntry: DatedEntry{"Plagues", "/events/plagues/", "1491 BC"}},
-		}},
-		{"14th century BC", []ListedEntry{
-			{DatedEntry: DatedEntry{"Loop A", "/events/loop-a/", "1400 BC"}},
-			{DatedEntry: DatedEntry{"Loop B", "/events/loop-b/", "1400 BC"}},
-			{DatedEntry: DatedEntry{"Part of Loop", "/events/part-of-loop/", "1400 BC"}},
 		}},
 	}}, NewEvents(all))
 }
