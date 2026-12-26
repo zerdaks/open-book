@@ -931,6 +931,24 @@ main > ul:has(a[href*="/bible/"]) + p {
   stroke-linecap: round;
 }
 
+/* On a phone, the words of the bar have a row of their own under its buttons,
+   and the borders come below them. */
+@media (max-width: 40rem) {
+  .map .bar {
+    justify-content: flex-end;
+  }
+
+  .map .bar span {
+    position: absolute;
+    top: calc(1.5rem + 0.4rem);
+    left: 0;
+  }
+
+  .map .outlines {
+    top: calc(0.8rem + 2 * (1.5rem + 0.4rem));
+  }
+}
+
 /* The credit the map service asks for */
 .map .view .maplibregl-ctrl-attrib {
   background: none;
