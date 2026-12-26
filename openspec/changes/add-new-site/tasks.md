@@ -51,8 +51,8 @@ commit also removes what only its old version needed.
 
 ## 11. Finish
 
-- [ ] 11.1 Delete the layouts, styles, scripts, settings and comments that no page uses any more; verify that `just run` and `just build` work
-- [ ] 11.2 Compare every page with `master`; verify that only the twelve differences remain
+- [x] 11.1 Delete the layouts, styles, scripts, settings and comments that no page uses any more; verify that `just run` and `just build` work
+- [x] 11.2 Compare every page with `master`; verify that only the twelve differences remain
 
 ## Workflow follow-up
 
