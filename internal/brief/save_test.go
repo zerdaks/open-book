@@ -45,6 +45,7 @@ func TestSave(t *testing.T) {
 			}},
 			ModernPlaces: []source.ModernPlace{{ID: "m240af5", Name: "Urfa", LonLat: "38.784444,37.147778"}},
 		},
+		Names: map[string]string{"recVerse": "Gen.11.26", "recHaran": "Haran", "recUr": "Ur", "recLifetime": "Lifetime of Terah"},
 	})
 	require.NoError(t, err)
 	assert.Equal(t, `brief:
@@ -114,5 +115,10 @@ func TestSave(t *testing.T) {
       - id: m240af5
         name: Urfa
         lonlat: 38.784444,37.147778
+  names:
+    recHaran: Haran
+    recLifetime: Lifetime of Terah
+    recUr: Ur
+    recVerse: Gen.11.26
 `, string(saved))
 }

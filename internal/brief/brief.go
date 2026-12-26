@@ -11,6 +11,7 @@ type Brief struct {
 	Theographic Theographic         `yaml:"theographic"`
 	TIPNR       []source.TIPNREntry `yaml:"tipnr"`
 	OpenBible   OpenBible           `yaml:"openbible"`
+	Names       map[string]string   `yaml:"names"` // "Terah" or "Gen.11.26", by each Theographic ID in the brief
 }
 
 type Theographic struct {
