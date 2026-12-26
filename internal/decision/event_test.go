@@ -48,4 +48,8 @@ func TestEvent_Verses(t *testing.T) {
 	for _, verses := range []string{"Gen.15.21-7", "Gen.16.3-15.7", "Exod.24.11-Exod.19.20", "[Gen.6.1, Gen.15.21-7]"} {
 		require.ErrorIs(t, load(verses), errBackwards, verses)
 	}
+
+	for _, verses := range []string{"Gen.99.7-21", "Gen.50.1-51.2", "Gne.15.7", "[Gen.6.1, Gen.51.1]"} {
+		require.ErrorIs(t, load(verses), errNoChapter, verses)
+	}
 }
