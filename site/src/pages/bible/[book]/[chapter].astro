@@ -1,6 +1,7 @@
 ---
-// A chapter: its toggles, its verses, and the previous and next chapters.
+// A chapter: its toggles, its verses with their margins, and the previous and next chapters.
 import type { GetStaticPaths } from "astro";
+import Margin from "../../../components/Margin.astro";
 import Base from "../../../layouts/Base.astro";
 import { byHighlight, type Chapter } from "../../../lib/chapter";
 import { annotationTypes } from "../../../lib/toggles";
@@ -36,22 +37,31 @@ const Next = next?.href ? "a" : "span";
     ))}
   </form>
   <article class="chapter">
-    {verses.map(({ number, text }) => (
-      <p id={`v${number}`}>
-        <a href={`#v${number}`}>
-          <strong>{number}</strong>
-        </a>{" "}
-        {text.length === 0 && <em>Not in the Berean Standard Bible’s text.</em>}
-        {byHighlight(text).map((run) => {
-          const words = run.map(({ text, href }) => {
-            const shown = text.replaceAll("...", "…"); // as in Genesis 3:22
-            return href ? <a href={href}>{shown}</a> : shown;
-          });
-          return run[0].highlighted ? <mark>{words}</mark> : words;
-        })}
-      </p>
+    {verses.map(({ number, text, margin }) => (
+      <>
+        {margin && <Margin margin={margin} />}
+        <p id={`v${number}`}>
+          <a href={`#v${number}`}>
+            <strong>{number}</strong>
+          </a>{" "}
+          {text.length === 0 && (
+            <em>Not in the Berean Standard Bible’s text.</em>
+          )}
+          {byHighlight(text).map((run) => {
+            const words = run.map(({ text, href }) => {
+              const shown = text.replaceAll("...", "…"); // as in Genesis 3:22
+              return href ? <a href={href}>{shown}</a> : shown;
+            });
+            return run[0].highlighted ? <mark>{words}</mark> : words;
+          })}
+        </p>
+      </>
     ))}
   </article>
+  <p class="score-note">
+    The number beside a cross-reference is its score on OpenBible.info, where
+    visitors vote links up or down. Higher is more relevant.
+  </p>
   <nav class="pager">
     {previous && <Previous href={previous.href}>← {previous.name}</Previous>}
     {next && (
@@ -64,4 +74,5 @@ const Next = next?.href ? "a" : "span";
 
 <script>
   import "../../../scripts/toggles";
+  import "../../../scripts/margin";
 </script>

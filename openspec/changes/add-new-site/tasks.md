@@ -27,7 +27,7 @@ commit also removes what only its old version needed.
 ## 5. Chapter margin
 
 - [x] 5.1 Add each verse's periods, events and related verses to `ChapterPage`; verify with tests of a range, a passage in two parts, a period with several events, and a related verse whose chapter is not in the vault
-- [ ] 5.2 Show the margin, the full list behind "+12", and the show and hide buttons; verify that it matches, and that hidden kinds stay hidden on the next page
+- [x] 5.2 Show the margin, the full list behind "+12", and the show and hide buttons; verify that it matches, and that hidden kinds stay hidden on the next page
 
 ## 6. Person
 
