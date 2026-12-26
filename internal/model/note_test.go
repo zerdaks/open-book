@@ -83,7 +83,6 @@ func TestSaveNote_RealNotes(t *testing.T) {
 	checkSaved[Period](t, schemas.Period, "periods")
 }
 
-// checkSaved loads and saves every note in a vault folder, and compares each with its file.
 func checkSaved[T Person | Place | Group | Event | Period | Border](t *testing.T, schema Schema, folder string) {
 	t.Helper()
 
@@ -121,7 +120,6 @@ func TestSaveNote_Testdata(t *testing.T) {
 	checkReloaded[Border](t, schemas.Border, "border.md")
 }
 
-// checkReloaded loads, saves and loads a note, and compares the two it loaded.
 func checkReloaded[T Person | Place | Group | Event | Period | Border](t *testing.T, schema Schema, file string) {
 	t.Helper()
 
