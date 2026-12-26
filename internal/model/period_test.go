@@ -7,7 +7,7 @@ import (
 )
 
 func TestPeriod(t *testing.T) {
-	for _, file := range []string{"period.yaml", "period-span.yaml"} {
+	for _, file := range []string{"period.md", "period-span.md"} {
 		_, err := LoadNote[Period](readSchemas(t).Period, readTestdata(t, file))
 		require.NoError(t, err, file)
 	}

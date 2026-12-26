@@ -1,15 +1,13 @@
-package notes
+package model
 
 import (
 	"strconv"
 	"strings"
-
-	"github.com/zerdaks/open-book/internal/model"
 )
 
 // readText keeps mistakes as they are, for ChapterText.Check to find.
-func readText(text []byte) model.ChapterText {
-	chapter := model.ChapterText{Source: string(text)}
+func readText(text []byte) ChapterText {
+	chapter := ChapterText{Source: string(text)}
 
 	verses, references, _ := strings.Cut(chapter.Source, "\n## Cross-references\n")
 
@@ -27,8 +25,8 @@ func readText(text []byte) model.ChapterText {
 }
 
 // readVerse reads "1 Now the whole world ... ^v1".
-func readVerse(line string) model.Verse {
-	var verse model.Verse
+func readVerse(line string) Verse {
+	var verse Verse
 
 	first, rest, _ := strings.Cut(line, " ")
 	if number, err := strconv.Atoi(first); err == nil {
@@ -56,16 +54,16 @@ func readVerse(line string) model.Verse {
 }
 
 // readReferences reads "- Verse 1: [[acts-2#^v6|Acts 2:6]] (24), [[...]] (3)".
-func readReferences(line string) []model.CrossReference {
+func readReferences(line string) []CrossReference {
 	row, _, _ := strings.Cut(line, ":")
 	verse, _ := strconv.Atoi(strings.TrimPrefix(row, "- Verse "))
 
 	parts := strings.Split(line, "[[")
-	references := make([]model.CrossReference, 0, len(parts)-1)
+	references := make([]CrossReference, 0, len(parts)-1)
 
 	for i, part := range parts[1:] {
 		text, after, _ := strings.Cut(part, "]]")
-		reference := model.CrossReference{Verse: verse, Link: readLink(text)}
+		reference := CrossReference{Verse: verse, Link: readLink(text)}
 		reference.Link.Embed = strings.HasSuffix(parts[i], "!")
 
 		score, _, _ := strings.Cut(strings.TrimPrefix(after, " ("), ")")
@@ -80,8 +78,8 @@ func readReferences(line string) []model.CrossReference {
 }
 
 // readLink reads "acts-2#^v6|Acts 2:6". It cannot fail, since it adds the brackets.
-func readLink(text string) model.Link {
-	var link model.Link
+func readLink(text string) Link {
+	var link Link
 
 	_ = link.UnmarshalText([]byte("[[" + text + "]]"))
 

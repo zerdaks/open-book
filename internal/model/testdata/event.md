@@ -1,3 +1,4 @@
+---
 aliases: [Birth of Isaac]
 instance_of: event
 part_of: "[[life-of-abraham]]"
@@ -12,3 +13,4 @@ sources: [Theographic Bible Metadata]
 certainty: possible
 wikidata: Q4
 theographic_id: [recE5]
+---

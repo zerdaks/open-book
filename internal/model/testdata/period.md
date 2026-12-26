@@ -1,3 +1,4 @@
+---
 aliases: [Year of the flood]
 instance_of: period
 participant: ["[[noah]]"]
@@ -8,3 +9,4 @@ sources: [Theographic Bible Metadata]
 certainty: probable
 wikidata: Q5
 theographic_id: [recF6]
+---

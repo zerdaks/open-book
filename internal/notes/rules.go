@@ -1,7 +1,6 @@
 package notes
 
 import (
-	"bytes"
 	"errors"
 	"fmt"
 	"regexp"
@@ -11,26 +10,22 @@ import (
 )
 
 var (
-	errName         = errors.New("name is not lowercase words with hyphens")
-	errSharedName   = errors.New("name is already used")
-	errFolder       = errors.New("not in one of the vault's folders")
-	errChapter      = errors.New("file name")
-	errNoProperties = errors.New(`no properties between two "---" lines`)
-	errText         = errors.New("text outside a chapter")
+	errName       = errors.New("name is not lowercase words with hyphens")
+	errSharedName = errors.New("name is already used")
+	errFolder     = errors.New("not in one of the vault's folders")
+	errChapter    = errors.New("file name")
 )
 
 // validName matches a name such as "terah-son-of-nahor".
 var validName = regexp.MustCompile(`^[a-z0-9]+(-[a-z0-9]+)*$`)
 
-// check returns the first rule that the file breaks.
+// check returns the first rule that the file's name or folder breaks.
 func (n noteFile) check() error {
 	rules := []func() error{
 		n.nameIsValid,
 		n.nameIsUnique,
 		n.folderIsKnown,
 		n.chapterIsReal,
-		n.hasProperties,
-		n.onlyChaptersHaveText,
 	}
 
 	for _, rule := range rules {
@@ -77,22 +72,6 @@ func (n noteFile) chapterIsReal() error {
 
 	if _, err := bible.ParseChapter(n.name); err != nil {
 		return fmt.Errorf("%w: %w", errChapter, err)
-	}
-
-	return nil
-}
-
-func (n noteFile) hasProperties() error {
-	if n.properties == nil {
-		return errNoProperties
-	}
-
-	return nil
-}
-
-func (n noteFile) onlyChaptersHaveText() error {
-	if n.folder != "bible" && len(bytes.TrimSpace(n.text)) > 0 {
-		return errText
 	}
 
 	return nil
