@@ -25,6 +25,7 @@ type ChapterPage struct {
 type VerseText struct {
 	Number string      `json:"number"`
 	Text   []VersePart `json:"text"` // empty if the translation leaves the verse out
+	Margin Margin      `json:"margin,omitzero"`
 }
 
 // VersePart is a piece of the verse's text.
@@ -46,7 +47,7 @@ func NewChapter(all *notes.Notes, file string) ChapterPage {
 	}
 
 	for _, verse := range chapter.Text.Verses {
-		page.Verses = append(page.Verses, VerseText{verse.Number, verseParts(all, verse)})
+		page.Verses = append(page.Verses, VerseText{verse.Number, verseParts(all, verse), newMargin(all, file, verse)})
 	}
 
 	for i, other := range bible.Chapters {

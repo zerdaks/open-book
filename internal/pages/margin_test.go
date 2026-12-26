@@ -1,0 +1,45 @@
+package pages
+
+import (
+	"testing"
+
+	"github.com/stretchr/testify/assert"
+
+	"github.com/zerdaks/open-book/internal/model"
+	"github.com/zerdaks/open-book/internal/notes"
+)
+
+func TestNewMargin(t *testing.T) {
+	score, zero := 24, 0
+	sojourn := model.Link{Note: "sojourn"}
+	all := &notes.Notes{
+		Chapters: map[string]model.Chapter{
+			"acts-2": {},
+			"genesis-12": {Text: model.ChapterText{CrossReferences: []model.CrossReference{
+				{Verse: "1", Link: model.Link{Note: "acts-7", Verse: "v3", Text: "Acts 7:3"}, Score: &score},
+				{Verse: "1", Link: model.Link{Note: "acts-2", Verse: "v6", Text: "Acts 2:6–8"}, Score: &zero},
+				{Verse: "1", Link: model.Link{Note: "acts-2", Verse: "v1", Text: "Acts 2:1"}},
+			}}},
+		},
+		Events: map[string]model.Event{
+			"call": {Aliases: model.Aliases{"Call"}, PointInTime: -1922, TimePeriod: sojourn, Verses: []model.Link{
+				{Note: "genesis-12", Verse: "v1", Text: "Genesis 12:1"},
+			}},
+			"journey": {Aliases: model.Aliases{"Journey"}, PointInTime: -1921, TimePeriod: sojourn, Verses: []model.Link{
+				{Note: "genesis-12", Verse: "v1", Text: "Genesis 12:1–9"},
+			}},
+		},
+		Periods: map[string]model.Period{"sojourn": {Aliases: model.Aliases{"Sojourn"}}},
+	}
+
+	assert.Equal(t, Margin{
+		Periods: []Link{{"Sojourn", "/periods/sojourn/"}},
+		Events:  []Link{{"Call", "/events/call/"}, {"Journey (1–9)", "/events/journey/"}},
+		Related: []RelatedVerse{
+			{Link{Name: "Acts 7:3"}, &score}, // Acts 7 has no note
+			{Link{"Acts 2:6–8", "/bible/acts/2/#v6"}, &zero},
+			{Link{"Acts 2:1", "/bible/acts/2/#v1"}, nil},
+		},
+	}, newMargin(all, "genesis-12", model.Verse{Number: "1", ID: "v1"}))
+	assert.Empty(t, newMargin(all, "genesis-12", model.Verse{Number: "2", ID: "v2"}))
+}

@@ -16,6 +16,19 @@ type ChapterText struct {
 	CrossReferences []CrossReference
 }
 
+// RelatedTo returns the verse's cross-references.
+func (t ChapterText) RelatedTo(verse Verse) []CrossReference {
+	var related []CrossReference
+
+	for _, reference := range t.CrossReferences {
+		if reference.Verse == verse.Number {
+			related = append(related, reference)
+		}
+	}
+
+	return related
+}
+
 type Verse struct {
 	Number string
 	ID     string // such as "v1"

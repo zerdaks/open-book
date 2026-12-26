@@ -13,6 +13,9 @@ func TestNewChapter(t *testing.T) {
 	all := &notes.Notes{
 		People: map[string]model.Person{"abraham": {Aliases: model.Aliases{"Abraham"}}},
 		Places: map[string]model.Place{"ur-city": {Aliases: model.Aliases{"Ur (city)"}}},
+		Events: map[string]model.Event{"birth-of-lot": {Aliases: model.Aliases{"Birth of Lot"}, Verses: []model.Link{
+			{Note: "genesis-9", Verse: "v2", Text: "Genesis 9:2"},
+		}}},
 		Chapters: map[string]model.Chapter{
 			"genesis-1":     {Aliases: model.Aliases{"Genesis 1"}},
 			"genesis-10":    {Aliases: model.Aliases{"Genesis 10"}},
@@ -20,7 +23,7 @@ func TestNewChapter(t *testing.T) {
 			"revelation-22": {Aliases: model.Aliases{"Revelation 22"}},
 			"genesis-9": {Aliases: model.Aliases{"Genesis 9"}, Text: model.ChapterText{Verses: []model.Verse{
 				{Number: "1", Text: "Then ==[[abraham|Abram]] left== [[ur-city|Ur]]"},
-				{Number: "2"},
+				{Number: "2", ID: "v2"},
 				{Number: "3", Text: "with [[lot|Lot]]."},
 			}}},
 		},
@@ -33,15 +36,17 @@ func TestNewChapter(t *testing.T) {
 		Previous:    &Link{Name: "Genesis 8"},
 		Next:        &Link{"Genesis 10", "/bible/genesis/10/"},
 		Verses: []VerseText{
-			{"1", []VersePart{
+			{Number: "1", Text: []VersePart{
 				{Text: "Then "},
 				{Text: "Abram", Href: "/people/abraham/", Highlighted: true},
 				{Text: " left", Highlighted: true},
 				{Text: " "},
 				{Text: "Ur", Href: "/places/ur-city/"},
 			}},
-			{"2", []VersePart{}},
-			{"3", []VersePart{{Text: "with "}, {Text: "Lot"}, {Text: "."}}},
+			{Number: "2", Text: []VersePart{}, Margin: Margin{
+				Events: []Link{{"Birth of Lot", "/events/birth-of-lot/"}},
+			}},
+			{Number: "3", Text: []VersePart{{Text: "with "}, {Text: "Lot"}, {Text: "."}}},
 		},
 	}, NewChapter(all, "genesis-9"))
 
