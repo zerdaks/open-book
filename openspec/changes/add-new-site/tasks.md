@@ -12,7 +12,7 @@ differences in proposal.md. `just lint` and `just test` pass for every commit.
 
 ## 2. Home
 
-- [ ] 2.1 Add the home page; verify that it matches
+- [x] 2.1 Add the home page; verify that it matches, and with an empty vault too
 
 ## 3. Lists
 
