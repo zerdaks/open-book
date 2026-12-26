@@ -20,7 +20,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/zerdaks/open-book/internal/brief"
+	"github.com/zerdaks/open-book/internal/legacybrief"
 	"github.com/zerdaks/open-book/internal/library"
 )
 
@@ -75,20 +75,20 @@ func run(args []string, stdout, stderr io.Writer, d dirs, inc io.Reader) int {
 }
 
 // gather collects what the sources in dir say about one chapter.
-func gather(slug, dir string, inc io.Reader) (brief.Brief, error) {
-	book, chapter, err := brief.ParseChapter(slug)
+func gather(slug, dir string, inc io.Reader) (legacybrief.Brief, error) {
+	book, chapter, err := legacybrief.ParseChapter(slug)
 	if err != nil {
-		return brief.Brief{}, err
+		return legacybrief.Brief{}, err
 	}
 
 	lib, err := library.LoadChecked(os.DirFS(dir), inc)
 	if errors.Is(err, library.ErrInconsistency) {
-		return brief.Brief{}, err
+		return legacybrief.Brief{}, err
 	} else if err != nil {
-		return brief.Brief{}, fmt.Errorf("%s: %w", dir, err)
+		return legacybrief.Brief{}, fmt.Errorf("%s: %w", dir, err)
 	}
 
-	return brief.Gather(lib, book, chapter)
+	return legacybrief.Gather(lib, book, chapter)
 }
 
 // writeIn writes a file inside dir, creating dir if needed.
@@ -107,7 +107,7 @@ func writeIn(dir, name, contents string) error {
 }
 
 // names counts the uses of names TIPNR records in the brief's verses.
-func names(b brief.Brief) int {
+func names(b legacybrief.Brief) int {
 	n := 0
 	for _, v := range b.Verses {
 		n += len(v.Names)

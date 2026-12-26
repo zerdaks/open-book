@@ -1,10 +1,10 @@
-// Package brief gathers what the sources say about one chapter.
+// Package legacybrief gathers what the sources say about one chapter.
 //
 // Gathering is a pure key lookup: the chapter's verse references find its
 // verses, the names in them and their cross-references, and the IDs found with
 // them find the records of the people, places, groups and events involved.
 // Nothing is chosen, so the same sources always give the same brief.
-package brief
+package legacybrief
 
 import (
 	"cmp"

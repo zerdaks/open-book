@@ -10,7 +10,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/zerdaks/open-book/internal/brief"
+	"github.com/zerdaks/open-book/internal/legacybrief"
 	"github.com/zerdaks/open-book/internal/library"
 	"github.com/zerdaks/open-book/internal/vault"
 )
@@ -116,10 +116,10 @@ func chapter(t *testing.T, lib *library.Library, slug string, files, vaultFiles 
 		return Result{}, err
 	}
 
-	book, number, err := brief.ParseChapter(slug)
+	book, number, err := legacybrief.ParseChapter(slug)
 	require.NoError(t, err)
 
-	b, err := brief.Gather(lib, book, number)
+	b, err := legacybrief.Gather(lib, book, number)
 	require.NoError(t, err)
 
 	return Chapter(lib, b, decisions, read(t, vaultFiles))

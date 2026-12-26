@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/zerdaks/open-book/internal/brief"
+	"github.com/zerdaks/open-book/internal/legacybrief"
 	"github.com/zerdaks/open-book/internal/library"
 	"github.com/zerdaks/open-book/internal/vault"
 	"github.com/zerdaks/open-book/internal/write"
@@ -30,7 +30,7 @@ type Result struct {
 // do not use. It touches no note but the chapter's border notes. It returns
 // problems, and no notes, if two descriptions would share a note.
 func Notes(chapter string, borders []Border, notes []vault.Note) (Result, []string, error) {
-	book, number, err := brief.ParseChapter(chapter)
+	book, number, err := legacybrief.ParseChapter(chapter)
 	if err != nil {
 		return Result{}, nil, fmt.Errorf("%w: %w", errChapter, err)
 	}

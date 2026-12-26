@@ -8,7 +8,7 @@ import (
 	"math"
 	"slices"
 
-	"github.com/zerdaks/open-book/internal/brief"
+	"github.com/zerdaks/open-book/internal/legacybrief"
 	"github.com/zerdaks/open-book/internal/library"
 	"github.com/zerdaks/open-book/internal/vault"
 )
@@ -50,7 +50,7 @@ func New(notes []vault.Note) (*Graph, error) {
 		g.notes[n.Name] = n
 
 		if n.IsChapter() {
-			if _, _, err := brief.ParseChapter(n.Name); err != nil {
+			if _, _, err := legacybrief.ParseChapter(n.Name); err != nil {
 				return nil, fmt.Errorf("%s: %w", n.Path, err)
 			}
 
@@ -326,7 +326,7 @@ func firstVerse(n vault.Note) []int {
 
 // chapterKey returns a chapter's book and number, for sorting.
 func chapterKey(name string) []int {
-	book, chapter, err := brief.ParseChapter(name)
+	book, chapter, err := legacybrief.ParseChapter(name)
 	if err != nil {
 		return []int{math.MaxInt}
 	}
