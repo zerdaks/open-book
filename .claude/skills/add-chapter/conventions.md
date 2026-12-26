@@ -28,9 +28,9 @@ The agent writes the decisions and the report, and never a note but a border's, 
 from the sources below, through `just write`: the agent never adds one from its own
 knowledge, even one it is sure of.
 
-`just write` and `just check` exit with 1 when they list something, and with 2 when they
-could not run; `write` then changes nothing. Each command's own documentation, in
-`cmd/<recipe>/main.go`, describes it.
+`just write` exits with 1 when it lists something, and with 2 when it could not run; it
+then changes nothing. `just check` exits with 1 on any problem. Each command's own
+documentation, in `cmd/<recipe>/main.go`, describes it.
 
 ### Sources
 
