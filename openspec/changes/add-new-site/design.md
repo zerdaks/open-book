@@ -15,7 +15,8 @@ site's scripts and some of its styles find things by the shape of that Markdown'
 
 **Non-Goals:**
 
-- Tidying the styles and scripts. They change only where the new pages need it.
+- Tidying the styles and scripts. They change only where the new pages need it, and what no
+  page uses any more is deleted, in the commit of the page that last used it.
 
 ## Decisions
 

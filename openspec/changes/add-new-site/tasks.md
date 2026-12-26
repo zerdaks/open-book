@@ -2,7 +2,8 @@
 
 One pull request, with one commit for each numbered group. "Matches" means the same text,
 links, addresses and looks as `master`, for the vault and the made-up one, but for the eight
-differences in proposal.md. `just lint` and `just test` pass for every commit.
+differences in proposal.md. `just lint` and `just test` pass for every commit. Each page's
+commit also removes what only its old version needed.
 
 ## 1. Data
 
@@ -16,8 +17,8 @@ differences in proposal.md. `just lint` and `just test` pass for every commit.
 
 ## 3. Lists
 
-- [ ] 3.1 Add the lists of people, places and groups, with search and sorting; verify that they match
-- [ ] 3.2 Add the lists of events and periods, with parts inside their bigger events; verify that they match
+- [x] 3.1 Add the lists of people, places and groups, with search and sorting; verify that they match
+- [x] 3.2 Add the lists of events and periods, with parts inside their bigger events; verify that they match
 
 ## 4. Chapter
 
@@ -51,7 +52,7 @@ differences in proposal.md. `just lint` and `just test` pass for every commit.
 
 ## 11. Finish
 
-- [ ] 11.1 Delete the layouts, settings and comments that only the Markdown pages needed; verify that `just run` and `just build` work
+- [ ] 11.1 Delete the layouts, styles, scripts, settings and comments that no page uses any more; verify that `just run` and `just build` work
 - [ ] 11.2 Compare every page with `master`; verify that only the eight differences remain
 
 ## Workflow follow-up
