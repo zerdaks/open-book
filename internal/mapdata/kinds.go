@@ -1,10 +1,5 @@
 package mapdata
 
-import (
-	"errors"
-	"fmt"
-)
-
 // Kind is what a map draws a place as, each with its Wikidata item.
 type Kind string
 
@@ -65,11 +60,10 @@ var kinds = map[string]Kind{
 }
 
 // order picks one kind for a place with several: Ur is a region and a settlement.
-var order = []Kind{Settlement, Region, Water, Landform, Structure, Other}
+var order = []Kind{Settlement, Region, Water, Landform, Structure}
 
-var errKind = errors.New("no kind for place types")
-
-func kindOf(placeTypes []string) (Kind, error) {
+// kindOf needs a type from the schema, which requires one.
+func kindOf(placeTypes []string) Kind {
 	found := map[Kind]bool{}
 	for _, placeType := range placeTypes {
 		found[kinds[placeType]] = true
@@ -77,9 +71,9 @@ func kindOf(placeTypes []string) (Kind, error) {
 
 	for _, kind := range order {
 		if found[kind] {
-			return kind, nil
+			return kind
 		}
 	}
 
-	return "", fmt.Errorf("%w: %q", errKind, placeTypes)
+	return Other // the only kind left
 }

@@ -25,8 +25,9 @@ type Verse struct {
 
 // Part is a piece of a verse.
 type Part struct {
-	Text string // as shown, such as "Terah"
-	Link *Link  // nil if it is plain text
+	Text        string // as shown, such as "Terah"
+	Link        *Link  // nil if it is plain text
+	Highlighted bool
 }
 
 // Highlighted reports whether the verse has a highlight.
@@ -52,12 +53,24 @@ func (v Verse) Highlights() []string {
 	return highlights
 }
 
-// Parts returns the text in order, split into plain text and links, without the
-// marks of its highlights.
+// Parts returns the text in order, split at links and at the marks of its
+// highlights.
 func (v Verse) Parts() []Part {
+	pieces := strings.Split(v.Text, highlightMark)
+	parts := make([]Part, 0, len(pieces))
+
+	// Every second piece is highlighted.
+	for i, piece := range pieces {
+		parts = append(parts, splitAtLinks(piece, i%2 == 1)...)
+	}
+
+	return parts
+}
+
+func splitAtLinks(text string, highlighted bool) []Part {
 	var parts []Part
 
-	rest := v.Plain()
+	rest := text
 
 	for {
 		before, after, opened := strings.Cut(rest, "[[")
@@ -68,7 +81,7 @@ func (v Verse) Parts() []Part {
 		}
 
 		if before != "" {
-			parts = append(parts, Part{Text: before})
+			parts = append(parts, Part{Text: before, Highlighted: highlighted})
 		}
 
 		if !opened || !closed {
@@ -79,7 +92,7 @@ func (v Verse) Parts() []Part {
 
 		_ = link.UnmarshalText([]byte("[[" + inside + "]]")) // cannot fail with its brackets
 
-		parts = append(parts, Part{Text: link.Text, Link: &link})
+		parts = append(parts, Part{Text: link.Text, Link: &link, Highlighted: highlighted})
 
 		rest = next
 	}

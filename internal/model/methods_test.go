@@ -16,8 +16,9 @@ func TestVerse_Highlights(t *testing.T) {
 }
 
 func TestVerse_Parts(t *testing.T) {
-	terah := Part{"Terah", &Link{Note: "terah", Text: "Terah"}}
-	abram := Part{"Abram", &Link{Note: "abraham", Text: "Abram"}}
+	terah := Part{Text: "Terah", Link: &Link{Note: "terah", Text: "Terah"}}
+	abram := Part{Text: "Abram", Link: &Link{Note: "abraham", Text: "Abram"}}
+	highlighted := Part{Text: "Terah", Link: terah.Link, Highlighted: true}
 
 	tests := map[string]struct {
 		text string
@@ -26,7 +27,7 @@ func TestVerse_Parts(t *testing.T) {
 		"text around links":         {"and [[terah|Terah]] took [[abraham|Abram]] his son", []Part{{Text: "and "}, terah, {Text: " took "}, abram, {Text: " his son"}}},
 		"links at both ends":        {"[[terah|Terah]] took [[abraham|Abram]]", []Part{terah, {Text: " took "}, abram}},
 		"no link":                   {"they settled", []Part{{Text: "they settled"}}},
-		"a link in a highlight":     {"and ==[[terah|Terah]] took== his son", []Part{{Text: "and "}, terah, {Text: " took his son"}}},
+		"a link in a highlight":     {"and ==[[terah|Terah]] took== his son", []Part{{Text: "and "}, highlighted, {Text: " took", Highlighted: true}, {Text: " his son"}}},
 		"a link that is not closed": {"and [[terah", []Part{{Text: "and [[terah"}}},
 	}
 

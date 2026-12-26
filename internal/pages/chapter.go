@@ -67,15 +67,11 @@ func NewChapter(all *notes.Notes, file string) ChapterPage {
 }
 
 func verseParts(all *notes.Notes, verse model.Verse) []VersePart {
-	made := []VersePart{} // not nil
+	parts := verse.Parts()
+	made := make([]VersePart, 0, len(parts)) // not nil
 
-	// Every second piece is highlighted.
-	for i, piece := range strings.Split(verse.Text, "==") {
-		highlighted := i%2 == 1
-
-		for _, part := range (model.Verse{Text: piece}).Parts() {
-			made = append(made, VersePart{Text: part.Text, Href: partHref(all, part), Highlighted: highlighted})
-		}
+	for _, part := range parts {
+		made = append(made, VersePart{Text: part.Text, Href: partHref(all, part), Highlighted: part.Highlighted})
 	}
 
 	return made

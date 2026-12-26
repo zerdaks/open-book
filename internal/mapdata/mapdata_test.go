@@ -37,9 +37,7 @@ func TestPlaces(t *testing.T) {
 		},
 	}
 
-	places, err := Places(all)
-	require.NoError(t, err)
-
+	places := Places(all)
 	town := View{Zoom: placeZoom}
 	assert.Equal(t, []Place{
 		{
@@ -66,21 +64,11 @@ func TestPlaces_JSON(t *testing.T) {
 		},
 	}}
 
-	places, err := Places(all)
-	require.NoError(t, err)
-
-	data, err := json.Marshal(places)
+	data, err := json.Marshal(Places(all))
 	require.NoError(t, err)
 	assert.JSONEq(t, `[
 		{"name": "Haran", "coordinate_location": [36.86, 39.03], "href": "/places/haran-city/", "kind": "settlement",
 			"certainty": "probable", "verse_count": 10, "view": {"zoom": 7.3}},
 		{"name": "Haran", "coordinate_location": [36.86, 39.03], "href": "/places/haran/", "kind": "region", "view": {"zoom": 5}}
 	]`, string(data))
-}
-
-func TestPlaces_NoKind(t *testing.T) {
-	for _, types := range [][]string{nil, {"castle"}} {
-		_, err := Places(&notes.Notes{Places: map[string]model.Place{"ur": {PlaceType: types, CoordinateLocation: []float64{30.96, 46.1}}}})
-		require.ErrorIs(t, err, errKind)
-	}
 }
