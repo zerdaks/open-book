@@ -10,7 +10,7 @@ user reviews.
 The agent imports one chapter at a time. For Genesis 12, from the repository root:
 
 1. `just fetch` downloads the sources into `tmp/sources/`. Skip it if they are there.
-2. `just import genesis-12` writes the brief, `tmp/briefs/genesis-12.md`: each verse's
+2. `just import genesis-12` writes the brief, `tmp/briefs/genesis-12.yaml`: each verse's
    text, the names and cross-references the sources record in it, and the record of
    every entity involved.
 3. Record the decisions in `agent/decisions/genesis-12.yaml` (see
@@ -113,7 +113,7 @@ An entity's readable name is its common name: the one most English readers know 
 such as `Abraham` rather than `Abram`.
 
 A name is shared when TIPNR gives it to another entity anywhere in the Bible, whatever
-its kind: the brief lists them under the record, as "shares its name with". An entity
+its kind: the brief lists them under the record, as `shares_name_with`. An entity
 with a shared name gets a qualifier in brackets on its first import, even if the others
 are not imported yet: the shortest description that tells it apart. Prefer, in order: a
 relation, a role, a type, a place.
