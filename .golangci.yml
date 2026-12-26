@@ -43,7 +43,7 @@ linters:
     depguard:
       rules:
         base: # standard library, and the module's own internal packages
-          files: ["$all", "!**/internal/model/*.go", "!**/internal/notes/*.go", "!**/internal/pages/*.go", "!**/internal/vault/*.go", "!**/internal/write/*.go", "!**/internal/brief/*.go", "!**/internal/decision/*.go", "!**/internal/decisions/*.go", "!**/internal/library/inconsistencies.go", "!**/internal/source/inconsistencies.go", "!**/cmd/**/*.go", "!$test"]
+          files: ["$all", "!**/internal/model/*.go", "!**/internal/notes/*.go", "!**/internal/pages/*.go", "!**/internal/vault/*.go", "!**/internal/legacywrite/*.go", "!**/internal/brief/*.go", "!**/internal/decision/*.go", "!**/internal/decisions/*.go", "!**/internal/library/inconsistencies.go", "!**/internal/source/inconsistencies.go", "!**/cmd/**/*.go", "!$test"]
           allow: [$gostd, github.com/zerdaks/open-book/internal]
         inconsistencies: # reads inconsistencies.yaml
           files: ["**/internal/library/inconsistencies.go", "**/internal/source/inconsistencies.go"]
@@ -69,8 +69,8 @@ linters:
         decisions: # reads every decisions file, each through internal/decision
           files: ["**/internal/decisions/*.go", "!$test"]
           allow: [$gostd, github.com/zerdaks/open-book/internal/decision, github.com/zerdaks/open-book/internal/bible]
-        write: # reads decisions and writes front matter, both YAML
-          files: ["**/internal/write/*.go", "!$test"]
+        legacywrite: # reads decisions and writes front matter, both YAML
+          files: ["**/internal/legacywrite/*.go", "!$test"]
           allow: [$gostd, github.com/zerdaks/open-book/internal, go.yaml.in/yaml/v3]
         cmd:
           files: ["**/cmd/**/*.go", "!$test"]

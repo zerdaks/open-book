@@ -1,4 +1,4 @@
-// Package write writes a chapter's notes from the sources and the agent's
+// Package legacywrite writes a chapter's notes from the sources and the agent's
 // decisions.
 //
 // The decisions say which word of a verse links to which entity, what each
@@ -6,7 +6,7 @@
 // comes from the sources through a fixed formatting rule, so the same sources
 // and decisions always give the same notes. What no decision covers is left
 // out of the notes and listed.
-package write
+package legacywrite
 
 import (
 	"fmt"
