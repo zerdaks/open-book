@@ -20,3 +20,5 @@ type Person struct {
 	TheographicID []string `yaml:"theographic_id,omitempty"`
 	TIPNRID       string   `yaml:"tipnr_id,omitempty"`
 }
+
+func (p Person) withInstanceOf() any { p.InstanceOf = "person"; return p }

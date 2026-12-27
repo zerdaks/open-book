@@ -176,6 +176,24 @@ aliases:
 	assert.Equal(t, chapter.Text.CrossReferences, loaded.Text.CrossReferences)
 }
 
+func TestSaveNote_InstanceOf(t *testing.T) {
+	checkInstanceOf(t, Person{}, "instance_of: person\n")
+	checkInstanceOf(t, Place{}, "instance_of: place\n")
+	checkInstanceOf(t, Group{}, "instance_of: group\n")
+	checkInstanceOf(t, Event{}, "instance_of: event\n")
+	checkInstanceOf(t, Period{}, "instance_of: period\n")
+	checkInstanceOf(t, Border{}, "instance_of: border\n")
+	checkInstanceOf(t, Chapter{Aliases: Aliases{"Genesis 11"}}, "aliases:\n  - Genesis 11\n")
+}
+
+func checkInstanceOf[T Chapter | Person | Place | Group | Event | Period | Border](t *testing.T, note T, want string) {
+	t.Helper()
+
+	saved, err := SaveNote(note)
+	require.NoError(t, err)
+	assert.Equal(t, "---\n"+want+"---\n", string(saved))
+}
+
 func TestSaveNote_Border(t *testing.T) {
 	border, err := LoadNote[Border](readSchemas(t).Border, readTestdata(t, "border.md"))
 	require.NoError(t, err)

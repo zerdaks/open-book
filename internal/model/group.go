@@ -10,3 +10,5 @@ type Group struct {
 	TheographicID []string `yaml:"theographic_id,omitempty"`
 	TIPNRID       string   `yaml:"tipnr_id,omitempty"`
 }
+
+func (g Group) withInstanceOf() any { g.InstanceOf = "group"; return g }

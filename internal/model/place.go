@@ -28,3 +28,5 @@ func (c Coordinates) IsZero() bool {
 func (p Place) HasSite() bool {
 	return len(p.CoordinateLocation) > 0
 }
+
+func (p Place) withInstanceOf() any { p.InstanceOf = "place"; return p }

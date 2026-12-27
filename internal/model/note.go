@@ -82,8 +82,13 @@ func loadProperties(schema Schema, frontMatter []byte, note any) error {
 	return nil
 }
 
-// SaveNote leaves out empty properties.
+// SaveNote leaves out empty properties, and writes instance_of itself.
 func SaveNote[T Chapter | Person | Place | Group | Event | Period | Border](note T) ([]byte, error) {
+	var properties any = note
+	if kind, ok := properties.(interface{ withInstanceOf() any }); ok { // not a chapter
+		properties = kind.withInstanceOf()
+	}
+
 	var markdown bytes.Buffer
 
 	markdown.WriteString("---\n")
@@ -91,7 +96,7 @@ func SaveNote[T Chapter | Person | Place | Group | Event | Period | Border](note
 	encoder := yaml.NewEncoder(&markdown)
 	encoder.SetIndent(2)
 
-	if err := encoder.Encode(note); err != nil {
+	if err := encoder.Encode(properties); err != nil {
 		return nil, fmt.Errorf("%w: %w", errNote, err)
 	}
 
