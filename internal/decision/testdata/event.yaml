@@ -3,6 +3,11 @@ events:
     theographic_id: recy4o2BxavybTuX6
     wikidata: Q41213
     certainty: probable
+    part_of: "[[primeval-history]]"
+    participant: ["[[noah]]", "[[shem]]"]
+    location: ["[[babylon]]", "[[shinar]]"]
+    time_period: "[[lifetime-of-shem]]"
+    follows: "[[flood]]"
     choose:
       point_in_time: []
   Covenant of the pieces:

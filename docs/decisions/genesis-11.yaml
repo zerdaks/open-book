@@ -153,27 +153,109 @@ groups:
     tipnr_id: Chaldea@Gen.11.28-Act
     wikidata: Q130293850
 events:
-  Tower of Babel: {theographic_id: recy4o2BxavybTuX6, wikidata: Q41213}
+  Tower of Babel:
+    theographic_id: recy4o2BxavybTuX6
+    wikidata: Q41213
+    location: ["[[babylon]]"]
   Birth of Shem: {theographic_id: recpUCaR0HNgYjco5}
-  Birth of Arphaxad: {theographic_id: rec7uQ8Nhf6h5zdfj}
-  Birth of Salah: {theographic_id: recN97j5QCkdCwVOC}
-  Birth of Eber: {theographic_id: rec1JFgGFGfK07blt}
-  Birth of Peleg: {theographic_id: recsQpAQgJcwaSk9l}
-  Birth of Reu: {theographic_id: recO9NRftpoIMlYmr}
-  Birth of Serug: {theographic_id: recfX4yWDQUMG8Oqh}
-  Birth of Nahor: {theographic_id: rec1LWfxUiRxxCrbn}
-  Birth of Terah: {theographic_id: recePREjv2zZ8Esoo}
-  Birth of Abraham: {theographic_id: recXveJRjCtPNMLqs}
-  Death of Shem: {theographic_id: recTZ4anILXT9AMbx}
-  Death of Arphaxad: {theographic_id: reciSatPkxfnd664i}
-  Death of Salah: {theographic_id: recefHHfdDlITHHsH}
-  Death of Eber: {theographic_id: rec6BqgiWIs1ADP6z}
-  Death of Peleg: {theographic_id: recyn98EnxpfPAaEq}
-  Death of Reu: {theographic_id: rec8LzDmLtoQ5PD6q}
-  Death of Serug: {theographic_id: rechmkETHJXlw66eb}
-  Death of Nahor: {theographic_id: rec118tvZQItG2hEI}
-  Death of Terah: {theographic_id: recYgh6yAIxRItDC9}
-  Abraham enters Canaan: {theographic_id: rechJv1ksZ00ye38i}
+  Birth of Arphaxad:
+    theographic_id: rec7uQ8Nhf6h5zdfj
+    participant: ["[[arphaxad]]", "[[shem]]"]
+    time_period: "[[lifetime-of-arphaxad]]"
+    follows: "[[birth-of-shem]]"
+  Birth of Salah:
+    theographic_id: recN97j5QCkdCwVOC
+    participant: ["[[shelah-son-of-arphaxad]]", "[[arphaxad]]"]
+    time_period: "[[lifetime-of-salah]]"
+    follows: "[[birth-of-arphaxad]]"
+  Birth of Eber:
+    theographic_id: rec1JFgGFGfK07blt
+    participant: ["[[eber-son-of-shelah]]", "[[shelah-son-of-arphaxad]]"]
+    time_period: "[[lifetime-of-eber]]"
+    follows: "[[birth-of-salah]]"
+  Birth of Peleg:
+    theographic_id: recsQpAQgJcwaSk9l
+    participant: ["[[peleg]]", "[[eber-son-of-shelah]]"]
+    time_period: "[[lifetime-of-peleg]]"
+    follows: "[[birth-of-eber]]"
+  Birth of Reu:
+    theographic_id: recO9NRftpoIMlYmr
+    participant: ["[[reu]]", "[[peleg]]"]
+    time_period: "[[lifetime-of-reu]]"
+    follows: "[[birth-of-peleg]]"
+  Birth of Serug:
+    theographic_id: recfX4yWDQUMG8Oqh
+    participant: ["[[serug]]", "[[reu]]"]
+    time_period: "[[lifetime-of-serug]]"
+    follows: "[[birth-of-reu]]"
+  Birth of Nahor:
+    theographic_id: rec1LWfxUiRxxCrbn
+    participant: ["[[nahor-son-of-serug]]", "[[serug]]"]
+    time_period: "[[lifetime-of-nahor]]"
+    follows: "[[birth-of-serug]]"
+  Birth of Terah:
+    theographic_id: recePREjv2zZ8Esoo
+    participant: ["[[terah-son-of-nahor]]", "[[nahor-son-of-serug]]"]
+    time_period: "[[lifetime-of-terah]]"
+    follows: "[[birth-of-nahor]]"
+  Birth of Abraham:
+    theographic_id: recXveJRjCtPNMLqs
+    participant: ["[[abraham]]", "[[terah-son-of-nahor]]"]
+    location: ["[[ur-city]]"]
+    time_period: "[[lifetime-of-abraham]]"
+    follows: "[[birth-of-terah]]"
+  Death of Shem:
+    theographic_id: recTZ4anILXT9AMbx
+    participant: ["[[shem]]"]
+    time_period: "[[lifetime-of-shem]]"
+    follows: "[[birth-of-shem]]"
+  Death of Arphaxad:
+    theographic_id: reciSatPkxfnd664i
+    participant: ["[[arphaxad]]"]
+    time_period: "[[lifetime-of-arphaxad]]"
+    follows: "[[birth-of-arphaxad]]"
+  Death of Salah:
+    theographic_id: recefHHfdDlITHHsH
+    participant: ["[[shelah-son-of-arphaxad]]"]
+    time_period: "[[lifetime-of-salah]]"
+    follows: "[[birth-of-salah]]"
+  Death of Eber:
+    theographic_id: rec6BqgiWIs1ADP6z
+    participant: ["[[eber-son-of-shelah]]"]
+    time_period: "[[lifetime-of-eber]]"
+    follows: "[[birth-of-eber]]"
+  Death of Peleg:
+    theographic_id: recyn98EnxpfPAaEq
+    participant: ["[[peleg]]"]
+    time_period: "[[lifetime-of-peleg]]"
+    follows: "[[birth-of-peleg]]"
+  Death of Reu:
+    theographic_id: rec8LzDmLtoQ5PD6q
+    participant: ["[[reu]]"]
+    time_period: "[[lifetime-of-reu]]"
+    follows: "[[birth-of-reu]]"
+  Death of Serug:
+    theographic_id: rechmkETHJXlw66eb
+    participant: ["[[serug]]"]
+    time_period: "[[lifetime-of-serug]]"
+    follows: "[[birth-of-serug]]"
+  Death of Nahor:
+    theographic_id: rec118tvZQItG2hEI
+    participant: ["[[nahor-son-of-serug]]"]
+    time_period: "[[lifetime-of-nahor]]"
+    follows: "[[birth-of-nahor]]"
+  Death of Terah:
+    theographic_id: recYgh6yAIxRItDC9
+    participant: ["[[terah-son-of-nahor]]"]
+    location: ["[[haran-city]]"]
+    time_period: "[[lifetime-of-terah]]"
+    follows: "[[birth-of-terah]]"
+  Abraham enters Canaan:
+    theographic_id: rechJv1ksZ00ye38i
+    participant: ["[[abraham]]", "[[lot]]", "[[sarah]]"]
+    location: ["[[canaan-land]]", "[[haran-city]]", "[[shechem-city]]", "[[moreh-oak]]", "[[ai-benjamin]]", "[[bethel-benjamin]]", "[[negev]]"]
+    time_period: "[[sojourn-in-canaan-and-egypt]]"
+    follows: "[[birth-of-abraham]]"
 periods:
   Lifetime of Shem: {theographic_id: recxg4gEuXG5R6PUZ, participant: ["[[shem]]"]}
   Lifetime of Arphaxad: {theographic_id: recQDMfXnyQKhXj01, participant: ["[[arphaxad]]"]}

@@ -15,6 +15,11 @@ func TestEvent(t *testing.T) {
 			TheographicID: OneOrMore{"recy4o2BxavybTuX6"},
 			Wikidata:      "Q41213",
 			Certainty:     "probable",
+			PartOf:        "[[primeval-history]]",
+			Participant:   []string{"[[noah]]", "[[shem]]"},
+			Location:      []string{"[[babylon]]", "[[shinar]]"},
+			TimePeriod:    "[[lifetime-of-shem]]",
+			Follows:       "[[flood]]",
 			Choose:        EventChoice{PointInTime: []string{}},
 		},
 		"Covenant of the pieces": {
