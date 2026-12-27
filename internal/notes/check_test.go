@@ -112,8 +112,8 @@ func TestCheck_VerseRangesAreReal(t *testing.T) {
 func TestCheck_EventsFollowInOrder(t *testing.T) {
 	events := func(year model.Year) *Notes {
 		return &Notes{Events: map[string]model.Event{
-			"birth-of-serug": {PointInTime: -2000},
-			"birth-of-nahor": {PointInTime: year, Follows: model.Link{Note: "birth-of-serug"}},
+			"birth-of-serug": {Wikidata: "Q1", PointInTime: -2000},
+			"birth-of-nahor": {Wikidata: "Q2", PointInTime: year, Follows: model.Link{Note: "birth-of-serug"}},
 		}}
 	}
 
@@ -125,8 +125,8 @@ func TestCheck_EventsFollowInOrder(t *testing.T) {
 func TestCheck_PeriodsFollowInOrder(t *testing.T) {
 	periods := func(year model.Year) *Notes {
 		return &Notes{Periods: map[string]model.Period{
-			"exodus":   {StartTime: -1446},
-			"conquest": {StartTime: year, Follows: model.Link{Note: "exodus"}},
+			"exodus":   {Wikidata: "Q1", StartTime: -1446},
+			"conquest": {Wikidata: "Q2", StartTime: year, Follows: model.Link{Note: "exodus"}},
 		}}
 	}
 
@@ -153,8 +153,8 @@ func TestCheck_LinksAreToTheRightType(t *testing.T) {
 
 	notes := func() *Notes {
 		return &Notes{
-			People: map[string]model.Person{"nahor": {}},
-			Places: map[string]model.Place{"haran-city": {}},
+			People: map[string]model.Person{"nahor": {Wikidata: "Q1"}},
+			Places: map[string]model.Place{"haran-city": {Wikidata: "Q2"}},
 		}
 	}
 
@@ -181,11 +181,11 @@ func TestCheck_GroupEventAndPeriodLinks(t *testing.T) {
 
 	notes := func() *Notes {
 		return &Notes{
-			People:  map[string]model.Person{"terah": {}},
-			Places:  map[string]model.Place{"ur": {}},
-			Groups:  map[string]model.Group{"hebrews": {}},
-			Events:  map[string]model.Event{"flood": {}},
-			Periods: map[string]model.Period{"exile": {}},
+			People:  map[string]model.Person{"terah": {Wikidata: "Q1"}},
+			Places:  map[string]model.Place{"ur": {Wikidata: "Q2"}},
+			Groups:  map[string]model.Group{"hebrews": {Wikidata: "Q3"}},
+			Events:  map[string]model.Event{"flood": {Wikidata: "Q4"}},
+			Periods: map[string]model.Period{"exile": {Wikidata: "Q5"}},
 		}
 	}
 
@@ -225,8 +225,8 @@ func TestCheck_NoOneIsTheirOwnAncestor(t *testing.T) {
 
 	loops := map[string]map[string]model.Person{
 		"their own father": {"abraham": {Father: abraham}},
-		"longer":           {"abraham": {Father: jacob}, "isaac": {Father: abraham}, "jacob": {Father: isaac}},
-		"through a mother": {"sarah": {Father: isaac}, "isaac": {Father: abraham, Mother: sarah}},
+		"longer":           {"abraham": {Wikidata: "Q1", Father: jacob}, "isaac": {Wikidata: "Q2", Father: abraham}, "jacob": {Wikidata: "Q3", Father: isaac}},
+		"through a mother": {"sarah": {Wikidata: "Q1", Father: isaac}, "isaac": {Wikidata: "Q2", Father: abraham, Mother: sarah}},
 	}
 	for name, people := range loops {
 		require.ErrorIs(t, (&Notes{People: people}).Check(), errLoop, name)
@@ -235,40 +235,46 @@ func TestCheck_NoOneIsTheirOwnAncestor(t *testing.T) {
 	// Jacob reaches Terah through both of Isaac's parents.
 	terah := model.Link{Note: "terah"}
 	twice := &Notes{People: map[string]model.Person{
-		"terah": {}, "abraham": {Father: terah}, "sarah": {Father: terah}, "isaac": {Father: abraham, Mother: sarah}, "jacob": {Father: isaac},
+		"terah":   {Wikidata: "Q1"},
+		"abraham": {Wikidata: "Q2", Father: terah},
+		"sarah":   {Wikidata: "Q3", Father: terah},
+		"isaac":   {Wikidata: "Q4", Father: abraham, Mother: sarah},
+		"jacob":   {Wikidata: "Q5", Father: isaac},
 	}}
 	require.NoError(t, twice.Check())
 }
 
 func TestCheck_NoEventIsPartOfItself(t *testing.T) {
 	verses := []model.Link{{Note: "genesis-7", Verse: "v1", Text: "Genesis 7:1"}}
-	event := func(partOf string) model.Event { return model.Event{PartOf: model.Link{Note: partOf}, Verses: verses} }
+	event := func(id, partOf string) model.Event {
+		return model.Event{Wikidata: id, PartOf: model.Link{Note: partOf}, Verses: verses}
+	}
 
 	loops := map[string]map[string]model.Event{
-		"itself":          {"flood": event("flood")},
-		"each other":      {"flood": event("ark"), "ark": event("flood")},
-		"longer":          {"flood": event("altar"), "ark": event("flood"), "altar": event("ark")},
-		"above the first": {"altar": event("ark"), "ark": event("flood"), "flood": event("ark")},
+		"itself":          {"flood": event("Q1", "flood")},
+		"each other":      {"flood": event("Q1", "ark"), "ark": event("Q2", "flood")},
+		"longer":          {"flood": event("Q1", "altar"), "ark": event("Q2", "flood"), "altar": event("Q3", "ark")},
+		"above the first": {"altar": event("Q1", "ark"), "ark": event("Q2", "flood"), "flood": event("Q3", "ark")},
 	}
 	for name, events := range loops {
 		require.ErrorIs(t, (&Notes{Events: events}).Check(), errPartLoop, name)
 	}
 
-	right := &Notes{Events: map[string]model.Event{"flood": event("no-note-yet"), "ark": event("flood"), "altar": event("ark")}}
+	right := &Notes{Events: map[string]model.Event{"flood": event("Q1", "no-note-yet"), "ark": event("Q2", "flood"), "altar": event("Q3", "ark")}}
 	require.NoError(t, right.Check())
 }
 
 func TestCheck_LinksAreOnBothNotes(t *testing.T) {
-	abraham := model.Person{Spouse: []model.Link{{Note: "sarah"}}}
-	sarah := model.Person{Spouse: []model.Link{{Note: "abraham"}}}
+	abraham := model.Person{Wikidata: "Q1", Spouse: []model.Link{{Note: "sarah"}}}
+	sarah := model.Person{Wikidata: "Q2", Spouse: []model.Link{{Note: "abraham"}}}
 
 	require.NoError(t, (&Notes{People: map[string]model.Person{"abraham": abraham, "sarah": sarah}}).Check())
 	require.NoError(t, (&Notes{People: map[string]model.Person{"abraham": abraham}}).Check(), "sarah has no note yet")
 
 	tests := map[string]*Notes{
-		"spouse":  {People: map[string]model.Person{"abraham": abraham, "sarah": {}}},
-		"sibling": {People: map[string]model.Person{"abraham": {Sibling: []model.Link{{Note: "nahor"}}}, "nahor": {}}},
-		"place":   {Places: map[string]model.Place{"babel": {SaidToBeTheSameAs: []model.Link{{Note: "babylon"}}}, "babylon": {}}},
+		"spouse":  {People: map[string]model.Person{"abraham": abraham, "sarah": {Wikidata: "Q2"}}},
+		"sibling": {People: map[string]model.Person{"abraham": {Wikidata: "Q1", Sibling: []model.Link{{Note: "nahor"}}}, "nahor": {Wikidata: "Q2"}}},
+		"place":   {Places: map[string]model.Place{"babel": {Wikidata: "Q1", SaidToBeTheSameAs: []model.Link{{Note: "babylon"}}}, "babylon": {Wikidata: "Q2"}}},
 	}
 
 	for name, notes := range tests {
@@ -279,7 +285,7 @@ func TestCheck_LinksAreOnBothNotes(t *testing.T) {
 func TestCheck_BorderPlacesHaveNotes(t *testing.T) {
 	border := func(region, place model.Link) *Notes {
 		return &Notes{
-			Places:  map[string]model.Place{"canaan": {}, "sidon": {}},
+			Places:  map[string]model.Place{"canaan": {Wikidata: "Q1"}, "sidon": {Wikidata: "Q2"}},
 			Borders: map[string]model.Border{"border-of-canaan": {BorderOf: region, BorderPlaces: []model.Link{place}}},
 		}
 	}
@@ -292,7 +298,7 @@ func TestCheck_BorderPlacesHaveNotes(t *testing.T) {
 func TestCheck_BorderStylesDiffer(t *testing.T) {
 	borders := func(region model.Link, style int) *Notes {
 		return &Notes{
-			Places: map[string]model.Place{"canaan": {}, "shinar": {}},
+			Places: map[string]model.Place{"canaan": {Wikidata: "Q1"}, "shinar": {Wikidata: "Q2"}},
 			Borders: map[string]model.Border{
 				"border-in-genesis": {BorderOf: model.Link{Note: "canaan"}, Style: 1},
 				"border-in-numbers": {BorderOf: region, Style: style},
@@ -303,4 +309,39 @@ func TestCheck_BorderStylesDiffer(t *testing.T) {
 	require.NoError(t, borders(model.Link{Note: "canaan"}, 2).Check())
 	require.NoError(t, borders(model.Link{Note: "shinar"}, 1).Check())
 	require.ErrorIs(t, borders(model.Link{Note: "canaan"}, 1).Check(), errStyle)
+}
+
+func TestCheck_IDsDiffer(t *testing.T) {
+	lot := model.Person{TheographicID: []string{"rec1", "rec2"}, TIPNRID: "Lot@Gen.11.27", Wikidata: "Q1"}
+
+	right := map[string]*Notes{
+		"one shared ID": {Places: map[string]model.Place{
+			"babel":   {TheographicID: []string{"rec1"}, TIPNRID: "Babylon@Gen.10.10"},
+			"babylon": {TheographicID: []string{"rec2"}, TIPNRID: "Babylon@Gen.10.10"},
+		}},
+		"one more ID": {People: map[string]model.Person{
+			"lot": lot, "haran": {TheographicID: lot.TheographicID, TIPNRID: lot.TIPNRID},
+		}},
+		"another kind": {
+			Places: map[string]model.Place{"chaldea": {TIPNRID: "Chaldea@Gen.11.28"}},
+			Groups: map[string]model.Group{"chaldeans": {TIPNRID: "Chaldea@Gen.11.28"}},
+		},
+	}
+	for name, notes := range right {
+		require.NoError(t, notes.Check(), name)
+	}
+
+	wrong := map[string]*Notes{
+		"person": {People: map[string]model.Person{"old": lot, "new": lot}},
+		"place":  {Places: map[string]model.Place{"old": {TIPNRID: "Ur@Gen.11.28"}, "new": {TIPNRID: "Ur@Gen.11.28"}}},
+		"group":  {Groups: map[string]model.Group{"old": {TIPNRID: "Tribe of Levi"}, "new": {TIPNRID: "Tribe of Levi"}}},
+		"event":  {Events: map[string]model.Event{"old": {Wikidata: "Q1"}, "new": {Wikidata: "Q1"}}},
+		"period": {Periods: map[string]model.Period{"old": {TheographicID: []string{"rec1"}}, "new": {TheographicID: []string{"rec1"}}}},
+	}
+	for name, notes := range wrong {
+		err := notes.Check()
+		require.ErrorIs(t, err, errSameIDs, name)
+		require.ErrorContains(t, err, "old", name)
+		require.ErrorContains(t, err, "new", name)
+	}
 }
