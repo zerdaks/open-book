@@ -92,3 +92,65 @@ func TestPersonTheographicIDsAreReal(t *testing.T) {
 	}}, model.Chapter{}, bible.Chapter{})
 	require.EqualError(t, err, `Lot: theographic_id is not in Theographic's people: "recApostles"`)
 }
+
+func TestPlaceTIPNRIDsAreReal(t *testing.T) {
+	allSources := &sources.Sources{TIPNR: map[string]source.TIPNREntry{
+		"Haran@Gen.11.31-Act":    {Kind: "PLACE"},
+		"Eshtemoa@Jos.15.50-1Ch": {Kind: "PLACE+PERSON"},
+		"Haran@Gen.11.26-":       {Kind: "PERSON(s)"},
+		"Abib@Exo.13.4-Est":      {Kind: "OTHER"},
+	}}
+
+	require.NoError(t, placeTIPNRIDsAreReal(allSources, &decisions.Decisions{Places: map[string]decision.Place{
+		"Haran (city)": {TIPNRID: "Haran@Gen.11.31-Act"},
+		"Eshtemoa":     {TIPNRID: "Eshtemoa@Jos.15.50-1Ch"},
+		"Shinar":       {TheographicID: []string{"recShinar"}},
+	}}))
+
+	tests := map[string]string{
+		"Haran@Gen.11.32":   `Haran: tipnr_id is not in TIPNR: "Haran@Gen.11.32"`,
+		"Haran@Gen.11.26-":  `Haran: tipnr_id is not a place in TIPNR: "Haran@Gen.11.26-"`,
+		"Abib@Exo.13.4-Est": `Haran: tipnr_id is not a place in TIPNR: "Abib@Exo.13.4-Est"`,
+	}
+
+	for id, want := range tests {
+		_, err := NewNotes(allSources, &decisions.Decisions{Places: map[string]decision.Place{
+			"Haran": {TIPNRID: id},
+		}}, model.Chapter{}, bible.Chapter{})
+		require.EqualError(t, err, want)
+	}
+}
+
+func TestPlaceTheographicIDsAreReal(t *testing.T) {
+	allSources := &sources.Sources{
+		TheographicPlaces: map[string]source.TheographicPlace{"recBabylon": {}, "recBabel": {}},
+		TheographicPeople: map[string]source.TheographicPerson{"recLot": {}},
+	}
+
+	require.NoError(t, placeTheographicIDsAreReal(allSources, &decisions.Decisions{Places: map[string]decision.Place{
+		"Babylon": {TheographicID: []string{"recBabylon", "recBabel"}},
+		"Haran":   {TIPNRID: "Haran@Gen.11.31-Act"},
+	}}))
+
+	_, err := NewNotes(allSources, &decisions.Decisions{Places: map[string]decision.Place{
+		"Babylon": {TheographicID: []string{"recBabylon", "recLot"}},
+	}}, model.Chapter{}, bible.Chapter{})
+	require.EqualError(t, err, `Babylon: theographic_id is not in Theographic's places: "recLot"`)
+}
+
+func TestPlaceOpenBibleIDsAreReal(t *testing.T) {
+	allSources := &sources.Sources{
+		AncientPlaces: map[string]source.AncientPlace{"a217d18": {}},
+		ModernPlaces:  map[string]source.ModernPlace{"m902bcf": {}},
+	}
+
+	require.NoError(t, placeOpenBibleIDsAreReal(allSources, &decisions.Decisions{Places: map[string]decision.Place{
+		"Babylon": {OpenBible: "a217d18"},
+		"Shinar":  {TheographicID: []string{"recShinar"}},
+	}}))
+
+	_, err := NewNotes(allSources, &decisions.Decisions{Places: map[string]decision.Place{
+		"Babylon": {OpenBible: "m902bcf"},
+	}}, model.Chapter{}, bible.Chapter{})
+	require.EqualError(t, err, `Babylon: openbible is not in OpenBible.info's ancient places: "m902bcf"`)
+}

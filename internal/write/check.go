@@ -13,6 +13,9 @@ var (
 	errNotATIPNRPerson        = errors.New("tipnr_id is not a person in TIPNR")
 	errNotInTheographicGroups = errors.New("theographic_id is not in Theographic's groups")
 	errNotInTheographicPeople = errors.New("theographic_id is not in Theographic's people")
+	errNotATIPNRPlace         = errors.New("tipnr_id is not a place in TIPNR")
+	errNotInTheographicPlaces = errors.New("theographic_id is not in Theographic's places")
+	errNotAnAncientPlace      = errors.New("openbible is not in OpenBible.info's ancient places")
 )
 
 // check returns the first rule that the decisions break against the sources.
@@ -22,6 +25,9 @@ func check(allSources *sources.Sources, allDecisions *decisions.Decisions) error
 		groupTheographicIDsAreReal,
 		personTIPNRIDsAreReal,
 		personTheographicIDsAreReal,
+		placeTIPNRIDsAreReal,
+		placeTheographicIDsAreReal,
+		placeOpenBibleIDsAreReal,
 	}
 
 	for _, rule := range rules {
@@ -107,6 +113,64 @@ func personTheographicIDsAreReal(allSources *sources.Sources, allDecisions *deci
 			if _, ok := allSources.TheographicPeople[id]; !ok {
 				return fmt.Errorf("%s: %w: %q", name, errNotInTheographicPeople, id)
 			}
+		}
+	}
+
+	return nil
+}
+
+// placeTIPNRIDsAreReal checks that each tipnr_id the agent gave a place is in TIPNR, and is a
+// place there, in case it gave the ID of a person with the same name.
+func placeTIPNRIDsAreReal(allSources *sources.Sources, allDecisions *decisions.Decisions) error {
+	for name, place := range allDecisions.Places {
+		id := place.TIPNRID
+
+		// The agent can give only a theographic_id.
+		if id == "" {
+			continue
+		}
+
+		entry, ok := allSources.TIPNR[id]
+		if !ok {
+			return fmt.Errorf("%s: %w: %q", name, errNotInTIPNR, id)
+		}
+
+		// TIPNR has one entry for a person and a place that share a name, such as Eshtemoa.
+		if entry.Kind != "PLACE" && entry.Kind != "PLACE+PERSON" {
+			return fmt.Errorf("%s: %w: %q", name, errNotATIPNRPlace, id)
+		}
+	}
+
+	return nil
+}
+
+// placeTheographicIDsAreReal checks that each theographic_id the agent gave a place is one of
+// Theographic's places, in case it made one up, mistyped it, or gave a person's or group's ID.
+func placeTheographicIDsAreReal(allSources *sources.Sources, allDecisions *decisions.Decisions) error {
+	for name, place := range allDecisions.Places {
+		for _, id := range place.TheographicID {
+			if _, ok := allSources.TheographicPlaces[id]; !ok {
+				return fmt.Errorf("%s: %w: %q", name, errNotInTheographicPlaces, id)
+			}
+		}
+	}
+
+	return nil
+}
+
+// placeOpenBibleIDsAreReal checks that each openbible the agent gave a place is one of
+// OpenBible.info's ancient places, in case it made one up, mistyped it, or gave a modern place's ID.
+func placeOpenBibleIDsAreReal(allSources *sources.Sources, allDecisions *decisions.Decisions) error {
+	for name, place := range allDecisions.Places {
+		id := place.OpenBible
+
+		// Theographic links most places to OpenBible.info, so the agent rarely gives an ID.
+		if id == "" {
+			continue
+		}
+
+		if _, ok := allSources.AncientPlaces[id]; !ok {
+			return fmt.Errorf("%s: %w: %q", name, errNotAnAncientPlace, id)
 		}
 	}
 
