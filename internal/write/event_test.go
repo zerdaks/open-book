@@ -63,8 +63,9 @@ func TestEventMap(t *testing.T) {
 
 	document, err := newDocument(brief.Brief{Theographic: brief.Theographic{Events: map[string]source.TheographicEvent{
 		birth: {ID: birth, Fields: source.TheographicEventFields{
-			Title: "Birth of Abraham",
-			Dates: source.TheographicEventDates{PointInTime: -1996},
+			Title:  "Birth of Abraham",
+			Dates:  source.TheographicEventDates{PointInTime: -1996},
+			Verses: []string{"[[genesis-11#^v26|Genesis 11:26–27]]"},
 		}},
 	}}}, allDecisions)
 	require.NoError(t, err)
@@ -79,6 +80,7 @@ func TestEventMap(t *testing.T) {
 		"location": ["[[ur-city]]"],
 		"time_period": "[[lifetime-of-abraham]]",
 		"follows": "[[birth-of-terah]]",
+		"verses": ["[[genesis-11#^v26|Genesis 11:26–27]]"],
 		"point_in_time": -1996,
 		"sources": ["Theographic Bible Metadata"],
 		"theographic_id": ["recXveJRjCtPNMLqs"]
