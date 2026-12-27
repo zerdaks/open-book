@@ -167,6 +167,29 @@ $defs:
         $ref: "#/$defs/wikidata"
       certainty:
         $ref: "#/$defs/certainty"
+      part_of:
+        description: The larger event this one is part of.
+        $ref: "#/$defs/note-link"
+      participant:
+        description: The people and groups in the event.
+        type: array
+        minItems: 1
+        uniqueItems: true
+        items:
+          $ref: "#/$defs/note-link"
+      location:
+        description: The places it happened in.
+        type: array
+        minItems: 1
+        uniqueItems: true
+        items:
+          $ref: "#/$defs/note-link"
+      time_period:
+        description: The period it happened in.
+        $ref: "#/$defs/note-link"
+      follows:
+        description: The event this one follows.
+        $ref: "#/$defs/note-link"
       choose:
         $ref: "#/$defs/event-choice"
   period:
