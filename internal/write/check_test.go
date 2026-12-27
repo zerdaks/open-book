@@ -30,3 +30,20 @@ func TestGroupTIPNRIDsAreReal(t *testing.T) {
 	}}, model.Chapter{}, bible.Chapter{})
 	require.EqualError(t, err, `Chaldeans: tipnr_id is not in TIPNR: "Chaldeans@Gen.11.28"`)
 }
+
+func TestGroupTheographicIDsAreReal(t *testing.T) {
+	allSources := &sources.Sources{
+		TheographicGroups: map[string]source.TheographicGroup{"recApostles": {}, "recTwelve": {}},
+		TheographicPeople: map[string]source.TheographicPerson{"recPeter": {}},
+	}
+
+	require.NoError(t, groupTheographicIDsAreReal(allSources, &decisions.Decisions{Groups: map[string]decision.Group{
+		"Apostles":  {TheographicID: []string{"recApostles", "recTwelve"}},
+		"Chaldeans": {TIPNRID: "Chaldea@Gen.11.28-Act"},
+	}}))
+
+	_, err := NewNotes(allSources, &decisions.Decisions{Groups: map[string]decision.Group{
+		"Apostles": {TheographicID: []string{"recApostles", "recPeter"}},
+	}}, model.Chapter{}, bible.Chapter{})
+	require.EqualError(t, err, `Apostles: theographic_id is not in Theographic's groups: "recPeter"`)
+}

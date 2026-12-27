@@ -18,6 +18,10 @@ func NewNotes(allSources *sources.Sources, allDecisions *decisions.Decisions, cu
 		return nil, err
 	}
 
+	if err := groupTheographicIDsAreReal(allSources, allDecisions); err != nil {
+		return nil, err
+	}
+
 	var (
 		made notes.Notes
 		err  error
