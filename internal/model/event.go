@@ -32,3 +32,11 @@ func (e Event) When() string {
 }
 
 func (e Event) withInstanceOf() any { e.InstanceOf = "event"; return e }
+
+func (e Event) withChronology() any {
+	if e.Year() != 0 {
+		e.Chronology = "traditional"
+	}
+
+	return e
+}

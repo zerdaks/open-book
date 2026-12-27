@@ -186,6 +186,25 @@ func TestSaveNote_InstanceOf(t *testing.T) {
 	checkInstanceOf(t, Chapter{Aliases: Aliases{"Genesis 11"}}, "aliases:\n  - Genesis 11\n")
 }
 
+func TestSaveNote_Chronology(t *testing.T) {
+	const chronology = "\nchronology: traditional\n"
+
+	checkSavedContains(t, Person{DateOfBirth: -1996}, chronology)
+	checkSavedContains(t, Person{DateOfDeath: -1821}, chronology)
+	checkSavedContains(t, Event{PointInTime: -1996}, chronology)
+	checkSavedContains(t, Event{StartTime: -1012, EndTime: -1005}, chronology)
+	checkSavedContains(t, Period{PointInTime: -1996}, chronology)
+	checkSavedContains(t, Period{StartTime: -2126, EndTime: -1921}, chronology)
+}
+
+func checkSavedContains[T Person | Event | Period](t *testing.T, note T, want string) {
+	t.Helper()
+
+	saved, err := SaveNote(note)
+	require.NoError(t, err)
+	assert.Contains(t, string(saved), want)
+}
+
 func checkInstanceOf[T Chapter | Person | Place | Group | Event | Period | Border](t *testing.T, note T, want string) {
 	t.Helper()
 
