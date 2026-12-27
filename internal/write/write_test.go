@@ -19,7 +19,6 @@ func TestNewNotes(t *testing.T) {
 	made, err := NewNotes(&sources.Sources{}, &decisions.Decisions{}, Maps{}, model.Chapter{}, chapter)
 	require.NoError(t, err)
 
-	// Nothing is made yet.
 	assert.Empty(t, made.People)
 	assert.Empty(t, made.Places)
 	assert.Empty(t, made.Groups)

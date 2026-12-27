@@ -7,7 +7,7 @@ import (
 	"github.com/zerdaks/open-book/internal/sources"
 )
 
-// newChapter returns the chapter's own note by file name, such as "genesis-11". It makes none yet.
+// newChapter returns the chapter's own note by file name, such as "genesis-11".
 func newChapter(_ *sources.Sources, _ *decisions.Decisions, _ model.Chapter, _ bible.Chapter) (map[string]model.Chapter, error) {
 	return map[string]model.Chapter{}, nil
 }

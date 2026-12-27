@@ -4,9 +4,6 @@
 // is one. If any of these has a problem, it writes nothing. It does not read the vault's
 // other notes.
 //
-// It fills in only the groups' notes so far, with the maps in internal/write/maps. The
-// other notes are empty.
-//
 // Usage:
 //
 //	write <chapter>
