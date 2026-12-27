@@ -70,7 +70,8 @@ func TestGroupMap(t *testing.T) {
 	fields, err := mapFields(document, ids, maps.Group)
 	require.NoError(t, err)
 	assert.JSONEq(t, `{
-		"aliases": ["Chaldean", "astrologer", "Babylonian"],
+		"aliases": ["Chaldeans", "Chaldean", "Babylonian"],
+		"sources": ["TIPNR", "Wikidata"],
 		"wikidata": "Q130293850",
 		"tipnr_id": "Chaldea@Gen.11.28-Act"
 	}`, string(fields))
@@ -96,7 +97,11 @@ func TestNewGroups_OnlyInTheographic(t *testing.T) {
 	groups, err := newGroups(document, maps.Group, allDecisions, chapter)
 	require.NoError(t, err)
 	assert.Equal(t, map[string]model.Group{
-		"apostles": {Aliases: model.Aliases{"Apostles"}, TheographicID: []string{"rec1"}},
+		"apostles": {
+			Aliases:       model.Aliases{"Apostles"},
+			Sources:       []string{"Theographic Bible Metadata"},
+			TheographicID: []string{"rec1"},
+		},
 	}, groups)
 }
 
