@@ -1,12 +1,14 @@
 package write
 
 import (
+	"os"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
 	"github.com/zerdaks/open-book/internal/bible"
+	"github.com/zerdaks/open-book/internal/brief"
 	"github.com/zerdaks/open-book/internal/decision"
 	"github.com/zerdaks/open-book/internal/decisions"
 	"github.com/zerdaks/open-book/internal/model"
@@ -25,11 +27,11 @@ func TestNewEvents(t *testing.T) {
 		"Tower of Babel":         {TheographicID: []string{"recBabel"}},
 	}}
 
-	events, err := newEvents(inChapter, allDecisions, chapter)
+	events, err := newEvents([]byte(`{"names": {"The beginning": "Q1"}}`), map[string][]string{"wikidata": {"names.{name}"}}, inChapter, allDecisions, chapter)
 	require.NoError(t, err)
 	assert.Equal(t, map[string]model.Event{
 		"creation-of-all-things": {},
-		"the-beginning":          {},
+		"the-beginning":          {Wikidata: "Q1"},
 	}, events)
 }
 
@@ -37,15 +39,48 @@ func TestNewEvents_NotInTheographic(t *testing.T) {
 	chapter, err := bible.ParseChapter("genesis-15")
 	require.NoError(t, err)
 
-	events, err := newEvents(nil, &decisions.Decisions{Events: map[string]decision.Event{
+	events, err := newEvents([]byte(`{}`), nil, nil, &decisions.Decisions{Events: map[string]decision.Event{
 		"Covenant of the pieces": {Verses: []string{"Gen.15.7-21"}},
 		"Giving of the law":      {Verses: []string{"Exod.19.1-24.11"}},
 	}}, chapter)
 	require.NoError(t, err)
 	assert.Equal(t, map[string]model.Event{"covenant-of-the-pieces": {}}, events)
 
-	_, err = newEvents(nil, &decisions.Decisions{Events: map[string]decision.Event{
+	_, err = newEvents([]byte(`{}`), nil, nil, &decisions.Decisions{Events: map[string]decision.Event{
 		"Flood": {Verses: []string{"Gen.six.1"}},
 	}}, chapter)
 	require.ErrorContains(t, err, "Flood: chapter: ")
+}
+
+func TestEventMap(t *testing.T) {
+	const birth = "recXveJRjCtPNMLqs"
+
+	maps, err := LoadMaps(os.DirFS("maps"))
+	require.NoError(t, err)
+
+	allDecisions, err := decisions.Load(os.DirFS("../../docs/decisions"))
+	require.NoError(t, err)
+
+	document, err := newDocument(brief.Brief{Theographic: brief.Theographic{Events: map[string]source.TheographicEvent{
+		birth: {ID: birth, Fields: source.TheographicEventFields{
+			Title: "Birth of Abraham",
+			Dates: source.TheographicEventDates{PointInTime: -1996},
+		}},
+	}}}, allDecisions)
+	require.NoError(t, err)
+
+	ids := map[string][]string{"name": {"Birth of Abraham"}, "theographic_id": {birth}}
+
+	fields, err := mapFields(document, ids, maps.Event)
+	require.NoError(t, err)
+	assert.JSONEq(t, `{
+		"aliases": ["Birth of Abraham"],
+		"participant": ["[[abraham]]", "[[terah-son-of-nahor]]"],
+		"location": ["[[ur-city]]"],
+		"time_period": "[[lifetime-of-abraham]]",
+		"follows": "[[birth-of-terah]]",
+		"point_in_time": -1996,
+		"sources": ["Theographic Bible Metadata"],
+		"theographic_id": ["recXveJRjCtPNMLqs"]
+	}`, string(fields))
 }

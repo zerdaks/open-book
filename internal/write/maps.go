@@ -16,6 +16,7 @@ var errNoField = errors.New("the note has no such field")
 // Maps holds the paths to each field of a note.
 type Maps struct {
 	Group  map[string][]string
+	Event  map[string][]string
 	Period map[string][]string
 }
 
@@ -25,12 +26,17 @@ func LoadMaps(folder fs.FS) (Maps, error) {
 		return Maps{}, err
 	}
 
+	event, err := loadMap(folder, "event.yaml", new(model.Event))
+	if err != nil {
+		return Maps{}, err
+	}
+
 	period, err := loadMap(folder, "period.yaml", new(model.Period))
 	if err != nil {
 		return Maps{}, err
 	}
 
-	return Maps{Group: group, Period: period}, nil
+	return Maps{Group: group, Event: event, Period: period}, nil
 }
 
 // loadMap refuses a field that the note does not have.
