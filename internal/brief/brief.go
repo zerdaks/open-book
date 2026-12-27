@@ -11,14 +11,14 @@ type Brief struct {
 	Theographic Theographic           `yaml:"theographic"`
 	TIPNR       map[string]TIPNREntry `yaml:"tipnr"`
 	OpenBible   OpenBible             `yaml:"openbible"`
-	Names       map[string]string     `yaml:"names"` // "Terah" or "Gen.11.26", by each Theographic ID in the brief
+	Names       map[string]string     `yaml:"names"` // "Terah", by each Theographic ID in the brief
 }
 
 type Theographic struct {
 	People map[string]source.TheographicPerson `yaml:"people"`
 	Places map[string]source.TheographicPlace  `yaml:"places"`
 	Groups map[string]source.TheographicGroup  `yaml:"groups"`
-	Events map[string]source.TheographicEvent  `yaml:"events"`
+	Events map[string]source.TheographicEvent  `yaml:"events"` // their verses are links
 }
 
 type TIPNREntry struct {

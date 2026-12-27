@@ -33,14 +33,17 @@ func TestNew(t *testing.T) {
 	recNation := source.TheographicGroup{ID: "recNation", Fields: source.TheographicGroupFields{Name: "Nation of Israel"}}
 	recLevi := source.TheographicGroup{ID: "recLevi", Fields: source.TheographicGroupFields{Name: "Tribe of Levi", Members: []string{"recMiriam"}}}
 	recPlagues := source.TheographicEvent{ID: "recPlagues", Fields: source.TheographicEventFields{Title: "Plagues", PartOf: []string{"recExodus"}, Verses: []string{"recExodus7"}}}
-	recExodus := source.TheographicEvent{ID: "recExodus", Fields: source.TheographicEventFields{Title: "Exodus", PartOf: []string{"recMosesLife"}}}
-	recMosesLife := source.TheographicEvent{ID: "recMosesLife", Fields: source.TheographicEventFields{Title: "Lifetime of Moses"}}
+	recExodus := source.TheographicEvent{ID: "recExodus", Fields: source.TheographicEventFields{Title: "Exodus", PartOf: []string{"recMosesLife"}, Verses: []string{}}}
+	recMosesLife := source.TheographicEvent{ID: "recMosesLife", Fields: source.TheographicEventFields{Title: "Lifetime of Moses", Verses: []string{}}}
 
 	egypt := source.AncientPlace{
 		ID: "a1", Verses: []source.PlaceVerse{{OSIS: "Exod.7.11"}},
 		Sites: []source.Site{{ID: "m1"}, {ID: "a2"}, {Special: "not_a_place"}},
 	}
 	goshen := source.AncientPlace{ID: "a2", Sites: []source.Site{{ID: "m2"}, {ID: "a3"}}}
+
+	linkedPlagues := recPlagues
+	linkedPlagues.Fields.Verses = []string{"[[exodus-7#^v10|Exodus 7:10]]"}
 
 	related := []source.CrossReference{
 		{From: "Exod.7.10", ToFirst: "Exod.4.3", ToLast: "Exod.4.3", Votes: 5},
@@ -116,7 +119,7 @@ func TestNew(t *testing.T) {
 			People: map[string]source.TheographicPerson{"recAaron": recAaron},
 			Places: map[string]source.TheographicPlace{"recEgypt": recEgypt},
 			Groups: map[string]source.TheographicGroup{"recNation": recNation, "recLevi": recLevi}, // the verse's, and Aaron's
-			Events: map[string]source.TheographicEvent{"recPlagues": recPlagues, "recExodus": recExodus, "recMosesLife": recMosesLife},
+			Events: map[string]source.TheographicEvent{"recPlagues": linkedPlagues, "recExodus": recExodus, "recMosesLife": recMosesLife},
 		},
 		TIPNR: map[string]TIPNREntry{
 			"Aaron@Exo.4.14-Heb": {TIPNREntry: aaron, SharesNameWith: []Namesake{
@@ -140,7 +143,39 @@ func TestNew(t *testing.T) {
 			"recPlagues":   "Plagues",
 			"recExodus":    "Exodus",
 			"recMosesLife": "Lifetime of Moses",
-			"recExodus7":   "Exod.7.10",
 		},
 	}, New(all, exodus7))
+}
+
+func TestVerseLinks(t *testing.T) {
+	genesis11, err := bible.ParseChapter("genesis-11")
+	require.NoError(t, err)
+
+	genesis12, err := bible.ParseChapter("genesis-12")
+	require.NoError(t, err)
+
+	all := &sources.Sources{
+		BibleText: []source.Verse{
+			{Chapter: genesis11, Number: "26"},
+			{Chapter: genesis11, Number: "27"},
+			{Chapter: genesis11, Number: "28"},
+			{Chapter: genesis11, Number: "32"},
+			{Chapter: genesis12, Number: "1"},
+			{Chapter: genesis12, Number: "2"},
+		},
+		TheographicVerses: map[string]source.TheographicVerse{
+			"rec26": {Fields: source.TheographicVerseFields{OSISRef: "Gen.11.26"}},
+			"rec27": {Fields: source.TheographicVerseFields{OSISRef: "Gen.11.27"}},
+			"rec32": {Fields: source.TheographicVerseFields{OSISRef: "Gen.11.32"}},
+			"rec1":  {Fields: source.TheographicVerseFields{OSISRef: "Gen.12.1"}},
+			"rec2":  {Fields: source.TheographicVerseFields{OSISRef: "Gen.12.2"}},
+		},
+	}
+
+	assert.Equal(t, []string{
+		"[[genesis-11#^v26|Genesis 11:26–27]]",
+		"[[genesis-11#^v32|Genesis 11:32]]",
+		"[[genesis-12#^v1|Genesis 12:1–2]]",
+	}, verseLinks(all, []string{"rec2", "rec32", "rec27", "rec1", "rec26"}))
+	assert.Empty(t, verseLinks(all, nil))
 }
