@@ -93,7 +93,8 @@ func ancientPlaceIDs(all *sources.Sources) map[string][]string {
 	return ids
 }
 
-// newTheographic adds the groups that the people are members of.
+// newTheographic adds the groups that the people are members of, and the events that the
+// events are part of.
 func newTheographic(all *sources.Sources, verses []Verse) Theographic {
 	people, places := map[string]source.TheographicPerson{}, map[string]source.TheographicPlace{}
 	groups, events := map[string]source.TheographicGroup{}, map[string]source.TheographicEvent{}
@@ -112,7 +113,7 @@ func newTheographic(all *sources.Sources, verses []Verse) Theographic {
 		}
 
 		for _, id := range verse.Events {
-			events[id] = all.TheographicEvents[id]
+			addEvent(events, all, id)
 		}
 	}
 
@@ -123,6 +124,21 @@ func newTheographic(all *sources.Sources, verses []Verse) Theographic {
 	}
 
 	return Theographic{People: people, Places: places, Groups: groups, Events: events}
+}
+
+// addEvent adds an event, such as Abraham's birth, the event it is part of, such as his
+// lifetime, and so on.
+func addEvent(events map[string]source.TheographicEvent, all *sources.Sources, id string) {
+	if _, added := events[id]; added {
+		return
+	}
+
+	event := all.TheographicEvents[id]
+	events[id] = event
+
+	for _, parent := range event.Fields.PartOf {
+		addEvent(events, all, parent)
+	}
 }
 
 // newTIPNREntries gives each entry the others with the same name.
