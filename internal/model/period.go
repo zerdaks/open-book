@@ -26,3 +26,5 @@ func (p Period) Year() Year {
 func (p Period) When() string {
 	return when(p.PointInTime, p.StartTime, p.EndTime)
 }
+
+func (p Period) withInstanceOf() any { p.InstanceOf = "period"; return p }

@@ -30,3 +30,5 @@ func (e Event) Year() Year {
 func (e Event) When() string {
 	return when(e.PointInTime, e.StartTime, e.EndTime)
 }
+
+func (e Event) withInstanceOf() any { e.InstanceOf = "event"; return e }

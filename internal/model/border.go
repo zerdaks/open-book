@@ -21,3 +21,5 @@ func (b Border) Reference() string {
 
 	return strings.Join(verses, ", ")
 }
+
+func (b Border) withInstanceOf() any { b.InstanceOf = "border"; return b }
