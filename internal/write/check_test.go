@@ -154,3 +154,37 @@ func TestPlaceOpenBibleIDsAreReal(t *testing.T) {
 	}}, model.Chapter{}, bible.Chapter{})
 	require.EqualError(t, err, `Babylon: openbible is not in OpenBible.info's ancient places: "m902bcf"`)
 }
+
+func TestEventTheographicIDsAreReal(t *testing.T) {
+	allSources := &sources.Sources{
+		TheographicEvents: map[string]source.TheographicEvent{"recFlood": {}, "recFlood2": {}},
+		TheographicPeople: map[string]source.TheographicPerson{"recLot": {}},
+	}
+
+	require.NoError(t, eventTheographicIDsAreReal(allSources, &decisions.Decisions{Events: map[string]decision.Event{
+		"Flood": {TheographicID: []string{"recFlood", "recFlood2"}},
+		"No ID": {Wikidata: "Q1"},
+	}}))
+
+	_, err := NewNotes(allSources, &decisions.Decisions{Events: map[string]decision.Event{
+		"Flood": {TheographicID: []string{"recFlood", "recLot"}},
+	}}, model.Chapter{}, bible.Chapter{})
+	require.EqualError(t, err, `Flood: theographic_id is not in Theographic's events: "recLot"`)
+}
+
+func TestPeriodTheographicIDsAreReal(t *testing.T) {
+	allSources := &sources.Sources{
+		TheographicEvents: map[string]source.TheographicEvent{"recExile": {}, "recExile2": {}},
+		TheographicPeople: map[string]source.TheographicPerson{"recLot": {}},
+	}
+
+	require.NoError(t, periodTheographicIDsAreReal(allSources, &decisions.Decisions{Periods: map[string]decision.Period{
+		"Exile": {TheographicID: []string{"recExile", "recExile2"}},
+		"No ID": {Wikidata: "Q1"},
+	}}))
+
+	_, err := NewNotes(allSources, &decisions.Decisions{Periods: map[string]decision.Period{
+		"Exile": {TheographicID: []string{"recExile", "recLot"}},
+	}}, model.Chapter{}, bible.Chapter{})
+	require.EqualError(t, err, `Exile: theographic_id is not in Theographic's events: "recLot"`)
+}

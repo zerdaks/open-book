@@ -16,6 +16,7 @@ var (
 	errNotATIPNRPlace         = errors.New("tipnr_id is not a place in TIPNR")
 	errNotInTheographicPlaces = errors.New("theographic_id is not in Theographic's places")
 	errNotAnAncientPlace      = errors.New("openbible is not in OpenBible.info's ancient places")
+	errNotInTheographicEvents = errors.New("theographic_id is not in Theographic's events")
 )
 
 // check returns the first rule that the decisions break against the sources.
@@ -28,6 +29,8 @@ func check(allSources *sources.Sources, allDecisions *decisions.Decisions) error
 		placeTIPNRIDsAreReal,
 		placeTheographicIDsAreReal,
 		placeOpenBibleIDsAreReal,
+		eventTheographicIDsAreReal,
+		periodTheographicIDsAreReal,
 	}
 
 	for _, rule := range rules {
@@ -171,6 +174,34 @@ func placeOpenBibleIDsAreReal(allSources *sources.Sources, allDecisions *decisio
 
 		if _, ok := allSources.AncientPlaces[id]; !ok {
 			return fmt.Errorf("%s: %w: %q", name, errNotAnAncientPlace, id)
+		}
+	}
+
+	return nil
+}
+
+// eventTheographicIDsAreReal checks that each theographic_id the agent gave an event is one of
+// Theographic's events, in case it made one up, mistyped it, or gave a person's or place's ID.
+func eventTheographicIDsAreReal(allSources *sources.Sources, allDecisions *decisions.Decisions) error {
+	for name, event := range allDecisions.Events {
+		for _, id := range event.TheographicID {
+			if _, ok := allSources.TheographicEvents[id]; !ok {
+				return fmt.Errorf("%s: %w: %q", name, errNotInTheographicEvents, id)
+			}
+		}
+	}
+
+	return nil
+}
+
+// periodTheographicIDsAreReal looks in Theographic's events, since it has no list of periods:
+// Abraham's lifetime, for example, is one of its events.
+func periodTheographicIDsAreReal(allSources *sources.Sources, allDecisions *decisions.Decisions) error {
+	for name, period := range allDecisions.Periods {
+		for _, id := range period.TheographicID {
+			if _, ok := allSources.TheographicEvents[id]; !ok {
+				return fmt.Errorf("%s: %w: %q", name, errNotInTheographicEvents, id)
+			}
 		}
 	}
 
