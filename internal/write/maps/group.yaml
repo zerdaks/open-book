@@ -1,7 +1,10 @@
 # The paths to the value of each field in a group's note.
 aliases:
-  - "[brief.theographic.groups.{theographic_id}.fields.name]" # a list, even of one name
-  - brief.tipnr.{tipnr_id}.forms.#(significance=="Group")#.names.#.name|@flatten
+  - decisions.groups.@keys.#(=="{name}")# # the note's own name first
+  - "[brief.theographic.groups.{theographic_id}.fields.name]"
+  - brief.tipnr.{tipnr_id}.forms.#(significance=="Group")#.names|@flatten|#(name<"a")#.name # names start with a capital
+sources:
+  - decisions.groups.{name}.{"Theographic Bible Metadata":theographic_id,"TIPNR":tipnr_id,"Wikidata":wikidata}.@keys
 part_of:
   - brief.theographic.groups.{theographic_id}.fields.part_of
 certainty:
