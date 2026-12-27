@@ -5,7 +5,6 @@ import (
 	"strings"
 
 	"github.com/zerdaks/open-book/internal/bible"
-	"github.com/zerdaks/open-book/internal/decision"
 	"github.com/zerdaks/open-book/internal/decisions"
 	"github.com/zerdaks/open-book/internal/model"
 	"github.com/zerdaks/open-book/internal/sources"
@@ -15,7 +14,7 @@ func newEvents(allSources *sources.Sources, allDecisions *decisions.Decisions, c
 	events := map[string]model.Event{}
 
 	for name, event := range allDecisions.Events {
-		if happensIn(allSources, event, chapter) {
+		if hasVerseIn(allSources, event.TheographicID, chapter) {
 			events[decisions.NewFileName(name)] = model.Event{}
 		}
 	}
@@ -23,12 +22,11 @@ func newEvents(allSources *sources.Sources, allDecisions *decisions.Decisions, c
 	return events, nil
 }
 
-// happensIn returns true if Theographic gives the event a verse in the chapter. The decisions
-// cannot tell, since their links are only to people, places and groups.
-func happensIn(allSources *sources.Sources, event decision.Event, chapter bible.Chapter) bool {
+// hasVerseIn returns true if one of the events has a verse in the chapter.
+func hasVerseIn(allSources *sources.Sources, eventIDs []string, chapter bible.Chapter) bool {
 	prefix := fmt.Sprintf("%s.%d.", chapter.Book.Code, chapter.Number) // "Gen.11."
 
-	for _, id := range event.TheographicID {
+	for _, id := range eventIDs {
 		for _, verse := range allSources.TheographicEvents[id].Fields.Verses {
 			if strings.HasPrefix(allSources.TheographicVerses[verse].Fields.OSISRef, prefix) {
 				return true

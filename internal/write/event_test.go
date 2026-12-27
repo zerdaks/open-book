@@ -18,21 +18,14 @@ func TestNewEvents(t *testing.T) {
 	chapter, err := bible.ParseChapter("genesis-1")
 	require.NoError(t, err)
 
-	verse := func(osis string) source.TheographicVerse {
-		return source.TheographicVerse{Fields: source.TheographicVerseFields{OSISRef: osis}}
-	}
-	event := func(verses ...string) source.TheographicEvent {
-		return source.TheographicEvent{Fields: source.TheographicEventFields{Verses: verses}}
-	}
-
 	allSources := &sources.Sources{
 		TheographicVerses: map[string]source.TheographicVerse{
-			"recGen1": verse("Gen.1.1"), "recGen5": verse("Gen.5.32"), "recGen11": verse("Gen.11.9"),
+			"recGen1": theographicVerse("Gen.1.1"), "recGen5": theographicVerse("Gen.5.32"), "recGen11": theographicVerse("Gen.11.9"),
 		},
 		TheographicEvents: map[string]source.TheographicEvent{
-			"recCreation": event("recGen5", "recGen1"),
-			"recBirth":    event("recGen5"),
-			"recBabel":    event("recGen11"),
+			"recCreation": theographicEvent([]string{"recGen5", "recGen1"}),
+			"recBirth":    theographicEvent([]string{"recGen5"}),
+			"recBabel":    theographicEvent([]string{"recGen11"}),
 		},
 	}
 	allDecisions := &decisions.Decisions{Events: map[string]decision.Event{
@@ -44,4 +37,12 @@ func TestNewEvents(t *testing.T) {
 	events, err := newEvents(allSources, allDecisions, chapter)
 	require.NoError(t, err)
 	assert.Equal(t, map[string]model.Event{"creation-of-all-things": {}}, events)
+}
+
+func theographicVerse(osis string) source.TheographicVerse {
+	return source.TheographicVerse{Fields: source.TheographicVerseFields{OSISRef: osis}}
+}
+
+func theographicEvent(verses []string, partOf ...string) source.TheographicEvent {
+	return source.TheographicEvent{Fields: source.TheographicEventFields{Verses: verses, PartOf: partOf}}
 }
