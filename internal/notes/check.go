@@ -22,11 +22,13 @@ var (
 	errOneSided  = errors.New("missing on the other note")
 	errNoPlace   = errors.New("border place has no note")
 	errStyle     = errors.New("style is already used")
+	errSameIDs   = errors.New("has the same IDs as")
 )
 
 // Check returns the first rule that the notes break between them.
 func (n *Notes) Check() error {
 	rules := []func() error{
+		n.idsDiffer,
 		n.verseLinksAreReal,
 		n.verseLinksShowTheirVerse,
 		n.eventsFollowInOrder,
@@ -432,4 +434,53 @@ func (n *Notes) borderStylesDiffer() error {
 	}
 
 	return nil
+}
+
+// noteIDs has "" for an ID that the note does not have.
+type noteIDs struct {
+	kind                         string // "person"
+	theographic, tipnr, wikidata string
+}
+
+// idsDiffer finds a note left behind after its entry is renamed. It allows notes
+// of the same kind to share some of their IDs, and notes of different kinds to share all.
+func (n *Notes) idsDiffer() error {
+	used := map[noteIDs]string{} // the note's name, by its IDs
+
+	for name, ids := range n.ids() {
+		if other, ok := used[ids]; ok {
+			return fmt.Errorf("%s: %w %q", name, errSameIDs, other)
+		}
+
+		used[ids] = name
+	}
+
+	return nil
+}
+
+// ids returns each note's IDs. Chapters and borders have none.
+func (n *Notes) ids() map[string]noteIDs {
+	ids := map[string]noteIDs{}
+
+	for name, person := range n.People {
+		ids[name] = noteIDs{"person", strings.Join(person.TheographicID, " "), person.TIPNRID, person.Wikidata}
+	}
+
+	for name, place := range n.Places {
+		ids[name] = noteIDs{"place", strings.Join(place.TheographicID, " "), place.TIPNRID, place.Wikidata}
+	}
+
+	for name, group := range n.Groups {
+		ids[name] = noteIDs{"group", strings.Join(group.TheographicID, " "), group.TIPNRID, group.Wikidata}
+	}
+
+	for name, event := range n.Events {
+		ids[name] = noteIDs{"event", strings.Join(event.TheographicID, " "), "", event.Wikidata}
+	}
+
+	for name, period := range n.Periods {
+		ids[name] = noteIDs{"period", strings.Join(period.TheographicID, " "), "", period.Wikidata}
+	}
+
+	return ids
 }
