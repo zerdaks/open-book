@@ -53,3 +53,22 @@ func TestMapFields(t *testing.T) {
 		assert.JSONEq(t, test.want, string(mapped), name)
 	}
 }
+
+func TestMapFields_QuotedID(t *testing.T) {
+	document := []byte(`{"groups": {"Sons of God (angels)": {"id": "Q1"}, "Zed": {"id": "Q2"}, "Zed's": {"id": "Q3"}}}`)
+	fields := map[string][]string{
+		"aliases":  {`groups.@keys.#(=="{name}")#`},
+		"wikidata": {"groups.{name}.id"},
+	}
+
+	tests := map[string]string{
+		"Sons of God (angels)": `{"aliases": ["Sons of God (angels)"], "wikidata": "Q1"}`,
+		"Zed's":                `{"aliases": ["Zed's"], "wikidata": "Q3"}`,
+	}
+
+	for name, want := range tests {
+		mapped, err := mapFields(document, map[string][]string{"name": {name}}, fields)
+		require.NoError(t, err, name)
+		assert.JSONEq(t, want, string(mapped), name)
+	}
+}
