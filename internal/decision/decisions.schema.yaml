@@ -144,8 +144,7 @@ $defs:
     anyOf:
       - required: [theographic_id]
       - required: [wikipedia]
-    # An event Theographic lacks is written from its wikipedia article, its verses
-    # and its wikidata item; an event Theographic has takes only the wikidata ID.
+    # An event Theographic lacks is written from its wikipedia article.
     dependentRequired:
       wikipedia: [verses, wikidata]
       verses: [wikipedia]

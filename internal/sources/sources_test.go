@@ -98,7 +98,7 @@ func TestLoad_RefusesAnIDUsedTwice(t *testing.T) {
 	}
 }
 
-// folder returns the ten files, with an entry or two in each.
+// folder returns the files, with an entry or two in each.
 func folder(t *testing.T) fstest.MapFS {
 	t.Helper()
 

@@ -26,7 +26,7 @@ type Sources struct {
 	CrossReferences   map[string][]source.CrossReference // by the verse they are from, such as "Gen.12.1"
 }
 
-// Load reads the ten files in the folder, and stops at the first bad one.
+// Load reads the files in the folder, and stops at the first bad one.
 func Load(folder fs.FS) (*Sources, error) {
 	bibleText, err := read(folder, "bsb.txt", source.ReadBibleText)
 	if err != nil {
