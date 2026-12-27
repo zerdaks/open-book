@@ -22,3 +22,11 @@ type Person struct {
 }
 
 func (p Person) withInstanceOf() any { p.InstanceOf = "person"; return p }
+
+func (p Person) withChronology() any {
+	if p.DateOfBirth != 0 || p.DateOfDeath != 0 {
+		p.Chronology = "traditional"
+	}
+
+	return p
+}
