@@ -1,0 +1,15 @@
+# The paths to the value of each field in a period's note.
+aliases:
+  - decisions.periods.@keys.#(=="{name}")#
+participant:
+  - decisions.periods.{name}.participant
+follows:
+  - decisions.periods.{name}.follows
+sources:
+  - decisions.periods.{name}.{"Theographic Bible Metadata":theographic_id,"Wikidata":wikidata}.@keys
+certainty:
+  - decisions.periods.{name}.certainty
+wikidata:
+  - decisions.periods.{name}.wikidata
+theographic_id:
+  - decisions.periods.{name}.theographic_id

@@ -9,19 +9,34 @@ import (
 
 // Maps holds the paths to each field of a note.
 type Maps struct {
-	Group map[string][]string
+	Group  map[string][]string
+	Period map[string][]string
 }
 
 func LoadMaps(folder fs.FS) (Maps, error) {
-	data, err := fs.ReadFile(folder, "group.yaml")
+	group, err := loadMap(folder, "group.yaml")
 	if err != nil {
-		return Maps{}, fmt.Errorf("reading map: %w", err)
+		return Maps{}, err
 	}
 
-	var maps Maps
-	if err := yaml.Unmarshal(data, &maps.Group); err != nil {
-		return Maps{}, fmt.Errorf("group.yaml: %w", err)
+	period, err := loadMap(folder, "period.yaml")
+	if err != nil {
+		return Maps{}, err
 	}
 
-	return maps, nil
+	return Maps{Group: group, Period: period}, nil
+}
+
+func loadMap(folder fs.FS, file string) (map[string][]string, error) {
+	data, err := fs.ReadFile(folder, file)
+	if err != nil {
+		return nil, fmt.Errorf("reading map: %w", err)
+	}
+
+	var paths map[string][]string
+	if err := yaml.Unmarshal(data, &paths); err != nil {
+		return nil, fmt.Errorf("%s: %w", file, err)
+	}
+
+	return paths, nil
 }

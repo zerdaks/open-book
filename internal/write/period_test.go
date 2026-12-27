@@ -39,10 +39,10 @@ func TestNewPeriods(t *testing.T) {
 		"Lifetime of Isaac":   {TheographicID: []string{"recIsaac"}},
 	}}
 
-	periods, err := newPeriods(allSources, allDecisions, chapter)
+	periods, err := newPeriods([]byte(`{"names": {"Lifetime of Terah": "Q1"}}`), map[string][]string{"wikidata": {"names.{name}"}}, allSources, allDecisions, chapter)
 	require.NoError(t, err)
 	assert.Equal(t, map[string]model.Period{
-		"lifetime-of-terah":   {},
+		"lifetime-of-terah":   {Wikidata: "Q1"},
 		"lifetime-of-abraham": {}, // his birth is part of it
 		"time-of-patriarchs":  {}, // his lifetime is part of it
 	}, periods)
