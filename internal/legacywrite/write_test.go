@@ -622,7 +622,7 @@ func TestChapter_GroupListedUnderPlace(t *testing.T) {
 	require.NoError(t, err)
 
 	group := contents(r)["groups/haranite.md"]
-	assert.Contains(t, group, "instance_of: group\nsources:\n  - TIPNR\n---\n")
+	assert.Contains(t, group, "instance_of: group\nsources:\n  - TIPNR\ntipnr_id: Haran@Gen.11.31-Act\n---\n")
 	assert.NotContains(t, contents(r)["places/haran-city.md"], "Haranite")
 }
 

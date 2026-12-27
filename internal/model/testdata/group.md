@@ -6,4 +6,5 @@ sources: [TIPNR]
 certainty: probable
 wikidata: Q3
 theographic_id: [recD4]
+tipnr_id: Tribe of Levi
 ---
