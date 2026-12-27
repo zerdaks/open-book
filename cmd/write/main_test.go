@@ -20,7 +20,7 @@ var maps = os.DirFS("../../internal/write/maps")
 
 const genesis12 = "---\naliases: [Genesis 12]\n---\n\n1 Then ==the LORD== said to Abram ^v1\n"
 
-// madeUp returns the ten source files, for one verse that names Abram.
+// madeUp returns the source files, for one verse that names Abram.
 func madeUp(t *testing.T) fstest.MapFS {
 	t.Helper()
 

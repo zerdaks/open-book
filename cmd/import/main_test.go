@@ -15,7 +15,7 @@ import (
 
 const crossReferences = "From Verse\tTo Verse\tVotes\nGen.12.1\tGen.12.2\t14\n"
 
-// madeUp returns the ten source files, for two verses that name Abram.
+// madeUp returns the source files, for two verses that name Abram.
 func madeUp(t *testing.T) fstest.MapFS {
 	t.Helper()
 

@@ -82,19 +82,18 @@ func loadProperties(schema Schema, frontMatter []byte, note any) error {
 	return nil
 }
 
-// SaveNote leaves out empty properties, and writes instance_of, chronology and the name
-// without its brackets itself.
+// SaveNote leaves out empty properties.
 func SaveNote[T Chapter | Person | Place | Group | Event | Period | Border](note T) ([]byte, error) {
 	var properties any = note
-	if kind, ok := properties.(interface{ withInstanceOf() any }); ok { // not a chapter
+	if kind, ok := properties.(interface{ withInstanceOf() any }); ok {
 		properties = kind.withInstanceOf()
 	}
 
-	if named, ok := properties.(interface{ withShortName() any }); ok { // not a chapter or a border
+	if named, ok := properties.(interface{ withShortName() any }); ok {
 		properties = named.withShortName()
 	}
 
-	if dated, ok := properties.(interface{ withChronology() any }); ok { // a person, event or period
+	if dated, ok := properties.(interface{ withChronology() any }); ok {
 		properties = dated.withChronology()
 	}
 
