@@ -11,6 +11,8 @@ time_period:
   - decisions.events.{name}.time_period
 follows:
   - decisions.events.{name}.follows
+verses:
+  - brief.theographic.events.{theographic_id}.fields.verses
 point_in_time:
   - brief.theographic.events.{theographic_id}.fields.point_in_time
 start_time:
