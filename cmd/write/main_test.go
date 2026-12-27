@@ -100,7 +100,7 @@ func TestRun(t *testing.T) {
 
 	dir := newVault(t, "a bad note") // the vault's other notes are not read
 	require.NoError(t, run([]string{"genesis-12"}, &stdout, madeUp(t), fstest.MapFS{}, maps, dir))
-	assert.Equal(t, dir+": notes: 0\n", stdout.String()) // no notes are made yet
+	assert.Equal(t, dir+": notes: 0\n", stdout.String())
 	assert.Equal(t, map[string]string{"people/lot.md": "a bad note"}, contents(t, dir))
 }
 

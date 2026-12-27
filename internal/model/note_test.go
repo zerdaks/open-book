@@ -106,7 +106,6 @@ func checkSaved[T Chapter | Person | Place | Group | Event | Period | Border](t 
 	}
 }
 
-// the vault has no border yet, and no place without a site.
 func TestSaveNote_Testdata(t *testing.T) {
 	schemas := readSchemas(t)
 
