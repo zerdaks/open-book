@@ -28,10 +28,8 @@ func TestLoadMaps_UnknownField(t *testing.T) {
 	const good, misspelled = "wikidata: [path]", "wikidta: [path]"
 
 	_, err := LoadMaps(fstest.MapFS{"group.yaml": {Data: []byte(misspelled)}, "period.yaml": {Data: []byte(good)}})
-	require.ErrorContains(t, err, "group.yaml: ")
-	require.ErrorContains(t, err, "field wikidta not found in type model.Group")
+	require.EqualError(t, err, `group.yaml: the note has no such field: "wikidta"`)
 
 	_, err = LoadMaps(fstest.MapFS{"group.yaml": {Data: []byte(good)}, "period.yaml": {Data: []byte(misspelled)}})
-	require.ErrorContains(t, err, "period.yaml: ")
-	require.ErrorContains(t, err, "field wikidta not found in type model.Period")
+	require.EqualError(t, err, `period.yaml: the note has no such field: "wikidta"`)
 }
