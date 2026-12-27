@@ -19,7 +19,9 @@ func NewNotes(allSources *sources.Sources, allDecisions *decisions.Decisions, ma
 		return nil, err
 	}
 
-	document, err := newDocument(brief.New(allSources, chapter), allDecisions)
+	chapterBrief := brief.New(allSources, chapter)
+
+	document, err := newDocument(chapterBrief, allDecisions)
 	if err != nil {
 		return nil, err
 	}
@@ -38,11 +40,11 @@ func NewNotes(allSources *sources.Sources, allDecisions *decisions.Decisions, ma
 		return nil, fmt.Errorf("groups: %w", err)
 	}
 
-	if made.Events, err = newEvents(allSources, allDecisions, chapter); err != nil {
+	if made.Events, err = newEvents(chapterBrief.Theographic.Events, allDecisions, chapter); err != nil {
 		return nil, fmt.Errorf("events: %w", err)
 	}
 
-	if made.Periods, err = newPeriods(document, maps.Period, allSources, allDecisions, chapter); err != nil {
+	if made.Periods, err = newPeriods(document, maps.Period, chapterBrief.Theographic.Events, allDecisions); err != nil {
 		return nil, fmt.Errorf("periods: %w", err)
 	}
 
