@@ -2,6 +2,7 @@ package write
 
 import (
 	"bytes"
+	"errors"
 	"fmt"
 	"io/fs"
 
@@ -9,6 +10,8 @@ import (
 
 	"github.com/zerdaks/open-book/internal/model"
 )
+
+var errNoField = errors.New("the note has no such field")
 
 // Maps holds the paths to each field of a note.
 type Maps struct {
@@ -50,21 +53,18 @@ func loadMap(folder fs.FS, file string, note any) (map[string][]string, error) {
 }
 
 func checkFields(paths map[string][]string, note any) error {
-	fields := map[string]any{}
 	for field := range paths {
-		fields[field] = nil // fits a field of any type
-	}
+		data, err := yaml.Marshal(map[string]any{field: nil}) // nil fits a field of any type
+		if err != nil {
+			return fmt.Errorf("%s: %w", field, err)
+		}
 
-	data, err := yaml.Marshal(fields)
-	if err != nil {
-		return fmt.Errorf("fields: %w", err)
-	}
+		decoder := yaml.NewDecoder(bytes.NewReader(data))
+		decoder.KnownFields(true)
 
-	decoder := yaml.NewDecoder(bytes.NewReader(data))
-	decoder.KnownFields(true)
-
-	if err := decoder.Decode(note); err != nil {
-		return fmt.Errorf("fields: %w", err)
+		if err := decoder.Decode(note); err != nil {
+			return fmt.Errorf("%w: %q", errNoField, field)
+		}
 	}
 
 	return nil
