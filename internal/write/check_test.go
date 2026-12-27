@@ -47,3 +47,48 @@ func TestGroupTheographicIDsAreReal(t *testing.T) {
 	}}, model.Chapter{}, bible.Chapter{})
 	require.EqualError(t, err, `Apostles: theographic_id is not in Theographic's groups: "recPeter"`)
 }
+
+func TestPersonTIPNRIDsAreReal(t *testing.T) {
+	allSources := &sources.Sources{TIPNR: map[string]source.TIPNREntry{
+		"Haran@Gen.11.26-":       {Kind: "PERSON(s)"},
+		"Eshtemoa@Jos.15.50-1Ch": {Kind: "PLACE+PERSON"},
+		"Haran@Gen.11.31-Act":    {Kind: "PLACE"},
+		"Abib@Exo.13.4-Est":      {Kind: "OTHER"},
+	}}
+
+	require.NoError(t, personTIPNRIDsAreReal(allSources, &decisions.Decisions{People: map[string]decision.Person{
+		"Haran (son of Terah)": {TIPNRID: "Haran@Gen.11.26-"},
+		"Eshtemoa":             {TIPNRID: "Eshtemoa@Jos.15.50-1Ch"},
+		"Lot":                  {TheographicID: []string{"recLot"}},
+	}}))
+
+	tests := map[string]string{
+		"Haran@Gen.11.27":     `Haran: tipnr_id is not in TIPNR: "Haran@Gen.11.27"`,
+		"Haran@Gen.11.31-Act": `Haran: tipnr_id is not a person in TIPNR: "Haran@Gen.11.31-Act"`,
+		"Abib@Exo.13.4-Est":   `Haran: tipnr_id is not a person in TIPNR: "Abib@Exo.13.4-Est"`,
+	}
+
+	for id, want := range tests {
+		_, err := NewNotes(allSources, &decisions.Decisions{People: map[string]decision.Person{
+			"Haran": {TIPNRID: id},
+		}}, model.Chapter{}, bible.Chapter{})
+		require.EqualError(t, err, want)
+	}
+}
+
+func TestPersonTheographicIDsAreReal(t *testing.T) {
+	allSources := &sources.Sources{
+		TheographicPeople: map[string]source.TheographicPerson{"recLot": {}, "recLot2": {}},
+		TheographicGroups: map[string]source.TheographicGroup{"recApostles": {}},
+	}
+
+	require.NoError(t, personTheographicIDsAreReal(allSources, &decisions.Decisions{People: map[string]decision.Person{
+		"Lot":   {TheographicID: []string{"recLot", "recLot2"}},
+		"Haran": {TIPNRID: "Haran@Gen.11.26-"},
+	}}))
+
+	_, err := NewNotes(allSources, &decisions.Decisions{People: map[string]decision.Person{
+		"Lot": {TheographicID: []string{"recLot", "recApostles"}},
+	}}, model.Chapter{}, bible.Chapter{})
+	require.EqualError(t, err, `Lot: theographic_id is not in Theographic's people: "recApostles"`)
+}

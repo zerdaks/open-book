@@ -14,11 +14,7 @@ import (
 // NewNotes returns the chapter's notes. The sources and the decisions must have passed
 // Check. The chapter's current note, which has its highlights, is empty if there is none yet.
 func NewNotes(allSources *sources.Sources, allDecisions *decisions.Decisions, current model.Chapter, chapter bible.Chapter) (*notes.Notes, error) {
-	if err := groupTIPNRIDsAreReal(allSources, allDecisions); err != nil {
-		return nil, err
-	}
-
-	if err := groupTheographicIDsAreReal(allSources, allDecisions); err != nil {
+	if err := check(allSources, allDecisions); err != nil {
 		return nil, err
 	}
 
