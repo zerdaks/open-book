@@ -55,6 +55,23 @@ func (e Event) HasVersesIn(chapter bible.Chapter) (bool, error) {
 	return false, nil
 }
 
+// FirstAndLastVerses returns the two ends of each of the event's own passages: "Gen.15.7" and
+// "Gen.15.21" for "Gen.15.7-21".
+func (e Event) FirstAndLastVerses() ([]string, error) {
+	var verses []string
+
+	for _, text := range e.Verses {
+		passage, err := newPassage(text)
+		if err != nil {
+			return nil, err
+		}
+
+		verses = append(verses, passage.first.String(), passage.last.String())
+	}
+
+	return verses, nil
+}
+
 // checkVerses checks what the schema cannot.
 func (e Event) checkVerses() error {
 	for _, text := range e.Verses {
@@ -127,6 +144,10 @@ func (p passage) chaptersExist() error {
 	}
 
 	return nil
+}
+
+func (v verse) String() string {
+	return fmt.Sprintf("%s.%d.%d", v.book, v.chapter, v.number)
 }
 
 func (v verse) chapterExists() bool {

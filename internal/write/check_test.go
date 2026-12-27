@@ -188,3 +188,30 @@ func TestPeriodTheographicIDsAreReal(t *testing.T) {
 	}}, model.Chapter{}, bible.Chapter{})
 	require.EqualError(t, err, `Exile: theographic_id is not in Theographic's events: "recLot"`)
 }
+
+func TestEventVersesAreReal(t *testing.T) {
+	genesis15, err := bible.ParseChapter("genesis-15")
+	require.NoError(t, err)
+
+	allSources := &sources.Sources{BibleText: []source.Verse{
+		{Chapter: genesis15, Number: "7"},
+		{Chapter: genesis15, Number: "21"},
+	}}
+
+	require.NoError(t, eventVersesAreReal(allSources, &decisions.Decisions{Events: map[string]decision.Event{
+		"Covenant of the pieces": {Verses: []string{"Gen.15.7-21"}},
+		"Tower of Babel":         {TheographicID: []string{"recBabel"}},
+	}}))
+
+	tests := map[string]string{
+		"Gen.15.6-21": `Covenant: verse is not in the Bible text: "Gen.15.6"`,
+		"Gen.15.7-22": `Covenant: verse is not in the Bible text: "Gen.15.22"`,
+	}
+
+	for verses, want := range tests {
+		_, err := NewNotes(allSources, &decisions.Decisions{Events: map[string]decision.Event{
+			"Covenant": {Verses: []string{verses}},
+		}}, model.Chapter{}, genesis15)
+		require.EqualError(t, err, want)
+	}
+}

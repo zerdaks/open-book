@@ -78,3 +78,9 @@ func TestEvent_HasVersesIn(t *testing.T) {
 		assert.Equal(t, want, got, name)
 	}
 }
+
+func TestEvent_FirstAndLastVerses(t *testing.T) {
+	verses, err := Event{Verses: OneOrMore{"Exod.19.1-24.11", "Deut.5.1"}}.FirstAndLastVerses()
+	require.NoError(t, err)
+	assert.Equal(t, []string{"Exod.19.1", "Exod.24.11", "Deut.5.1", "Deut.5.1"}, verses)
+}
