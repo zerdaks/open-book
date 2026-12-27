@@ -7,7 +7,22 @@ import (
 	"github.com/zerdaks/open-book/internal/sources"
 )
 
-// newGroups returns the notes of the chapter's groups by file name, such as "chaldeans". It makes none yet.
-func newGroups(_ *sources.Sources, _ *decisions.Decisions, _ bible.Chapter) (map[string]model.Group, error) {
-	return map[string]model.Group{}, nil
+func newGroups(_ *sources.Sources, allDecisions *decisions.Decisions, chapter bible.Chapter) (map[string]model.Group, error) { //nolint:unparam // it will fail once it reads the sources
+	var names []string // every name in the chapter's verses, such as "Ur (city)" and "Chaldeans"
+
+	for _, verse := range allDecisions.Links[chapter.String()] {
+		for _, link := range verse {
+			names = append(names, link.Name)
+		}
+	}
+
+	groups := map[string]model.Group{}
+
+	for _, name := range names {
+		if _, ok := allDecisions.Groups[name]; ok {
+			groups[decisions.NewFileName(name)] = model.Group{}
+		}
+	}
+
+	return groups, nil
 }

@@ -131,7 +131,7 @@ func (f fileNames) add(file string, loaded *decision.Decision) error {
 	)
 
 	for _, name := range names {
-		fileName := newFileName(name)
+		fileName := NewFileName(name)
 		if fileName == "" {
 			return fmt.Errorf("%w: %q", errNoFileName, name)
 		}
