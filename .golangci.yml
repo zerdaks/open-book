@@ -43,7 +43,7 @@ linters:
     depguard:
       rules:
         base: # standard library, and the module's own internal packages
-          files: ["$all", "!**/internal/model/*.go", "!**/internal/notes/*.go", "!**/internal/pages/*.go", "!**/internal/vault/*.go", "!**/internal/legacywrite/*.go", "!**/internal/brief/*.go", "!**/internal/decision/*.go", "!**/internal/decisions/*.go", "!**/internal/library/inconsistencies.go", "!**/internal/source/inconsistencies.go", "!**/internal/write/mapper.go", "!**/internal/write/document.go", "!**/internal/write/maps.go", "!**/internal/write/group.go", "!**/internal/write/event.go", "!**/internal/write/period.go", "!**/cmd/**/*.go", "!$test"]
+          files: ["$all", "!**/internal/model/*.go", "!**/internal/notes/*.go", "!**/internal/pages/*.go", "!**/internal/vault/*.go", "!**/internal/legacywrite/*.go", "!**/internal/brief/*.go", "!**/internal/decision/*.go", "!**/internal/decisions/*.go", "!**/internal/library/inconsistencies.go", "!**/internal/source/inconsistencies.go", "!**/internal/write/mapper.go", "!**/internal/write/contains.go", "!**/internal/write/document.go", "!**/internal/write/maps.go", "!**/internal/write/group.go", "!**/internal/write/event.go", "!**/internal/write/period.go", "!**/cmd/**/*.go", "!$test"]
           allow: [$gostd, github.com/zerdaks/open-book/internal]
         inconsistencies: # reads inconsistencies.yaml
           files: ["**/internal/library/inconsistencies.go", "**/internal/source/inconsistencies.go"]
@@ -73,7 +73,7 @@ linters:
           files: ["**/internal/legacywrite/*.go", "!$test"]
           allow: [$gostd, github.com/zerdaks/open-book/internal, go.yaml.in/yaml/v3]
         mapper: # finds values in a JSON document; nothing of the module's own
-          files: ["**/internal/write/mapper.go"]
+          files: ["**/internal/write/mapper.go", "**/internal/write/contains.go"]
           allow: [$gostd, github.com/tidwall/gjson]
         document: # joins the brief, through its YAML, and the decisions into a JSON document
           files: ["**/internal/write/document.go"]
