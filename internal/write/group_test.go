@@ -3,6 +3,7 @@ package write
 import (
 	"os"
 	"testing"
+	"testing/fstest"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -103,6 +104,32 @@ func TestNewGroups_OnlyInTheographic(t *testing.T) {
 			TheographicID: []string{"rec1"},
 		},
 	}, groups)
+}
+
+func TestNewGroups_PartOf(t *testing.T) {
+	chapter, err := bible.ParseChapter("numbers-1")
+	require.NoError(t, err)
+
+	maps, err := LoadMaps(os.DirFS("maps"))
+	require.NoError(t, err)
+
+	allDecisions, err := decisions.Load(fstest.MapFS{"numbers-1.yaml": {Data: []byte(`
+groups:
+  Tribe of Issachar:
+    theographic_id: recad5Sz0E9gKbWYe
+    part_of: "[[nation-of-israel]]"
+links:
+  29:
+    - tribe of Issachar: Tribe of Issachar
+`)}})
+	require.NoError(t, err)
+
+	document, err := newDocument(brief.Brief{}, allDecisions)
+	require.NoError(t, err)
+
+	groups, err := newGroups(document, maps.Group, allDecisions, chapter)
+	require.NoError(t, err)
+	assert.Equal(t, model.Link{Note: "nation-of-israel"}, groups["tribe-of-issachar"].PartOf)
 }
 
 func TestNewGroups_DoesNotFit(t *testing.T) {

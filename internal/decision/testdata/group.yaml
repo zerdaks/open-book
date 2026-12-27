@@ -4,5 +4,6 @@ groups:
     tipnr_id: Tribe of Levi
     wikidata: Q48175
     certainty: probable
+    part_of: "[[nation-of-israel]]"
     choose:
       part_of: []
