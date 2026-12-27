@@ -16,19 +16,33 @@ func (d TheographicDate) Year() (int, error) {
 		return 0, nil
 	}
 
-	year, err := strconv.Atoi(string(d))
+	year, err := d.theographicYear()
 	if err != nil {
-		date, dateErr := time.Parse(time.DateOnly, string(d))
-		if dateErr != nil {
-			return 0, fmt.Errorf("not a date: %w", dateErr)
-		}
-
-		year = date.Year()
+		return 0, err
 	}
 
+	return withoutYearZero(year), nil
+}
+
+// theographicYear returns the date's year as Theographic counts it, with a year 0.
+func (d TheographicDate) theographicYear() (int, error) {
+	year, err := strconv.Atoi(string(d))
+	if err == nil {
+		return year, nil
+	}
+
+	date, err := time.Parse(time.DateOnly, string(d))
+	if err != nil {
+		return 0, fmt.Errorf("not a date: %w", err)
+	}
+
+	return date.Year(), nil
+}
+
+func withoutYearZero(year int) int {
 	if year <= 0 {
-		year--
+		return year - 1
 	}
 
-	return year, nil
+	return year
 }
