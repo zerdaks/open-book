@@ -153,6 +153,23 @@ func TestReadTIPNR_MarkedNamesAreListed(t *testing.T) {
 	}
 }
 
+func TestReadTIPNR_SplitsNames(t *testing.T) {
+	tests := map[string][]TIPNRName{
+		"Israelite,Israel =ESV,NIV; Israel =KJV": {
+			{Name: "Israelite", Translations: "ESV,NIV"}, {Name: "Israel", Translations: "ESV,NIV"}, {Name: "Israel", Translations: "KJV"},
+		},
+		",Asia =ESV":                             {{Name: "Asia", Translations: "ESV"}},
+		"(Sea of )Galilee,Kinnereth =NIV":        {{Name: "Sea of Galilee", Translations: "NIV"}, {Name: "Kinnereth", Translations: "NIV"}},
+		"Zobah, in the vicinity of/ Hamath =NIV": {{Name: "Zobah, in the vicinity of/ Hamath", Translations: "NIV"}},
+	}
+
+	for names, want := range tests {
+		entries, err := ReadTIPNR(tipnrFile(tipnrNotes + tipnrPlace + "– Named\tTekoa@2Sa.14.2-Amo\tH8620\t" + names + "\t2Sa.14.2\n"))
+		require.NoError(t, err, names)
+		assert.Equal(t, want, entries[0].Forms[0].Names, names)
+	}
+}
+
 // tipnrFile ends each line as tipnr.txt does.
 func tipnrFile(text string) []byte {
 	return []byte(strings.ReplaceAll(text, "\n", "\r\n"))

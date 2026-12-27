@@ -76,6 +76,7 @@ func ReadTIPNR(file []byte) ([]TIPNREntry, error) {
 
 		correctTIPNRLinks(entry, listed.Relations["tipnr"])
 		correctTIPNRNames(entry, listed.Names["tipnr"])
+		splitTIPNRNames(entry, listed.Names["tipnr"])
 		correctTIPNRVerses(entry, listed.Verses["tipnr"])
 
 		entries = append(entries, entry)
@@ -170,6 +171,29 @@ func correctTIPNRNames(entry TIPNREntry, listed corrections) {
 		for i := range form.Names {
 			form.Names[i].Name = listed.correct(form.Names[i].Name)
 		}
+	}
+}
+
+// splitTIPNRNames splits names listed together, such as "Israelite,Israel", in place. It
+// leaves a name listed with "" whole, such as "Zobah, in the vicinity of/ Hamath".
+func splitTIPNRNames(entry TIPNREntry, listed corrections) {
+	for i, form := range entry.Forms {
+		var names []TIPNRName
+
+		for _, name := range form.Names {
+			parts := strings.Split(name.Name, ",")
+			if _, whole := listed[name.Name]; whole {
+				parts = []string{name.Name}
+			}
+
+			for _, part := range parts {
+				if part != "" { // ",Asia"
+					names = append(names, TIPNRName{Name: part, Translations: name.Translations})
+				}
+			}
+		}
+
+		entry.Forms[i].Names = names
 	}
 }
 
