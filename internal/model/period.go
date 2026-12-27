@@ -29,6 +29,8 @@ func (p Period) When() string {
 
 func (p Period) withInstanceOf() any { p.InstanceOf = "period"; return p }
 
+func (p Period) withShortName() any { p.Aliases = p.Aliases.withShortName(); return p }
+
 func (p Period) withChronology() any {
 	if p.Year() != 0 {
 		p.Chronology = "traditional"

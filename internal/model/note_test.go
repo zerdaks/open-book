@@ -185,6 +185,21 @@ func TestSaveNote_InstanceOf(t *testing.T) {
 	checkInstanceOf(t, Chapter{Aliases: Aliases{"Genesis 11"}}, "aliases:\n  - Genesis 11\n")
 }
 
+func TestSaveNote_ShortName(t *testing.T) {
+	const short = "aliases:\n  - Haran (city)\n  - Haran\ninstance_of"
+
+	aliases := Aliases{"Haran (city)"}
+	checkSavedContains(t, Person{Aliases: aliases}, short)
+	checkSavedContains(t, Place{Aliases: aliases}, short)
+	checkSavedContains(t, Group{Aliases: aliases}, short)
+	checkSavedContains(t, Event{Aliases: aliases}, short)
+	checkSavedContains(t, Period{Aliases: aliases}, short)
+
+	checkSavedContains(t, Place{Aliases: Aliases{"Haran (city)", "Charran"}}, "- Haran (city)\n  - Haran\n  - Charran\ninstance_of")
+	checkSavedContains(t, Place{Aliases: Aliases{"Haran (city)", "Charran", "Haran"}}, "- Haran (city)\n  - Charran\n  - Haran\ninstance_of")
+	checkSavedContains(t, Place{Aliases: Aliases{"Shinar"}}, "aliases:\n  - Shinar\ninstance_of")
+}
+
 func TestSaveNote_Chronology(t *testing.T) {
 	const chronology = "\nchronology: traditional\n"
 
@@ -196,7 +211,7 @@ func TestSaveNote_Chronology(t *testing.T) {
 	checkSavedContains(t, Period{StartTime: -2126, EndTime: -1921}, chronology)
 }
 
-func checkSavedContains[T Person | Event | Period](t *testing.T, note T, want string) {
+func checkSavedContains[T Person | Place | Group | Event | Period](t *testing.T, note T, want string) {
 	t.Helper()
 
 	saved, err := SaveNote(note)

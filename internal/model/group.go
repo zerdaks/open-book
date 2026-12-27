@@ -12,3 +12,5 @@ type Group struct {
 }
 
 func (g Group) withInstanceOf() any { g.InstanceOf = "group"; return g }
+
+func (g Group) withShortName() any { g.Aliases = g.Aliases.withShortName(); return g }

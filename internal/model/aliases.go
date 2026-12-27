@@ -1,6 +1,9 @@
 package model
 
-import "strings"
+import (
+	"slices"
+	"strings"
+)
 
 // Aliases holds a note's names, the readable one first.
 type Aliases []string
@@ -19,4 +22,19 @@ func (a Aliases) ShortName() string {
 	short, _, _ := strings.Cut(a.Name(), " (")
 
 	return short
+}
+
+// withShortName adds "Haran" after "Haran (city)", unless it is already there.
+func (a Aliases) withShortName() Aliases {
+	if len(a) == 0 {
+		return a
+	}
+
+	for _, alias := range a {
+		if alias == a.ShortName() {
+			return a
+		}
+	}
+
+	return slices.Concat(a[:1], Aliases{a.ShortName()}, a[1:])
 }

@@ -1,5 +1,5 @@
 ---
-aliases: [Haran (city), Charran]
+aliases: [Haran (city), Haran, Charran]
 instance_of: place
 located_in: "[[mesopotamia]]"
 said_to_be_the_same_as: ["[[harran]]"]
