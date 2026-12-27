@@ -175,17 +175,17 @@ events:
   Death of Terah: {theographic_id: recYgh6yAIxRItDC9}
   Abraham enters Canaan: {theographic_id: rechJv1ksZ00ye38i}
 periods:
-  Lifetime of Shem: {theographic_id: recxg4gEuXG5R6PUZ}
-  Lifetime of Arphaxad: {theographic_id: recQDMfXnyQKhXj01}
-  Lifetime of Salah: {theographic_id: rectmsC3P5l7oRNpD}
-  Lifetime of Eber: {theographic_id: rec3cw1D7e1QItoGc}
-  Lifetime of Peleg: {theographic_id: recFXC4GpemMuhURF}
-  Lifetime of Reu: {theographic_id: recZegzr6mX3DH8vc}
-  Lifetime of Serug: {theographic_id: recLx9SIvsFEIJgVo}
-  Lifetime of Nahor: {theographic_id: recIfpeMJFEOdSQhh}
-  Lifetime of Terah: {theographic_id: recB5Rg7JlgsMcPyq}
-  Lifetime of Abraham: {theographic_id: recfnatCOLEHFYeLB}
-  Sojourn in Canaan and Egypt: {theographic_id: recc78JIsfuTy7cNu}
+  Lifetime of Shem: {theographic_id: recxg4gEuXG5R6PUZ, participant: ["[[shem]]"]}
+  Lifetime of Arphaxad: {theographic_id: recQDMfXnyQKhXj01, participant: ["[[arphaxad]]"]}
+  Lifetime of Salah: {theographic_id: rectmsC3P5l7oRNpD, participant: ["[[shelah-son-of-arphaxad]]"]}
+  Lifetime of Eber: {theographic_id: rec3cw1D7e1QItoGc, participant: ["[[eber-son-of-shelah]]"]}
+  Lifetime of Peleg: {theographic_id: recFXC4GpemMuhURF, participant: ["[[peleg]]"]}
+  Lifetime of Reu: {theographic_id: recZegzr6mX3DH8vc, participant: ["[[reu]]"]}
+  Lifetime of Serug: {theographic_id: recLx9SIvsFEIJgVo, participant: ["[[serug]]"]}
+  Lifetime of Nahor: {theographic_id: recIfpeMJFEOdSQhh, participant: ["[[nahor-son-of-serug]]"]}
+  Lifetime of Terah: {theographic_id: recB5Rg7JlgsMcPyq, participant: ["[[terah-son-of-nahor]]"]}
+  Lifetime of Abraham: {theographic_id: recfnatCOLEHFYeLB, participant: ["[[abraham]]"]}
+  Sojourn in Canaan and Egypt: {theographic_id: recc78JIsfuTy7cNu, participant: ["[[abraham]]", "[[sarah]]", "[[lot]]", "[[pharaoh-time-of-abraham]]"]}
 links:
   2:
     - Shinar: Shinar

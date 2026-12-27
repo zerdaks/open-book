@@ -180,6 +180,16 @@ $defs:
         $ref: "#/$defs/wikidata"
       certainty:
         $ref: "#/$defs/certainty"
+      participant:
+        description: The people and groups in the period.
+        type: array
+        minItems: 1
+        uniqueItems: true
+        items:
+          $ref: "#/$defs/note-link"
+      follows:
+        description: The period this one follows.
+        $ref: "#/$defs/note-link"
       choose:
         $ref: "#/$defs/period-choice"
 

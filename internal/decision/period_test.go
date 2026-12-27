@@ -11,6 +11,8 @@ func TestPeriod(t *testing.T) {
 		TheographicID: OneOrMore{"recfnatCOLEHFYeLB"},
 		Wikidata:      "Q2",
 		Certainty:     "probable",
+		Participant:   []string{"[[abraham]]", "[[sarah]]"},
+		Follows:       "[[lifetime-of-terah]]",
 		Choose:        PeriodChoice{Follows: []string{}},
 	}}, loadTestdata(t, "period.yaml").Periods)
 }

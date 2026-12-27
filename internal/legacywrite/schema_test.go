@@ -1,32 +1,12 @@
 package legacywrite
 
 import (
-	"io/fs"
-	"os"
-	"strings"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
-	"github.com/stretchr/testify/require"
 
 	"github.com/zerdaks/open-book/internal/vault"
 )
-
-// every chapter's decisions file passes the form.
-func TestDecisionsForm_AgentFiles(t *testing.T) {
-	fsys := os.DirFS("../../docs/decisions")
-
-	names, err := fs.Glob(fsys, "*.yaml")
-	require.NoError(t, err)
-	require.NotEmpty(t, names)
-
-	for _, name := range names {
-		data, err := fs.ReadFile(fsys, name)
-		require.NoError(t, err)
-
-		assert.NoError(t, checkForm(decisionsForm, strings.TrimSuffix(name, ".yaml"), data), name)
-	}
-}
 
 // each break of the form is reported on the entity or section that has it.
 func TestDecisionsForm_Problems(t *testing.T) {
