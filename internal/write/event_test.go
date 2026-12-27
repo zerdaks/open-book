@@ -23,20 +23,25 @@ func TestNewEvents(t *testing.T) {
 			"recGen1": theographicVerse("Gen.1.1"), "recGen5": theographicVerse("Gen.5.32"), "recGen11": theographicVerse("Gen.11.9"),
 		},
 		TheographicEvents: map[string]source.TheographicEvent{
-			"recCreation": theographicEvent([]string{"recGen5", "recGen1"}),
-			"recBirth":    theographicEvent([]string{"recGen5"}),
-			"recBabel":    theographicEvent([]string{"recGen11"}),
+			"recCreation":  theographicEvent([]string{"recGen5", "recGen1"}, "recBeginning"),
+			"recBeginning": theographicEvent(nil),
+			"recBirth":     theographicEvent([]string{"recGen5"}),
+			"recBabel":     theographicEvent([]string{"recGen11"}),
 		},
 	}
 	allDecisions := &decisions.Decisions{Events: map[string]decision.Event{
 		"Creation of all things": {TheographicID: []string{"recCreation"}},
+		"The beginning":          {TheographicID: []string{"recBeginning"}},
 		"Birth of Shem":          {TheographicID: []string{"recBirth"}},
 		"Tower of Babel":         {TheographicID: []string{"recBabel"}},
 	}}
 
 	events, err := newEvents(allSources, allDecisions, chapter)
 	require.NoError(t, err)
-	assert.Equal(t, map[string]model.Event{"creation-of-all-things": {}}, events)
+	assert.Equal(t, map[string]model.Event{
+		"creation-of-all-things": {},
+		"the-beginning":          {}, // creation is part of it
+	}, events)
 }
 
 func theographicVerse(osis string) source.TheographicVerse {

@@ -12,25 +12,55 @@ import (
 
 func newEvents(allSources *sources.Sources, allDecisions *decisions.Decisions, chapter bible.Chapter) (map[string]model.Event, error) { //nolint:unparam // it will fail once it fills in the notes
 	events := map[string]model.Event{}
+	inChapter := eventIDsIn(allSources, chapter)
 
 	for name, event := range allDecisions.Events {
-		if hasVerseIn(allSources, event.TheographicID, chapter) {
-			events[decisions.NewFileName(name)] = model.Event{}
+		for _, id := range event.TheographicID {
+			if inChapter[id] {
+				events[decisions.NewFileName(name)] = model.Event{}
+			}
 		}
 	}
 
 	return events, nil
 }
 
-// hasVerseIn returns true if one of the events has a verse in the chapter.
-func hasVerseIn(allSources *sources.Sources, eventIDs []string, chapter bible.Chapter) bool {
+// eventIDsIn returns the IDs of the events with a verse in the chapter, such as Abraham's birth,
+// and of their parents, the events they are part of, such as his lifetime.
+func eventIDsIn(allSources *sources.Sources, chapter bible.Chapter) map[string]bool {
+	var eventIDs []string
+
+	for eventID := range allSources.TheographicEvents {
+		if hasVerseIn(allSources, eventID, chapter) {
+			eventIDs = append(eventIDs, eventID)
+		}
+	}
+
+	inChapter := map[string]bool{}
+
+	// Add the events, then their parents, then their parents' parents, until there are none.
+	for len(eventIDs) > 0 {
+		var parentIDs []string
+
+		for _, eventID := range eventIDs {
+			if !inChapter[eventID] {
+				inChapter[eventID] = true
+				parentIDs = append(parentIDs, allSources.TheographicEvents[eventID].Fields.PartOf...)
+			}
+		}
+
+		eventIDs = parentIDs
+	}
+
+	return inChapter
+}
+
+func hasVerseIn(allSources *sources.Sources, eventID string, chapter bible.Chapter) bool {
 	prefix := fmt.Sprintf("%s.%d.", chapter.Book.Code, chapter.Number) // "Gen.11."
 
-	for _, id := range eventIDs {
-		for _, verse := range allSources.TheographicEvents[id].Fields.Verses {
-			if strings.HasPrefix(allSources.TheographicVerses[verse].Fields.OSISRef, prefix) {
-				return true
-			}
+	for _, verse := range allSources.TheographicEvents[eventID].Fields.Verses {
+		if strings.HasPrefix(allSources.TheographicVerses[verse].Fields.OSISRef, prefix) {
+			return true
 		}
 	}
 
