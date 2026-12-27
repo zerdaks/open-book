@@ -22,7 +22,7 @@ func TestRun_Usage(t *testing.T) {
 }
 
 func TestRun_Problems(t *testing.T) {
-	const lot = "---\naliases: [Lot]\ninstance_of: person\nsources: [TIPNR]\n"
+	const lot = "---\naliases: [Lot]\ninstance_of: person\nsources: [TIPNR]\nwikidata: Q1\n"
 
 	tests := map[string]struct {
 		note, decisions string
