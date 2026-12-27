@@ -42,7 +42,7 @@ func NewNotes(allSources *sources.Sources, allDecisions *decisions.Decisions, ma
 		return nil, fmt.Errorf("events: %w", err)
 	}
 
-	if made.Periods, err = newPeriods(allSources, allDecisions, chapter); err != nil {
+	if made.Periods, err = newPeriods(document, maps.Period, allSources, allDecisions, chapter); err != nil {
 		return nil, fmt.Errorf("periods: %w", err)
 	}
 
