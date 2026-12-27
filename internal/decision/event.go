@@ -17,25 +17,25 @@ var (
 )
 
 type Event struct {
-	TheographicID OneOrMore   `yaml:"theographic_id"`
-	Wikipedia     string      `yaml:"wikipedia"`
-	Verses        OneOrMore   `yaml:"verses"` // "Gen.15.7-21"
-	Wikidata      string      `yaml:"wikidata"`
-	Certainty     string      `yaml:"certainty"`
-	Choose        EventChoice `yaml:"choose"`
+	TheographicID OneOrMore   `json:"theographic_id,omitzero" yaml:"theographic_id"`
+	Wikipedia     string      `json:"wikipedia,omitzero"      yaml:"wikipedia"`
+	Verses        OneOrMore   `json:"verses,omitzero"         yaml:"verses"` // "Gen.15.7-21"
+	Wikidata      string      `json:"wikidata,omitzero"       yaml:"wikidata"`
+	Certainty     string      `json:"certainty,omitzero"      yaml:"certainty"`
+	Choose        EventChoice `json:"choose,omitzero"         yaml:"choose"`
 }
 
 // EventChoice settles a property where the sources disagree. An empty list leaves
 // the property out of the note.
 type EventChoice struct {
-	PartOf      []string `yaml:"part_of"`
-	Participant []string `yaml:"participant"`
-	Location    []string `yaml:"location"`
-	TimePeriod  []string `yaml:"time_period"`
-	Follows     []string `yaml:"follows"`
-	PointInTime []string `yaml:"point_in_time"`
-	StartTime   []string `yaml:"start_time"`
-	EndTime     []string `yaml:"end_time"`
+	PartOf      []string `json:"part_of,omitzero"       yaml:"part_of"`
+	Participant []string `json:"participant,omitzero"   yaml:"participant"`
+	Location    []string `json:"location,omitzero"      yaml:"location"`
+	TimePeriod  []string `json:"time_period,omitzero"   yaml:"time_period"`
+	Follows     []string `json:"follows,omitzero"       yaml:"follows"`
+	PointInTime []string `json:"point_in_time,omitzero" yaml:"point_in_time"`
+	StartTime   []string `json:"start_time,omitzero"    yaml:"start_time"`
+	EndTime     []string `json:"end_time,omitzero"      yaml:"end_time"`
 }
 
 // HasVersesIn returns true if any of the event's own verses are in the chapter. An event that is

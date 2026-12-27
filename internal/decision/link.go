@@ -1,6 +1,7 @@
 package decision
 
 import (
+	"encoding/json"
 	"fmt"
 
 	"go.yaml.in/yaml/v3"
@@ -24,4 +25,16 @@ func (l *Link) UnmarshalYAML(node *yaml.Node) error {
 	}
 
 	return nil
+}
+
+// MarshalJSON writes the link as its file does, with null for ~.
+func (l Link) MarshalJSON() ([]byte, error) {
+	link := map[string]*string{l.Words: &l.Name}
+	if l.Name == "" {
+		link[l.Words] = nil
+	}
+
+	data, _ := json.Marshal(link) // cannot fail
+
+	return data, nil
 }
