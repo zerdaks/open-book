@@ -42,6 +42,7 @@ func TestLoad_Rules(t *testing.T) {
 		"a person's choice":     {"people: {Lot: {theographic_id: rec1, choose: {fathr: []}}}", "'fathr' not allowed"},
 		"a place's choice":      {"places: {Ur: {theographic_id: rec1, choose: {father: []}}}", "'father' not allowed"},
 		"a group's choice":      {"groups: {Levites: {theographic_id: rec1, choose: {father: []}}}", "'father' not allowed"},
+		"a name for a link":     {"groups: {Levites: {theographic_id: rec1, part_of: Nation of Israel}}", "/groups/Levites/part_of"},
 		"an event's choice":     {"events: {Flood: {theographic_id: rec1, choose: {verses: []}}}", "'verses' not allowed"},
 		"a period's choice":     {"periods: {Exile: {theographic_id: rec1, choose: {location: []}}}", "'location' not allowed"},
 		"a choice repeated":     {"people: {Lot: {theographic_id: rec1, choose: {spouse: [Sarah, Sarah]}}}", "/people/Lot/choose/spouse"},

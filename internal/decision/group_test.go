@@ -12,6 +12,7 @@ func TestGroup(t *testing.T) {
 		TIPNRID:       "Tribe of Levi",
 		Wikidata:      "Q48175",
 		Certainty:     "probable",
+		PartOf:        "[[nation-of-israel]]",
 		Choose:        GroupChoice{PartOf: []string{}},
 	}}, loadTestdata(t, "group.yaml").Groups)
 }
