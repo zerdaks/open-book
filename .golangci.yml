@@ -43,7 +43,7 @@ linters:
     depguard:
       rules:
         base: # standard library, and the module's own internal packages
-          files: ["$all", "!**/internal/model/*.go", "!**/internal/notes/*.go", "!**/internal/pages/*.go", "!**/internal/vault/*.go", "!**/internal/legacywrite/*.go", "!**/internal/brief/*.go", "!**/internal/decision/*.go", "!**/internal/decisions/*.go", "!**/internal/library/inconsistencies.go", "!**/internal/source/inconsistencies.go", "!**/internal/write/mapper.go", "!**/internal/write/document.go", "!**/internal/write/maps.go", "!**/internal/write/group.go", "!**/internal/write/period.go", "!**/cmd/**/*.go", "!$test"]
+          files: ["$all", "!**/internal/model/*.go", "!**/internal/notes/*.go", "!**/internal/pages/*.go", "!**/internal/vault/*.go", "!**/internal/legacywrite/*.go", "!**/internal/brief/*.go", "!**/internal/decision/*.go", "!**/internal/decisions/*.go", "!**/internal/library/inconsistencies.go", "!**/internal/source/inconsistencies.go", "!**/internal/write/mapper.go", "!**/internal/write/document.go", "!**/internal/write/maps.go", "!**/internal/write/group.go", "!**/internal/write/event.go", "!**/internal/write/period.go", "!**/cmd/**/*.go", "!$test"]
           allow: [$gostd, github.com/zerdaks/open-book/internal]
         inconsistencies: # reads inconsistencies.yaml
           files: ["**/internal/library/inconsistencies.go", "**/internal/source/inconsistencies.go"]
@@ -79,7 +79,7 @@ linters:
           files: ["**/internal/write/document.go"]
           allow: [$gostd, go.yaml.in/yaml/v3, github.com/zerdaks/open-book/internal/brief, github.com/zerdaks/open-book/internal/decisions]
         notes-from-maps: # reads the maps, and loads what they find into notes, both as YAML
-          files: ["**/internal/write/maps.go", "**/internal/write/group.go", "**/internal/write/period.go"]
+          files: ["**/internal/write/maps.go", "**/internal/write/group.go", "**/internal/write/event.go", "**/internal/write/period.go"]
           allow: [$gostd, go.yaml.in/yaml/v3, github.com/zerdaks/open-book/internal]
         cmd:
           files: ["**/cmd/**/*.go", "!$test"]

@@ -40,7 +40,7 @@ func NewNotes(allSources *sources.Sources, allDecisions *decisions.Decisions, ma
 		return nil, fmt.Errorf("groups: %w", err)
 	}
 
-	if made.Events, err = newEvents(chapterBrief.Theographic.Events, allDecisions, chapter); err != nil {
+	if made.Events, err = newEvents(document, maps.Event, chapterBrief.Theographic.Events, allDecisions, chapter); err != nil {
 		return nil, fmt.Errorf("events: %w", err)
 	}
 

@@ -30,6 +30,6 @@ func TestLoadMaps_UnknownField(t *testing.T) {
 	_, err := LoadMaps(fstest.MapFS{"group.yaml": {Data: []byte(misspelled)}, "period.yaml": {Data: []byte(good)}})
 	require.EqualError(t, err, `group.yaml: the note has no such field: "wikidta"`)
 
-	_, err = LoadMaps(fstest.MapFS{"group.yaml": {Data: []byte(good)}, "period.yaml": {Data: []byte(misspelled)}})
+	_, err = LoadMaps(fstest.MapFS{"group.yaml": {Data: []byte(good)}, "event.yaml": {Data: []byte(good)}, "period.yaml": {Data: []byte(misspelled)}})
 	require.EqualError(t, err, `period.yaml: the note has no such field: "wikidta"`)
 }

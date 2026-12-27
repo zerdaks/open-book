@@ -1,0 +1,27 @@
+# The paths to the value of each field in an event's note.
+aliases:
+  - decisions.events.@keys.#(=="{name}")#
+part_of:
+  - decisions.events.{name}.part_of
+participant:
+  - decisions.events.{name}.participant
+location:
+  - decisions.events.{name}.location
+time_period:
+  - decisions.events.{name}.time_period
+follows:
+  - decisions.events.{name}.follows
+point_in_time:
+  - brief.theographic.events.{theographic_id}.fields.point_in_time
+start_time:
+  - brief.theographic.events.{theographic_id}.fields.start_time
+end_time:
+  - brief.theographic.events.{theographic_id}.fields.end_time
+sources:
+  - decisions.events.{name}.{"Theographic Bible Metadata":theographic_id,"Wikipedia":wikipedia,"Wikidata":wikidata}.@keys
+certainty:
+  - decisions.events.{name}.certainty
+wikidata:
+  - decisions.events.{name}.wikidata
+theographic_id:
+  - decisions.events.{name}.theographic_id
