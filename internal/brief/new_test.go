@@ -32,7 +32,9 @@ func TestNew(t *testing.T) {
 	recEgypt := source.TheographicPlace{ID: "recEgypt", Fields: source.TheographicPlaceFields{DisplayTitle: "Egypt", PartOf: []string{"recAfrica"}}}
 	recNation := source.TheographicGroup{ID: "recNation", Fields: source.TheographicGroupFields{Name: "Nation of Israel"}}
 	recLevi := source.TheographicGroup{ID: "recLevi", Fields: source.TheographicGroupFields{Name: "Tribe of Levi", Members: []string{"recMiriam"}}}
-	recPlagues := source.TheographicEvent{ID: "recPlagues", Fields: source.TheographicEventFields{Title: "Plagues", Verses: []string{"recExodus7"}}}
+	recPlagues := source.TheographicEvent{ID: "recPlagues", Fields: source.TheographicEventFields{Title: "Plagues", PartOf: []string{"recExodus"}, Verses: []string{"recExodus7"}}}
+	recExodus := source.TheographicEvent{ID: "recExodus", Fields: source.TheographicEventFields{Title: "Exodus", PartOf: []string{"recMosesLife"}}}
+	recMosesLife := source.TheographicEvent{ID: "recMosesLife", Fields: source.TheographicEventFields{Title: "Lifetime of Moses"}}
 
 	egypt := source.AncientPlace{
 		ID: "a1", Verses: []source.PlaceVerse{{OSIS: "Exod.7.11"}},
@@ -62,7 +64,10 @@ func TestNew(t *testing.T) {
 			"recAfrica": {ID: "recAfrica", Fields: source.TheographicPlaceFields{DisplayTitle: "Africa"}},
 		},
 		TheographicGroups: map[string]source.TheographicGroup{"recNation": recNation, "recLevi": recLevi},
-		TheographicEvents: map[string]source.TheographicEvent{"recPlagues": recPlagues},
+		TheographicEvents: map[string]source.TheographicEvent{
+			"recPlagues": recPlagues, "recExodus": recExodus, "recMosesLife": recMosesLife,
+			"recBirth": {ID: "recBirth", Fields: source.TheographicEventFields{Title: "Birth of Moses", PartOf: []string{"recMosesLife"}}},
+		},
 		TheographicVerses: map[string]source.TheographicVerse{
 			"recExodus7": {ID: "recExodus7", Fields: source.TheographicVerseFields{
 				OSISRef: "Exod.7.10", People: []string{"recAaron"}, Groups: []string{"recNation"},
@@ -111,7 +116,7 @@ func TestNew(t *testing.T) {
 			People: map[string]source.TheographicPerson{"recAaron": recAaron},
 			Places: map[string]source.TheographicPlace{"recEgypt": recEgypt},
 			Groups: map[string]source.TheographicGroup{"recNation": recNation, "recLevi": recLevi}, // the verse's, and Aaron's
-			Events: map[string]source.TheographicEvent{"recPlagues": recPlagues},
+			Events: map[string]source.TheographicEvent{"recPlagues": recPlagues, "recExodus": recExodus, "recMosesLife": recMosesLife},
 		},
 		TIPNR: map[string]TIPNREntry{
 			"Aaron@Exo.4.14-Heb": {TIPNREntry: aaron, SharesNameWith: []Namesake{
@@ -125,15 +130,17 @@ func TestNew(t *testing.T) {
 			ModernPlaces:  map[string]source.ModernPlace{"m1": {ID: "m1"}},
 		},
 		Names: map[string]string{
-			"recAaron":   "Aaron (brother of Moses)",
-			"recAmram":   "Amram",
-			"recMiriam":  "Miriam",
-			"recEgypt":   "Egypt",
-			"recAfrica":  "Africa",
-			"recNation":  "Nation of Israel",
-			"recLevi":    "Tribe of Levi",
-			"recPlagues": "Plagues",
-			"recExodus7": "Exod.7.10",
+			"recAaron":     "Aaron (brother of Moses)",
+			"recAmram":     "Amram",
+			"recMiriam":    "Miriam",
+			"recEgypt":     "Egypt",
+			"recAfrica":    "Africa",
+			"recNation":    "Nation of Israel",
+			"recLevi":      "Tribe of Levi",
+			"recPlagues":   "Plagues",
+			"recExodus":    "Exodus",
+			"recMosesLife": "Lifetime of Moses",
+			"recExodus7":   "Exod.7.10",
 		},
 	}, New(all, exodus7))
 }
