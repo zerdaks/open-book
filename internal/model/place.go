@@ -30,3 +30,5 @@ func (p Place) HasSite() bool {
 }
 
 func (p Place) withInstanceOf() any { p.InstanceOf = "place"; return p }
+
+func (p Place) withShortName() any { p.Aliases = p.Aliases.withShortName(); return p }
