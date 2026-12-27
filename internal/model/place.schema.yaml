@@ -3,6 +3,10 @@ $schema: https://json-schema.org/draft/2020-12/schema
 type: object
 additionalProperties: false
 required: [aliases, instance_of, sources]
+anyOf:
+  - required: [theographic_id]
+  - required: [tipnr_id]
+  - required: [wikidata]
 # Coordinates need a confidence and a place type; a confidence needs coordinates.
 dependentRequired:
   coordinate_confidence: [coordinate_location]

@@ -45,7 +45,7 @@ func TestLoadNote_UnknownProperty(t *testing.T) {
 
 func TestLoadNote_Names(t *testing.T) {
 	load := func(name string) error {
-		_, err := LoadNote[Group](readSchemas(t).Group, []byte("---\naliases: ["+name+"]\ninstance_of: group\nsources: [TIPNR]\n---\n"))
+		_, err := LoadNote[Group](readSchemas(t).Group, []byte("---\naliases: ["+name+"]\ninstance_of: group\nsources: [TIPNR]\nwikidata: Q1\n---\n"))
 
 		return err
 	}

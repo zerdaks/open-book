@@ -14,14 +14,14 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-const sources = "sources: [TIPNR]\n---\n"
+const sources = "sources: [TIPNR]\nwikidata: Q1\n---\n"
 
 func madeUp() fstest.MapFS {
 	return fstest.MapFS{
 		"bible/1-samuel/1-samuel-3.md": {Data: []byte("---\naliases: [1 Samuel 3]\n---\n\n1 [[samuel|Samuel]] was in [[shiloh|Shiloh]]. ^v1\n")},
 		"people/samuel.md":             {Data: []byte("---\naliases: [Samuel]\ninstance_of: person\n" + sources)},
 		"places/shiloh.md":             {Data: []byte("---\naliases: [Shiloh]\ninstance_of: place\nplace_type: [settlement]\ncoordinate_location: [32.05, 35.28]\ncoordinate_confidence: 500\n" + sources)},
-		"places/eden.md":               {Data: []byte("---\naliases: [Eden]\ninstance_of: place\ncoordinate_location: []\n" + sources)},
+		"places/eden.md":               {Data: []byte("---\naliases: [Eden]\ninstance_of: place\ncoordinate_location: []\ntheographic_id: [rec1]\n" + sources)},
 		"groups/levites.md":            {Data: []byte("---\naliases: [Levites]\ninstance_of: group\n" + sources)},
 		"events/call-of-samuel.md":     {Data: []byte("---\naliases: [Call of Samuel]\ninstance_of: event\nverses: [\"[[1-samuel-3#^v1|1 Samuel 3:1]]\"]\n" + sources)},
 		"periods/time-of-judges.md":    {Data: []byte("---\naliases: [Time of Judges]\ninstance_of: period\n" + sources)},
