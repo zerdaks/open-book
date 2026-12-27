@@ -7,7 +7,12 @@ import (
 	"github.com/zerdaks/open-book/internal/sources"
 )
 
-// newPeople returns the notes of the chapter's people by file name, such as "abraham". It makes none yet.
-func newPeople(_ *sources.Sources, _ *decisions.Decisions, _ bible.Chapter) (map[string]model.Person, error) {
-	return map[string]model.Person{}, nil
+func newPeople(_ *sources.Sources, allDecisions *decisions.Decisions, chapter bible.Chapter) (map[string]model.Person, error) { //nolint:unparam // it will fail once it reads the sources
+	people := map[string]model.Person{}
+
+	for name := range allDecisions.PeopleIn(chapter) {
+		people[decisions.NewFileName(name)] = model.Person{}
+	}
+
+	return people, nil
 }

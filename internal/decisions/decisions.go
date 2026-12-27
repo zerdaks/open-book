@@ -86,6 +86,18 @@ func Load(folder fs.FS) (*Decisions, error) {
 	return all, nil
 }
 
+func (d *Decisions) GroupsIn(chapter bible.Chapter) map[string]decision.Group {
+	return linkedIn(d.Links[chapter.String()], d.Groups)
+}
+
+func (d *Decisions) PeopleIn(chapter bible.Chapter) map[string]decision.Person {
+	return linkedIn(d.Links[chapter.String()], d.People)
+}
+
+func (d *Decisions) PlacesIn(chapter bible.Chapter) map[string]decision.Place {
+	return linkedIn(d.Links[chapter.String()], d.Places)
+}
+
 func (d *Decisions) add(chapter string, loaded *decision.Decision) {
 	maps.Copy(d.People, loaded.People)
 	maps.Copy(d.Places, loaded.Places)
@@ -95,6 +107,21 @@ func (d *Decisions) add(chapter string, loaded *decision.Decision) {
 
 	d.Links[chapter] = loaded.Links
 	d.Skips[chapter] = loaded.Skip
+}
+
+// linkedIn returns the entries that the verses link to, by name.
+func linkedIn[T any](verses map[int][]decision.Link, entries map[string]T) map[string]T {
+	linked := map[string]T{}
+
+	for _, links := range verses {
+		for _, link := range links {
+			if entry, ok := entries[link.Name]; ok {
+				linked[link.Name] = entry
+			}
+		}
+	}
+
+	return linked
 }
 
 // names returns the names of every entry, in order.
