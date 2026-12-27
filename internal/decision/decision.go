@@ -40,12 +40,6 @@ func Load(schema *Schema, data []byte) (*Decision, error) {
 		return nil, fmt.Errorf("%w: %w", errDecisions, err)
 	}
 
-	for name, event := range decision.Events {
-		if err := event.checkVerses(); err != nil {
-			return nil, fmt.Errorf("%w: %s: %w", errDecisions, name, err)
-		}
-	}
-
 	return &decision, nil
 }
 

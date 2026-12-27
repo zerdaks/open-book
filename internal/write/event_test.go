@@ -40,16 +40,11 @@ func TestNewEvents_NotInTheographic(t *testing.T) {
 	require.NoError(t, err)
 
 	events, err := newEvents([]byte(`{}`), nil, nil, &decisions.Decisions{Events: map[string]decision.Event{
-		"Covenant of the pieces": {Verses: []string{"Gen.15.7-21"}},
-		"Giving of the law":      {Verses: []string{"Exod.19.1-24.11"}},
+		"Covenant of the pieces": {Verses: []string{"[[genesis-15#^v7|Genesis 15:7–21]]"}},
+		"Giving of the law":      {Verses: []string{"[[exodus-19#^v1|Exodus 19:1–25]]"}},
 	}}, chapter)
 	require.NoError(t, err)
 	assert.Equal(t, map[string]model.Event{"covenant-of-the-pieces": {}}, events)
-
-	_, err = newEvents([]byte(`{}`), nil, nil, &decisions.Decisions{Events: map[string]decision.Event{
-		"Flood": {Verses: []string{"Gen.six.1"}},
-	}}, chapter)
-	require.ErrorContains(t, err, "Flood: chapter: ")
 }
 
 func TestEventMap(t *testing.T) {
@@ -84,5 +79,28 @@ func TestEventMap(t *testing.T) {
 		"point_in_time": -1996,
 		"sources": ["Theographic Bible Metadata"],
 		"theographic_id": ["recXveJRjCtPNMLqs"]
+	}`, string(fields))
+}
+
+func TestEventMap_NotInTheographic(t *testing.T) {
+	maps, err := LoadMaps(os.DirFS("maps"))
+	require.NoError(t, err)
+
+	document, err := newDocument(brief.Brief{}, &decisions.Decisions{Events: map[string]decision.Event{
+		"Covenant of the pieces": {
+			Wikipedia: "Covenant of the pieces",
+			Verses:    []string{"[[genesis-15#^v7|Genesis 15:7–21]]"},
+			Wikidata:  "Q2914214",
+		},
+	}})
+	require.NoError(t, err)
+
+	fields, err := mapFields(document, map[string][]string{"name": {"Covenant of the pieces"}, "theographic_id": nil}, maps.Event)
+	require.NoError(t, err)
+	assert.JSONEq(t, `{
+		"aliases": ["Covenant of the pieces"],
+		"verses": ["[[genesis-15#^v7|Genesis 15:7–21]]"],
+		"sources": ["Wikipedia", "Wikidata"],
+		"wikidata": "Q2914214"
 	}`, string(fields))
 }

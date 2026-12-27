@@ -15,12 +15,7 @@ import (
 func newEvents(document []byte, eventMap map[string][]string, inChapter map[string]source.TheographicEvent, allDecisions *decisions.Decisions, chapter bible.Chapter) (map[string]model.Event, error) {
 	events := map[string]model.Event{}
 
-	named, err := eventsIn(inChapter, allDecisions, chapter)
-	if err != nil {
-		return nil, err
-	}
-
-	for name, event := range named {
+	for name, event := range eventsIn(inChapter, allDecisions, chapter) {
 		ids := map[string][]string{"name": {name}, "theographic_id": event.TheographicID}
 
 		fields, err := mapFields(document, ids, eventMap)
@@ -41,7 +36,7 @@ func newEvents(document []byte, eventMap map[string][]string, inChapter map[stri
 }
 
 // eventsIn returns the events in the chapter, by name.
-func eventsIn(inChapter map[string]source.TheographicEvent, allDecisions *decisions.Decisions, chapter bible.Chapter) (map[string]decision.Event, error) {
+func eventsIn(inChapter map[string]source.TheographicEvent, allDecisions *decisions.Decisions, chapter bible.Chapter) map[string]decision.Event {
 	events := map[string]decision.Event{}
 
 	for name, event := range allDecisions.Events {
@@ -52,15 +47,10 @@ func eventsIn(inChapter map[string]source.TheographicEvent, allDecisions *decisi
 		}
 
 		// An event that is not in Theographic has its own verses.
-		hasVerses, err := event.HasVersesIn(chapter)
-		if err != nil {
-			return nil, fmt.Errorf("%s: %w", name, err)
-		}
-
-		if hasVerses {
+		if event.HasVersesIn(chapter) {
 			events[name] = event
 		}
 	}
 
-	return events, nil
+	return events
 }

@@ -50,7 +50,8 @@ func TestLoad_Rules(t *testing.T) {
 		"a date given":          {"people: {Lot: {theographic_id: rec1, choose: {date_of_birth: [Lot]}}}", "/people/Lot/choose/date_of_birth"},
 		"an ID repeated":        {"people: {Lot: {theographic_id: [rec1, rec1]}}", "/people/Lot/theographic_id"},
 		"a place repeated":      {"places: {Ur: {theographic_id: rec1, said_to_be_the_same_as: [Babel, Babel]}}", "/places/Ur/said_to_be_the_same_as"},
-		"a passage repeated":    {"events: {Flood: {wikipedia: Flood, wikidata: Q1, verses: [Gen.6.1, Gen.6.1]}}", "/events/Flood/verses"},
+		"a passage repeated":    {"events: {Flood: {wikipedia: Flood, wikidata: Q1, verses: [\"[[genesis-6#^v1]]\", \"[[genesis-6#^v1]]\"]}}", "/events/Flood/verses"},
+		"verses not as links":   {"events: {Flood: {wikipedia: Flood, wikidata: Q1, verses: [Gen.6.1]}}", "/events/Flood/verses/0"},
 		"a skipped verse twice": {"skip: {rec1: [2, 2]}", "/skip/rec1"},
 	}
 
