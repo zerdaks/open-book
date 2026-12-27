@@ -27,7 +27,7 @@ func TestGroupTIPNRIDsAreReal(t *testing.T) {
 
 	_, err := NewNotes(allSources, &decisions.Decisions{Groups: map[string]decision.Group{
 		"Chaldeans": {TIPNRID: "Chaldeans@Gen.11.28"},
-	}}, model.Chapter{}, bible.Chapter{})
+	}}, Maps{}, model.Chapter{}, bible.Chapter{})
 	require.EqualError(t, err, `Chaldeans: tipnr_id is not in TIPNR: "Chaldeans@Gen.11.28"`)
 }
 
@@ -44,7 +44,7 @@ func TestGroupTheographicIDsAreReal(t *testing.T) {
 
 	_, err := NewNotes(allSources, &decisions.Decisions{Groups: map[string]decision.Group{
 		"Apostles": {TheographicID: []string{"recApostles", "recPeter"}},
-	}}, model.Chapter{}, bible.Chapter{})
+	}}, Maps{}, model.Chapter{}, bible.Chapter{})
 	require.EqualError(t, err, `Apostles: theographic_id is not in Theographic's groups: "recPeter"`)
 }
 
@@ -71,7 +71,7 @@ func TestPersonTIPNRIDsAreReal(t *testing.T) {
 	for id, want := range tests {
 		_, err := NewNotes(allSources, &decisions.Decisions{People: map[string]decision.Person{
 			"Haran": {TIPNRID: id},
-		}}, model.Chapter{}, bible.Chapter{})
+		}}, Maps{}, model.Chapter{}, bible.Chapter{})
 		require.EqualError(t, err, want)
 	}
 }
@@ -89,7 +89,7 @@ func TestPersonTheographicIDsAreReal(t *testing.T) {
 
 	_, err := NewNotes(allSources, &decisions.Decisions{People: map[string]decision.Person{
 		"Lot": {TheographicID: []string{"recLot", "recApostles"}},
-	}}, model.Chapter{}, bible.Chapter{})
+	}}, Maps{}, model.Chapter{}, bible.Chapter{})
 	require.EqualError(t, err, `Lot: theographic_id is not in Theographic's people: "recApostles"`)
 }
 
@@ -116,7 +116,7 @@ func TestPlaceTIPNRIDsAreReal(t *testing.T) {
 	for id, want := range tests {
 		_, err := NewNotes(allSources, &decisions.Decisions{Places: map[string]decision.Place{
 			"Haran": {TIPNRID: id},
-		}}, model.Chapter{}, bible.Chapter{})
+		}}, Maps{}, model.Chapter{}, bible.Chapter{})
 		require.EqualError(t, err, want)
 	}
 }
@@ -134,7 +134,7 @@ func TestPlaceTheographicIDsAreReal(t *testing.T) {
 
 	_, err := NewNotes(allSources, &decisions.Decisions{Places: map[string]decision.Place{
 		"Babylon": {TheographicID: []string{"recBabylon", "recLot"}},
-	}}, model.Chapter{}, bible.Chapter{})
+	}}, Maps{}, model.Chapter{}, bible.Chapter{})
 	require.EqualError(t, err, `Babylon: theographic_id is not in Theographic's places: "recLot"`)
 }
 
@@ -151,7 +151,7 @@ func TestPlaceOpenBibleIDsAreReal(t *testing.T) {
 
 	_, err := NewNotes(allSources, &decisions.Decisions{Places: map[string]decision.Place{
 		"Babylon": {OpenBible: "m902bcf"},
-	}}, model.Chapter{}, bible.Chapter{})
+	}}, Maps{}, model.Chapter{}, bible.Chapter{})
 	require.EqualError(t, err, `Babylon: openbible is not in OpenBible.info's ancient places: "m902bcf"`)
 }
 
@@ -168,7 +168,7 @@ func TestEventTheographicIDsAreReal(t *testing.T) {
 
 	_, err := NewNotes(allSources, &decisions.Decisions{Events: map[string]decision.Event{
 		"Flood": {TheographicID: []string{"recFlood", "recLot"}},
-	}}, model.Chapter{}, bible.Chapter{})
+	}}, Maps{}, model.Chapter{}, bible.Chapter{})
 	require.EqualError(t, err, `Flood: theographic_id is not in Theographic's events: "recLot"`)
 }
 
@@ -185,7 +185,7 @@ func TestPeriodTheographicIDsAreReal(t *testing.T) {
 
 	_, err := NewNotes(allSources, &decisions.Decisions{Periods: map[string]decision.Period{
 		"Exile": {TheographicID: []string{"recExile", "recLot"}},
-	}}, model.Chapter{}, bible.Chapter{})
+	}}, Maps{}, model.Chapter{}, bible.Chapter{})
 	require.EqualError(t, err, `Exile: theographic_id is not in Theographic's events: "recLot"`)
 }
 
@@ -211,7 +211,7 @@ func TestEventVersesAreReal(t *testing.T) {
 	for verses, want := range tests {
 		_, err := NewNotes(allSources, &decisions.Decisions{Events: map[string]decision.Event{
 			"Covenant": {Verses: []string{verses}},
-		}}, model.Chapter{}, genesis15)
+		}}, Maps{}, model.Chapter{}, genesis15)
 		require.EqualError(t, err, want)
 	}
 }

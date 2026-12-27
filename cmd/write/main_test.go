@@ -16,6 +16,8 @@ import (
 	"github.com/zerdaks/open-book/internal/notes"
 )
 
+var maps = os.DirFS("../../internal/write/maps")
+
 const genesis12 = "---\naliases: [Genesis 12]\n---\n\n1 Then ==the LORD== said to Abram ^v1\n"
 
 // madeUp returns the ten source files, for one verse that names Abram.
@@ -97,7 +99,7 @@ func TestRun(t *testing.T) {
 	var stdout bytes.Buffer
 
 	dir := newVault(t, "a bad note") // the vault's other notes are not read
-	require.NoError(t, run([]string{"genesis-12"}, &stdout, madeUp(t), fstest.MapFS{}, dir))
+	require.NoError(t, run([]string{"genesis-12"}, &stdout, madeUp(t), fstest.MapFS{}, maps, dir))
 	assert.Equal(t, dir+": notes: 0\n", stdout.String()) // no notes are made yet
 	assert.Equal(t, map[string]string{"people/lot.md": "a bad note"}, contents(t, dir))
 }
@@ -147,7 +149,7 @@ func TestRun_Problems(t *testing.T) {
 
 			var stdout bytes.Buffer
 
-			err := run([]string{"genesis-12"}, &stdout, files, fstest.MapFS{"genesis-12.yaml": {Data: []byte(test.decisions)}}, dir)
+			err := run([]string{"genesis-12"}, &stdout, files, fstest.MapFS{"genesis-12.yaml": {Data: []byte(test.decisions)}}, maps, dir)
 			require.ErrorContains(t, err, test.want)
 			assert.Empty(t, stdout.String())
 			assert.Equal(t, map[string]string{"bible/genesis/genesis-12.md": current}, contents(t, dir), "nothing is written")
@@ -155,15 +157,20 @@ func TestRun_Problems(t *testing.T) {
 	}
 }
 
+func TestRun_BadMaps(t *testing.T) {
+	err := run([]string{"genesis-12"}, nil, madeUp(t), fstest.MapFS{}, fstest.MapFS{}, t.TempDir())
+	require.ErrorContains(t, err, "internal/write/maps: ")
+}
+
 func TestRun_NotAChapter(t *testing.T) {
 	for _, chapter := range []string{"genesis", "genesis-99", "Genesis 12"} {
-		require.ErrorContains(t, run([]string{chapter}, nil, nil, nil, ""), "not a chapter", chapter)
+		require.ErrorContains(t, run([]string{chapter}, nil, nil, nil, nil, ""), "not a chapter", chapter)
 	}
 }
 
 func TestRun_Usage(t *testing.T) {
-	require.ErrorIs(t, run(nil, nil, nil, nil, ""), errUsage)
-	require.ErrorIs(t, run([]string{"genesis-11", "genesis-12"}, nil, nil, nil, ""), errUsage)
+	require.ErrorIs(t, run(nil, nil, nil, nil, nil, ""), errUsage)
+	require.ErrorIs(t, run([]string{"genesis-11", "genesis-12"}, nil, nil, nil, nil, ""), errUsage)
 }
 
 func TestSaveNotes(t *testing.T) {

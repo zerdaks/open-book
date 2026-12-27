@@ -16,7 +16,7 @@ func TestNewNotes(t *testing.T) {
 	chapter, err := bible.ParseChapter("genesis-11")
 	require.NoError(t, err)
 
-	made, err := NewNotes(&sources.Sources{}, &decisions.Decisions{}, model.Chapter{}, chapter)
+	made, err := NewNotes(&sources.Sources{}, &decisions.Decisions{}, Maps{}, model.Chapter{}, chapter)
 	require.NoError(t, err)
 
 	// Nothing is made yet.
