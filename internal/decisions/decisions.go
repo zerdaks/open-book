@@ -124,7 +124,7 @@ func linkedIn[T any](verses map[int][]decision.Link, entries map[string]T) map[s
 	return linked
 }
 
-// names returns the names of every entry, in order.
+// names returns the names of every entry.
 func (d *Decisions) names() []string {
 	names := slices.Concat(
 		slices.Collect(maps.Keys(d.People)),
@@ -133,8 +133,6 @@ func (d *Decisions) names() []string {
 		slices.Collect(maps.Keys(d.Events)),
 		slices.Collect(maps.Keys(d.Periods)),
 	)
-	slices.Sort(names)
-
 	return names
 }
 
@@ -150,11 +148,11 @@ type entry struct {
 // name across folders.
 func (f fileNames) add(file string, loaded *decision.Decision) error {
 	names := slices.Concat(
-		slices.Sorted(maps.Keys(loaded.People)),
-		slices.Sorted(maps.Keys(loaded.Places)),
-		slices.Sorted(maps.Keys(loaded.Groups)),
-		slices.Sorted(maps.Keys(loaded.Events)),
-		slices.Sorted(maps.Keys(loaded.Periods)),
+		slices.Collect(maps.Keys(loaded.People)),
+		slices.Collect(maps.Keys(loaded.Places)),
+		slices.Collect(maps.Keys(loaded.Groups)),
+		slices.Collect(maps.Keys(loaded.Events)),
+		slices.Collect(maps.Keys(loaded.Periods)),
 	)
 
 	for _, name := range names {

@@ -5,8 +5,6 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"maps"
-	"slices"
 
 	"go.yaml.in/yaml/v3"
 )
@@ -42,8 +40,8 @@ func Load(schema *Schema, data []byte) (*Decision, error) {
 		return nil, fmt.Errorf("%w: %w", errDecisions, err)
 	}
 
-	for _, name := range slices.Sorted(maps.Keys(decision.Events)) {
-		if err := decision.Events[name].checkVerses(); err != nil {
+	for name, event := range decision.Events {
+		if err := event.checkVerses(); err != nil {
 			return nil, fmt.Errorf("%w: %s: %w", errDecisions, name, err)
 		}
 	}
