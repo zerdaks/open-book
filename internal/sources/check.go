@@ -3,7 +3,6 @@ package sources
 import (
 	"errors"
 	"fmt"
-	"maps"
 	"path"
 	"slices"
 	"strings"
@@ -58,8 +57,8 @@ func (s *Sources) Check() error {
 func (s *Sources) crossReferenceVersesAreReal() error {
 	verses := s.verses()
 
-	for _, from := range slices.Sorted(maps.Keys(s.CrossReferences)) {
-		for _, crossReference := range s.CrossReferences[from] {
+	for from, crossReferences := range s.CrossReferences {
+		for _, crossReference := range crossReferences {
 			for _, verse := range []string{from, crossReference.ToFirst, crossReference.ToLast} {
 				if !verses[verse] {
 					return fmt.Errorf("cross-references.zip: %s: %w: %q", from, errNoVerse, verse)
@@ -75,8 +74,8 @@ func (s *Sources) crossReferenceVersesAreReal() error {
 func (s *Sources) theographicVersesAreReal() error {
 	verses := s.verses()
 
-	for _, id := range slices.Sorted(maps.Keys(s.TheographicVerses)) {
-		if verse := s.TheographicVerses[id].Fields.OSISRef; !verses[verse] {
+	for id, theographicVerse := range s.TheographicVerses {
+		if verse := theographicVerse.Fields.OSISRef; !verses[verse] {
 			return fmt.Errorf("theographic-verses.json: %s: %w: %q", id, errNoVerse, verse)
 		}
 	}
@@ -88,8 +87,8 @@ func (s *Sources) theographicVersesAreReal() error {
 func (s *Sources) ancientPlaceVersesAreReal() error {
 	verses := s.verses()
 
-	for _, id := range slices.Sorted(maps.Keys(s.AncientPlaces)) {
-		for _, verse := range s.AncientPlaces[id].Verses {
+	for id, place := range s.AncientPlaces {
+		for _, verse := range place.Verses {
 			if !verses[verse.OSIS] {
 				return fmt.Errorf("geocoding-ancient.jsonl: %s: %w: %q", id, errNoVerse, verse.OSIS)
 			}
@@ -104,8 +103,8 @@ func (s *Sources) ancientPlaceVersesAreReal() error {
 func (s *Sources) tipnrVersesAreReal() error {
 	verses := s.verses()
 
-	for _, id := range slices.Sorted(maps.Keys(s.TIPNR)) {
-		for _, form := range s.TIPNR[id].Forms {
+	for id, entry := range s.TIPNR {
+		for _, form := range entry.Forms {
 			for _, verse := range form.Verses {
 				if strings.HasPrefix(verse, "LXX.") {
 					continue
@@ -132,10 +131,8 @@ func TIPNRVerse(verse string) (string, string) {
 // birthAndDeathPlacesAreReal checks that the birth place and death place of each of
 // Theographic's people are in Theographic's places.
 func (s *Sources) birthAndDeathPlacesAreReal() error {
-	for _, id := range slices.Sorted(maps.Keys(s.TheographicPeople)) {
-		person := s.TheographicPeople[id].Fields
-
-		for _, place := range slices.Concat(person.BirthPlace, person.DeathPlace) {
+	for id, person := range s.TheographicPeople {
+		for _, place := range slices.Concat(person.Fields.BirthPlace, person.Fields.DeathPlace) {
 			if _, ok := s.TheographicPlaces[place]; !ok {
 				return fmt.Errorf("theographic-people.json: %s: %w: %q", id, errNoPlace, place)
 			}
@@ -271,8 +268,8 @@ func (s *Sources) openBibleLinksAreReal() error {
 // or ancient places. It skips sites with a label, such as "not_a_place", instead
 // of an ID.
 func (s *Sources) ancientPlaceSitesAreReal() error {
-	for _, id := range slices.Sorted(maps.Keys(s.AncientPlaces)) {
-		for _, site := range s.AncientPlaces[id].Sites {
+	for id, place := range s.AncientPlaces {
+		for _, site := range place.Sites {
 			if site.ID == "" && site.Special != "" {
 				continue
 			}
@@ -292,8 +289,8 @@ func (s *Sources) ancientPlaceSitesAreReal() error {
 // linksAreReal checks that each entry's links lead to one of the targets. missing is the
 // error if one does not.
 func linksAreReal[T any](file string, links map[string][]string, targets map[string]T, missing error) error {
-	for _, id := range slices.Sorted(maps.Keys(links)) {
-		for _, link := range links[id] {
+	for id, entryLinks := range links {
+		for _, link := range entryLinks {
 			if _, ok := targets[link]; !ok {
 				return fmt.Errorf("%s: %s: %w: %q", file, id, missing, link)
 			}

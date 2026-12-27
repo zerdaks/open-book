@@ -3,7 +3,6 @@ package decisions
 import (
 	"errors"
 	"fmt"
-	"maps"
 	"slices"
 	"strings"
 
@@ -42,13 +41,11 @@ func (d *Decisions) Check() error {
 // idsDiffer allows entries of different types to share an ID, as a group can have the
 // tipnr_id of its land.
 func (d *Decisions) idsDiffer() error {
-	ids := d.ids()
-
-	for _, kind := range slices.Sorted(maps.Keys(ids)) {
+	for _, entries := range d.ids() {
 		used := map[string]string{} // the entry's name, by ID
 
-		for _, name := range slices.Sorted(maps.Keys(ids[kind])) {
-			for _, id := range ids[kind][name] {
+		for name, entryIDs := range entries {
+			for _, id := range entryIDs {
 				if other, ok := used[id]; ok {
 					return fmt.Errorf("%s: %w: %s, by %q", name, errSharedID, id, other)
 				}
@@ -129,11 +126,9 @@ func (d *Decisions) linkedNamesHaveEntries() error {
 		entries[name] = true
 	}
 
-	for _, chapter := range slices.Sorted(maps.Keys(d.Links)) {
-		verses := d.Links[chapter]
-
-		for _, verse := range slices.Sorted(maps.Keys(verses)) {
-			for _, link := range verses[verse] {
+	for chapter, verses := range d.Links {
+		for verse, links := range verses {
+			for _, link := range links {
 				if link.Name != "" && !entries[link.Name] {
 					return fmt.Errorf("%s: verse %d: %w: %q", chapter, verse, errNoEntry, link.Name)
 				}
@@ -145,8 +140,8 @@ func (d *Decisions) linkedNamesHaveEntries() error {
 }
 
 func (d *Decisions) samePlacesHaveEntries() error {
-	for _, name := range slices.Sorted(maps.Keys(d.Places)) {
-		for _, other := range d.Places[name].SaidToBeTheSameAs {
+	for name, place := range d.Places {
+		for _, other := range place.SaidToBeTheSameAs {
 			if _, ok := d.Places[other]; !ok {
 				return fmt.Errorf("%s: said_to_be_the_same_as: %w: %q", name, errNoPlace, other)
 			}
@@ -160,19 +155,17 @@ func (d *Decisions) samePlacesHaveEntries() error {
 func (d *Decisions) entriesAreNotSkipped() error {
 	skipped := map[string]string{} // the chapter that skips it, by ID
 
-	for _, chapter := range slices.Sorted(maps.Keys(d.Skips)) {
-		for id, skip := range d.Skips[chapter] {
+	for chapter, skips := range d.Skips {
+		for id, skip := range skips {
 			if skip.Everywhere {
 				skipped[id] = chapter
 			}
 		}
 	}
 
-	ids := d.ids()
-
-	for _, kind := range slices.Sorted(maps.Keys(ids)) {
-		for _, name := range slices.Sorted(maps.Keys(ids[kind])) {
-			for _, id := range ids[kind][name] {
+	for _, entries := range d.ids() {
+		for name, entryIDs := range entries {
+			for _, id := range entryIDs {
 				if chapter, ok := skipped[id]; ok {
 					return fmt.Errorf("%s: %w: %s, in %s", name, errSkipped, id, chapter)
 				}
@@ -201,8 +194,8 @@ func (d *Decisions) familyChoicesAgree() error {
 // choicesAgree takes each person's choice, and allows the other person to have no
 // choice, which is nil, or no entry. An empty choice leaves everyone out.
 func choicesAgree(property string, choices map[string][]string) error {
-	for _, name := range slices.Sorted(maps.Keys(choices)) {
-		for _, other := range choices[name] {
+	for name, choice := range choices {
+		for _, other := range choice {
 			back := choices[other]
 			if back == nil {
 				continue

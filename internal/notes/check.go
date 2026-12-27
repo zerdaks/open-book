@@ -3,7 +3,6 @@ package notes
 import (
 	"errors"
 	"fmt"
-	"maps"
 	"regexp"
 	"slices"
 	"strings"
@@ -61,8 +60,8 @@ func (n *Notes) Check() error {
 func (n *Notes) verseLinksAreReal() error {
 	links := n.verseLinks()
 
-	for _, name := range slices.Sorted(maps.Keys(links)) {
-		for _, link := range withRangeEnds(links[name]) {
+	for name, noteLinks := range links {
+		for _, link := range withRangeEnds(noteLinks) {
 			first, last := link.Verses()
 			if last < first {
 				return fmt.Errorf("%s: %w: %q", name, errBackwards, link.Text)
@@ -107,8 +106,8 @@ func withRangeEnds(links []model.Link) []model.Link {
 func (n *Notes) verseLinksShowTheirVerse() error {
 	links := n.verseLinks()
 
-	for _, name := range slices.Sorted(maps.Keys(links)) {
-		for _, link := range links[name] {
+	for name, noteLinks := range links {
+		for _, link := range noteLinks {
 			chapter, _ := bible.ParseChapter(link.Note) // verseLinksAreReal refuses a link to no chapter
 			verse := fmt.Sprintf("%s %d:%s", chapter.Book.Name, chapter.Number, strings.TrimPrefix(link.Verse, "v"))
 
@@ -149,8 +148,7 @@ func (n *Notes) verseLinks() map[string][]model.Link {
 
 // eventsFollowInOrder allows an event, or the one it follows, to have no date.
 func (n *Notes) eventsFollowInOrder() error {
-	for _, name := range slices.Sorted(maps.Keys(n.Events)) {
-		event := n.Events[name]
+	for name, event := range n.Events {
 		before := n.Events[event.Follows.Note]
 
 		if err := followsInOrder(name, event.Year(), event.Follows, before.Year()); err != nil {
@@ -163,8 +161,7 @@ func (n *Notes) eventsFollowInOrder() error {
 
 // periodsFollowInOrder allows a period, or the one it follows, to have no date.
 func (n *Notes) periodsFollowInOrder() error {
-	for _, name := range slices.Sorted(maps.Keys(n.Periods)) {
-		period := n.Periods[name]
+	for name, period := range n.Periods {
 		before := n.Periods[period.Follows.Note]
 
 		if err := followsInOrder(name, period.Year(), period.Follows, before.Year()); err != nil {
@@ -185,8 +182,7 @@ func followsInOrder(name string, year model.Year, follows model.Link, before mod
 
 // familyLinksAreToPeople allows a link to a note that does not exist yet.
 func (n *Notes) familyLinksAreToPeople() error {
-	for _, name := range slices.Sorted(maps.Keys(n.People)) {
-		person := n.People[name]
+	for name, person := range n.People {
 		family := slices.Concat([]model.Link{person.Father, person.Mother}, person.Spouse, person.Sibling)
 
 		for _, link := range family {
@@ -201,9 +197,7 @@ func (n *Notes) familyLinksAreToPeople() error {
 
 // placeLinksAreToPlaces allows a link to a note that does not exist yet.
 func (n *Notes) placeLinksAreToPlaces() error {
-	for _, name := range slices.Sorted(maps.Keys(n.People)) {
-		person := n.People[name]
-
+	for name, person := range n.People {
 		for _, link := range []model.Link{person.PlaceOfBirth, person.PlaceOfDeath} {
 			if _, ok := n.Place(link); !ok && n.exists(link) {
 				return fmt.Errorf("%s: %w: %q", name, errWrongType, link.Note)
@@ -211,9 +205,7 @@ func (n *Notes) placeLinksAreToPlaces() error {
 		}
 	}
 
-	for _, name := range slices.Sorted(maps.Keys(n.Places)) {
-		place := n.Places[name]
-
+	for name, place := range n.Places {
 		for _, link := range append([]model.Link{place.LocatedIn}, place.SaidToBeTheSameAs...) {
 			if _, ok := n.Place(link); !ok && n.exists(link) {
 				return fmt.Errorf("%s: %w: %q", name, errWrongType, link.Note)
@@ -221,8 +213,8 @@ func (n *Notes) placeLinksAreToPlaces() error {
 		}
 	}
 
-	for _, name := range slices.Sorted(maps.Keys(n.Events)) {
-		for _, link := range n.Events[name].Location {
+	for name, event := range n.Events {
+		for _, link := range event.Location {
 			if _, ok := n.Place(link); !ok && n.exists(link) {
 				return fmt.Errorf("%s: %w: %q", name, errWrongType, link.Note)
 			}
@@ -234,16 +226,16 @@ func (n *Notes) placeLinksAreToPlaces() error {
 
 // groupLinksAreToGroups allows a link to a note that does not exist yet.
 func (n *Notes) groupLinksAreToGroups() error {
-	for _, name := range slices.Sorted(maps.Keys(n.People)) {
-		for _, link := range n.People[name].MemberOf {
+	for name, person := range n.People {
+		for _, link := range person.MemberOf {
 			if _, ok := n.Group(link); !ok && n.exists(link) {
 				return fmt.Errorf("%s: %w: %q", name, errWrongType, link.Note)
 			}
 		}
 	}
 
-	for _, name := range slices.Sorted(maps.Keys(n.Groups)) {
-		link := n.Groups[name].PartOf
+	for name, group := range n.Groups {
+		link := group.PartOf
 		if _, ok := n.Group(link); !ok && n.exists(link) {
 			return fmt.Errorf("%s: %w: %q", name, errWrongType, link.Note)
 		}
@@ -254,9 +246,7 @@ func (n *Notes) groupLinksAreToGroups() error {
 
 // eventLinksAreToEvents allows a link to a note that does not exist yet.
 func (n *Notes) eventLinksAreToEvents() error {
-	for _, name := range slices.Sorted(maps.Keys(n.Events)) {
-		event := n.Events[name]
-
+	for name, event := range n.Events {
 		for _, link := range []model.Link{event.PartOf, event.Follows} {
 			if _, ok := n.Event(link); !ok && n.exists(link) {
 				return fmt.Errorf("%s: %w: %q", name, errWrongType, link.Note)
@@ -269,15 +259,15 @@ func (n *Notes) eventLinksAreToEvents() error {
 
 // periodLinksAreToPeriods allows a link to a note that does not exist yet.
 func (n *Notes) periodLinksAreToPeriods() error {
-	for _, name := range slices.Sorted(maps.Keys(n.Events)) {
-		link := n.Events[name].TimePeriod
+	for name, event := range n.Events {
+		link := event.TimePeriod
 		if _, ok := n.Period(link); !ok && n.exists(link) {
 			return fmt.Errorf("%s: %w: %q", name, errWrongType, link.Note)
 		}
 	}
 
-	for _, name := range slices.Sorted(maps.Keys(n.Periods)) {
-		link := n.Periods[name].Follows
+	for name, period := range n.Periods {
+		link := period.Follows
 		if _, ok := n.Period(link); !ok && n.exists(link) {
 			return fmt.Errorf("%s: %w: %q", name, errWrongType, link.Note)
 		}
@@ -288,8 +278,8 @@ func (n *Notes) periodLinksAreToPeriods() error {
 
 // participantsArePeopleOrGroups allows a link to a note that does not exist yet.
 func (n *Notes) participantsArePeopleOrGroups() error {
-	for _, name := range slices.Sorted(maps.Keys(n.Events)) {
-		for _, link := range n.Events[name].Participant {
+	for name, event := range n.Events {
+		for _, link := range event.Participant {
 			_, person := n.Person(link)
 			_, group := n.Group(link)
 
@@ -299,8 +289,8 @@ func (n *Notes) participantsArePeopleOrGroups() error {
 		}
 	}
 
-	for _, name := range slices.Sorted(maps.Keys(n.Periods)) {
-		for _, link := range n.Periods[name].Participant {
+	for name, period := range n.Periods {
+		for _, link := range period.Participant {
 			_, person := n.Person(link)
 			_, group := n.Group(link)
 
@@ -320,7 +310,7 @@ func (n *Notes) noOneIsTheirOwnAncestor() error {
 		return []model.Link{person.Father, person.Mother}
 	}
 
-	for _, name := range slices.Sorted(maps.Keys(n.People)) {
+	for name := range n.People {
 		if isInLoop(name, parents) {
 			return fmt.Errorf("%s: %w", name, errLoop)
 		}
@@ -334,7 +324,7 @@ func (n *Notes) noEventIsPartOfItself() error {
 		return []model.Link{n.Events[name].PartOf}
 	}
 
-	for _, name := range slices.Sorted(maps.Keys(n.Events)) {
+	for name := range n.Events {
 		if isInLoop(name, bigger) {
 			return fmt.Errorf("%s: %w", name, errPartLoop)
 		}
@@ -395,8 +385,8 @@ func (n *Notes) samePlacesAreOnBothNotes() error {
 
 // areOnBothNotes takes each note's links, and allows a link to a note that does not exist yet.
 func areOnBothNotes(property string, links map[string][]model.Link) error {
-	for _, name := range slices.Sorted(maps.Keys(links)) {
-		for _, link := range links[name] {
+	for name, noteLinks := range links {
+		for _, link := range noteLinks {
 			other := link.Note
 
 			back, ok := links[other]
@@ -411,9 +401,7 @@ func areOnBothNotes(property string, links map[string][]model.Link) error {
 
 // borderPlacesHaveNotes checks a border's region too.
 func (n *Notes) borderPlacesHaveNotes() error {
-	for _, name := range slices.Sorted(maps.Keys(n.Borders)) {
-		border := n.Borders[name]
-
+	for name, border := range n.Borders {
 		for _, link := range append([]model.Link{border.BorderOf}, border.BorderPlaces...) {
 			if _, ok := n.Place(link); !ok {
 				return fmt.Errorf("%s: %w: %q", name, errNoPlace, link.Note)
@@ -433,8 +421,7 @@ func (n *Notes) borderStylesDiffer() error {
 
 	used := map[line]string{}
 
-	for _, name := range slices.Sorted(maps.Keys(n.Borders)) {
-		border := n.Borders[name]
+	for name, border := range n.Borders {
 		drawn := line{border.BorderOf.Note, border.Style}
 
 		if other, ok := used[drawn]; ok {
