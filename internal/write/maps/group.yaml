@@ -1,6 +1,6 @@
 # The paths to the value of each field in a group's note.
 aliases:
-  - brief.theographic.groups.{theographic_id}.fields.name
+  - "[brief.theographic.groups.{theographic_id}.fields.name]" # a list, even of one name
   - brief.tipnr.{tipnr_id}.forms.#(significance=="Group")#.names.#.name|@flatten
 part_of:
   - brief.theographic.groups.{theographic_id}.fields.part_of

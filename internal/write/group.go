@@ -1,17 +1,36 @@
 package write
 
 import (
+	"fmt"
+
+	"go.yaml.in/yaml/v3"
+
 	"github.com/zerdaks/open-book/internal/bible"
 	"github.com/zerdaks/open-book/internal/decisions"
 	"github.com/zerdaks/open-book/internal/model"
-	"github.com/zerdaks/open-book/internal/sources"
 )
 
-func newGroups(_ *sources.Sources, allDecisions *decisions.Decisions, chapter bible.Chapter) (map[string]model.Group, error) { //nolint:unparam // it will fail once it reads the sources
+func newGroups(document []byte, groupMap map[string][]string, allDecisions *decisions.Decisions, chapter bible.Chapter) (map[string]model.Group, error) {
 	groups := map[string]model.Group{}
 
-	for name := range allDecisions.GroupsIn(chapter) {
-		groups[decisions.NewFileName(name)] = model.Group{}
+	for name, group := range allDecisions.GroupsIn(chapter) {
+		ids := map[string][]string{"name": {name}, "theographic_id": group.TheographicID}
+		if group.TIPNRID != "" {
+			ids["tipnr_id"] = []string{group.TIPNRID}
+		}
+
+		fields, err := mapFields(document, ids, groupMap)
+		if err != nil {
+			return nil, fmt.Errorf("%s: %w", name, err)
+		}
+
+		// The note has only YAML names, and JSON is YAML too.
+		var note model.Group
+		if err := yaml.Unmarshal(fields, &note); err != nil {
+			return nil, fmt.Errorf("%s: %w", name, err)
+		}
+
+		groups[decisions.NewFileName(name)] = note
 	}
 
 	return groups, nil

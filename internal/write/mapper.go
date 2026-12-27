@@ -1,6 +1,8 @@
 package write
 
 import (
+	"encoding/json"
+	"fmt"
 	"regexp"
 	"strings"
 
@@ -10,43 +12,58 @@ import (
 // placeholder finds "{tipnr_id}" in "brief.tipnr.{tipnr_id}.fathers.#.id".
 var placeholder = regexp.MustCompile(`\{[a-z_]+\}`)
 
-// mapFields returns each field's values in a JSON document. The IDs are by name, such as
-// "tipnr_id", and the fields give the GJSON paths to their values. A field with no values
-// is left out.
-func mapFields(document []byte, ids, fields map[string][]string) map[string][]string {
-	mapped := map[string][]string{}
+// mapFields returns, as JSON, what each field's GJSON paths find in the document. The IDs are
+// by name, such as "tipnr_id".
+func mapFields(document []byte, ids, fields map[string][]string) ([]byte, error) {
+	mapped := map[string]json.RawMessage{}
 
 	for field, paths := range fields {
-		if values := findValues(document, ids, paths); len(values) > 0 {
-			mapped[field] = values
+		if value := findValue(document, ids, paths); value != nil {
+			mapped[field] = value
 		}
 	}
 
-	return mapped
+	data, err := json.Marshal(mapped)
+	if err != nil {
+		return nil, fmt.Errorf("fields: %w", err)
+	}
+
+	return data, nil
 }
 
-// findValues returns the values at the paths, in order and without repeats.
-func findValues(document []byte, ids map[string][]string, paths []string) []string {
+// findValue returns one value as it is, and a list or different values as a list.
+func findValue(document []byte, ids map[string][]string, paths []string) json.RawMessage {
 	var values []string
 
 	seen := map[string]bool{}
+	isList := false
 
 	for _, path := range paths {
 		for _, filled := range fillIDs(path, ids) {
-			for _, result := range gjson.GetBytes(document, filled).Array() {
-				value := result.String()
-				if !seen[value] {
-					seen[value] = true
-					values = append(values, value)
+			result := gjson.GetBytes(document, filled)
+			isList = isList || result.IsArray()
+
+			for _, value := range result.Array() {
+				if !seen[value.Raw] {
+					seen[value.Raw] = true
+					values = append(values, value.Raw)
 				}
 			}
 		}
 	}
 
-	return values
+	if len(values) == 0 {
+		return nil
+	}
+
+	if isList || len(values) > 1 {
+		return json.RawMessage("[" + strings.Join(values, ",") + "]")
+	}
+
+	return json.RawMessage(values[0])
 }
 
-// fillIDs returns the path once for each ID, or no path if there are none.
+// fillIDs returns the path once for each ID.
 func fillIDs(path string, ids map[string][]string) []string {
 	name := placeholder.FindString(path)
 	if name == "" {

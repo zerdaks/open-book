@@ -4,7 +4,8 @@
 // is one. If any of these has a problem, it writes nothing. It does not read the vault's
 // other notes.
 //
-// It makes no notes yet: internal/write is only a skeleton.
+// It fills in only the groups' notes so far, with the maps in internal/write/maps. The
+// other notes are empty.
 //
 // Usage:
 //
@@ -34,14 +35,14 @@ import (
 var errUsage = errors.New("usage: write <chapter>")
 
 func main() {
-	if err := run(os.Args[1:], os.Stdout, os.DirFS("tmp/sources"), os.DirFS("docs/decisions"), "vault"); err != nil {
+	if err := run(os.Args[1:], os.Stdout, os.DirFS("tmp/sources"), os.DirFS("docs/decisions"), os.DirFS("internal/write/maps"), "vault"); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
 }
 
 // run writes the chapter's notes into the vault in dir.
-func run(args []string, stdout io.Writer, sourcesFolder, decisionsFolder fs.FS, dir string) error {
+func run(args []string, stdout io.Writer, sourcesFolder, decisionsFolder, mapsFolder fs.FS, dir string) error {
 	if len(args) != 1 {
 		return errUsage
 	}
@@ -69,12 +70,17 @@ func run(args []string, stdout io.Writer, sourcesFolder, decisionsFolder fs.FS, 
 		return fmt.Errorf("docs/decisions: %w", err)
 	}
 
+	maps, err := write.LoadMaps(mapsFolder)
+	if err != nil {
+		return fmt.Errorf("internal/write/maps: %w", err)
+	}
+
 	current, err := notes.LoadChapter(os.DirFS(dir), chapter)
 	if err != nil {
 		return fmt.Errorf("vault: %w", err)
 	}
 
-	made, err := write.NewNotes(allSources, allDecisions, current, chapter)
+	made, err := write.NewNotes(allSources, allDecisions, maps, current, chapter)
 	if err != nil {
 		return fmt.Errorf("%s: %w", chapter, err)
 	}

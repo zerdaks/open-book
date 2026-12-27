@@ -6,7 +6,6 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"go.yaml.in/yaml/v3"
 
 	"github.com/zerdaks/open-book/internal/bible"
 	"github.com/zerdaks/open-book/internal/brief"
@@ -14,7 +13,6 @@ import (
 	"github.com/zerdaks/open-book/internal/decisions"
 	"github.com/zerdaks/open-book/internal/model"
 	"github.com/zerdaks/open-book/internal/source"
-	"github.com/zerdaks/open-book/internal/sources"
 )
 
 func TestNewGroups(t *testing.T) {
@@ -29,19 +27,16 @@ func TestNewGroups(t *testing.T) {
 		},
 	}
 
-	groups, err := newGroups(&sources.Sources{}, allDecisions, chapter)
+	groups, err := newGroups([]byte(`{"names": {"Chaldeans": "Q1"}}`), map[string][]string{"wikidata": {"names.{name}"}}, allDecisions, chapter)
 	require.NoError(t, err)
-	assert.Equal(t, map[string]model.Group{"chaldeans": {}}, groups)
+	assert.Equal(t, map[string]model.Group{"chaldeans": {Wikidata: "Q1"}}, groups)
 }
 
 func TestGroupMap(t *testing.T) {
 	const chaldea = "Chaldea@Gen.11.28-Act"
 
-	file, err := os.ReadFile("maps/group.yaml")
+	maps, err := LoadMaps(os.DirFS("maps"))
 	require.NoError(t, err)
-
-	var groupMap map[string][]string
-	require.NoError(t, yaml.Unmarshal(file, &groupMap))
 
 	allDecisions, err := decisions.Load(os.DirFS("../../docs/decisions"))
 	require.NoError(t, err)
@@ -72,9 +67,48 @@ func TestGroupMap(t *testing.T) {
 
 	ids := map[string][]string{"name": {"Chaldeans"}, "tipnr_id": {chaldea}}
 
-	assert.Equal(t, map[string][]string{
-		"aliases":  {"Chaldean", "astrologer", "Babylonian"},
-		"wikidata": {"Q130293850"},
-		"tipnr_id": {chaldea},
-	}, mapFields(document, ids, groupMap))
+	fields, err := mapFields(document, ids, maps.Group)
+	require.NoError(t, err)
+	assert.JSONEq(t, `{
+		"aliases": ["Chaldean", "astrologer", "Babylonian"],
+		"wikidata": "Q130293850",
+		"tipnr_id": "Chaldea@Gen.11.28-Act"
+	}`, string(fields))
+}
+
+func TestNewGroups_OnlyInTheographic(t *testing.T) {
+	chapter, err := bible.ParseChapter("matthew-10")
+	require.NoError(t, err)
+
+	maps, err := LoadMaps(os.DirFS("maps"))
+	require.NoError(t, err)
+
+	allDecisions := &decisions.Decisions{
+		Groups: map[string]decision.Group{"Apostles": {TheographicID: decision.OneOrMore{"rec1"}}},
+		Links:  map[string]map[int][]decision.Link{"matthew-10": {2: {{Words: "apostles", Name: "Apostles"}}}},
+	}
+
+	document, err := newDocument(brief.Brief{Theographic: brief.Theographic{Groups: map[string]source.TheographicGroup{
+		"rec1": {ID: "rec1", Fields: source.TheographicGroupFields{Name: "Apostles"}},
+	}}}, allDecisions)
+	require.NoError(t, err)
+
+	groups, err := newGroups(document, maps.Group, allDecisions, chapter)
+	require.NoError(t, err)
+	assert.Equal(t, map[string]model.Group{
+		"apostles": {Aliases: model.Aliases{"Apostles"}, TheographicID: []string{"rec1"}},
+	}, groups)
+}
+
+func TestNewGroups_DoesNotFit(t *testing.T) {
+	chapter, err := bible.ParseChapter("genesis-11")
+	require.NoError(t, err)
+
+	allDecisions := &decisions.Decisions{
+		Groups: map[string]decision.Group{"Chaldeans": {}},
+		Links:  map[string]map[int][]decision.Link{"genesis-11": {28: {{Words: "Chaldeans", Name: "Chaldeans"}}}},
+	}
+
+	_, err = newGroups([]byte(`{"ids": ["Q1", "Q2"]}`), map[string][]string{"wikidata": {"ids"}}, allDecisions, chapter)
+	require.ErrorContains(t, err, "Chaldeans: ")
 }

@@ -5,6 +5,7 @@ import (
 	"fmt"
 
 	"github.com/zerdaks/open-book/internal/bible"
+	"github.com/zerdaks/open-book/internal/brief"
 	"github.com/zerdaks/open-book/internal/decisions"
 	"github.com/zerdaks/open-book/internal/model"
 	"github.com/zerdaks/open-book/internal/notes"
@@ -13,15 +14,17 @@ import (
 
 // NewNotes returns the chapter's notes. The sources and the decisions must have passed
 // Check. The chapter's current note, which has its highlights, is empty if there is none yet.
-func NewNotes(allSources *sources.Sources, allDecisions *decisions.Decisions, current model.Chapter, chapter bible.Chapter) (*notes.Notes, error) {
+func NewNotes(allSources *sources.Sources, allDecisions *decisions.Decisions, maps Maps, current model.Chapter, chapter bible.Chapter) (*notes.Notes, error) {
 	if err := check(allSources, allDecisions); err != nil {
 		return nil, err
 	}
 
-	var (
-		made notes.Notes
-		err  error
-	)
+	document, err := newDocument(brief.New(allSources, chapter), allDecisions)
+	if err != nil {
+		return nil, err
+	}
+
+	var made notes.Notes
 
 	if made.People, err = newPeople(allSources, allDecisions, chapter); err != nil {
 		return nil, fmt.Errorf("people: %w", err)
@@ -31,7 +34,7 @@ func NewNotes(allSources *sources.Sources, allDecisions *decisions.Decisions, cu
 		return nil, fmt.Errorf("places: %w", err)
 	}
 
-	if made.Groups, err = newGroups(allSources, allDecisions, chapter); err != nil {
+	if made.Groups, err = newGroups(document, maps.Group, allDecisions, chapter); err != nil {
 		return nil, fmt.Errorf("groups: %w", err)
 	}
 
