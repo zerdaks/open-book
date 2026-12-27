@@ -3,5 +3,7 @@ periods:
     theographic_id: recfnatCOLEHFYeLB
     wikidata: Q2
     certainty: probable
+    participant: ["[[abraham]]", "[[sarah]]"]
+    follows: "[[lifetime-of-terah]]"
     choose:
       follows: []
