@@ -37,7 +37,7 @@ func newVerses(all *sources.Sources, chapter bible.Chapter) []Verse {
 			continue
 		}
 
-		id := fmt.Sprintf("%s.%d.%s", chapter.Book.Code, chapter.Number, verse.Number)
+		id := osisRef(verse)
 		named := theographic[id]
 
 		verses = append(verses, Verse{
@@ -134,11 +134,70 @@ func addEvent(events map[string]source.TheographicEvent, all *sources.Sources, i
 	}
 
 	event := all.TheographicEvents[id]
+	event.Fields.Verses = verseLinks(all, event.Fields.Verses)
 	events[id] = event
 
 	for _, parent := range event.Fields.PartOf {
 		addEvent(events, all, parent)
 	}
+}
+
+// verseLinks returns one link for verses that follow each other in a chapter.
+func verseLinks(all *sources.Sources, ids []string) []string {
+	ranges := verseRanges(all, ids)
+
+	links := make([]string, 0, len(ranges))
+	for _, verses := range ranges {
+		links = append(links, verseLink(verses))
+	}
+
+	return links
+}
+
+// verseRanges returns the verses in the Bible's order, split where one doesn't follow the last.
+func verseRanges(all *sources.Sources, ids []string) [][]source.Verse {
+	linked := map[string]bool{}
+	for _, id := range ids {
+		linked[all.TheographicVerses[id].Fields.OSISRef] = true
+	}
+
+	var ranges [][]source.Verse
+
+	previous := -1 // no verse yet
+
+	for i, verse := range all.BibleText {
+		if !linked[osisRef(verse)] {
+			continue
+		}
+
+		if previous >= 0 && previous == i-1 && all.BibleText[previous].Chapter == verse.Chapter {
+			ranges[len(ranges)-1] = append(ranges[len(ranges)-1], verse)
+		} else {
+			ranges = append(ranges, []source.Verse{verse})
+		}
+
+		previous = i
+	}
+
+	return ranges
+}
+
+// verseLink returns "[[genesis-11#^v26|Genesis 11:26–27]]".
+func verseLink(together []source.Verse) string {
+	first, last := together[0], together[len(together)-1]
+	chapter := first.Chapter
+
+	text := fmt.Sprintf("%s %d:%s", chapter.Book.Name, chapter.Number, first.Number)
+	if last.Number != first.Number {
+		text += "–" + last.Number
+	}
+
+	return fmt.Sprintf("[[%s#^v%s|%s]]", chapter, first.Number, text)
+}
+
+// osisRef returns "Gen.11.26".
+func osisRef(verse source.Verse) string {
+	return fmt.Sprintf("%s.%d.%s", verse.Chapter.Book.Code, verse.Chapter.Number, verse.Number)
 }
 
 // newTIPNREntries gives each entry the others with the same name.
@@ -204,8 +263,8 @@ func newOpenBible(all *sources.Sources, verses []Verse) OpenBible {
 	return OpenBible{AncientPlaces: ancient, ModernPlaces: modern}
 }
 
-// newNames names the entries, and everyone and everything they link to. It leaves out the
-// verses of people and places, which Save does too.
+// newNames names the entries, and everyone and everything they link to. It leaves out
+// their verses.
 func newNames(all *sources.Sources, theographic Theographic) map[string]string {
 	var ids []string
 
@@ -229,8 +288,7 @@ func newNames(all *sources.Sources, theographic Theographic) map[string]string {
 	for _, event := range theographic.Events {
 		fields := event.Fields
 		ids = append(ids, event.ID)
-		ids = slices.Concat(ids, fields.Participants, fields.Groups, fields.Locations, fields.PartOf, fields.Predecessor,
-			fields.Verses)
+		ids = slices.Concat(ids, fields.Participants, fields.Groups, fields.Locations, fields.PartOf, fields.Predecessor)
 	}
 
 	names := make(map[string]string, len(ids))
@@ -241,13 +299,12 @@ func newNames(all *sources.Sources, theographic Theographic) map[string]string {
 	return names
 }
 
-// theographicName returns "Haran (brother of Abraham)" for a person, or "Gen.11.26" for a verse.
+// theographicName returns "Haran (brother of Abraham)" for a person.
 func theographicName(all *sources.Sources, id string) string {
 	return cmp.Or(
 		all.TheographicPeople[id].Fields.DisplayTitle,
 		all.TheographicPlaces[id].Fields.DisplayTitle,
 		all.TheographicGroups[id].Fields.Name,
 		all.TheographicEvents[id].Fields.Title,
-		all.TheographicVerses[id].Fields.OSISRef,
 	)
 }
