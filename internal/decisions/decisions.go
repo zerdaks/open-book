@@ -22,13 +22,13 @@ var (
 // Decisions holds the entries of every chapter by their readable names, such as
 // "Haran (city)". Links and Skips have every chapter that has a file, even an empty one.
 type Decisions struct {
-	People  map[string]decision.Person
-	Places  map[string]decision.Place
-	Groups  map[string]decision.Group
-	Events  map[string]decision.Event
-	Periods map[string]decision.Period
-	Links   map[string]map[int][]decision.Link  // by chapter, such as "genesis-11", then verse number
-	Skips   map[string]map[string]decision.Skip // by chapter, then source ID
+	People  map[string]decision.Person          `json:"people"`
+	Places  map[string]decision.Place           `json:"places"`
+	Groups  map[string]decision.Group           `json:"groups"`
+	Events  map[string]decision.Event           `json:"events"`
+	Periods map[string]decision.Period          `json:"periods"`
+	Links   map[string]map[int][]decision.Link  `json:"links"` // by chapter, such as "genesis-11", then verse number
+	Skips   map[string]map[string]decision.Skip `json:"skip"`  // by chapter, then source ID
 }
 
 // Load reads each .yaml file in the folder, and stops at the first bad one.

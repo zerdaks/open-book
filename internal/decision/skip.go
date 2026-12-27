@@ -1,6 +1,7 @@
 package decision
 
 import (
+	"encoding/json"
 	"fmt"
 
 	"go.yaml.in/yaml/v3"
@@ -28,4 +29,15 @@ func (s *Skip) UnmarshalYAML(node *yaml.Node) error {
 	*s = Skip{Verses: verses}
 
 	return nil
+}
+
+// MarshalJSON writes the skip as its file does.
+func (s Skip) MarshalJSON() ([]byte, error) {
+	if s.Everywhere {
+		return []byte(`"everywhere"`), nil
+	}
+
+	data, _ := json.Marshal(s.Verses) // cannot fail
+
+	return data, nil
 }
