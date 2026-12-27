@@ -73,8 +73,10 @@ func fillIDs(path string, ids map[string][]string) []string {
 	var paths []string
 
 	for _, id := range ids[strings.Trim(name, "{}")] {
-		// An ID's own dots would split the path.
-		filled := strings.ReplaceAll(path, name, gjson.Escape(id))
+		// In quotes, as in =="{name}", an ID is JSON text.
+		filled := strings.ReplaceAll(path, `"`+name+`"`, string(gjson.AppendJSONString(nil, id)))
+		// Elsewhere, its own dots would split the path.
+		filled = strings.ReplaceAll(filled, name, gjson.Escape(id))
 		paths = append(paths, fillIDs(filled, ids)...) // the path can have another ID
 	}
 
