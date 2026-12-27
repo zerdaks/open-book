@@ -12,9 +12,9 @@ events:
       point_in_time: []
   Covenant of the pieces:
     wikipedia: Covenant of the pieces
-    verses: Gen.15.7-21
+    verses: ["[[genesis-15#^v7|Genesis 15:7–21]]"]
     wikidata: Q2914214
   Giving of the law:
     wikipedia: Giving of the law
-    verses: [Exod.19.1-Exod.24.11, Deut.5.1]
+    verses: ["[[exodus-19#^v1|Exodus 19:1–25]]", "[[deuteronomy-5#^v1|Deuteronomy 5:1]]"]
     wikidata: Q1

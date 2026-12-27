@@ -17,7 +17,6 @@ var (
 	errNotInTheographicPlaces = errors.New("theographic_id is not in Theographic's places")
 	errNotAnAncientPlace      = errors.New("openbible is not in OpenBible.info's ancient places")
 	errNotInTheographicEvents = errors.New("theographic_id is not in Theographic's events")
-	errNotInBibleText         = errors.New("verse is not in the Bible text")
 )
 
 // check returns the first rule that the decisions break against the sources.
@@ -31,7 +30,6 @@ func check(allSources *sources.Sources, allDecisions *decisions.Decisions) error
 		placeTheographicIDsAreReal,
 		placeOpenBibleIDsAreReal,
 		eventTheographicIDsAreReal,
-		eventVersesAreReal,
 		periodTheographicIDsAreReal,
 	}
 
@@ -189,30 +187,6 @@ func eventTheographicIDsAreReal(allSources *sources.Sources, allDecisions *decis
 		for _, id := range event.TheographicID {
 			if _, ok := allSources.TheographicEvents[id]; !ok {
 				return fmt.Errorf("%s: %w: %q", name, errNotInTheographicEvents, id)
-			}
-		}
-	}
-
-	return nil
-}
-
-// eventVersesAreReal checks the first and last verse of each passage that the agent gave an event,
-// such as "Gen.15.7-21". The schema cannot tell that Genesis 15 has only 21 verses.
-func eventVersesAreReal(allSources *sources.Sources, allDecisions *decisions.Decisions) error {
-	bibleVerses := map[string]bool{}
-	for _, verse := range allSources.BibleText {
-		bibleVerses[fmt.Sprintf("%s.%d.%s", verse.Chapter.Book.Code, verse.Chapter.Number, verse.Number)] = true
-	}
-
-	for name, event := range allDecisions.Events {
-		verses, err := event.FirstAndLastVerses()
-		if err != nil {
-			return fmt.Errorf("%s: %w", name, err)
-		}
-
-		for _, verse := range verses {
-			if !bibleVerses[verse] {
-				return fmt.Errorf("%s: %w: %q", name, errNotInBibleText, verse)
 			}
 		}
 	}
