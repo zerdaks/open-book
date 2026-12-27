@@ -38,6 +38,40 @@ type EventChoice struct {
 	EndTime     []string `yaml:"end_time"`
 }
 
+// HasVersesIn returns true if any of the event's own verses are in the chapter. An event that is
+// in Theographic has none of its own.
+func (e Event) HasVersesIn(chapter bible.Chapter) (bool, error) {
+	for _, text := range e.Verses {
+		passage, err := newPassage(text)
+		if err != nil {
+			return false, err
+		}
+
+		if passage.isIn(chapter) {
+			return true, nil
+		}
+	}
+
+	return false, nil
+}
+
+// FirstAndLastVerses returns the two ends of each of the event's own passages: "Gen.15.7" and
+// "Gen.15.21" for "Gen.15.7-21".
+func (e Event) FirstAndLastVerses() ([]string, error) {
+	var verses []string
+
+	for _, text := range e.Verses {
+		passage, err := newPassage(text)
+		if err != nil {
+			return nil, err
+		}
+
+		verses = append(verses, passage.first.String(), passage.last.String())
+	}
+
+	return verses, nil
+}
+
 // checkVerses checks what the schema cannot.
 func (e Event) checkVerses() error {
 	for _, text := range e.Verses {
@@ -83,6 +117,11 @@ func (p passage) check() error {
 	return nil
 }
 
+// isIn returns true for every chapter from the passage's first to its last.
+func (p passage) isIn(chapter bible.Chapter) bool {
+	return p.first.book == chapter.Book.Code && p.first.chapter <= chapter.Number && chapter.Number <= p.last.chapter
+}
+
 func (p passage) isInOneBook() error {
 	if p.first.book != p.last.book {
 		return errTwoBooks
@@ -105,6 +144,10 @@ func (p passage) chaptersExist() error {
 	}
 
 	return nil
+}
+
+func (v verse) String() string {
+	return fmt.Sprintf("%s.%d.%d", v.book, v.chapter, v.number)
 }
 
 func (v verse) chapterExists() bool {

@@ -19,6 +19,6 @@ func TestNewFileName(t *testing.T) {
 	}
 
 	for name, want := range tests {
-		assert.Equal(t, want, newFileName(name), name)
+		assert.Equal(t, want, NewFileName(name), name)
 	}
 }

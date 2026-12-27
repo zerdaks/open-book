@@ -9,6 +9,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
+	"github.com/zerdaks/open-book/internal/bible"
 	"github.com/zerdaks/open-book/internal/decision"
 )
 
@@ -110,4 +111,39 @@ func load(files map[string]string) (*Decisions, error) {
 	}
 
 	return Load(folder)
+}
+
+func TestDecisions_InChapter(t *testing.T) {
+	genesis11, err := bible.ParseChapter("genesis-11")
+	require.NoError(t, err)
+
+	chaldeans, terah, ur := decision.Group{Wikidata: "Q1"}, decision.Person{Wikidata: "Q2"}, decision.Place{Wikidata: "Q3"}
+	all := &Decisions{
+		Groups: map[string]decision.Group{"Chaldeans": chaldeans, "Hebrews": {}},
+		People: map[string]decision.Person{"Terah": terah, "Mamre": {}, "Hagar": {}},
+		Places: map[string]decision.Place{"Ur (city)": ur, "Hobah": {}},
+		Links: map[string]map[int][]decision.Link{
+			"genesis-11": {
+				28: {{Words: "Terah", Name: "Terah"}, {Words: "Ur", Name: "Ur (city)"}, {Words: "Chaldeans", Name: "Chaldeans"}},
+				31: {{Words: "Terah", Name: "Terah"}, {Words: "Haran"}},
+			},
+			"genesis-14": {13: {{Words: "Hebrew", Name: "Hebrews"}, {Words: "Mamre", Name: "Mamre"}, {Words: "Hobah", Name: "Hobah"}}},
+		},
+	}
+
+	assert.Equal(t, map[string]decision.Group{"Chaldeans": chaldeans}, all.GroupsIn(genesis11))
+	assert.Equal(t, map[string]decision.Person{"Terah": terah}, all.PeopleIn(genesis11))
+	assert.Equal(t, map[string]decision.Place{"Ur (city)": ur}, all.PlacesIn(genesis11))
+}
+
+func TestDecisions_InChapter_RealFiles(t *testing.T) {
+	genesis11, err := bible.ParseChapter("genesis-11")
+	require.NoError(t, err)
+
+	all, err := Load(os.DirFS("../../docs/decisions"))
+	require.NoError(t, err)
+
+	assert.Len(t, all.GroupsIn(genesis11), 1)
+	assert.Len(t, all.PeopleIn(genesis11), 16)
+	assert.Len(t, all.PlacesIn(genesis11), 5)
 }

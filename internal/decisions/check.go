@@ -106,12 +106,12 @@ func (d *Decisions) sharedNamesAreQualified() error {
 
 	for _, name := range d.names() {
 		if plain, _, ok := strings.Cut(name, " ("); ok {
-			qualified[newFileName(plain)] = name
+			qualified[NewFileName(plain)] = name
 		}
 	}
 
 	for _, name := range d.names() {
-		if other, ok := qualified[newFileName(name)]; ok {
+		if other, ok := qualified[NewFileName(name)]; ok {
 			return fmt.Errorf("%s: %w, beside %q", name, errUnqualified, other)
 		}
 	}
