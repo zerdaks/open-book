@@ -38,6 +38,23 @@ type EventChoice struct {
 	EndTime     []string `yaml:"end_time"`
 }
 
+// HasVersesIn returns true if any of the event's own verses are in the chapter. An event that is
+// in Theographic has none of its own.
+func (e Event) HasVersesIn(chapter bible.Chapter) (bool, error) {
+	for _, text := range e.Verses {
+		passage, err := newPassage(text)
+		if err != nil {
+			return false, err
+		}
+
+		if passage.isIn(chapter) {
+			return true, nil
+		}
+	}
+
+	return false, nil
+}
+
 // checkVerses checks what the schema cannot.
 func (e Event) checkVerses() error {
 	for _, text := range e.Verses {
@@ -81,6 +98,11 @@ func (p passage) check() error {
 	}
 
 	return nil
+}
+
+// isIn returns true for every chapter from the passage's first to its last.
+func (p passage) isIn(chapter bible.Chapter) bool {
+	return p.first.book == chapter.Book.Code && p.first.chapter <= chapter.Number && chapter.Number <= p.last.chapter
 }
 
 func (p passage) isInOneBook() error {

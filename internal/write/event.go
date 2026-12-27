@@ -10,7 +10,7 @@ import (
 	"github.com/zerdaks/open-book/internal/sources"
 )
 
-func newEvents(allSources *sources.Sources, allDecisions *decisions.Decisions, chapter bible.Chapter) (map[string]model.Event, error) { //nolint:unparam // it will fail once it fills in the notes
+func newEvents(allSources *sources.Sources, allDecisions *decisions.Decisions, chapter bible.Chapter) (map[string]model.Event, error) {
 	events := map[string]model.Event{}
 	inChapter := eventIDsIn(allSources, chapter)
 
@@ -19,6 +19,16 @@ func newEvents(allSources *sources.Sources, allDecisions *decisions.Decisions, c
 			if inChapter[id] {
 				events[decisions.NewFileName(name)] = model.Event{}
 			}
+		}
+
+		// An event that is not in Theographic has its own verses.
+		hasVerses, err := event.HasVersesIn(chapter)
+		if err != nil {
+			return nil, fmt.Errorf("%s: %w", name, err)
+		}
+
+		if hasVerses {
+			events[decisions.NewFileName(name)] = model.Event{}
 		}
 	}
 

@@ -5,6 +5,8 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+
+	"github.com/zerdaks/open-book/internal/bible"
 )
 
 func TestEvent(t *testing.T) {
@@ -51,5 +53,28 @@ func TestEvent_Verses(t *testing.T) {
 
 	for _, verses := range []string{"Gen.99.7-21", "Gen.50.1-51.2", "Gne.15.7", "[Gen.6.1, Gen.51.1]"} {
 		require.ErrorIs(t, load(verses), errNoChapter, verses)
+	}
+}
+
+func TestEvent_HasVersesIn(t *testing.T) {
+	law := Event{Verses: OneOrMore{"Exod.19.1-Exod.24.11", "Deut.5.1"}}
+
+	tests := map[string]bool{
+		"exodus-18":     false,
+		"exodus-19":     true,
+		"exodus-20":     true, // between the first and the last
+		"exodus-24":     true,
+		"exodus-25":     false,
+		"deuteronomy-5": true,
+		"genesis-20":    false,
+	}
+
+	for name, want := range tests {
+		chapter, err := bible.ParseChapter(name)
+		require.NoError(t, err)
+
+		got, err := law.HasVersesIn(chapter)
+		require.NoError(t, err)
+		assert.Equal(t, want, got, name)
 	}
 }

@@ -51,3 +51,20 @@ func theographicVerse(osis string) source.TheographicVerse {
 func theographicEvent(verses []string, partOf ...string) source.TheographicEvent {
 	return source.TheographicEvent{Fields: source.TheographicEventFields{Verses: verses, PartOf: partOf}}
 }
+
+func TestNewEvents_NotInTheographic(t *testing.T) {
+	chapter, err := bible.ParseChapter("genesis-15")
+	require.NoError(t, err)
+
+	events, err := newEvents(&sources.Sources{}, &decisions.Decisions{Events: map[string]decision.Event{
+		"Covenant of the pieces": {Verses: []string{"Gen.15.7-21"}},
+		"Giving of the law":      {Verses: []string{"Exod.19.1-24.11"}},
+	}}, chapter)
+	require.NoError(t, err)
+	assert.Equal(t, map[string]model.Event{"covenant-of-the-pieces": {}}, events)
+
+	_, err = newEvents(&sources.Sources{}, &decisions.Decisions{Events: map[string]decision.Event{
+		"Flood": {Verses: []string{"Gen.six.1"}},
+	}}, chapter)
+	require.ErrorContains(t, err, "Flood: chapter: ")
+}
