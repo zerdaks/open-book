@@ -5,6 +5,12 @@ participant:
   - decisions.periods.{name}.participant
 follows:
   - decisions.periods.{name}.follows
+point_in_time:
+  - brief.theographic.events.{theographic_id}.fields.point_in_time
+start_time:
+  - brief.theographic.events.{theographic_id}.fields.start_time
+end_time:
+  - brief.theographic.events.{theographic_id}.fields.end_time
 sources:
   - decisions.periods.{name}.{"Theographic Bible Metadata":theographic_id,"Wikidata":wikidata}.@keys
 certainty:
