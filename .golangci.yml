@@ -83,7 +83,7 @@ linters:
           allow: [$gostd, github.com/zerdaks/open-book/internal]
         test:
           files: ["$test"]
-          allow: [$gostd, github.com/stretchr/testify, github.com/zerdaks/open-book]
+          allow: [$gostd, github.com/stretchr/testify, go.yaml.in/yaml/v3, github.com/zerdaks/open-book]
         subprocess: # applies everywhere, cmd/ and tests too
           files: ["$all"]
           deny:
