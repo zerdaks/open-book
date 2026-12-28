@@ -1,14 +1,16 @@
 package checks
 
-# An entry's links must be the ones its sources give, unless leave_out has that field.
+# An entry's links must be the ones its sources give. A field in leave_out can lack some
+# of them, but never have one that no source gives.
 #
 # Wrong, since Theographic says Abraham was born in Ur:
 #
 #   Birth of Abraham:
 #     location: ["[[babylon]]"]
 problem contains sprintf("%s: %s: the sources give %s", [name, field, link]) if {
-	some [_, _, name, field], links in compared
+	some [chapter, kind, name, field], links in compared
 	some link in (links.given - links.written)
+	not field in object.get(data.docs.decisions[chapter][kind][name], "leave_out", [])
 }
 
 problem contains sprintf("%s: %s: no source gives %s", [name, field, link]) if {
@@ -23,7 +25,6 @@ compared[[chapter, kind, name, field]] := {"written": written, "given": given} i
 	count(records) > 0
 	some field, kinds in fields
 	source_fields[field]
-	not field in object.get(entry, "leave_out", [])
 	written := {link | some link in as_list(object.get(entry, field, []))}
 	given := {link |
 		some record in records
