@@ -2,54 +2,60 @@
 
 ## The pipeline
 
-1. `just import` reads `tmp/sources`, and writes the chapter's brief into `docs/briefs`.
-2. The agent reads the brief, and writes its decisions into `docs/decisions`.
-3. `just check` reads the vault, decisions, briefs, maps and schemas, and writes nothing.
-4. `just write` reads `tmp/sources`, the decisions, the maps and the chapter's current
-   note, and writes notes into `vault`. It is unfinished: people and places come out
-   empty, so don't run it on the real vault yet.
-5. `just build` reads the vault, and writes the site into `site/dist`.
-
-Solid arrows make the next thing, and dotted arrows check it:
-
 ```mermaid
 flowchart TD
-    A(Sources) -->|inconsistencies| B
-    subgraph Y [YAML]
-        B(Brief) -->|agent| C(Decisions)
-        B --> D(Notes)
-        C --> D
-        M(Maps) --> D
-    end
-    D --> E(Site)
+    O(Online sources) ==>|just fetch| A(Sources<br/>tmp/sources)
+    A ==>|just import| B(Brief<br/>docs/briefs)
+    B ==>|"agent: /add-chapter"| C(Decisions<br/>docs/decisions)
+    W(Wikipedia and<br/>Wikidata) ==>|"agent: /add-chapter"| C
+    C ==>|just write| D(Notes<br/>vault)
+    B ==>|just write| D
+    D ==>|"agent: /add-borders"| D
+    D ==>|just build| E(Site<br/>site/dist)
 
-    S(Schemas) -.->|each file| Y
-    P(Playground) -.->|each file| Y
-    R(Rules) -.->|files together| Y
+    I(Inconsistencies) -->|just import| B
+    M(Field mappings) -->|just write| D
+    H(Highlights<br/>vault/bible) -->|just write| D
 
     classDef artifact fill:#f5efe0,stroke:#b59f6b,color:#4a3f1f
-    classDef tool fill:#dcfce7,stroke:#22a55b,color:#14532d
-    class A,B,C,D,E,M artifact
-    class S,R,P tool
-    style Y fill:none,stroke:#b59f6b,stroke-dasharray:5 5
+    classDef input fill:#dbeafe,stroke:#3b82f6,color:#1e3a8a
+    class O,W,A,B,C,D,E artifact
+    class I,M,H input
 ```
-
-The checks don't cover all the YAML yet: schemas check decisions and notes, the playground
-only notes, and the rules everything but notes.
 
 ## The layers
 
-| Layer           | What it does                                                                | Where it lives                         | What goes there                    |
-| --------------- | --------------------------------------------------------------------------- | -------------------------------------- | ---------------------------------- |
-| Inconsistencies | fix how a source writes something, before the brief is made                 | `internal/source/inconsistencies.yaml` | a source's odd verse, name or link |
-| Schemas         | check the form of one decisions file or note                                | `internal/decision`, `internal/model`  | a new field, or what it can hold   |
-| Playground      | compares two fields of one note, such as a birth and a death                | `validate` tags in `internal/model`    | a field that depends on another    |
-| Rules           | compare decisions with each other and the briefs, and maps with the schemas | `rules`                                | a check across entries or files    |
-| Maps            | say where each field of a group, event or period note comes from            | `internal/write/maps`                  | a field's source                   |
+| Layer                   | Where it lives                         | What it does                                           |
+| ----------------------- | -------------------------------------- | ------------------------------------------------------ |
+| Inconsistencies         | `internal/source/inconsistencies.yaml` | corrects names, verse numbers and links in the sources |
+| JSON Schema             | `internal/decision`, `internal/model`  | checks the form of decisions and notes                 |
+| go-playground/validator | `validate` tags in `internal/model`    | checks that a note's fields agree with each other      |
+| OPA rules               | `rules`                                | checks that files agree with each other                |
+| Field mappings          | `internal/write/mappings`              | says where a note's values come from                   |
 
-## How decisions are checked
+## Validation
 
-- The schema says what an entry must always have, such as an ID.
-- The rules say what it must have because the sources give it, such as an event's location.
-- To leave one of those out on purpose, the agent lists the field in `leave_out`. That
-  never allows a link that no source gives.
+```mermaid
+flowchart TD
+    S(Single-file validation<br/>JSON Schema and<br/>go-playground/<br/>validator) -.->|just check| D(Notes)
+    S -.->|just check| C(Decisions)
+    S -.->|just check| F("Site's map data")
+    R(Cross-file validation<br/>OPA rules) -.->|just check| C
+    R -.->|just check| B(Brief)
+    R -.->|just check| M(Field mappings)
+
+    classDef artifact fill:#f5efe0,stroke:#b59f6b,color:#4a3f1f
+    classDef input fill:#dbeafe,stroke:#3b82f6,color:#1e3a8a
+    classDef tool fill:#dcfce7,stroke:#22a55b,color:#14532d
+    class B,C,D,F artifact
+    class M input
+    class S,R tool
+```
+
+- Single-file validation checks what a file must always have, such as an ID, and that its
+  fields agree, such as a birth before a death.
+- Cross-file validation checks a file against the others, such as an event's location
+  against what the sources give.
+
+To leave out something the sources give, the agent lists the field in `leave_out`. That
+never allows a link that no source gives.
