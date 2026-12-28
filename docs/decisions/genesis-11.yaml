@@ -56,7 +56,7 @@ people:
     theographic_id: recMoCCDPVw5IzYq8
     tipnr_id: Shelah@Gen.10.24-Luk
     wikidata: Q1827950
-    leave_out: [father] # Genesis 11:12 gives Arphaxad, the sources Cainan: see the note's text
+    leave_out: [father] # Genesis 11:12 gives Arphaxad, the sources Cainan
   Shem:
     theographic_id: recOCbR2kuXoxyvkq
     tipnr_id: Shem@Gen.5.32-Luk
