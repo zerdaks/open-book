@@ -14,7 +14,3 @@ used_by[[source, id]] contains name if {
 	some field in ["theographic_id", "tipnr_id", "openbible", "wikidata"]
 	some id in as_list(entry[field])
 }
-
-as_list(value) := value if is_array(value)
-
-as_list(value) := [value] if is_string(value)

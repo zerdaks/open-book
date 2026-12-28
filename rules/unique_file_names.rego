@@ -10,6 +10,3 @@ made_by[file_name(name)] contains sprintf("%s in %s's %s", [name, chapter, kind]
 	some kind in ["people", "places", "groups", "events", "periods"]
 	some name, _ in data.docs.decisions[chapter][kind]
 }
-
-# "Haran (city)" makes "haran-city".
-file_name(name) := trim(regex.replace(regex.replace(lower(name), `['’]`, ""), `[^a-z0-9]+`, "-"), "-")
