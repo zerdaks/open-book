@@ -41,8 +41,7 @@ Left out:
 
 ## Capabilities
 
-Provisional. These depend on the capabilities of `establish-open-book`, which are not
-yet archived into `openspec/specs/`.
+Provisional. These build on `establish-open-book`. The change skips specs.
 
 ### New Capabilities
 
@@ -56,8 +55,9 @@ yet archived into `openspec/specs/`.
 ## Impact
 
 - Builds on the dates and the full-screen view of `establish-open-book`, and on the
-  family tree's split between data written by `internal/site` and a drawing script. The
-  vault model does not change, unless lifetimes are linked to their people (below).
+  family tree's split between data written by `cmd/site`, from `internal/pages`, and a
+  drawing script. The vault model does not change, unless lifetimes are linked to their
+  people (below).
 - Coverage will be uneven. Theographic gives both a birth and a death year for only 46 of
   its 3,068 people.
 - A drawing makes disputed dates look more certain than a list does, so the label must

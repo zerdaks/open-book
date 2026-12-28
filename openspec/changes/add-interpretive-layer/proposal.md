@@ -132,8 +132,7 @@ Soncino Zohar from 1 January 2027. The first imports go note by note through it.
 
 ## Capabilities
 
-Provisional. These depend on the capabilities of `establish-open-book`, which are not
-yet archived into `openspec/specs/`. The change skips specs.
+Provisional. These build on `establish-open-book`. The change skips specs.
 
 ### New Capabilities
 
