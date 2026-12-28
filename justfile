@@ -94,4 +94,11 @@ check:
     echo "{{RED}}{{BOLD}}Checking the vault and the decisions...{{RESET}}"
     go run ./cmd/check
     opa eval --format raw --fail-defined --data rules 'data.checks.problem[_]' \
-      $(for file in docs/decisions/*.yaml internal/write/maps/*.yaml internal/model/*.yaml; do echo "--data $(echo ${file%.yaml} | tr / .):$file"; done)
+      $(for file in $(ls \
+        docs/decisions/*.yaml \
+        internal/write/maps/*.yaml \
+        internal/model/*.yaml \
+        tmp/briefs/*.yaml \
+        2>/dev/null); do \
+          echo "--data $(echo ${file%.yaml} | tr / .):$file"; \
+      done)
