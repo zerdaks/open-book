@@ -30,10 +30,10 @@ func TestNewPeriods(t *testing.T) {
 	}, periods)
 }
 
-func TestPeriodMap(t *testing.T) {
+func TestPeriodMapping(t *testing.T) {
 	const lifetime = "recB5Rg7JlgsMcPyq"
 
-	maps, err := LoadMaps(os.DirFS("maps"))
+	mappings, err := LoadMappings(os.DirFS("mappings"))
 	require.NoError(t, err)
 
 	allDecisions, err := decisions.Load(os.DirFS("../../docs/decisions"))
@@ -49,7 +49,7 @@ func TestPeriodMap(t *testing.T) {
 
 	ids := map[string][]string{"name": {"Lifetime of Terah"}, "theographic_id": {lifetime}}
 
-	fields, err := mapFields(document, ids, maps.Period)
+	fields, err := mapFields(document, ids, mappings.Period)
 	require.NoError(t, err)
 	assert.JSONEq(t, `{
 		"aliases": ["Lifetime of Terah"],

@@ -16,7 +16,7 @@ import (
 	"github.com/zerdaks/open-book/internal/notes"
 )
 
-var maps = os.DirFS("../../internal/write/maps")
+var mappings = os.DirFS("../../internal/write/mappings")
 
 const genesis12 = "---\naliases: [Genesis 12]\n---\n\n1 Then ==the LORD== said to Abram ^v1\n"
 
@@ -99,7 +99,7 @@ func TestRun(t *testing.T) {
 	var stdout bytes.Buffer
 
 	dir := newVault(t, "a bad note") // the vault's other notes are not read
-	require.NoError(t, run([]string{"genesis-12"}, &stdout, madeUp(t), fstest.MapFS{}, maps, dir))
+	require.NoError(t, run([]string{"genesis-12"}, &stdout, madeUp(t), fstest.MapFS{}, mappings, dir))
 	assert.Equal(t, dir+": notes: 0\n", stdout.String())
 	assert.Equal(t, map[string]string{"people/lot.md": "a bad note"}, contents(t, dir))
 }
@@ -141,7 +141,7 @@ func TestRun_Problems(t *testing.T) {
 
 			var stdout bytes.Buffer
 
-			err := run([]string{"genesis-12"}, &stdout, files, fstest.MapFS{"genesis-12.yaml": {Data: []byte(test.decisions)}}, maps, dir)
+			err := run([]string{"genesis-12"}, &stdout, files, fstest.MapFS{"genesis-12.yaml": {Data: []byte(test.decisions)}}, mappings, dir)
 			require.ErrorContains(t, err, test.want)
 			assert.Empty(t, stdout.String())
 			assert.Equal(t, map[string]string{"bible/genesis/genesis-12.md": current}, contents(t, dir), "nothing is written")
@@ -149,9 +149,9 @@ func TestRun_Problems(t *testing.T) {
 	}
 }
 
-func TestRun_BadMaps(t *testing.T) {
+func TestRun_BadMappings(t *testing.T) {
 	err := run([]string{"genesis-12"}, nil, madeUp(t), fstest.MapFS{}, fstest.MapFS{}, t.TempDir())
-	require.ErrorContains(t, err, "internal/write/maps: ")
+	require.ErrorContains(t, err, "internal/write/mappings: ")
 }
 
 func TestRun_NotAChapter(t *testing.T) {

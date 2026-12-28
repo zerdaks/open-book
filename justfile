@@ -88,16 +88,16 @@ write chapter: check
     echo "{{RED}}{{BOLD}}Writing {{chapter}}...{{RESET}}"
     go run ./cmd/write {{chapter}}
 
-# Check the vault, the decisions and the maps
+# Check the vault, the decisions and the field mappings
 [group('vault')]
 check:
-    echo "{{RED}}{{BOLD}}Checking the vault, the decisions and the maps...{{RESET}}"
+    echo "{{RED}}{{BOLD}}Checking the vault, the decisions and the field mappings...{{RESET}}"
     go run ./cmd/check
     opa eval --format raw --fail-defined --data rules 'data.checks.problem[_]' \
       $(for file in \
         docs/briefs/*.yaml \
         docs/decisions/*.yaml \
-        internal/write/maps/*.yaml \
+        internal/write/mappings/*.yaml \
         internal/model/*.yaml; do \
           echo "--data $(echo ${file%.yaml} | tr / .):$file"; \
       done)

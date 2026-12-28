@@ -10,7 +10,7 @@ import (
 	"github.com/zerdaks/open-book/internal/model"
 )
 
-func newGroups(document []byte, groupMap map[string][]string, allDecisions *decisions.Decisions, chapter bible.Chapter) (map[string]model.Group, error) {
+func newGroups(document []byte, groupMapping map[string][]string, allDecisions *decisions.Decisions, chapter bible.Chapter) (map[string]model.Group, error) {
 	groups := map[string]model.Group{}
 
 	for name, group := range allDecisions.GroupsIn(chapter) {
@@ -19,7 +19,7 @@ func newGroups(document []byte, groupMap map[string][]string, allDecisions *deci
 			ids["tipnr_id"] = []string{group.TIPNRID}
 		}
 
-		fields, err := mapFields(document, ids, groupMap)
+		fields, err := mapFields(document, ids, groupMapping)
 		if err != nil {
 			return nil, fmt.Errorf("%s: %w", name, err)
 		}

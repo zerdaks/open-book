@@ -47,10 +47,10 @@ func TestNewEvents_NotInTheographic(t *testing.T) {
 	assert.Equal(t, map[string]model.Event{"covenant-of-the-pieces": {}}, events)
 }
 
-func TestEventMap(t *testing.T) {
+func TestEventMapping(t *testing.T) {
 	const birth = "recXveJRjCtPNMLqs"
 
-	maps, err := LoadMaps(os.DirFS("maps"))
+	mappings, err := LoadMappings(os.DirFS("mappings"))
 	require.NoError(t, err)
 
 	allDecisions, err := decisions.Load(os.DirFS("../../docs/decisions"))
@@ -67,7 +67,7 @@ func TestEventMap(t *testing.T) {
 
 	ids := map[string][]string{"name": {"Birth of Abraham"}, "theographic_id": {birth}}
 
-	fields, err := mapFields(document, ids, maps.Event)
+	fields, err := mapFields(document, ids, mappings.Event)
 	require.NoError(t, err)
 	assert.JSONEq(t, `{
 		"aliases": ["Birth of Abraham"],
@@ -82,8 +82,8 @@ func TestEventMap(t *testing.T) {
 	}`, string(fields))
 }
 
-func TestEventMap_NotInTheographic(t *testing.T) {
-	maps, err := LoadMaps(os.DirFS("maps"))
+func TestEventMapping_NotInTheographic(t *testing.T) {
+	mappings, err := LoadMappings(os.DirFS("mappings"))
 	require.NoError(t, err)
 
 	document, err := newDocument(brief.Brief{}, &decisions.Decisions{Events: map[string]decision.Event{
@@ -95,7 +95,7 @@ func TestEventMap_NotInTheographic(t *testing.T) {
 	}})
 	require.NoError(t, err)
 
-	fields, err := mapFields(document, map[string][]string{"name": {"Covenant of the pieces"}, "theographic_id": nil}, maps.Event)
+	fields, err := mapFields(document, map[string][]string{"name": {"Covenant of the pieces"}, "theographic_id": nil}, mappings.Event)
 	require.NoError(t, err)
 	assert.JSONEq(t, `{
 		"aliases": ["Covenant of the pieces"],
