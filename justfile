@@ -84,7 +84,7 @@ import chapter:
 
 # Write one chapter's notes, such as genesis-12, from the sources and docs/decisions
 [group('vault')]
-write chapter:
+write chapter: check
     echo "{{RED}}{{BOLD}}Writing {{chapter}}...{{RESET}}"
     go run ./cmd/write {{chapter}}
 
