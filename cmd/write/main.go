@@ -38,7 +38,6 @@ func main() {
 	}
 }
 
-// run writes the chapter's notes into the vault in dir.
 func run(args []string, stdout io.Writer, briefsFolder, decisionsFolder, mappingsFolder fs.FS, dir string) error {
 	if len(args) != 1 {
 		return errUsage
