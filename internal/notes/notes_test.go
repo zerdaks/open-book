@@ -35,6 +35,22 @@ func TestLoad_RefusesAMissingFolder(t *testing.T) {
 	require.ErrorIs(t, err, fs.ErrNotExist)
 }
 
+func TestCheck(t *testing.T) {
+	lot, err := os.ReadFile("../../vault/people/lot.md")
+	require.NoError(t, err)
+
+	files := map[string][]byte{"people/lot.md": lot}
+	require.NoError(t, Check(files))
+
+	files["people/terah.md"] = []byte("Terah\n")
+	files["places/ur.md"] = []byte("Ur\n")
+	files["people/abraham.md"] = []byte("---\ninstance_of: person\n---\n")
+
+	for range 10 { // map order varies
+		require.ErrorContains(t, Check(files), "people/abraham.md: properties: ")
+	}
+}
+
 func TestLoadChapter(t *testing.T) {
 	chapter, err := bible.ParseChapter("1-samuel-3")
 	require.NoError(t, err)

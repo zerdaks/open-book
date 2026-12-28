@@ -92,6 +92,18 @@ func TestRun_Problems(t *testing.T) {
 			current: "Genesis 12\n",
 			want:    "vault: bible/genesis/genesis-12.md: no properties",
 		},
+		"a bad new note": {
+			brief: `
+brief:
+  chapter: Genesis 12
+  theographic:
+    events:
+      recAltar: {id: recAltar, fields: {title: Altar, point_in_time: -1921, verses: ["[[genesis-12#^v7|Genesis 12:7]]"]}}
+      recCall: {id: recCall, fields: {title: Call, point_in_time: -1921}}
+`,
+			decisions: "events: {Altar at Shechem: {theographic_id: recAltar}, Call of Abram: {theographic_id: recCall}}",
+			want:      "genesis-12: events/call-of-abram.md: properties: ",
+		},
 	}
 
 	for name, test := range tests {
@@ -145,7 +157,7 @@ func TestRun_Usage(t *testing.T) {
 	require.ErrorIs(t, run([]string{"genesis-11", "genesis-12"}, nil, nil, nil, nil, ""), errUsage)
 }
 
-func TestSaveNotes(t *testing.T) {
+func TestSaveFiles(t *testing.T) {
 	dir := newVault(t, "old")
 
 	root, err := os.OpenRoot(dir)
@@ -153,7 +165,7 @@ func TestSaveNotes(t *testing.T) {
 
 	defer func() { _ = root.Close() }()
 
-	saved, err := saveNotes(root, &notes.Notes{
+	made, err := newFiles(&notes.Notes{
 		Chapters: map[string]model.Chapter{"1-samuel-3": {Aliases: model.Aliases{"1 Samuel 3"}}},
 		People:   map[string]model.Person{"lot": {Aliases: model.Aliases{"Lot"}}},
 		Places:   map[string]model.Place{"shiloh": {Aliases: model.Aliases{"Shiloh"}}},
@@ -163,7 +175,7 @@ func TestSaveNotes(t *testing.T) {
 	})
 	require.NoError(t, err)
 
-	assert.Equal(t, 6, saved)
+	require.NoError(t, saveFiles(root, made))
 
 	files := contents(t, dir)
 	assert.Len(t, files, 6)
@@ -180,7 +192,7 @@ func TestSaveNotes(t *testing.T) {
 	}
 }
 
-func TestSaveNotes_CannotWrite(t *testing.T) {
+func TestSaveFiles_CannotWrite(t *testing.T) {
 	dir := t.TempDir()
 	require.NoError(t, os.MkdirAll(filepath.Join(dir, "people", "lot.md"), 0o750))
 
@@ -189,6 +201,6 @@ func TestSaveNotes_CannotWrite(t *testing.T) {
 
 	defer func() { _ = root.Close() }()
 
-	_, err = saveNotes(root, &notes.Notes{People: map[string]model.Person{"lot": {}}})
+	err = saveFiles(root, map[string][]byte{"people/lot.md": nil})
 	require.ErrorContains(t, err, "people/lot.md: save: ")
 }
