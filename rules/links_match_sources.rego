@@ -1,6 +1,6 @@
 package checks
 
-# An entry's links must be the ones its sources give, unless choose has that field.
+# An entry's links must be the ones its sources give, unless leave_out has that field.
 #
 # Wrong, since Theographic says Abraham was born in Ur:
 #
@@ -23,7 +23,7 @@ compared[[chapter, kind, name, field]] := {"written": written, "given": given} i
 	count(records) > 0
 	some field, kinds in fields
 	source_fields[field]
-	not entry.choose[field]
+	not field in object.get(entry, "leave_out", [])
 	written := {link | some link in as_list(object.get(entry, field, []))}
 	given := {link |
 		some record in records

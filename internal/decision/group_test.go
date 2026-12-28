@@ -13,6 +13,6 @@ func TestGroup(t *testing.T) {
 		Wikidata:      "Q48175",
 		Certainty:     "probable",
 		PartOf:        "[[nation-of-israel]]",
-		Choose:        GroupChoice{PartOf: []string{}},
+		LeaveOut:      []string{"part_of"},
 	}}, loadTestdata(t, "group.yaml").Groups)
 }

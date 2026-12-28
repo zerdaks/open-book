@@ -5,5 +5,4 @@ groups:
     wikidata: Q48175
     certainty: probable
     part_of: "[[nation-of-israel]]"
-    choose:
-      part_of: []
+    leave_out: [part_of]

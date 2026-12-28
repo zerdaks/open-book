@@ -36,22 +36,22 @@ func TestLoad_Refuses(t *testing.T) {
 	}
 }
 
-// the rules on choices and lists.
+// the rules on leave_out and lists.
 func TestLoad_Rules(t *testing.T) {
 	tests := map[string]struct{ data, want string }{
-		"a person's choice":     {"people: {Lot: {theographic_id: rec1, choose: {fathr: []}}}", "'fathr' not allowed"},
-		"a place's choice":      {"places: {Ur: {theographic_id: rec1, choose: {father: []}}}", "'father' not allowed"},
-		"a group's choice":      {"groups: {Levites: {theographic_id: rec1, choose: {father: []}}}", "'father' not allowed"},
-		"a name for a link":     {"groups: {Levites: {theographic_id: rec1, part_of: Nation of Israel}}", "/groups/Levites/part_of"},
-		"an event's choice":     {"events: {Flood: {theographic_id: rec1, choose: {verses: []}}}", "'verses' not allowed"},
-		"a period's choice":     {"periods: {Exile: {theographic_id: rec1, choose: {location: []}}}", "'location' not allowed"},
-		"a choice repeated":     {"people: {Lot: {theographic_id: rec1, choose: {spouse: [Sarah, Sarah]}}}", "/people/Lot/choose/spouse"},
-		"two fathers":           {"people: {Lot: {theographic_id: rec1, choose: {father: [Haran, Terah]}}}", "/people/Lot/choose/father"},
-		"an ID repeated":        {"people: {Lot: {theographic_id: [rec1, rec1]}}", "/people/Lot/theographic_id"},
-		"a place repeated":      {"places: {Ur: {theographic_id: rec1, said_to_be_the_same_as: [\"[[babel]]\", \"[[babel]]\"]}}", "/places/Ur/said_to_be_the_same_as"},
-		"a passage repeated":    {"events: {Flood: {wikipedia: Flood, wikidata: Q1, verses: [\"[[genesis-6#^v1]]\", \"[[genesis-6#^v1]]\"]}}", "/events/Flood/verses"},
-		"verses not as links":   {"events: {Flood: {wikipedia: Flood, wikidata: Q1, verses: [Gen.6.1]}}", "/events/Flood/verses/0"},
-		"a skipped verse twice": {"skip: {rec1: [2, 2]}", "/skip/rec1"},
+		"a person's leave_out":   {"people: {Lot: {theographic_id: rec1, leave_out: [fathr]}}", "/people/Lot/leave_out/0"},
+		"a place's leave_out":    {"places: {Ur: {theographic_id: rec1, leave_out: [father]}}", "/places/Ur/leave_out/0"},
+		"a group's leave_out":    {"groups: {Levites: {theographic_id: rec1, leave_out: [father]}}", "/groups/Levites/leave_out/0"},
+		"a name for a link":      {"groups: {Levites: {theographic_id: rec1, part_of: Nation of Israel}}", "/groups/Levites/part_of"},
+		"an event's leave_out":   {"events: {Flood: {theographic_id: rec1, leave_out: [verses]}}", "/events/Flood/leave_out/0"},
+		"a period's leave_out":   {"periods: {Exile: {theographic_id: rec1, leave_out: [location]}}", "/periods/Exile/leave_out/0"},
+		"a field left out twice": {"people: {Lot: {theographic_id: rec1, leave_out: [spouse, spouse]}}", "/people/Lot/leave_out"},
+		"an empty leave_out":     {"people: {Lot: {theographic_id: rec1, leave_out: []}}", "/people/Lot/leave_out"},
+		"an ID repeated":         {"people: {Lot: {theographic_id: [rec1, rec1]}}", "/people/Lot/theographic_id"},
+		"a place repeated":       {"places: {Ur: {theographic_id: rec1, said_to_be_the_same_as: [\"[[babel]]\", \"[[babel]]\"]}}", "/places/Ur/said_to_be_the_same_as"},
+		"a passage repeated":     {"events: {Flood: {wikipedia: Flood, wikidata: Q1, verses: [\"[[genesis-6#^v1]]\", \"[[genesis-6#^v1]]\"]}}", "/events/Flood/verses"},
+		"verses not as links":    {"events: {Flood: {wikipedia: Flood, wikidata: Q1, verses: [Gen.6.1]}}", "/events/Flood/verses/0"},
+		"a skipped verse twice":  {"skip: {rec1: [2, 2]}", "/skip/rec1"},
 	}
 
 	for name, test := range tests {

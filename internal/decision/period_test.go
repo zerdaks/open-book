@@ -13,6 +13,6 @@ func TestPeriod(t *testing.T) {
 		Certainty:     "probable",
 		Participant:   []string{"[[abraham]]", "[[sarah]]"},
 		Follows:       "[[lifetime-of-terah]]",
-		Choose:        PeriodChoice{Follows: []string{}},
+		LeaveOut:      []string{"follows"},
 	}}, loadTestdata(t, "period.yaml").Periods)
 }

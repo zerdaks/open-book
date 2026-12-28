@@ -12,6 +12,6 @@ func TestPerson(t *testing.T) {
 		TIPNRID:       "Abraham@Gen.11.26-1Pe",
 		Wikidata:      "Q9181",
 		Certainty:     "probable",
-		Choose:        PersonChoice{Spouse: []string{}, Father: []string{"Terah (son of Nahor)"}},
+		LeaveOut:      []string{"father", "spouse"},
 	}}, loadTestdata(t, "person.yaml").People)
 }
