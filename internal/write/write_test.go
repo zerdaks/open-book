@@ -7,16 +7,16 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/zerdaks/open-book/internal/bible"
+	"github.com/zerdaks/open-book/internal/brief"
 	"github.com/zerdaks/open-book/internal/decisions"
 	"github.com/zerdaks/open-book/internal/model"
-	"github.com/zerdaks/open-book/internal/sources"
 )
 
 func TestNewNotes(t *testing.T) {
 	chapter, err := bible.ParseChapter("genesis-11")
 	require.NoError(t, err)
 
-	made, err := NewNotes(&sources.Sources{}, &decisions.Decisions{}, Mappings{}, model.Chapter{}, chapter)
+	made, err := NewNotes(brief.Brief{}, &decisions.Decisions{}, Mappings{}, model.Chapter{}, chapter)
 	require.NoError(t, err)
 
 	assert.Empty(t, made.People)

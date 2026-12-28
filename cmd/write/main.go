@@ -1,8 +1,8 @@
 // Command write writes one chapter's note, and the notes of the people, places,
-// groups, events and periods it involves, into vault. It makes them from the sources in
-// tmp/sources, the decisions in docs/decisions, and the chapter's current note, if there
-// is one. If any of these has a problem, it writes nothing. It does not read the vault's
-// other notes.
+// groups, events and periods it involves, into vault. It makes them from the
+// chapter's brief in docs/briefs, the decisions in docs/decisions, and the chapter's
+// current note, if there is one. If the brief is missing, or any of these has a problem,
+// it writes nothing. It does not read the vault's other notes.
 //
 // Usage:
 //
@@ -22,24 +22,24 @@ import (
 	"strings"
 
 	"github.com/zerdaks/open-book/internal/bible"
+	"github.com/zerdaks/open-book/internal/brief"
 	"github.com/zerdaks/open-book/internal/decisions"
 	"github.com/zerdaks/open-book/internal/model"
 	"github.com/zerdaks/open-book/internal/notes"
-	"github.com/zerdaks/open-book/internal/sources"
 	"github.com/zerdaks/open-book/internal/write"
 )
 
 var errUsage = errors.New("usage: write <chapter>")
 
 func main() {
-	if err := run(os.Args[1:], os.Stdout, os.DirFS("tmp/sources"), os.DirFS("docs/decisions"), os.DirFS("internal/write/mappings"), "vault"); err != nil {
+	if err := run(os.Args[1:], os.Stdout, os.DirFS("docs/briefs"), os.DirFS("docs/decisions"), os.DirFS("internal/write/mappings"), "vault"); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
 }
 
 // run writes the chapter's notes into the vault in dir.
-func run(args []string, stdout io.Writer, sourcesFolder, decisionsFolder, mappingsFolder fs.FS, dir string) error {
+func run(args []string, stdout io.Writer, briefsFolder, decisionsFolder, mappingsFolder fs.FS, dir string) error {
 	if len(args) != 1 {
 		return errUsage
 	}
@@ -49,9 +49,9 @@ func run(args []string, stdout io.Writer, sourcesFolder, decisionsFolder, mappin
 		return err
 	}
 
-	allSources, err := sources.Load(sourcesFolder)
+	chapterBrief, err := loadBrief(briefsFolder, chapter)
 	if err != nil {
-		return fmt.Errorf("tmp/sources: %w", err)
+		return fmt.Errorf("docs/briefs: %w", err)
 	}
 
 	allDecisions, err := decisions.Load(decisionsFolder)
@@ -69,7 +69,7 @@ func run(args []string, stdout io.Writer, sourcesFolder, decisionsFolder, mappin
 		return fmt.Errorf("vault: %w", err)
 	}
 
-	made, err := write.NewNotes(allSources, allDecisions, mappings, current, chapter)
+	made, err := write.NewNotes(chapterBrief, allDecisions, mappings, current, chapter)
 	if err != nil {
 		return fmt.Errorf("%s: %w", chapter, err)
 	}
@@ -88,6 +88,22 @@ func run(args []string, stdout io.Writer, sourcesFolder, decisionsFolder, mappin
 	_, _ = fmt.Fprintf(stdout, "%s: notes: %d\n", dir, saved)
 
 	return nil
+}
+
+func loadBrief(folder fs.FS, chapter bible.Chapter) (brief.Brief, error) {
+	file := chapter.String() + ".yaml"
+
+	data, err := fs.ReadFile(folder, file)
+	if err != nil {
+		return brief.Brief{}, fmt.Errorf("reading brief: %w", err)
+	}
+
+	loaded, err := brief.Load(data)
+	if err != nil {
+		return brief.Brief{}, fmt.Errorf("%s: %w", file, err)
+	}
+
+	return loaded, nil
 }
 
 // saveNotes saves every note, and returns how many there are.
