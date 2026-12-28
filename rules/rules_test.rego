@@ -1,0 +1,83 @@
+package checks_test
+
+# Each case changes Genesis 11's real decisions or the mappings, and the problem it must cause.
+cases := {
+	"ids_in_sources: wrong kind": {
+		"decisions": [{"op": "replace", "path": "people/Lot/theographic_id", "value": "recgQtoCtBjbsPwAw"}],
+		"problem": "Lot: theographic_id is not in the sources: recgQtoCtBjbsPwAw",
+	},
+	"ids_in_sources: skip": {
+		"decisions": [{"op": "add", "path": "skip/recNobody", "value": "everywhere"}],
+		"problem": "skip: recNobody is not in the sources",
+	},
+	"link_kinds": {
+		"decisions": [{"op": "replace", "path": "events/Birth of Abraham/location", "value": ["[[shem]]"]}],
+		"problem": "Birth of Abraham: location: [[shem]] is not one of the places",
+	},
+	"links_both_ways": {
+		"decisions": [{"op": "remove", "path": "places/Babylon/said_to_be_the_same_as"}],
+		"problem": "Shinar: said_to_be_the_same_as: [[babylon]] does not link back",
+	},
+	"links_match_sources: missing": {
+		"decisions": [{"op": "remove", "path": "events/Birth of Abraham/location"}],
+		"problem": "Birth of Abraham: location: the sources give [[ur-city]]",
+	},
+	"links_match_sources: wrong, despite leave_out": {
+		"decisions": [
+			{"op": "replace", "path": "events/Birth of Abraham/location", "value": ["[[babylon]]"]},
+			{"op": "add", "path": "events/Birth of Abraham/leave_out", "value": ["location"]},
+		],
+		"problem": "Birth of Abraham: location: no source gives [[babylon]]",
+	},
+	"no_loops": {
+		"decisions": [
+			{"op": "add", "path": "people/Terah (son of Nahor)/father", "value": "[[abraham]]"},
+			{"op": "add", "path": "people/Abraham/father", "value": "[[terah-son-of-nahor]]"},
+		],
+		"problem": "abraham leads back to itself",
+	},
+	"openbible": {
+		"decisions": [{"op": "replace", "path": "places/Haran (city)/theographic_id", "value": ["recyuzIRhPm1IFEu0", "recgQtoCtBjbsPwAw"]}],
+		"problem": "Haran (city): openbible must be one of a6cf75c, a6d9af3",
+	},
+	"sites: missing": {
+		"decisions": [{"op": "remove", "path": "places/Ur (city)/site"}],
+		"problem": "Ur (city): site must be one of a78592e, aa01373, m08a591, m240af5",
+	},
+	"sites: wrong": {
+		"decisions": [{"op": "replace", "path": "places/Ur (city)/site", "value": "mc9a69d"}],
+		"problem": "Ur (city): site must be one of a78592e, aa01373, m08a591, m240af5",
+	},
+	"unique_file_names": {
+		"decisions": [{"op": "add", "path": "places/Haran City", "value": {}}],
+		"problem": "haran-city.md is made by more than one entry: Haran (city) in genesis-11's places, Haran City in genesis-11's places",
+	},
+	"unique_ids": {
+		"decisions": [{"op": "replace", "path": "people/Lot/theographic_id", "value": "reccdFYIq50NyxNej"}],
+		"problem": "ID reccdFYIq50NyxNej is used by more than one entry: Abraham, Lot",
+	},
+	"verse_names: person": {
+		"decisions": [{"op": "replace", "path": "links/27", "value": []}],
+		"problem": "genesis-11: verse 27: Lot@Gen.11.27-2Pe is not linked or skipped",
+	},
+	"verse_names: event": {
+		"decisions": [{"op": "remove", "path": "events/Tower of Babel"}],
+		"problem": "genesis-11: verse 1: the event recy4o2BxavybTuX6 has no entry",
+	},
+	"mapping_fields": {
+		"mappings": [{"op": "add", "path": "event/loction", "value": []}],
+		"problem": "event mapping: no such field: loction",
+	},
+}
+
+failed contains name if {
+	some name, test in cases
+	not causes_problem(test)
+}
+
+causes_problem(test) if {
+	decisions := json.patch(data.docs.decisions["genesis-11"], object.get(test, "decisions", []))
+	mappings := json.patch(data.internal.write.mappings, object.get(test, "mappings", []))
+	test.problem in data.checks.problem with data.docs.decisions as {"genesis-11": decisions}
+		with data.internal.write.mappings as mappings
+}

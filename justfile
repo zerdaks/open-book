@@ -43,6 +43,8 @@ test:
     go test -count=1 -cover ./... -json | tparse -progress -format plain # -count=1 disables test caching
     echo "{{RED}}{{BOLD}}Running TypeScript tests...{{RESET}}"
     cd site && npm test -- --coverage
+    echo "{{RED}}{{BOLD}}Running rule tests...{{RESET}}"
+    just eval-rules 'data.checks_test.failed[_]'
 
 # Lint, type-check and check formatting
 [group('dev')]
@@ -93,7 +95,13 @@ write chapter: check
 check:
     echo "{{RED}}{{BOLD}}Checking the vault, the decisions and the field mappings...{{RESET}}"
     go run ./cmd/check
-    opa eval --format raw --fail-defined --data rules 'data.checks.problem[_]' \
+    just eval-rules 'data.checks.problem[_]'
+
+# Print what a query finds in the rules, and fail if it finds anything
+[group('vault')]
+[private]
+eval-rules query:
+    opa eval --format raw --fail-defined --data rules '{{query}}' \
       $(for file in \
         docs/briefs/*.yaml \
         docs/decisions/*.yaml \
