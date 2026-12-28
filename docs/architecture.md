@@ -23,6 +23,9 @@ flowchart TD
     class I,M,H input
 ```
 
+Each chapter has one brief. The agent makes its decisions from it, the rules check them
+against it, and `just write` makes the notes from it, so all three work from the same data.
+
 ## The layers
 
 | Layer                   | Where it lives                         | What it does                                           |
