@@ -1,7 +1,7 @@
 package checks
 
-# Two entries with the same ID would both get that one record's facts. A group and a place
-# can share one, since TIPNR lists some groups under their land.
+# Entries of one type must have different IDs, or both would get that one record's facts.
+# A group and a place can share one, since TIPNR lists some groups under their land.
 problem contains sprintf("ID %s is used by more than one entry: %s", [id, concat(", ", names)]) if {
 	some [_, id], names in used_by
 	count(names) > 1
