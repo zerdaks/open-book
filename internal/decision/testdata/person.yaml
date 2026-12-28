@@ -4,6 +4,4 @@ people:
     tipnr_id: Abraham@Gen.11.26-1Pe
     wikidata: Q9181
     certainty: probable
-    choose:
-      spouse: []
-      father: [Terah (son of Nahor)]
+    leave_out: [father, spouse]

@@ -18,8 +18,7 @@ func TestNewDocument(t *testing.T) {
 people:
   Lot:
     theographic_id: rec1
-    choose:
-      spouse: []
+    leave_out: [spouse]
   Peleg:
     theographic_id: rec2
 links:
@@ -56,7 +55,7 @@ skip:
 		},
 		"decisions": {
 			"people": {
-				"Lot": {"theographic_id": ["rec1"], "choose": {"spouse": []}},
+				"Lot": {"theographic_id": ["rec1"], "leave_out": ["spouse"]},
 				"Peleg": {"theographic_id": ["rec2"]}
 			},
 			"places": {"Shechem": {"theographic_id": ["rec5", "rec6"], "certainty": "probable"}},

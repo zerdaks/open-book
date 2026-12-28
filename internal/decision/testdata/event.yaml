@@ -8,8 +8,7 @@ events:
     location: ["[[babylon]]", "[[shinar]]"]
     time_period: "[[lifetime-of-shem]]"
     follows: "[[flood]]"
-    choose:
-      follows: []
+    leave_out: [follows]
   Covenant of the pieces:
     wikipedia: Covenant of the pieces
     verses: ["[[genesis-15#^v7|Genesis 15:7–21]]"]

@@ -7,27 +7,17 @@ import (
 )
 
 type Event struct {
-	TheographicID OneOrMore   `json:"theographic_id,omitzero" yaml:"theographic_id"`
-	Wikipedia     string      `json:"wikipedia,omitzero"      yaml:"wikipedia"`
-	Verses        []string    `json:"verses,omitzero"         yaml:"verses"` // "[[genesis-15#^v7|Genesis 15:7–21]]"
-	Wikidata      string      `json:"wikidata,omitzero"       yaml:"wikidata"`
-	Certainty     string      `json:"certainty,omitzero"      yaml:"certainty"`
-	PartOf        string      `json:"part_of,omitzero"        yaml:"part_of"`     // "[[exodus-from-egypt]]"
-	Participant   []string    `json:"participant,omitzero"    yaml:"participant"` // "[[abraham]]"
-	Location      []string    `json:"location,omitzero"       yaml:"location"`    // "[[ur-city]]"
-	TimePeriod    string      `json:"time_period,omitzero"    yaml:"time_period"` // "[[lifetime-of-abraham]]"
-	Follows       string      `json:"follows,omitzero"        yaml:"follows"`     // "[[birth-of-terah]]"
-	Choose        EventChoice `json:"choose,omitzero"         yaml:"choose"`
-}
-
-// EventChoice settles a property where the sources disagree. An empty list leaves
-// the property out of the note.
-type EventChoice struct {
-	PartOf      []string `json:"part_of,omitzero"     yaml:"part_of"`
-	Participant []string `json:"participant,omitzero" yaml:"participant"`
-	Location    []string `json:"location,omitzero"    yaml:"location"`
-	TimePeriod  []string `json:"time_period,omitzero" yaml:"time_period"`
-	Follows     []string `json:"follows,omitzero"     yaml:"follows"`
+	TheographicID OneOrMore `json:"theographic_id,omitzero" yaml:"theographic_id"`
+	Wikipedia     string    `json:"wikipedia,omitzero"      yaml:"wikipedia"`
+	Verses        []string  `json:"verses,omitzero"         yaml:"verses"` // "[[genesis-15#^v7|Genesis 15:7–21]]"
+	Wikidata      string    `json:"wikidata,omitzero"       yaml:"wikidata"`
+	Certainty     string    `json:"certainty,omitzero"      yaml:"certainty"`
+	PartOf        string    `json:"part_of,omitzero"        yaml:"part_of"`     // "[[exodus-from-egypt]]"
+	Participant   []string  `json:"participant,omitzero"    yaml:"participant"` // "[[abraham]]"
+	Location      []string  `json:"location,omitzero"       yaml:"location"`    // "[[ur-city]]"
+	TimePeriod    string    `json:"time_period,omitzero"    yaml:"time_period"` // "[[lifetime-of-abraham]]"
+	Follows       string    `json:"follows,omitzero"        yaml:"follows"`     // "[[birth-of-terah]]"
+	LeaveOut      []string  `json:"leave_out,omitzero"      yaml:"leave_out"`
 }
 
 // HasVersesIn returns true if any of the event's own verses are in the chapter. An event that is

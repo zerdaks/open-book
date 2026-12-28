@@ -4,8 +4,7 @@ places:
     tipnr_id: Babylon@Gen.10.10-Rev
     wikidata: Q5684
     certainty: possible
-    choose:
-      located_in: [Shinar]
+    leave_out: [located_in]
     openbible: a217d18
     site: mc9a69d
     said_to_be_the_same_as: ["[[shinar]]"]

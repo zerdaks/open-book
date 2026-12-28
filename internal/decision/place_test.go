@@ -12,7 +12,7 @@ func TestPlace(t *testing.T) {
 		TIPNRID:           "Babylon@Gen.10.10-Rev",
 		Wikidata:          "Q5684",
 		Certainty:         "possible",
-		Choose:            PlaceChoice{LocatedIn: []string{"Shinar"}},
+		LeaveOut:          []string{"located_in"},
 		OpenBible:         "a217d18",
 		Site:              "mc9a69d",
 		SaidToBeTheSameAs: []string{"[[shinar]]"},

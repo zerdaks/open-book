@@ -5,5 +5,4 @@ periods:
     certainty: probable
     participant: ["[[abraham]]", "[[sarah]]"]
     follows: "[[lifetime-of-terah]]"
-    choose:
-      follows: []
+    leave_out: [follows]
