@@ -14,6 +14,5 @@ type Place struct {
 // PlaceChoice settles a property where the sources disagree. An empty list leaves
 // the property out of the note.
 type PlaceChoice struct {
-	LocatedIn          []string `json:"located_in,omitzero"          yaml:"located_in"`
-	CoordinateLocation []string `json:"coordinate_location,omitzero" yaml:"coordinate_location"`
+	LocatedIn []string `json:"located_in,omitzero" yaml:"located_in"`
 }

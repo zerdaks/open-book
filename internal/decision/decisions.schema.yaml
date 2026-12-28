@@ -265,10 +265,6 @@ $defs:
         $ref: "#/$defs/choose-several"
       sibling:
         $ref: "#/$defs/choose-several"
-      date_of_birth:
-        $ref: "#/$defs/leave-out"
-      date_of_death:
-        $ref: "#/$defs/leave-out"
       place_of_birth:
         $ref: "#/$defs/choose-one"
       place_of_death:
@@ -281,8 +277,6 @@ $defs:
     properties:
       located_in:
         $ref: "#/$defs/choose-one"
-      coordinate_location:
-        $ref: "#/$defs/leave-out"
   group-choice:
     type: object
     additionalProperties: false
@@ -303,12 +297,6 @@ $defs:
         $ref: "#/$defs/choose-one"
       follows:
         $ref: "#/$defs/choose-one"
-      point_in_time:
-        $ref: "#/$defs/leave-out"
-      start_time:
-        $ref: "#/$defs/leave-out"
-      end_time:
-        $ref: "#/$defs/leave-out"
   period-choice:
     type: object
     additionalProperties: false
@@ -317,12 +305,6 @@ $defs:
         $ref: "#/$defs/choose-several"
       follows:
         $ref: "#/$defs/choose-one"
-      point_in_time:
-        $ref: "#/$defs/leave-out"
-      start_time:
-        $ref: "#/$defs/leave-out"
-      end_time:
-        $ref: "#/$defs/leave-out"
   choose-one:
     description: >-
       A list of one readable name among those the sources give, such as [Paddan-aram], or
@@ -339,10 +321,6 @@ $defs:
     uniqueItems: true
     items:
       $ref: "#/$defs/name"
-  leave-out:
-    description: "[], since a date or coordinate_location, which one source gives, can only be left out."
-    type: array
-    maxItems: 0
   verse-link:
     description: A link to a verse, such as "[[genesis-15#^v7|Genesis 15:7–21]]".
     type: string

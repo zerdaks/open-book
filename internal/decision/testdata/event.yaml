@@ -9,7 +9,7 @@ events:
     time_period: "[[lifetime-of-shem]]"
     follows: "[[flood]]"
     choose:
-      point_in_time: []
+      follows: []
   Covenant of the pieces:
     wikipedia: Covenant of the pieces
     verses: ["[[genesis-15#^v7|Genesis 15:7–21]]"]
