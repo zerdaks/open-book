@@ -63,7 +63,7 @@ func TestRun(t *testing.T) {
 
 	dir := filepath.Join(t.TempDir(), "briefs") // it does not exist yet
 	require.NoError(t, run([]string{"genesis-12"}, &stdout, madeUp(t), dir))
-	assert.Equal(t, dir+"/genesis-12.yaml: verses: 2\n", stdout.String())
+	assert.Equal(t, dir+"/genesis-12.yaml: verses: 2\n"+dir+"/source-ids.yaml\n", stdout.String())
 
 	brief, err := fs.ReadFile(os.DirFS(dir), "genesis-12.yaml")
 	require.NoError(t, err)
@@ -99,6 +99,25 @@ func TestRun(t *testing.T) {
   names:
     recAbraham: Abraham
 `, string(brief))
+
+	ids, err := fs.ReadFile(os.DirFS(dir), "source-ids.yaml")
+	require.NoError(t, err)
+	assert.Equal(t, `theographic:
+  people:
+    - recAbraham
+  places: []
+  groups: []
+  events: []
+tipnr:
+  people: []
+  places: []
+  others:
+    - Abib@Exo.13.4-Est
+  tribes: []
+openbible:
+  places: []
+  sites: []
+`, string(ids))
 }
 
 func TestRun_Problems(t *testing.T) {
