@@ -1,7 +1,7 @@
 package checks
 
-# If OpenBible gives a place several sites, its entry must name one of them, unless
-# leave_out has site.
+# A place's site must be one that OpenBible gives it. If OpenBible gives several, the entry
+# must name one, unless leave_out has site.
 #
 # Wrong, since mc9a69d is Haran's site, not one of Ur's four:
 #
@@ -9,13 +9,23 @@ package checks
 #     site: mc9a69d
 problem contains sprintf("%s: site must be one of %s", [name, concat(", ", sites)]) if {
 	some name, entry in data.docs.decisions[_].places
-	sites := {site.id |
-		some id in openbible_ids(entry)
-		some site in data.docs.briefs[_].brief.openbible.ancient_places[id].sites
-	}
+	sites := sites_of(entry)
+	count(sites) > 0
+	entry.site
+	not entry.site in sites
+}
+
+problem contains sprintf("%s: site must be one of %s", [name, concat(", ", sites)]) if {
+	some name, entry in data.docs.decisions[_].places
+	sites := sites_of(entry)
 	count(sites) > 1
-	not object.get(entry, "site", "") in sites
+	not entry.site
 	not "site" in object.get(entry, "leave_out", [])
+}
+
+sites_of(entry) := {site.id |
+	some id in openbible_ids(entry)
+	some site in data.docs.briefs[_].brief.openbible.ancient_places[id].sites
 }
 
 openbible_ids(entry) := {entry.openbible}
