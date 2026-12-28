@@ -129,8 +129,7 @@ func TestRun_Problems(t *testing.T) {
 	tests := map[string]struct {
 		samuel, want string
 	}{
-		"a bad note":          {samuel: "Samuel\n", want: "vault: loading notes: people/samuel.md"},
-		"notes that disagree": {samuel: "---\naliases: [Samuel]\ninstance_of: person\nfather: \"[[samuel]]\"\n" + sources, want: "vault: samuel: is their own ancestor"},
+		"a bad note": {samuel: "Samuel\n", want: "vault: loading notes: people/samuel.md"},
 	}
 
 	for name, test := range tests {

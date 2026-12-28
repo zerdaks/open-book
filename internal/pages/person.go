@@ -25,8 +25,7 @@ type Person struct {
 	Sources      []string   `json:"sources"`
 }
 
-// NewPerson takes the name of a file in all.People, such as "abraham". The notes
-// must have passed Check.
+// NewPerson takes the name of a file in all.People, such as "abraham".
 func NewPerson(all *notes.Notes, file string) Person {
 	person := all.People[file]
 

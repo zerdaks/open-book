@@ -46,10 +46,6 @@ func run(args []string, stdout io.Writer, folder fs.FS, dir string) error {
 		return fmt.Errorf("tmp/sources: %w", err)
 	}
 
-	if err = all.Check(); err != nil {
-		return fmt.Errorf("tmp/sources: %w", err)
-	}
-
 	made := brief.New(all, chapter)
 
 	data, err := brief.Save(made)

@@ -12,7 +12,7 @@ import (
 	"github.com/zerdaks/open-book/internal/sources"
 )
 
-// New gathers what the sources say about a chapter. The sources must have passed Check.
+// New gathers what the sources say about a chapter.
 func New(all *sources.Sources, chapter bible.Chapter) Brief {
 	verses := newVerses(all, chapter)
 	theographic := newTheographic(all, verses)

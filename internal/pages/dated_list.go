@@ -27,7 +27,7 @@ type DatedEntry struct {
 	When string `json:"when,omitempty"` // "1996 BC"
 }
 
-// NewEvents needs notes that passed Check: it leaves out events in a loop.
+// NewEvents leaves out events that are part of themselves.
 func NewEvents(all *notes.Notes) DatedList {
 	list := DatedList{Centuries: []Century{}} // not nil, which JSON writes as null
 

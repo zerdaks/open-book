@@ -8,11 +8,11 @@ import (
 
 const crossReferencesHeading = "\n## Cross-references\n"
 
-// readText keeps mistakes as they are, for ChapterText.Check to find.
+// readText keeps mistakes as they are.
 func readText(text []byte) ChapterText {
-	chapter := ChapterText{Source: string(text)}
+	var chapter ChapterText
 
-	verses, references, _ := strings.Cut(chapter.Source, crossReferencesHeading)
+	verses, references, _ := strings.Cut(string(text), crossReferencesHeading)
 
 	for line := range strings.Lines(verses) {
 		if line = strings.TrimSpace(line); line != "" {
@@ -93,7 +93,6 @@ func readLink(text string) Link {
 	return link
 }
 
-// write does not use Source, which a new chapter does not have.
 func (t ChapterText) write() string {
 	var text strings.Builder
 

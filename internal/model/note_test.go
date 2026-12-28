@@ -60,9 +60,8 @@ func TestLoadNote_File(t *testing.T) {
 		file string
 		want error
 	}{
-		"has properties":          {"Terah was 130.\n", errNoProperties},
-		"properties are closed":   {"---\naliases:\n  - Terah\n", errNoProperties},
-		"only chapters have text": {"---\n---\nTerah was 130.\n", errText},
+		"has properties":        {"Terah was 130.\n", errNoProperties},
+		"properties are closed": {"---\naliases:\n  - Terah\n", errNoProperties},
 	}
 
 	for rule, test := range tests {

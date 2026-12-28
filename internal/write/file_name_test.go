@@ -1,4 +1,4 @@
-package decisions
+package write
 
 import (
 	"testing"
@@ -19,6 +19,6 @@ func TestNewFileName(t *testing.T) {
 	}
 
 	for name, want := range tests {
-		assert.Equal(t, want, NewFileName(name), name)
+		assert.Equal(t, want, newFileName(name), name)
 	}
 }

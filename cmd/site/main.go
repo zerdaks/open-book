@@ -1,4 +1,4 @@
-// Command site checks the notes in vault, then writes the data of the site's pages
+// Command site loads the notes in vault, then writes the data of the site's pages
 // and maps. If the notes have a problem, it keeps the old files.
 //
 // Usage:
@@ -39,10 +39,6 @@ func run(args []string, stdout io.Writer, vault fs.FS, dir string) error {
 
 	all, err := notes.Load(vault)
 	if err != nil {
-		return fmt.Errorf("vault: %w", err)
-	}
-
-	if err = all.Check(); err != nil {
 		return fmt.Errorf("vault: %w", err)
 	}
 

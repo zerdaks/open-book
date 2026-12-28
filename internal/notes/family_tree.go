@@ -17,7 +17,7 @@ type Descendant struct {
 	Children []Descendant
 }
 
-// FamilyTree needs notes that passed Check: it never finishes on a loop.
+// FamilyTree never finishes if someone is their own ancestor.
 func (n *Notes) FamilyTree(person string) FamilyTree {
 	return FamilyTree{
 		Ancestors:   n.lineOfAncestors(person),

@@ -11,7 +11,6 @@ type Chapter struct {
 }
 
 type ChapterText struct {
-	Source          string // as written
 	Verses          []Verse
 	CrossReferences []CrossReference
 }

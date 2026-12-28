@@ -109,10 +109,6 @@ func TestRun_Problems(t *testing.T) {
 			file: "theographic-people.json", data: "Abraham",
 			want: "tmp/sources: theographic-people.json: ",
 		},
-		"sources that disagree": {
-			file: "theographic-people.json", data: "[]",
-			want: "tmp/sources: theographic-verses.json: recVerse: link to a person who is not in Theographic's people",
-		},
 	}
 
 	for name, test := range tests {

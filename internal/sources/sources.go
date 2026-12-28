@@ -2,14 +2,11 @@
 package sources
 
 import (
-	"errors"
 	"fmt"
 	"io/fs"
 
 	"github.com/zerdaks/open-book/internal/source"
 )
-
-var errUsedID = errors.New("ID is already used")
 
 // Sources holds every source's entries by ID, except the Bible text and the
 // cross-references.
@@ -110,7 +107,7 @@ func read[T any](folder fs.FS, name string, reader func([]byte) ([]T, error)) ([
 	return reader(data)
 }
 
-// readByID reads one file, and refuses an ID that two of its entries use.
+// readByID reads one file. If two of its entries use an ID, it keeps the later one.
 func readByID[T any](folder fs.FS, name string, reader func([]byte) ([]T, error), id func(T) string) (map[string]T, error) {
 	entries, err := read(folder, name, reader)
 	if err != nil {
@@ -120,10 +117,6 @@ func readByID[T any](folder fs.FS, name string, reader func([]byte) ([]T, error)
 	byID := make(map[string]T, len(entries))
 
 	for _, entry := range entries {
-		if _, ok := byID[id(entry)]; ok {
-			return nil, fmt.Errorf("%s: %w: %q", name, errUsedID, id(entry))
-		}
-
 		byID[id(entry)] = entry
 	}
 

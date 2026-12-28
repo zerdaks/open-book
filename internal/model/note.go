@@ -12,10 +12,9 @@ import (
 var (
 	errNote         = errors.New("front matter")
 	errNoProperties = errors.New(`no properties between two "---" lines`)
-	errText         = errors.New("text outside a chapter")
 )
 
-// LoadNote reads a note's whole file.
+// LoadNote reads a note's whole file. It leaves out text that is not in a chapter.
 func LoadNote[T any](schema Schema, file []byte) (*T, error) {
 	properties, text := split(file)
 	if properties == nil {
@@ -24,20 +23,12 @@ func LoadNote[T any](schema Schema, file []byte) (*T, error) {
 
 	var note T
 
-	chapter, isChapter := any(&note).(*Chapter)
-	if !isChapter && len(bytes.TrimSpace(text)) > 0 {
-		return nil, errText
-	}
-
 	if err := loadProperties(schema, properties, &note); err != nil {
 		return nil, fmt.Errorf("properties: %w", err)
 	}
 
-	if isChapter {
+	if chapter, ok := any(&note).(*Chapter); ok {
 		chapter.Text = readText(text)
-		if err := chapter.Text.Check(); err != nil {
-			return nil, fmt.Errorf("text: %w", err)
-		}
 	}
 
 	return &note, nil

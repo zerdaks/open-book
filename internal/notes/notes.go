@@ -1,4 +1,4 @@
-// Package notes loads the vault, follows its links and checks that its notes agree.
+// Package notes loads the vault and follows its links.
 package notes
 
 import (
@@ -43,8 +43,6 @@ func Load(vault fs.FS) (*Notes, error) {
 		Borders:  map[string]model.Border{},
 	}
 
-	files := map[string]string{} // by name
-
 	err = fs.WalkDir(vault, ".", func(file string, entry fs.DirEntry, err error) error {
 		if err != nil {
 			return err
@@ -63,15 +61,7 @@ func Load(vault fs.FS) (*Notes, error) {
 			return fmt.Errorf("reading note: %w", err)
 		}
 
-		note := newNoteFile(file)
-		note.sameName = files[note.name]
-		files[note.name] = file
-
-		if err := note.check(); err != nil {
-			return fmt.Errorf("%s: %w", file, err)
-		}
-
-		if err := notes.add(schemas, note, data); err != nil {
+		if err := notes.add(schemas, newNoteFile(file), data); err != nil {
 			return fmt.Errorf("%s: %w", file, err)
 		}
 
@@ -110,6 +100,7 @@ func LoadChapter(vault fs.FS, chapter bible.Chapter) (model.Chapter, error) {
 	return *note, nil
 }
 
+// add leaves out a note that is in none of these folders.
 func (n *Notes) add(schemas *model.Schemas, note noteFile, data []byte) error {
 	switch note.folder {
 	case "bible":
@@ -128,7 +119,7 @@ func (n *Notes) add(schemas *model.Schemas, note noteFile, data []byte) error {
 		return addNote(n.Borders, schemas.Border, note.name, data)
 	}
 
-	return errFolder
+	return nil
 }
 
 func addNote[T any](notes map[string]T, schema model.Schema, name string, data []byte) error {
@@ -143,17 +134,14 @@ func addNote[T any](notes map[string]T, schema model.Schema, name string, data [
 }
 
 type noteFile struct {
-	path     string // "people/abraham.md"
-	folder   string // "people"
-	name     string // "abraham"
-	sameName string // the path of another note with this name
+	folder string // "people"
+	name   string // "abraham"
 }
 
 func newNoteFile(file string) noteFile {
 	folder, _, _ := strings.Cut(file, "/")
 
 	return noteFile{
-		path:   file,
 		folder: folder,
 		name:   strings.TrimSuffix(path.Base(file), ".md"),
 	}

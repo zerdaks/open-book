@@ -11,7 +11,7 @@ func newPeople(_ *sources.Sources, allDecisions *decisions.Decisions, chapter bi
 	people := map[string]model.Person{}
 
 	for name := range allDecisions.PeopleIn(chapter) {
-		people[decisions.NewFileName(name)] = model.Person{}
+		people[newFileName(name)] = model.Person{}
 	}
 
 	return people, nil

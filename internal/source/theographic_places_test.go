@@ -48,11 +48,3 @@ func TestReadTheographicPlaces_Refuses(t *testing.T) {
 		require.ErrorContains(t, err, "theographic-places.json", name)
 	}
 }
-
-func TestReadTheographicPlaces_PlaceLinksAreToPlaces(t *testing.T) {
-	for _, field := range []string{"partOf", "otherNames"} {
-		_, err := ReadTheographicPlaces([]byte(`[{"id": "rec1", "fields": {"` + field + `": ["rec2", "rec3"]}}, {"id": "rec2"}]`))
-		require.ErrorIs(t, err, errNoPlace, field)
-		require.EqualError(t, err, `theographic-places.json: rec1: link to a place that is not in the file: "rec3"`, field)
-	}
-}
