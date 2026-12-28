@@ -54,6 +54,7 @@ lint:
     cd site && npm run check
     cd site && npx prettier --check src eslint.config.js astro.config.mjs vitest.config.ts
     git ls-files '*.sh' '*.bash' '*hooks/*' | xargs shellcheck
+    opa fmt --list --fail rules
 
 # Write the site's page data from the vault, then run the site locally
 [group('dev')]
