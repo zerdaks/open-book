@@ -40,7 +40,7 @@ flowchart TD
     S(Single-file validation<br/>JSON Schema and<br/>go-playground/<br/>validator) -.->|just check| D(Notes)
     S -.->|just check| C(Decisions)
     R(Cross-file validation<br/>OPA rules) -.->|just check| C
-    R -.->|just check| B(Brief)
+    B(Brief) -->|used by| R
     R -.->|just check| M(Field mappings)
 
     classDef artifact fill:#f5efe0,stroke:#b59f6b,color:#4a3f1f
