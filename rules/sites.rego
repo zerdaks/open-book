@@ -21,11 +21,4 @@ problem contains sprintf("%s: site must be one of %s", [name, concat(", ", sites
 openbible_ids(entry) := {entry.openbible}
 
 # Without an openbible of its own, a place has the ones its Theographic records link to.
-openbible_ids(entry) := ids if {
-	not entry.openbible
-	ids := {id |
-		some record in as_list(entry.theographic_id)
-		link := data.docs.briefs[_].brief.theographic.places[record].fields.openbible_uri
-		id := trim_prefix(link, "https://www.openbible.info/geo/ancient/")
-	}
-}
+openbible_ids(entry) := linked_openbible_ids(entry) if not entry.openbible
