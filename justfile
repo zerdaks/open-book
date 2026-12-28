@@ -15,6 +15,7 @@ install: githooks
     brew install betterleaks # the pre-push hook's secret scan
     brew install shellcheck # run by `just lint`
     brew install jq # run by .claude/hooks/openspec-summary.sh
+    brew install opa # checks data against rules
     brew install node # runs the site, its checks and its tests, and provides npm for openspec
     npm install -g @fission-ai/openspec
     go install github.com/mfridman/tparse@latest
@@ -91,3 +92,5 @@ write chapter:
 check:
     echo "{{RED}}{{BOLD}}Checking the vault and the decisions...{{RESET}}"
     go run ./cmd/check
+    opa eval --format raw --fail-defined --data rules 'data.checks.problem[_]' \
+      $(for file in docs/decisions/*.yaml internal/write/maps/*.yaml internal/model/*.yaml; do echo "--data $(echo ${file%.yaml} | tr / .):$file"; done)

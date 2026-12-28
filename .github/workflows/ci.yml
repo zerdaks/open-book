@@ -19,6 +19,7 @@ jobs:
         with:
           node-version: 26
       - uses: extractions/setup-just@v4
+      - uses: open-policy-agent/setup-opa@v2
       - run: |
           GOTOOLCHAIN=auto go install github.com/mfridman/tparse@latest
           curl -sSfL https://golangci-lint.run/install.sh | sh -s -- -b $(go env GOPATH)/bin v2.15.0
