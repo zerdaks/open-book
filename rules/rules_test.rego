@@ -48,6 +48,10 @@ cases := {
 		"decisions": [{"op": "replace", "path": "places/Ur (city)/site", "value": "mc9a69d"}],
 		"problem": "Ur (city): site must be one of a78592e, aa01373, m08a591, m240af5",
 	},
+	"skipped_everywhere": {
+		"decisions": [{"op": "add", "path": "skip/recH5aFqTzpwfDSRi", "value": "everywhere"}],
+		"problem": "Lot: recH5aFqTzpwfDSRi has an entry, but is skipped everywhere",
+	},
 	"unique_file_names": {
 		"decisions": [{"op": "add", "path": "places/Haran City", "value": {}}],
 		"problem": "haran-city.md is made by more than one entry: Haran (city) in genesis-11's places, Haran City in genesis-11's places",
