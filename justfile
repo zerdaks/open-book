@@ -88,10 +88,10 @@ write chapter: check
     echo "{{RED}}{{BOLD}}Writing {{chapter}}...{{RESET}}"
     go run ./cmd/write {{chapter}}
 
-# Check the vault and the decisions
+# Check the vault, the decisions and the maps
 [group('vault')]
 check:
-    echo "{{RED}}{{BOLD}}Checking the vault and the decisions...{{RESET}}"
+    echo "{{RED}}{{BOLD}}Checking the vault, the decisions and the maps...{{RESET}}"
     go run ./cmd/check
     opa eval --format raw --fail-defined --data rules 'data.checks.problem[_]' \
       $(for file in $(ls \
