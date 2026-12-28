@@ -12,13 +12,13 @@ import (
 	"github.com/zerdaks/open-book/internal/source"
 )
 
-func newEvents(document []byte, eventMap map[string][]string, inChapter map[string]source.TheographicEvent, allDecisions *decisions.Decisions, chapter bible.Chapter) (map[string]model.Event, error) {
+func newEvents(document []byte, eventMapping map[string][]string, inChapter map[string]source.TheographicEvent, allDecisions *decisions.Decisions, chapter bible.Chapter) (map[string]model.Event, error) {
 	events := map[string]model.Event{}
 
 	for name, event := range eventsIn(inChapter, allDecisions, chapter) {
 		ids := map[string][]string{"name": {name}, "theographic_id": event.TheographicID}
 
-		fields, err := mapFields(document, ids, eventMap)
+		fields, err := mapFields(document, ids, eventMapping)
 		if err != nil {
 			return nil, fmt.Errorf("%s: %w", name, err)
 		}

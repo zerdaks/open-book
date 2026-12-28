@@ -33,10 +33,10 @@ func TestNewGroups(t *testing.T) {
 	assert.Equal(t, map[string]model.Group{"chaldeans": {Wikidata: "Q1"}}, groups)
 }
 
-func TestGroupMap(t *testing.T) {
+func TestGroupMapping(t *testing.T) {
 	const chaldea = "Chaldea@Gen.11.28-Act"
 
-	maps, err := LoadMaps(os.DirFS("maps"))
+	mappings, err := LoadMappings(os.DirFS("mappings"))
 	require.NoError(t, err)
 
 	allDecisions, err := decisions.Load(os.DirFS("../../docs/decisions"))
@@ -68,7 +68,7 @@ func TestGroupMap(t *testing.T) {
 
 	ids := map[string][]string{"name": {"Chaldeans"}, "tipnr_id": {chaldea}}
 
-	fields, err := mapFields(document, ids, maps.Group)
+	fields, err := mapFields(document, ids, mappings.Group)
 	require.NoError(t, err)
 	assert.JSONEq(t, `{
 		"aliases": ["Chaldeans", "Chaldean", "Babylonian"],
@@ -82,7 +82,7 @@ func TestNewGroups_OnlyInTheographic(t *testing.T) {
 	chapter, err := bible.ParseChapter("matthew-10")
 	require.NoError(t, err)
 
-	maps, err := LoadMaps(os.DirFS("maps"))
+	mappings, err := LoadMappings(os.DirFS("mappings"))
 	require.NoError(t, err)
 
 	allDecisions := &decisions.Decisions{
@@ -95,7 +95,7 @@ func TestNewGroups_OnlyInTheographic(t *testing.T) {
 	}}}, allDecisions)
 	require.NoError(t, err)
 
-	groups, err := newGroups(document, maps.Group, allDecisions, chapter)
+	groups, err := newGroups(document, mappings.Group, allDecisions, chapter)
 	require.NoError(t, err)
 	assert.Equal(t, map[string]model.Group{
 		"apostles": {
@@ -110,7 +110,7 @@ func TestNewGroups_PartOf(t *testing.T) {
 	chapter, err := bible.ParseChapter("numbers-1")
 	require.NoError(t, err)
 
-	maps, err := LoadMaps(os.DirFS("maps"))
+	mappings, err := LoadMappings(os.DirFS("mappings"))
 	require.NoError(t, err)
 
 	allDecisions, err := decisions.Load(fstest.MapFS{"numbers-1.yaml": {Data: []byte(`
@@ -127,7 +127,7 @@ links:
 	document, err := newDocument(brief.Brief{}, allDecisions)
 	require.NoError(t, err)
 
-	groups, err := newGroups(document, maps.Group, allDecisions, chapter)
+	groups, err := newGroups(document, mappings.Group, allDecisions, chapter)
 	require.NoError(t, err)
 	assert.Equal(t, model.Link{Note: "nation-of-israel"}, groups["tribe-of-issachar"].PartOf)
 }

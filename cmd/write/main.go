@@ -32,14 +32,14 @@ import (
 var errUsage = errors.New("usage: write <chapter>")
 
 func main() {
-	if err := run(os.Args[1:], os.Stdout, os.DirFS("tmp/sources"), os.DirFS("docs/decisions"), os.DirFS("internal/write/maps"), "vault"); err != nil {
+	if err := run(os.Args[1:], os.Stdout, os.DirFS("tmp/sources"), os.DirFS("docs/decisions"), os.DirFS("internal/write/mappings"), "vault"); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
 }
 
 // run writes the chapter's notes into the vault in dir.
-func run(args []string, stdout io.Writer, sourcesFolder, decisionsFolder, mapsFolder fs.FS, dir string) error {
+func run(args []string, stdout io.Writer, sourcesFolder, decisionsFolder, mappingsFolder fs.FS, dir string) error {
 	if len(args) != 1 {
 		return errUsage
 	}
@@ -59,9 +59,9 @@ func run(args []string, stdout io.Writer, sourcesFolder, decisionsFolder, mapsFo
 		return fmt.Errorf("docs/decisions: %w", err)
 	}
 
-	maps, err := write.LoadMaps(mapsFolder)
+	mappings, err := write.LoadMappings(mappingsFolder)
 	if err != nil {
-		return fmt.Errorf("internal/write/maps: %w", err)
+		return fmt.Errorf("internal/write/mappings: %w", err)
 	}
 
 	current, err := notes.LoadChapter(os.DirFS(dir), chapter)
@@ -69,7 +69,7 @@ func run(args []string, stdout io.Writer, sourcesFolder, decisionsFolder, mapsFo
 		return fmt.Errorf("vault: %w", err)
 	}
 
-	made, err := write.NewNotes(allSources, allDecisions, maps, current, chapter)
+	made, err := write.NewNotes(allSources, allDecisions, mappings, current, chapter)
 	if err != nil {
 		return fmt.Errorf("%s: %w", chapter, err)
 	}

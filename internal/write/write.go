@@ -14,7 +14,7 @@ import (
 
 // NewNotes returns the chapter's notes. The chapter's current note, which has its
 // highlights, is empty if there is none yet.
-func NewNotes(allSources *sources.Sources, allDecisions *decisions.Decisions, maps Maps, current model.Chapter, chapter bible.Chapter) (*notes.Notes, error) {
+func NewNotes(allSources *sources.Sources, allDecisions *decisions.Decisions, mappings Mappings, current model.Chapter, chapter bible.Chapter) (*notes.Notes, error) {
 	chapterBrief := brief.New(allSources, chapter)
 
 	document, err := newDocument(chapterBrief, allDecisions)
@@ -32,15 +32,15 @@ func NewNotes(allSources *sources.Sources, allDecisions *decisions.Decisions, ma
 		return nil, fmt.Errorf("places: %w", err)
 	}
 
-	if made.Groups, err = newGroups(document, maps.Group, allDecisions, chapter); err != nil {
+	if made.Groups, err = newGroups(document, mappings.Group, allDecisions, chapter); err != nil {
 		return nil, fmt.Errorf("groups: %w", err)
 	}
 
-	if made.Events, err = newEvents(document, maps.Event, chapterBrief.Theographic.Events, allDecisions, chapter); err != nil {
+	if made.Events, err = newEvents(document, mappings.Event, chapterBrief.Theographic.Events, allDecisions, chapter); err != nil {
 		return nil, fmt.Errorf("events: %w", err)
 	}
 
-	if made.Periods, err = newPeriods(document, maps.Period, chapterBrief.Theographic.Events, allDecisions); err != nil {
+	if made.Periods, err = newPeriods(document, mappings.Period, chapterBrief.Theographic.Events, allDecisions); err != nil {
 		return nil, fmt.Errorf("periods: %w", err)
 	}
 

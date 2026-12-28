@@ -1,0 +1,49 @@
+package write
+
+import (
+	"fmt"
+	"io/fs"
+
+	"go.yaml.in/yaml/v3"
+)
+
+// Mappings holds the paths to each field of a note.
+type Mappings struct {
+	Group  map[string][]string
+	Event  map[string][]string
+	Period map[string][]string
+}
+
+func LoadMappings(folder fs.FS) (Mappings, error) {
+	group, err := loadMapping(folder, "group.yaml")
+	if err != nil {
+		return Mappings{}, err
+	}
+
+	event, err := loadMapping(folder, "event.yaml")
+	if err != nil {
+		return Mappings{}, err
+	}
+
+	period, err := loadMapping(folder, "period.yaml")
+	if err != nil {
+		return Mappings{}, err
+	}
+
+	return Mappings{Group: group, Event: event, Period: period}, nil
+}
+
+// loadMapping returns the paths to each field, by its name in the note.
+func loadMapping(folder fs.FS, file string) (map[string][]string, error) {
+	data, err := fs.ReadFile(folder, file)
+	if err != nil {
+		return nil, fmt.Errorf("reading mapping: %w", err)
+	}
+
+	var paths map[string][]string
+	if err := yaml.Unmarshal(data, &paths); err != nil {
+		return nil, fmt.Errorf("%s: %w", file, err)
+	}
+
+	return paths, nil
+}
