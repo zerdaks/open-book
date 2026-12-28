@@ -41,7 +41,7 @@ func NewNotes(chapterBrief brief.Brief, allDecisions *decisions.Decisions, mappi
 		return nil, fmt.Errorf("periods: %w", err)
 	}
 
-	if made.Chapters, err = newChapter(allDecisions, current, chapter); err != nil {
+	if made.Chapters, err = newChapter(document, mappings.Chapter, current, chapter); err != nil {
 		return nil, fmt.Errorf("chapter: %w", err)
 	}
 

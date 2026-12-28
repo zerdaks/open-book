@@ -1,0 +1,3 @@
+# The paths to the value of each field in a chapter's note.
+aliases:
+  - "[brief.chapter]" # a list, even with one name
