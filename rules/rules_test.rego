@@ -64,6 +64,10 @@ cases := {
 		"decisions": [{"op": "remove", "path": "events/Tower of Babel"}],
 		"problem": "genesis-11: verse 1: the event recy4o2BxavybTuX6 has no entry",
 	},
+	"verse_words": {
+		"decisions": [{"op": "replace", "path": "links/28", "value": [{"Haran": "Haran (son of Terah)"}, {"Terah": "Terah (son of Nahor)"}]}],
+		"problem": "genesis-11: verse 28: its text does not have these words in this order: Haran, Terah",
+	},
 	"mapping_fields": {
 		"mappings": [{"op": "add", "path": "event/loction", "value": []}],
 		"problem": "event mapping: no such field: loction",
