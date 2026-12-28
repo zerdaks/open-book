@@ -10,7 +10,6 @@ import (
 	"github.com/zerdaks/open-book/internal/decision"
 	"github.com/zerdaks/open-book/internal/decisions"
 	"github.com/zerdaks/open-book/internal/model"
-	"github.com/zerdaks/open-book/internal/sources"
 )
 
 func TestNewPeople(t *testing.T) {
@@ -22,7 +21,7 @@ func TestNewPeople(t *testing.T) {
 		Links:  map[string]map[int][]decision.Link{"genesis-11": {28: {{Words: "Haran", Name: "Haran (son of Terah)"}}}},
 	}
 
-	people, err := newPeople(&sources.Sources{}, allDecisions, chapter)
+	people, err := newPeople(allDecisions, chapter)
 	require.NoError(t, err)
 	assert.Equal(t, map[string]model.Person{"haran-son-of-terah": {}}, people)
 }

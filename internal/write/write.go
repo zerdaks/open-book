@@ -1,4 +1,4 @@
-// Package write makes a chapter's notes from the sources and the agent's decisions.
+// Package write makes a chapter's notes from its brief and the agent's decisions.
 package write
 
 import (
@@ -9,14 +9,11 @@ import (
 	"github.com/zerdaks/open-book/internal/decisions"
 	"github.com/zerdaks/open-book/internal/model"
 	"github.com/zerdaks/open-book/internal/notes"
-	"github.com/zerdaks/open-book/internal/sources"
 )
 
-// NewNotes returns the chapter's notes. The chapter's current note, which has its
+// NewNotes returns the notes of the brief's chapter. The chapter's current note, which has its
 // highlights, is empty if there is none yet.
-func NewNotes(allSources *sources.Sources, allDecisions *decisions.Decisions, mappings Mappings, current model.Chapter, chapter bible.Chapter) (*notes.Notes, error) {
-	chapterBrief := brief.New(allSources, chapter)
-
+func NewNotes(chapterBrief brief.Brief, allDecisions *decisions.Decisions, mappings Mappings, current model.Chapter, chapter bible.Chapter) (*notes.Notes, error) {
 	document, err := newDocument(chapterBrief, allDecisions)
 	if err != nil {
 		return nil, err
@@ -24,11 +21,11 @@ func NewNotes(allSources *sources.Sources, allDecisions *decisions.Decisions, ma
 
 	var made notes.Notes
 
-	if made.People, err = newPeople(allSources, allDecisions, chapter); err != nil {
+	if made.People, err = newPeople(allDecisions, chapter); err != nil {
 		return nil, fmt.Errorf("people: %w", err)
 	}
 
-	if made.Places, err = newPlaces(allSources, allDecisions, chapter); err != nil {
+	if made.Places, err = newPlaces(allDecisions, chapter); err != nil {
 		return nil, fmt.Errorf("places: %w", err)
 	}
 
@@ -44,7 +41,7 @@ func NewNotes(allSources *sources.Sources, allDecisions *decisions.Decisions, ma
 		return nil, fmt.Errorf("periods: %w", err)
 	}
 
-	if made.Chapters, err = newChapter(allSources, allDecisions, current, chapter); err != nil {
+	if made.Chapters, err = newChapter(allDecisions, current, chapter); err != nil {
 		return nil, fmt.Errorf("chapter: %w", err)
 	}
 

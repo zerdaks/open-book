@@ -1,7 +1,6 @@
 package main
 
 import (
-	"archive/zip"
 	"bytes"
 	"io/fs"
 	"os"
@@ -20,46 +19,18 @@ var mappings = os.DirFS("../../internal/write/mappings")
 
 const genesis12 = "---\naliases: [Genesis 12]\n---\n\n1 Then ==the LORD== said to Abram ^v1\n"
 
-// madeUp returns the source files, for one verse that names Abram.
-func madeUp(t *testing.T) fstest.MapFS {
-	t.Helper()
-
-	files := fstest.MapFS{}
-
-	for name, data := range map[string]string{
-		"bsb.txt":                        "Verse\tBerean Standard Bible\r\nGenesis 12:1\tThen the LORD said to Abram\r\n",
-		"theographic-people.json":        `[{"id": "recAbraham", "fields": {"name": "Abraham", "displayTitle": "Abraham"}}]`,
-		"theographic-places.json":        `[]`,
-		"theographic-people-groups.json": `[]`,
-		"theographic-events.json":        `[]`,
-		"theographic-verses.json":        `[{"id": "recVerse", "fields": {"osisRef": "Gen.12.1", "people": ["recAbraham"]}}]`,
-		"tipnr.txt":                      "\n$========== OTHER\nAbib@Exo.13.4-Est=H0024G\tA month\t\t\t\t\t>\t#Name of a month\tTime\n",
-		"geocoding-ancient.jsonl":        "",
-		"geocoding-modern.jsonl":         "",
-		"cross-references.zip":           zipped(t, "From Verse\tTo Verse\tVotes\n"),
-	} {
-		files[name] = &fstest.MapFile{Data: []byte(data)}
-	}
-
-	return files
-}
-
-// zipped returns the cross-references' archive.
-func zipped(t *testing.T, text string) string {
-	t.Helper()
-
-	var archive bytes.Buffer
-
-	writer := zip.NewWriter(&archive)
-
-	file, err := writer.Create("cross_references.txt")
-	require.NoError(t, err)
-
-	_, err = file.Write([]byte(text))
-	require.NoError(t, err)
-	require.NoError(t, writer.Close())
-
-	return archive.String()
+// madeUp returns the chapter's brief, for one verse that names Abram.
+func madeUp() fstest.MapFS {
+	return fstest.MapFS{"genesis-12.yaml": {Data: []byte(`
+brief:
+  chapter: Genesis 12
+  verses:
+    - number: "1"
+      text: Then the LORD said to Abram
+      names: {theographic: [recAbraham]}
+  theographic:
+    people: {recAbraham: {id: recAbraham, fields: {name: Abraham}}}
+`)}}
 }
 
 // newVault returns a vault that holds only Lot's note.
@@ -99,19 +70,19 @@ func TestRun(t *testing.T) {
 	var stdout bytes.Buffer
 
 	dir := newVault(t, "a bad note") // the vault's other notes are not read
-	require.NoError(t, run([]string{"genesis-12"}, &stdout, madeUp(t), fstest.MapFS{}, mappings, dir))
+	require.NoError(t, run([]string{"genesis-12"}, &stdout, madeUp(), fstest.MapFS{}, mappings, dir))
 	assert.Equal(t, dir+": notes: 0\n", stdout.String())
 	assert.Equal(t, map[string]string{"people/lot.md": "a bad note"}, contents(t, dir))
 }
 
 func TestRun_Problems(t *testing.T) {
 	tests := map[string]struct {
-		people, decisions, current string
-		want                       string
+		brief, decisions, current string
+		want                      string
 	}{
-		"a bad source": {
-			people: "Abraham",
-			want:   "tmp/sources: theographic-people.json: ",
+		"a bad brief": {
+			brief: "Abraham",
+			want:  "docs/briefs: genesis-12.yaml: ",
 		},
 		"bad decisions": {
 			decisions: "people: {Lot: {theographic_id: rec1, nickname: L}}",
@@ -125,9 +96,9 @@ func TestRun_Problems(t *testing.T) {
 
 	for name, test := range tests {
 		t.Run(name, func(t *testing.T) {
-			files := madeUp(t)
-			if test.people != "" {
-				files["theographic-people.json"].Data = []byte(test.people)
+			files := madeUp()
+			if test.brief != "" {
+				files["genesis-12.yaml"].Data = []byte(test.brief)
 			}
 
 			current := genesis12
@@ -149,8 +120,17 @@ func TestRun_Problems(t *testing.T) {
 	}
 }
 
+func TestRun_NoBrief(t *testing.T) {
+	dir := newVault(t, "Lot")
+
+	err := run([]string{"genesis-13"}, nil, madeUp(), fstest.MapFS{}, mappings, dir)
+	require.ErrorIs(t, err, fs.ErrNotExist)
+	require.ErrorContains(t, err, "docs/briefs: reading brief: open genesis-13.yaml: ")
+	assert.Equal(t, map[string]string{"people/lot.md": "Lot"}, contents(t, dir), "nothing is written")
+}
+
 func TestRun_BadMappings(t *testing.T) {
-	err := run([]string{"genesis-12"}, nil, madeUp(t), fstest.MapFS{}, fstest.MapFS{}, t.TempDir())
+	err := run([]string{"genesis-12"}, nil, madeUp(), fstest.MapFS{}, fstest.MapFS{}, t.TempDir())
 	require.ErrorContains(t, err, "internal/write/mappings: ")
 }
 
