@@ -23,14 +23,11 @@ type Event struct {
 // EventChoice settles a property where the sources disagree. An empty list leaves
 // the property out of the note.
 type EventChoice struct {
-	PartOf      []string `json:"part_of,omitzero"       yaml:"part_of"`
-	Participant []string `json:"participant,omitzero"   yaml:"participant"`
-	Location    []string `json:"location,omitzero"      yaml:"location"`
-	TimePeriod  []string `json:"time_period,omitzero"   yaml:"time_period"`
-	Follows     []string `json:"follows,omitzero"       yaml:"follows"`
-	PointInTime []string `json:"point_in_time,omitzero" yaml:"point_in_time"`
-	StartTime   []string `json:"start_time,omitzero"    yaml:"start_time"`
-	EndTime     []string `json:"end_time,omitzero"      yaml:"end_time"`
+	PartOf      []string `json:"part_of,omitzero"     yaml:"part_of"`
+	Participant []string `json:"participant,omitzero" yaml:"participant"`
+	Location    []string `json:"location,omitzero"    yaml:"location"`
+	TimePeriod  []string `json:"time_period,omitzero" yaml:"time_period"`
+	Follows     []string `json:"follows,omitzero"     yaml:"follows"`
 }
 
 // HasVersesIn returns true if any of the event's own verses are in the chapter. An event that is

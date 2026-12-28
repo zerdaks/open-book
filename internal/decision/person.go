@@ -15,8 +15,6 @@ type PersonChoice struct {
 	Mother       []string `json:"mother,omitzero"         yaml:"mother"`
 	Spouse       []string `json:"spouse,omitzero"         yaml:"spouse"`
 	Sibling      []string `json:"sibling,omitzero"        yaml:"sibling"`
-	DateOfBirth  []string `json:"date_of_birth,omitzero"  yaml:"date_of_birth"`
-	DateOfDeath  []string `json:"date_of_death,omitzero"  yaml:"date_of_death"`
 	PlaceOfBirth []string `json:"place_of_birth,omitzero" yaml:"place_of_birth"`
 	PlaceOfDeath []string `json:"place_of_death,omitzero" yaml:"place_of_death"`
 	MemberOf     []string `json:"member_of,omitzero"      yaml:"member_of"`

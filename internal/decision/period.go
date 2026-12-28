@@ -12,9 +12,6 @@ type Period struct {
 // PeriodChoice settles a property where the sources disagree. An empty list leaves
 // the property out of the note.
 type PeriodChoice struct {
-	Participant []string `json:"participant,omitzero"   yaml:"participant"`
-	Follows     []string `json:"follows,omitzero"       yaml:"follows"`
-	PointInTime []string `json:"point_in_time,omitzero" yaml:"point_in_time"`
-	StartTime   []string `json:"start_time,omitzero"    yaml:"start_time"`
-	EndTime     []string `json:"end_time,omitzero"      yaml:"end_time"`
+	Participant []string `json:"participant,omitzero" yaml:"participant"`
+	Follows     []string `json:"follows,omitzero"     yaml:"follows"`
 }

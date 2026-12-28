@@ -20,7 +20,7 @@ func TestEvent(t *testing.T) {
 			Location:      []string{"[[babylon]]", "[[shinar]]"},
 			TimePeriod:    "[[lifetime-of-shem]]",
 			Follows:       "[[flood]]",
-			Choose:        EventChoice{PointInTime: []string{}},
+			Choose:        EventChoice{Follows: []string{}},
 		},
 		"Covenant of the pieces": {
 			Wikipedia: "Covenant of the pieces",
