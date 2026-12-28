@@ -10,7 +10,7 @@ user reviews.
 The agent imports one chapter at a time. For Genesis 12, from the repository root:
 
 1. `just fetch` downloads the sources into `tmp/sources/`. Skip it if they are there.
-2. `just import genesis-12` writes the brief, `tmp/briefs/genesis-12.yaml`: each verse's
+2. `just import genesis-12` writes the brief, `docs/briefs/genesis-12.yaml`: each verse's
    text, the names and cross-references the sources record in it, and the record of
    every entity involved.
 3. Record the decisions in `docs/decisions/genesis-12.yaml` (see

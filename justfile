@@ -76,7 +76,7 @@ fetch:
     echo "{{RED}}{{BOLD}}Fetching sources...{{RESET}}"
     go run ./cmd/fetch
 
-# Gather what the sources say about one chapter, such as genesis-12, into tmp/briefs
+# Gather what the sources say about one chapter, such as genesis-12, into docs/briefs
 [group('vault')]
 import chapter:
     echo "{{RED}}{{BOLD}}Gathering {{chapter}}...{{RESET}}"
@@ -94,11 +94,10 @@ check:
     echo "{{RED}}{{BOLD}}Checking the vault, the decisions and the maps...{{RESET}}"
     go run ./cmd/check
     opa eval --format raw --fail-defined --data rules 'data.checks.problem[_]' \
-      $(for file in $(ls \
+      $(for file in \
+        docs/briefs/*.yaml \
         docs/decisions/*.yaml \
         internal/write/maps/*.yaml \
-        internal/model/*.yaml \
-        tmp/briefs/*.yaml \
-        2>/dev/null); do \
+        internal/model/*.yaml; do \
           echo "--data $(echo ${file%.yaml} | tr / .):$file"; \
       done)

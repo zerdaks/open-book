@@ -1,0 +1,3299 @@
+brief:
+  chapter: Genesis 11
+  verses:
+    - number: "1"
+      text: Now the whole world had one language and a common form of speech.
+      events:
+        - recy4o2BxavybTuX6
+      related_verses:
+        - from: Gen.11.1
+          to_first: Isa.19.18
+          to_last: Isa.19.18
+          votes: 2
+        - from: Gen.11.1
+          to_first: Acts.2.6
+          to_last: Acts.2.6
+          votes: 16
+        - from: Gen.11.1
+          to_first: Zeph.3.9
+          to_last: Zeph.3.9
+          votes: 16
+    - number: "2"
+      text: And as people journeyed eastward, they found a plain in the land of Shinar and settled there.
+      names:
+        tipnr:
+          - id: Babylon@Gen.10.10-Rev
+            names:
+              - name: Shinar
+                translations: ESV,NIV,KJV
+              - name: Babylon
+                translations: NIV,KJV
+      places:
+        theographic:
+          - rechl3VIoaKFb2C9f
+        openbible:
+          - af725b1
+      events:
+        - recy4o2BxavybTuX6
+      related_verses:
+        - from: Gen.11.2
+          to_first: Gen.14.1
+          to_last: Gen.14.1
+          votes: 6
+        - from: Gen.11.2
+          to_first: Gen.11.9
+          to_last: Gen.11.9
+          votes: 0
+        - from: Gen.11.2
+          to_first: Zech.5.11
+          to_last: Zech.5.11
+          votes: 5
+        - from: Gen.11.2
+          to_first: Gen.10.10
+          to_last: Gen.10.10
+          votes: 8
+        - from: Gen.11.2
+          to_first: Dan.1.2
+          to_last: Dan.1.2
+          votes: 8
+        - from: Gen.11.2
+          to_first: Gen.13.11
+          to_last: Gen.13.11
+          votes: 1
+        - from: Gen.11.2
+          to_first: Isa.11.11
+          to_last: Isa.11.11
+          votes: 5
+    - number: "3"
+      text: And they said to one another, “Come, let us make bricks and bake them thoroughly.” So they used brick instead of stone, and tar instead of mortar.
+      events:
+        - recy4o2BxavybTuX6
+      related_verses:
+        - from: Gen.11.3
+          to_first: Prov.1.11
+          to_last: Prov.1.11
+          votes: 2
+        - from: Gen.11.3
+          to_first: Exod.2.3
+          to_last: Exod.2.3
+          votes: 7
+        - from: Gen.11.3
+          to_first: Eccl.2.1
+          to_last: Eccl.2.1
+          votes: 2
+        - from: Gen.11.3
+          to_first: Isa.5.5
+          to_last: Isa.5.5
+          votes: 2
+        - from: Gen.11.3
+          to_first: Ps.64.5
+          to_last: Ps.64.5
+          votes: 2
+        - from: Gen.11.3
+          to_first: Gen.11.4
+          to_last: Gen.11.4
+          votes: 2
+        - from: Gen.11.3
+          to_first: Isa.41.6
+          to_last: Isa.41.7
+          votes: 3
+        - from: Gen.11.3
+          to_first: Jas.4.13
+          to_last: Jas.4.13
+          votes: 2
+        - from: Gen.11.3
+          to_first: Jas.5.1
+          to_last: Jas.5.1
+          votes: 4
+        - from: Gen.11.3
+          to_first: Heb.3.13
+          to_last: Heb.3.13
+          votes: 3
+        - from: Gen.11.3
+          to_first: Gen.11.7
+          to_last: Gen.11.7
+          votes: 2
+        - from: Gen.11.3
+          to_first: Isa.9.10
+          to_last: Isa.9.10
+          votes: 3
+        - from: Gen.11.3
+          to_first: Exod.1.14
+          to_last: Exod.1.14
+          votes: 8
+        - from: Gen.11.3
+          to_first: Heb.10.24
+          to_last: Heb.10.24
+          votes: 4
+        - from: Gen.11.3
+          to_first: Exod.5.7
+          to_last: Exod.5.18
+          votes: 3
+        - from: Gen.11.3
+          to_first: Isa.65.3
+          to_last: Isa.65.3
+          votes: 3
+        - from: Gen.11.3
+          to_first: Nah.3.14
+          to_last: Nah.3.14
+          votes: 4
+        - from: Gen.11.3
+          to_first: 2Sam.12.31
+          to_last: 2Sam.12.31
+          votes: 3
+        - from: Gen.11.3
+          to_first: Gen.14.10
+          to_last: Gen.14.10
+          votes: 9
+    - number: "4"
+      text: “Come,” they said, “let us build for ourselves a city with a tower that reaches to the heavens, that we may make a name for ourselves and not be scattered over the face of all the earth.”
+      events:
+        - recy4o2BxavybTuX6
+      related_verses:
+        - from: Gen.11.4
+          to_first: Deut.4.27
+          to_last: Deut.4.27
+          votes: 4
+        - from: Gen.11.4
+          to_first: Dan.4.11
+          to_last: Dan.4.11
+          votes: 4
+        - from: Gen.11.4
+          to_first: Luke.1.51
+          to_last: Luke.1.51
+          votes: 10
+        - from: Gen.11.4
+          to_first: Deut.9.1
+          to_last: Deut.9.1
+          votes: 8
+        - from: Gen.11.4
+          to_first: 2Sam.8.13
+          to_last: 2Sam.8.13
+          votes: 5
+        - from: Gen.11.4
+          to_first: Prov.10.7
+          to_last: Prov.10.7
+          votes: 6
+        - from: Gen.11.4
+          to_first: Ps.92.9
+          to_last: Ps.92.9
+          votes: 4
+        - from: Gen.11.4
+          to_first: Gen.11.8
+          to_last: Gen.11.9
+          votes: 4
+        - from: Gen.11.4
+          to_first: Ps.49.11
+          to_last: Ps.49.13
+          votes: 6
+        - from: Gen.11.4
+          to_first: Gen.6.4
+          to_last: Gen.6.4
+          votes: 4
+        - from: Gen.11.4
+          to_first: Deut.1.28
+          to_last: Deut.1.28
+          votes: 14
+        - from: Gen.11.4
+          to_first: Dan.4.30
+          to_last: Dan.4.30
+          votes: 7
+        - from: Gen.11.4
+          to_first: Dan.4.22
+          to_last: Dan.4.22
+          votes: 3
+        - from: Gen.11.4
+          to_first: John.5.44
+          to_last: John.5.44
+          votes: 13
+    - number: "5"
+      text: Then the LORD came down to see the city and the tower that the sons of men were building.
+      names:
+        theographic:
+          - reccZB8SVU5bEMcgo
+      events:
+        - recy4o2BxavybTuX6
+      related_verses:
+        - from: Gen.11.5
+          to_first: Ps.33.13
+          to_last: Ps.33.14
+          votes: 11
+        - from: Gen.11.5
+          to_first: Exod.3.8
+          to_last: Exod.3.8
+          votes: 2
+        - from: Gen.11.5
+          to_first: Heb.4.13
+          to_last: Heb.4.13
+          votes: 6
+        - from: Gen.11.5
+          to_first: Exod.19.18
+          to_last: Exod.19.18
+          votes: 2
+        - from: Gen.11.5
+          to_first: Gen.18.21
+          to_last: Gen.18.21
+          votes: 10
+        - from: Gen.11.5
+          to_first: Exod.19.11
+          to_last: Exod.19.11
+          votes: 5
+        - from: Gen.11.5
+          to_first: John.3.13
+          to_last: John.3.13
+          votes: 9
+        - from: Gen.11.5
+          to_first: Jer.23.23
+          to_last: Jer.23.24
+          votes: 6
+        - from: Gen.11.5
+          to_first: Ps.11.4
+          to_last: Ps.11.4
+          votes: 4
+        - from: Gen.11.5
+          to_first: Exod.19.20
+          to_last: Exod.19.20
+          votes: 4
+    - number: "6"
+      text: And the LORD said, “If they have begun to do this as one people speaking the same language, then nothing they devise will be beyond them.
+      names:
+        theographic:
+          - reccZB8SVU5bEMcgo
+      events:
+        - recy4o2BxavybTuX6
+      related_verses:
+        - from: Gen.11.6
+          to_first: Ps.2.1
+          to_last: Ps.2.4
+          votes: 13
+        - from: Gen.11.6
+          to_first: Gen.6.5
+          to_last: Gen.6.5
+          votes: 5
+        - from: Gen.11.6
+          to_first: Gen.9.19
+          to_last: Gen.9.19
+          votes: 5
+        - from: Gen.11.6
+          to_first: Judg.10.14
+          to_last: Judg.10.14
+          votes: 1
+        - from: Gen.11.6
+          to_first: Gen.3.22
+          to_last: Gen.3.22
+          votes: 8
+        - from: Gen.11.6
+          to_first: Luke.1.51
+          to_last: Luke.1.51
+          votes: 6
+        - from: Gen.11.6
+          to_first: 1Kgs.18.27
+          to_last: 1Kgs.18.27
+          votes: 0
+        - from: Gen.11.6
+          to_first: Eccl.11.9
+          to_last: Eccl.11.9
+          votes: 6
+        - from: Gen.11.6
+          to_first: Gen.8.21
+          to_last: Gen.8.21
+          votes: 4
+        - from: Gen.11.6
+          to_first: Acts.17.26
+          to_last: Acts.17.26
+          votes: 2
+        - from: Gen.11.6
+          to_first: Gen.11.1
+          to_last: Gen.11.1
+          votes: 8
+    - number: "7"
+      text: Come, let Us go down and confuse their language, so that they will not understand one another’s speech.”
+      events:
+        - recy4o2BxavybTuX6
+      related_verses:
+        - from: Gen.11.7
+          to_first: 1Cor.14.23
+          to_last: 1Cor.14.23
+          votes: 4
+        - from: Gen.11.7
+          to_first: Gen.1.26
+          to_last: Gen.1.26
+          votes: 8
+        - from: Gen.11.7
+          to_first: Gen.11.5
+          to_last: Gen.11.5
+          votes: 2
+        - from: Gen.11.7
+          to_first: Acts.2.4
+          to_last: Acts.2.11
+          votes: 4
+        - from: Gen.11.7
+          to_first: Gen.3.22
+          to_last: Gen.3.22
+          votes: 3
+        - from: Gen.11.7
+          to_first: Jer.5.15
+          to_last: Jer.5.15
+          votes: 3
+        - from: Gen.11.7
+          to_first: Gen.10.32
+          to_last: Gen.10.32
+          votes: 1
+        - from: Gen.11.7
+          to_first: Gen.10.20
+          to_last: Gen.10.20
+          votes: 2
+        - from: Gen.11.7
+          to_first: Gen.10.5
+          to_last: Gen.10.5
+          votes: 1
+        - from: Gen.11.7
+          to_first: Ps.2.4
+          to_last: Ps.2.4
+          votes: 3
+        - from: Gen.11.7
+          to_first: Job.12.20
+          to_last: Job.12.20
+          votes: 3
+        - from: Gen.11.7
+          to_first: Deut.28.49
+          to_last: Deut.28.49
+          votes: 3
+        - from: Gen.11.7
+          to_first: 1Cor.14.2
+          to_last: 1Cor.14.11
+          votes: 5
+        - from: Gen.11.7
+          to_first: Ps.55.9
+          to_last: Ps.55.9
+          votes: 7
+        - from: Gen.11.7
+          to_first: Isa.6.8
+          to_last: Isa.6.8
+          votes: 2
+        - from: Gen.11.7
+          to_first: Job.5.12
+          to_last: Job.5.13
+          votes: 8
+        - from: Gen.11.7
+          to_first: Gen.42.23
+          to_last: Gen.42.23
+          votes: 4
+        - from: Gen.11.7
+          to_first: Ps.33.10
+          to_last: Ps.33.10
+          votes: 11
+    - number: "8"
+      text: So the LORD scattered them from there over the face of all the earth, and they stopped building the city.
+      names:
+        theographic:
+          - reccZB8SVU5bEMcgo
+      events:
+        - recy4o2BxavybTuX6
+      related_verses:
+        - from: Gen.11.8
+          to_first: Gen.11.4
+          to_last: Gen.11.4
+          votes: 2
+        - from: Gen.11.8
+          to_first: Luke.1.51
+          to_last: Luke.1.51
+          votes: 13
+        - from: Gen.11.8
+          to_first: Gen.11.9
+          to_last: Gen.11.9
+          votes: 2
+        - from: Gen.11.8
+          to_first: Deut.32.8
+          to_last: Deut.32.8
+          votes: 5
+        - from: Gen.11.8
+          to_first: Gen.10.25
+          to_last: Gen.10.25
+          votes: 6
+        - from: Gen.11.8
+          to_first: Gen.10.32
+          to_last: Gen.10.32
+          votes: 5
+        - from: Gen.11.8
+          to_first: Gen.49.7
+          to_last: Gen.49.7
+          votes: 1
+    - number: "9"
+      text: That is why it is called Babel, for there the LORD confused the language of the whole world, and from that place the LORD scattered them over the face of all the earth.
+      names:
+        tipnr:
+          - id: Babylon@Gen.10.10-Rev
+            names:
+              - name: Babel
+                translations: ESV,NIV,KJV
+              - name: Babylon
+                translations: NIV
+        theographic:
+          - reccZB8SVU5bEMcgo
+      places:
+        theographic:
+          - recO7At5WvGRe0Xsu
+        openbible:
+          - ab8fdbc
+      events:
+        - recy4o2BxavybTuX6
+      related_verses:
+        - from: Gen.11.9
+          to_first: 1Cor.14.23
+          to_last: 1Cor.14.23
+          votes: 7
+        - from: Gen.11.9
+          to_first: Gen.10.5
+          to_last: Gen.10.5
+          votes: 10
+        - from: Gen.11.9
+          to_first: Gen.10.25
+          to_last: Gen.10.25
+          votes: 5
+        - from: Gen.11.9
+          to_first: Gen.10.20
+          to_last: Gen.10.20
+          votes: 9
+        - from: Gen.11.9
+          to_first: Acts.17.26
+          to_last: Acts.17.26
+          votes: 9
+        - from: Gen.11.9
+          to_first: Gen.10.10
+          to_last: Gen.10.10
+          votes: 10
+        - from: Gen.11.9
+          to_first: Isa.13.1
+          to_last: Isa.13.14
+          votes: 3
+        - from: Gen.11.9
+          to_first: Jer.50.1
+          to_last: Jer.50.46
+          votes: 4
+        - from: Gen.11.9
+          to_first: Gen.10.31
+          to_last: Gen.10.32
+          votes: 3
+    - number: "10"
+      text: This is the account of Shem. Two years after the flood, when Shem was 100 years old, he became the father of Arphaxad.
+      names:
+        tipnr:
+          - id: Arpachshad@Gen.10.22-Luk
+            names:
+              - name: Arpachshad
+                translations: ESV
+              - name: Arphaxad
+                translations: NIV,KJV
+          - id: Shem@Gen.5.32-Luk
+            names:
+              - name: Shem
+            occurrence: a
+          - id: Shem@Gen.5.32-Luk
+            names:
+              - name: Shem
+            occurrence: b
+        theographic:
+          - recOCbR2kuXoxyvkq
+          - recDncefA67SnXVsu
+      events:
+        - recxg4gEuXG5R6PUZ
+        - rec7uQ8Nhf6h5zdfj
+      related_verses:
+        - from: Gen.11.10
+          to_first: 1Chr.1.17
+          to_last: 1Chr.1.27
+          votes: 3
+        - from: Gen.11.10
+          to_first: Gen.11.27
+          to_last: Gen.11.27
+          votes: 2
+        - from: Gen.11.10
+          to_first: Luke.3.34
+          to_last: Luke.3.36
+          votes: 2
+        - from: Gen.11.10
+          to_first: Gen.10.21
+          to_last: Gen.10.22
+          votes: 2
+    - number: "11"
+      text: And after he had become the father of Arphaxad, Shem lived 500 years and had other sons and daughters.
+      names:
+        tipnr:
+          - id: Arpachshad@Gen.10.22-Luk
+            names:
+              - name: Arpachshad
+                translations: ESV
+              - name: Arphaxad
+                translations: NIV,KJV
+          - id: Shem@Gen.5.32-Luk
+            names:
+              - name: Shem
+        theographic:
+          - recOCbR2kuXoxyvkq
+          - recDncefA67SnXVsu
+      events:
+        - recxg4gEuXG5R6PUZ
+        - recTZ4anILXT9AMbx
+      related_verses:
+        - from: Gen.11.11
+          to_first: Ps.127.3
+          to_last: Ps.127.4
+          votes: 2
+        - from: Gen.11.11
+          to_first: Ps.128.3
+          to_last: Ps.128.4
+          votes: 2
+        - from: Gen.11.11
+          to_first: Gen.9.7
+          to_last: Gen.9.7
+          votes: 3
+        - from: Gen.11.11
+          to_first: Gen.5.4
+          to_last: Gen.5.32
+          votes: 2
+        - from: Gen.11.11
+          to_first: Gen.1.28
+          to_last: Gen.1.28
+          votes: 2
+        - from: Gen.11.11
+          to_first: Ps.144.12
+          to_last: Ps.144.12
+          votes: 2
+    - number: "12"
+      text: When Arphaxad was 35 years old, he became the father of Shelah.
+      names:
+        tipnr:
+          - id: Arpachshad@Gen.10.22-Luk
+            names:
+              - name: Arpachshad
+                translations: ESV
+              - name: Arphaxad
+                translations: NIV,KJV
+          - id: Shelah@Gen.10.24-Luk
+            names:
+              - name: Shelah
+                translations: ESV,NIV,KJV
+              - name: Salah
+                translations: KJV
+        theographic:
+          - recDncefA67SnXVsu
+          - recMoCCDPVw5IzYq8
+      events:
+        - recQDMfXnyQKhXj01
+        - recN97j5QCkdCwVOC
+      related_verses:
+        - from: Gen.11.12
+          to_first: Luke.3.36
+          to_last: Luke.3.36
+          votes: 2
+    - number: "13"
+      text: And after he had become the father of Shelah, Arphaxad lived 403 years and had other sons and daughters.
+      names:
+        tipnr:
+          - id: Arpachshad@Gen.10.22-Luk
+            names:
+              - name: Arpachshad
+                translations: ESV
+              - name: Arphaxad
+                translations: NIV,KJV
+          - id: Shelah@Gen.10.24-Luk
+            names:
+              - name: Shelah
+                translations: ESV,NIV,KJV
+              - name: Salah
+                translations: KJV
+        theographic:
+          - recDncefA67SnXVsu
+          - recMoCCDPVw5IzYq8
+      events:
+        - recQDMfXnyQKhXj01
+        - reciSatPkxfnd664i
+    - number: "14"
+      text: When Shelah was 30 years old, he became the father of Eber.
+      names:
+        tipnr:
+          - id: Eber@Gen.10.21-Luk
+            names:
+              - name: Eber
+                translations: ESV,NIV,KJV
+          - id: Shelah@Gen.10.24-Luk
+            names:
+              - name: Shelah
+                translations: ESV,NIV,KJV
+              - name: Salah
+                translations: KJV
+        theographic:
+          - recMoCCDPVw5IzYq8
+          - recRO35quNb37mHVy
+      events:
+        - rectmsC3P5l7oRNpD
+        - rec1JFgGFGfK07blt
+    - number: "15"
+      text: And after he had become the father of Eber, Shelah lived 403 years and had other sons and daughters.
+      names:
+        tipnr:
+          - id: Eber@Gen.10.21-Luk
+            names:
+              - name: Eber
+                translations: ESV,NIV,KJV
+          - id: Shelah@Gen.10.24-Luk
+            names:
+              - name: Shelah
+                translations: ESV,NIV,KJV
+              - name: Salah
+                translations: KJV
+        theographic:
+          - recMoCCDPVw5IzYq8
+          - recRO35quNb37mHVy
+      events:
+        - rectmsC3P5l7oRNpD
+        - recefHHfdDlITHHsH
+    - number: "16"
+      text: When Eber was 34 years old, he became the father of Peleg.
+      names:
+        tipnr:
+          - id: Eber@Gen.10.21-Luk
+            names:
+              - name: Eber
+                translations: ESV,NIV,KJV
+          - id: Peleg@Gen.10.25-Luk
+            names:
+              - name: Peleg
+        theographic:
+          - recRO35quNb37mHVy
+          - recIkDyjqErbTqdt0
+      events:
+        - rec3cw1D7e1QItoGc
+        - recsQpAQgJcwaSk9l
+      related_verses:
+        - from: Gen.11.16
+          to_first: Gen.10.21
+          to_last: Gen.10.21
+          votes: 2
+        - from: Gen.11.16
+          to_first: Gen.10.25
+          to_last: Gen.10.25
+          votes: 2
+        - from: Gen.11.16
+          to_first: Luke.3.35
+          to_last: Luke.3.35
+          votes: 2
+        - from: Gen.11.16
+          to_first: Num.24.24
+          to_last: Num.24.24
+          votes: 2
+        - from: Gen.11.16
+          to_first: 1Chr.1.19
+          to_last: 1Chr.1.19
+          votes: 2
+    - number: "17"
+      text: And after he had become the father of Peleg, Eber lived 430 years and had other sons and daughters.
+      names:
+        tipnr:
+          - id: Eber@Gen.10.21-Luk
+            names:
+              - name: Eber
+                translations: ESV,NIV,KJV
+          - id: Peleg@Gen.10.25-Luk
+            names:
+              - name: Peleg
+        theographic:
+          - recRO35quNb37mHVy
+          - recIkDyjqErbTqdt0
+      events:
+        - rec3cw1D7e1QItoGc
+        - rec6BqgiWIs1ADP6z
+    - number: "18"
+      text: When Peleg was 30 years old, he became the father of Reu.
+      names:
+        tipnr:
+          - id: Peleg@Gen.10.25-Luk
+            names:
+              - name: Peleg
+          - id: Reu@Gen.11.18-Luk
+            names:
+              - name: Reu
+        theographic:
+          - recIkDyjqErbTqdt0
+          - recmCYRmiSdCy63Fc
+      events:
+        - recFXC4GpemMuhURF
+        - recO9NRftpoIMlYmr
+      related_verses:
+        - from: Gen.11.18
+          to_first: Luke.3.35
+          to_last: Luke.3.35
+          votes: 2
+    - number: "19"
+      text: And after he had become the father of Reu, Peleg lived 209 years and had other sons and daughters.
+      names:
+        tipnr:
+          - id: Peleg@Gen.10.25-Luk
+            names:
+              - name: Peleg
+          - id: Reu@Gen.11.18-Luk
+            names:
+              - name: Reu
+        theographic:
+          - recIkDyjqErbTqdt0
+          - recmCYRmiSdCy63Fc
+      events:
+        - recFXC4GpemMuhURF
+        - recyn98EnxpfPAaEq
+    - number: "20"
+      text: When Reu was 32 years old, he became the father of Serug.
+      names:
+        tipnr:
+          - id: Reu@Gen.11.18-Luk
+            names:
+              - name: Reu
+          - id: Serug@Gen.11.20-Luk
+            names:
+              - name: Serug
+        theographic:
+          - recmCYRmiSdCy63Fc
+          - rec5I7GZ9sLwh0hI2
+      events:
+        - recZegzr6mX3DH8vc
+        - recfX4yWDQUMG8Oqh
+      related_verses:
+        - from: Gen.11.20
+          to_first: Luke.3.35
+          to_last: Luke.3.35
+          votes: 3
+    - number: "21"
+      text: And after he had become the father of Serug, Reu lived 207 years and had other sons and daughters.
+      names:
+        tipnr:
+          - id: Reu@Gen.11.18-Luk
+            names:
+              - name: Reu
+          - id: Serug@Gen.11.20-Luk
+            names:
+              - name: Serug
+        theographic:
+          - recmCYRmiSdCy63Fc
+          - rec5I7GZ9sLwh0hI2
+      events:
+        - recZegzr6mX3DH8vc
+        - rec8LzDmLtoQ5PD6q
+    - number: "22"
+      text: When Serug was 30 years old, he became the father of Nahor.
+      names:
+        tipnr:
+          - id: Nahor@Gen.11.22-Luk
+            names:
+              - name: Nahor
+                translations: ESV,NIV,KJV
+              - name: Nachor
+                translations: KJV
+          - id: Serug@Gen.11.20-Luk
+            names:
+              - name: Serug
+        theographic:
+          - rec5I7GZ9sLwh0hI2
+          - recyVuQvM4Ue7gOd4
+      events:
+        - recLx9SIvsFEIJgVo
+        - rec1LWfxUiRxxCrbn
+      related_verses:
+        - from: Gen.11.22
+          to_first: Josh.24.2
+          to_last: Josh.24.2
+          votes: 2
+    - number: "23"
+      text: And after he had become the father of Nahor, Serug lived 200 years and had other sons and daughters.
+      names:
+        tipnr:
+          - id: Nahor@Gen.11.22-Luk
+            names:
+              - name: Nahor
+                translations: ESV,NIV,KJV
+              - name: Nachor
+                translations: KJV
+          - id: Serug@Gen.11.20-Luk
+            names:
+              - name: Serug
+        theographic:
+          - rec5I7GZ9sLwh0hI2
+          - recyVuQvM4Ue7gOd4
+      events:
+        - recLx9SIvsFEIJgVo
+        - rechmkETHJXlw66eb
+    - number: "24"
+      text: When Nahor was 29 years old, he became the father of Terah.
+      names:
+        tipnr:
+          - id: Nahor@Gen.11.22-Luk
+            names:
+              - name: Nahor
+                translations: ESV,NIV,KJV
+              - name: Nachor
+                translations: KJV
+          - id: Terah@Gen.11.24-Luk
+            names:
+              - name: Terah
+        theographic:
+          - recyVuQvM4Ue7gOd4
+          - recXBYSWubfkpqNQm
+      events:
+        - recIfpeMJFEOdSQhh
+        - recePREjv2zZ8Esoo
+      related_verses:
+        - from: Gen.11.24
+          to_first: Luke.3.34
+          to_last: Luke.3.34
+          votes: 3
+        - from: Gen.11.24
+          to_first: Josh.24.2
+          to_last: Josh.24.2
+          votes: 2
+    - number: "25"
+      text: And after he had become the father of Terah, Nahor lived 119 years and had other sons and daughters.
+      names:
+        tipnr:
+          - id: Nahor@Gen.11.22-Luk
+            names:
+              - name: Nahor
+                translations: ESV,NIV,KJV
+              - name: Nachor
+                translations: KJV
+          - id: Terah@Gen.11.24-Luk
+            names:
+              - name: Terah
+        theographic:
+          - recyVuQvM4Ue7gOd4
+          - recXBYSWubfkpqNQm
+      events:
+        - recIfpeMJFEOdSQhh
+        - rec118tvZQItG2hEI
+    - number: "26"
+      text: When Terah was 70 years old, he became the father of Abram, Nahor, and Haran.
+      names:
+        tipnr:
+          - id: Abraham@Gen.11.26-1Pe
+            names:
+              - name: Abram
+          - id: Haran@Gen.11.26-
+            names:
+              - name: Haran
+          - id: Nahor@Gen.11.26-
+            names:
+              - name: Nahor
+          - id: Terah@Gen.11.24-Luk
+            names:
+              - name: Terah
+        theographic:
+          - recXBYSWubfkpqNQm
+          - reccdFYIq50NyxNej
+          - reco9eltuMG5wxarS
+          - recAZ1svRqs8DDACR
+      events:
+        - recB5Rg7JlgsMcPyq
+        - recXveJRjCtPNMLqs
+      related_verses:
+        - from: Gen.11.26
+          to_first: Gen.12.4
+          to_last: Gen.12.5
+          votes: 3
+        - from: Gen.11.26
+          to_first: Gen.29.4
+          to_last: Gen.29.5
+          votes: 1
+        - from: Gen.11.26
+          to_first: Gen.22.20
+          to_last: Gen.22.24
+          votes: 2
+        - from: Gen.11.26
+          to_first: 1Chr.1.26
+          to_last: 1Chr.1.27
+          votes: 3
+        - from: Gen.11.26
+          to_first: Josh.24.2
+          to_last: Josh.24.2
+          votes: 5
+    - number: "27"
+      text: This is the account of Terah. Terah became the father of Abram, Nahor, and Haran. And Haran became the father of Lot.
+      names:
+        tipnr:
+          - id: Abraham@Gen.11.26-1Pe
+            names:
+              - name: Abram
+          - id: Haran@Gen.11.26-
+            names:
+              - name: Haran
+            occurrence: a
+          - id: Haran@Gen.11.26-
+            names:
+              - name: Haran
+            occurrence: b
+          - id: Lot@Gen.11.27-2Pe
+            names:
+              - name: Lot
+          - id: Nahor@Gen.11.26-
+            names:
+              - name: Nahor
+          - id: Terah@Gen.11.24-Luk
+            names:
+              - name: Terah
+            occurrence: a
+          - id: Terah@Gen.11.24-Luk
+            names:
+              - name: Terah
+            occurrence: b
+        theographic:
+          - recXBYSWubfkpqNQm
+          - reccdFYIq50NyxNej
+          - reco9eltuMG5wxarS
+          - recAZ1svRqs8DDACR
+          - recH5aFqTzpwfDSRi
+      events:
+        - recB5Rg7JlgsMcPyq
+        - recXveJRjCtPNMLqs
+      related_verses:
+        - from: Gen.11.27
+          to_first: Gen.11.31
+          to_last: Gen.11.31
+          votes: 4
+        - from: Gen.11.27
+          to_first: Gen.13.1
+          to_last: Gen.13.11
+          votes: 2
+        - from: Gen.11.27
+          to_first: Gen.19.1
+          to_last: Gen.19.29
+          votes: 2
+        - from: Gen.11.27
+          to_first: 2Pet.2.7
+          to_last: 2Pet.2.7
+          votes: 3
+        - from: Gen.11.27
+          to_first: Gen.14.12
+          to_last: Gen.14.12
+          votes: 4
+        - from: Gen.11.27
+          to_first: Gen.12.4
+          to_last: Gen.12.4
+          votes: 4
+    - number: "28"
+      text: During his father Terah’s lifetime, Haran died in his native land, in Ur of the Chaldeans.
+      names:
+        tipnr:
+          - id: Chaldea@Gen.11.28-Act
+            names:
+              - name: Chaldea
+                translations: ESV,NIV,KJV
+              - name: Chaldean
+                translations: ESV,NIV,KJV
+              - name: Babylon
+                translations: NIV
+              - name: Babylonian
+                translations: NIV
+              - name: Chaldee
+                translations: KJV
+          - id: Haran@Gen.11.26-
+            names:
+              - name: Haran
+          - id: Terah@Gen.11.24-Luk
+            names:
+              - name: Terah
+          - id: Ur@Gen.11.28-Neh
+            names:
+              - name: Ur
+        theographic:
+          - recAZ1svRqs8DDACR
+          - recXBYSWubfkpqNQm
+      places:
+        theographic:
+          - recgQtoCtBjbsPwAw
+        openbible:
+          - a32a4f8
+          - a6cf75c
+      events:
+        - recB5Rg7JlgsMcPyq
+      related_verses:
+        - from: Gen.11.28
+          to_first: Acts.7.2
+          to_last: Acts.7.4
+          votes: 2
+        - from: Gen.11.28
+          to_first: Gen.11.31
+          to_last: Gen.11.31
+          votes: 2
+        - from: Gen.11.28
+          to_first: Gen.15.7
+          to_last: Gen.15.7
+          votes: 3
+        - from: Gen.11.28
+          to_first: Neh.9.7
+          to_last: Neh.9.7
+          votes: 2
+    - number: "29"
+      text: And Abram and Nahor took wives for themselves. Abram’s wife was named Sarai, and Nahor’s wife was named Milcah; she was the daughter of Haran, who was the father of both Milcah and Iscah.
+      names:
+        tipnr:
+          - id: Abraham@Gen.11.26-1Pe
+            names:
+              - name: Abram
+            occurrence: a
+          - id: Abraham@Gen.11.26-1Pe
+            names:
+              - name: Abram
+            occurrence: b
+          - id: Haran@Gen.11.26-
+            names:
+              - name: Haran
+          - id: Iscah@Gen.11.29
+            names:
+              - name: Iscah
+                translations: ESV,KJV
+              - name: Iskah
+                translations: NIV
+          - id: Milcah@Gen.11.29-
+            names:
+              - name: Milcah
+                translations: ESV,KJV
+              - name: Milkah
+                translations: NIV
+            occurrence: a
+          - id: Milcah@Gen.11.29-
+            names:
+              - name: Milcah
+                translations: ESV,KJV
+              - name: Milkah
+                translations: NIV
+            occurrence: b
+          - id: Nahor@Gen.11.26-
+            names:
+              - name: Nahor
+            occurrence: a
+          - id: Nahor@Gen.11.26-
+            names:
+              - name: Nahor
+            occurrence: b
+          - id: Sarah@Gen.11.29-1Pe
+            names:
+              - name: Sarai
+        theographic:
+          - reccdFYIq50NyxNej
+          - reco9eltuMG5wxarS
+          - rechda7WMDuW1jBTq
+          - recu1NkHTdTZhdbo7
+          - recAZ1svRqs8DDACR
+          - recTm23wkG8napV5L
+      related_verses:
+        - from: Gen.11.29
+          to_first: Gen.17.15
+          to_last: Gen.17.15
+          votes: 5
+        - from: Gen.11.29
+          to_first: Gen.24.15
+          to_last: Gen.24.15
+          votes: 3
+        - from: Gen.11.29
+          to_first: Gen.20.12
+          to_last: Gen.20.12
+          votes: 3
+        - from: Gen.11.29
+          to_first: Gen.22.20
+          to_last: Gen.22.20
+          votes: 5
+    - number: "30"
+      text: But Sarai was barren; she had no children.
+      names:
+        tipnr:
+          - id: Sarah@Gen.11.29-1Pe
+            names:
+              - name: Sarai
+        theographic:
+          - rechda7WMDuW1jBTq
+      related_verses:
+        - from: Gen.11.30
+          to_first: Luke.1.7
+          to_last: Luke.1.7
+          votes: 2
+        - from: Gen.11.30
+          to_first: Judg.13.2
+          to_last: Judg.13.2
+          votes: 2
+        - from: Gen.11.30
+          to_first: Ps.113.9
+          to_last: Ps.113.9
+          votes: 2
+        - from: Gen.11.30
+          to_first: Gen.15.2
+          to_last: Gen.15.3
+          votes: 2
+        - from: Gen.11.30
+          to_first: Luke.1.36
+          to_last: Luke.1.36
+          votes: 2
+        - from: Gen.11.30
+          to_first: Gen.30.1
+          to_last: Gen.30.2
+          votes: 2
+        - from: Gen.11.30
+          to_first: 1Sam.1.2
+          to_last: 1Sam.1.2
+          votes: 2
+        - from: Gen.11.30
+          to_first: Gen.29.31
+          to_last: Gen.29.31
+          votes: 2
+        - from: Gen.11.30
+          to_first: Gen.25.21
+          to_last: Gen.25.21
+          votes: 2
+        - from: Gen.11.30
+          to_first: Gen.16.1
+          to_last: Gen.16.2
+          votes: 2
+        - from: Gen.11.30
+          to_first: Gen.21.1
+          to_last: Gen.21.2
+          votes: 2
+        - from: Gen.11.30
+          to_first: Gen.18.11
+          to_last: Gen.18.12
+          votes: 2
+    - number: "31"
+      text: And Terah took his son Abram, his grandson Lot son of Haran, and his daughter-in-law Sarai the wife of Abram, and they set out from Ur of the Chaldeans for the land of Canaan. But when they arrived in Haran, they settled there.
+      names:
+        tipnr:
+          - id: Abraham@Gen.11.26-1Pe
+            names:
+              - name: Abram
+            occurrence: a
+          - id: Abraham@Gen.11.26-1Pe
+            names:
+              - name: Abram
+            occurrence: b
+          - id: Canaan@Gen.10.18-Act
+            names:
+              - name: Canaan
+                translations: ESV,NIV,KJV
+              - name: Canaanite
+                translations: ESV,NIV
+          - id: Chaldea@Gen.11.28-Act
+            names:
+              - name: Chaldea
+                translations: ESV,NIV,KJV
+              - name: Chaldean
+                translations: ESV,NIV,KJV
+              - name: Babylon
+                translations: NIV
+              - name: Babylonian
+                translations: NIV
+              - name: Chaldee
+                translations: KJV
+          - id: Haran@Gen.11.26-
+            names:
+              - name: Haran
+          - id: Haran@Gen.11.31-Act
+            names:
+              - name: Haran
+                translations: ESV,KJV
+              - name: Harran
+                translations: NIV
+          - id: Lot@Gen.11.27-2Pe
+            names:
+              - name: Lot
+          - id: Sarah@Gen.11.29-1Pe
+            names:
+              - name: Sarai
+          - id: Terah@Gen.11.24-Luk
+            names:
+              - name: Terah
+          - id: Ur@Gen.11.28-Neh
+            names:
+              - name: Ur
+        theographic:
+          - recXBYSWubfkpqNQm
+          - reccdFYIq50NyxNej
+          - recH5aFqTzpwfDSRi
+          - recAZ1svRqs8DDACR
+          - rechda7WMDuW1jBTq
+          - recGc4mBQC3rOkQ8m
+      places:
+        theographic:
+          - recyuzIRhPm1IFEu0
+          - recgQtoCtBjbsPwAw
+          - recRxBBePxyyV6TFO
+        openbible:
+          - a32a4f8
+          - a581f0c
+          - a6cf75c
+          - a6d9af3
+      events:
+        - rechJv1ksZ00ye38i
+      related_verses:
+        - from: Gen.11.31
+          to_first: Gen.15.7
+          to_last: Gen.15.7
+          votes: 6
+        - from: Gen.11.31
+          to_first: Gen.10.19
+          to_last: Gen.10.19
+          votes: 4
+        - from: Gen.11.31
+          to_first: Josh.24.2
+          to_last: Josh.24.3
+          votes: 6
+        - from: Gen.11.31
+          to_first: Neh.9.7
+          to_last: Neh.9.7
+          votes: 11
+        - from: Gen.11.31
+          to_first: Gen.11.26
+          to_last: Gen.11.28
+          votes: 3
+        - from: Gen.11.31
+          to_first: Gen.12.4
+          to_last: Gen.12.4
+          votes: 6
+        - from: Gen.11.31
+          to_first: Gen.27.43
+          to_last: Gen.27.43
+          votes: 4
+        - from: Gen.11.31
+          to_first: Heb.11.8
+          to_last: Heb.11.8
+          votes: 3
+        - from: Gen.11.31
+          to_first: Acts.7.2
+          to_last: Acts.7.4
+          votes: 8
+        - from: Gen.11.31
+          to_first: Gen.11.32
+          to_last: Gen.12.1
+          votes: 5
+        - from: Gen.11.31
+          to_first: Gen.24.10
+          to_last: Gen.24.10
+          votes: 6
+        - from: Gen.11.31
+          to_first: Gen.29.4
+          to_last: Gen.29.5
+          votes: 2
+        - from: Gen.11.31
+          to_first: Gen.24.15
+          to_last: Gen.24.15
+          votes: 3
+    - number: "32"
+      text: Terah lived 205 years, and he died in Haran.
+      names:
+        tipnr:
+          - id: Haran@Gen.11.31-Act
+            names:
+              - name: Haran
+                translations: ESV,KJV
+              - name: Harran
+                translations: NIV
+          - id: Terah@Gen.11.24-Luk
+            names:
+              - name: Terah
+            occurrence: a
+          - id: Terah@Gen.11.24-Luk
+            names:
+              - name: Terah
+            occurrence: b
+        theographic:
+          - recXBYSWubfkpqNQm
+      places:
+        theographic:
+          - recyuzIRhPm1IFEu0
+        openbible:
+          - a6d9af3
+      events:
+        - recYgh6yAIxRItDC9
+        - rechJv1ksZ00ye38i
+  theographic:
+    people:
+      rec5I7GZ9sLwh0hI2:
+        id: rec5I7GZ9sLwh0hI2
+        fields:
+          name: Serug
+          display_title: Serug
+          also_called: Saruch
+          gender: Male
+          birth_year: "-2184"
+          death_year: "-1954"
+          father:
+            - recmCYRmiSdCy63Fc
+          member_of:
+            - rechHR2dYztVvgNWa
+      recAZ1svRqs8DDACR:
+        id: recAZ1svRqs8DDACR
+        fields:
+          name: Haran
+          display_title: Haran (brother of Abraham)
+          gender: Male
+          birth_place:
+            - recgQtoCtBjbsPwAw
+          death_place:
+            - recgQtoCtBjbsPwAw
+          father:
+            - recXBYSWubfkpqNQm
+          siblings:
+            - reccdFYIq50NyxNej
+            - reco9eltuMG5wxarS
+            - rechda7WMDuW1jBTq
+      recDncefA67SnXVsu:
+        id: recDncefA67SnXVsu
+        fields:
+          name: Arphaxad
+          display_title: Arphaxad
+          gender: Male
+          birth_year: "-2345"
+          death_year: "-1907"
+          father:
+            - recOCbR2kuXoxyvkq
+          siblings:
+            - recT8u51EoS9dm05Q
+            - recSlH57E2nlC5aif
+            - recwvoWxx6OGXX1eK
+            - recFF4kBvfcodp6aG
+          member_of:
+            - rechHR2dYztVvgNWa
+      recGc4mBQC3rOkQ8m:
+        id: recGc4mBQC3rOkQ8m
+        fields:
+          name: Canaan
+          display_title: Canaan
+          also_called: Canaanites,Canaanite
+          gender: Male
+          father:
+            - recN6jpLG2OGhtemf
+          siblings:
+            - recu8J5n677Bmu6qP
+            - rec2cmOCjW7sHxc3x
+            - recpGmQBtXTku3y4X
+      recH5aFqTzpwfDSRi:
+        id: recH5aFqTzpwfDSRi
+        fields:
+          name: Lot
+          display_title: Lot
+          gender: Male
+          father:
+            - recAZ1svRqs8DDACR
+          siblings:
+            - recTm23wkG8napV5L
+            - recu1NkHTdTZhdbo7
+      recIkDyjqErbTqdt0:
+        id: recIkDyjqErbTqdt0
+        fields:
+          name: Peleg
+          display_title: Peleg
+          also_called: Phalec
+          gender: Male
+          birth_year: "-2246"
+          death_year: "-2007"
+          father:
+            - recRO35quNb37mHVy
+          siblings:
+            - recASuQRC4jxc1Zmv
+          member_of:
+            - rechHR2dYztVvgNWa
+      recMoCCDPVw5IzYq8:
+        id: recMoCCDPVw5IzYq8
+        fields:
+          name: Salah
+          display_title: Salah
+          also_called: Shelah
+          gender: Male
+          birth_year: "-2310"
+          death_year: "-1877"
+          father:
+            - recxe1obdXUDGPcZT
+          member_of:
+            - rechHR2dYztVvgNWa
+      recOCbR2kuXoxyvkq:
+        id: recOCbR2kuXoxyvkq
+        fields:
+          name: Shem
+          display_title: Shem
+          also_called: Sem
+          gender: Male
+          birth_year: "-2445"
+          death_year: "-1845"
+          father:
+            - recVMHzYdllgvTo09
+          siblings:
+            - recya4tTkl2NXT35H
+            - recN6jpLG2OGhtemf
+          member_of:
+            - rechHR2dYztVvgNWa
+      recRO35quNb37mHVy:
+        id: recRO35quNb37mHVy
+        fields:
+          name: Eber
+          display_title: Eber (Heber)
+          also_called: Heber
+          gender: Male
+          birth_year: "-2280"
+          death_year: "-1816"
+          father:
+            - recMoCCDPVw5IzYq8
+          member_of:
+            - rechHR2dYztVvgNWa
+      recTm23wkG8napV5L:
+        id: recTm23wkG8napV5L
+        fields:
+          name: Iscah
+          display_title: Iscah
+          gender: Female
+          father:
+            - recAZ1svRqs8DDACR
+          siblings:
+            - recH5aFqTzpwfDSRi
+            - recu1NkHTdTZhdbo7
+      recXBYSWubfkpqNQm:
+        id: recXBYSWubfkpqNQm
+        fields:
+          name: Terah
+          display_title: Terah
+          also_called: Thara
+          gender: Male
+          birth_year: "-2125"
+          death_year: "-1920"
+          death_place:
+            - recyuzIRhPm1IFEu0
+          father:
+            - recyVuQvM4Ue7gOd4
+          member_of:
+            - rechHR2dYztVvgNWa
+      reccZB8SVU5bEMcgo:
+        id: reccZB8SVU5bEMcgo
+        fields:
+          name: God
+          display_title: God
+          also_called: LORD,Lord,Father,hosts,Almighty,Holy,GOD,Saviour,last,JEHOVAH,Judge,father,lawgiver,Fathers,dayspring,host,Ancient
+          gender: Male
+          member_of:
+            - rechHR2dYztVvgNWa
+      reccdFYIq50NyxNej:
+        id: reccdFYIq50NyxNej
+        fields:
+          name: Abraham
+          display_title: Abraham
+          also_called: Abram
+          gender: Male
+          birth_year: "-1995"
+          death_year: "-1820"
+          birth_place:
+            - recgQtoCtBjbsPwAw
+          father:
+            - recXBYSWubfkpqNQm
+          partners:
+            - recL1zd3NT68owBAG
+            - recr0xWgepJBPsiGH
+            - rechda7WMDuW1jBTq
+          siblings:
+            - recAZ1svRqs8DDACR
+            - reco9eltuMG5wxarS
+          member_of:
+            - rechHR2dYztVvgNWa
+      rechda7WMDuW1jBTq:
+        id: rechda7WMDuW1jBTq
+        fields:
+          name: Sarah
+          display_title: Sarah
+          also_called: Sarai
+          gender: Female
+          birth_year: "-1986"
+          death_year: "-1859"
+          father:
+            - recXBYSWubfkpqNQm
+          partners:
+            - reccdFYIq50NyxNej
+          siblings:
+            - recAZ1svRqs8DDACR
+            - reco9eltuMG5wxarS
+      recmCYRmiSdCy63Fc:
+        id: recmCYRmiSdCy63Fc
+        fields:
+          name: Reu
+          display_title: Reu
+          also_called: Ragau
+          gender: Male
+          birth_year: "-2216"
+          death_year: "-1977"
+          father:
+            - recIkDyjqErbTqdt0
+          member_of:
+            - rechHR2dYztVvgNWa
+      reco9eltuMG5wxarS:
+        id: reco9eltuMG5wxarS
+        fields:
+          name: Nahor
+          display_title: Nahor (brother of Abraham)
+          gender: Male
+          birth_place:
+            - recgQtoCtBjbsPwAw
+          father:
+            - recXBYSWubfkpqNQm
+          partners:
+            - recu1NkHTdTZhdbo7
+            - rec4O1x2QpHHS4lBI
+          siblings:
+            - reccdFYIq50NyxNej
+            - recAZ1svRqs8DDACR
+            - rechda7WMDuW1jBTq
+      recu1NkHTdTZhdbo7:
+        id: recu1NkHTdTZhdbo7
+        fields:
+          name: Milcah
+          display_title: Milcah (wife of Nahor)
+          gender: Female
+          father:
+            - recAZ1svRqs8DDACR
+          partners:
+            - reco9eltuMG5wxarS
+          siblings:
+            - recTm23wkG8napV5L
+            - recH5aFqTzpwfDSRi
+      recyVuQvM4Ue7gOd4:
+        id: recyVuQvM4Ue7gOd4
+        fields:
+          name: Nahor
+          display_title: Nahor (father of Terah)
+          also_called: Nachor
+          gender: Male
+          birth_year: "-2154"
+          death_year: "-2006"
+          father:
+            - rec5I7GZ9sLwh0hI2
+          member_of:
+            - rechHR2dYztVvgNWa
+    places:
+      recO7At5WvGRe0Xsu:
+        id: recO7At5WvGRe0Xsu
+        fields:
+          display_title: Babel
+          esv_name: Babel
+          kjv_name: Babel
+          feature_type: City
+          latitude: "32.537297"
+          longitude: "44.424978"
+          openbible_uri: https://www.openbible.info/geo/ancient/ab8fdbc
+      recRxBBePxyyV6TFO:
+        id: recRxBBePxyyV6TFO
+        fields:
+          display_title: Canaan
+          esv_name: Canaan
+          kjv_name: Canaan
+          aliases: Promised Land
+          feature_type: Region
+          latitude: "31.69352950368834"
+          longitude: "34.84388288576839"
+          openbible_uri: https://www.openbible.info/geo/ancient/a581f0c
+      recgQtoCtBjbsPwAw:
+        id: recgQtoCtBjbsPwAw
+        fields:
+          display_title: Ur of the Chaldees
+          esv_name: Ur
+          kjv_name: Ur
+          feature_type: City
+          latitude: "30.96205205"
+          longitude: "46.10374196"
+          openbible_uri: https://www.openbible.info/geo/ancient/a6cf75c
+      rechl3VIoaKFb2C9f:
+        id: rechl3VIoaKFb2C9f
+        fields:
+          display_title: Shinar
+          esv_name: Shinar
+          kjv_name: Shinar
+          feature_type: Region
+          latitude: "32.53650368616845"
+          longitude: "44.42088287373876"
+          openbible_uri: https://www.openbible.info/geo/ancient/af725b1
+      recyuzIRhPm1IFEu0:
+        id: recyuzIRhPm1IFEu0
+        fields:
+          display_title: Haran
+          esv_name: Haran
+          kjv_name: Haran
+          feature_type: City
+          latitude: "36.863594"
+          longitude: "39.03075"
+          openbible_uri: https://www.openbible.info/geo/ancient/a6d9af3
+    groups:
+      rechHR2dYztVvgNWa:
+        id: rechHR2dYztVvgNWa
+        fields:
+          name: Genealogy of Jesus
+          members:
+            - reck2X1F3OBtxfauF
+            - recEg9i0J2MgmkZr8
+            - reclzT8HJe4ZJB9uN
+            - reccdFYIq50NyxNej
+            - recEdhjnlbofKC5rc
+            - rec70vtYGQf1asZoN
+            - rec75D3Ir3BzzypQN
+            - recyYgUiSETdWFgEP
+            - recNbjeA6w6hZvXWa
+            - rec91wntVnuliHv7E
+            - recQoq4AXnZxZhOFh
+            - rec83PZfB7PGjHMh0
+            - receruzYNFLuIW0Kn
+            - rec7PbHkpE6zoFtYB
+            - recA9vgrqa7VKXAU6
+            - rectyCDQXPV0r8tal
+            - recdbRKAKFLW0gNC0
+            - recDncefA67SnXVsu
+            - recaraSBvlHIwaaOB
+            - recjyWBYEzNaB2uZC
+            - recPOsJsYchjChPbS
+            - recKLKmdOHYlmwggw
+            - rec48avi3AS18d5V6
+            - recD5yp1lrQTH1DZp
+            - recyuyvniLPCMOZyl
+            - recxe1obdXUDGPcZT
+            - recRe0bi1uiWYdcYY
+            - rec1ZMFtfbEvoGC73
+            - recRO35quNb37mHVy
+            - reci84bAiBZdK8AMY
+            - recXuNF2yQWVO3DRE
+            - recIBopLF5RvOdeGH
+            - recKpOnq0kybIXqL4
+            - recdyKSVQKEwrNPHM
+            - recDP070Jjn9UpFQz
+            - recHYuXhC5e9LWWIY
+            - recpTGfTZ4ipuuSuK
+            - recj26MAojx8FuOsa
+            - reco5AjdpK6pP1m0n
+            - recyQtaHyJNKHLUkO
+            - recHeMSbcjy38laMS
+            - recNp3ESHXpHt2cUh
+            - recXhV7rg0zIf4OIB
+            - reccZB8SVU5bEMcgo
+            - recjUidl1Prwi5w5B
+            - recCXcEcDhygNzJY8
+            - recgjY9uUSXywgPBc
+            - recNlVijtEIdQhAIm
+            - recAgyv9RNNafnPAg
+            - recqIoG1fkaNWJ1y0
+            - recsU2ZSdzBvDqzgI
+            - reco9bEDv9NKzhzvv
+            - recI7wWTEzcdGh3U9
+            - rechDI5vmWFtiVmYq
+            - recBD7sQUzjJYTdn3
+            - recuQ1FSZvCUCpQNS
+            - reculjWbbURE9iY8o
+            - recO6jj8WG1gFfhIR
+            - recRVq3v1aG0UAtsg
+            - recsyU2HqpyE9PeTo
+            - recyNusCmwtrDBSab
+            - recKNb3HobCNmQcfO
+            - rec9lplwEhGgkXdOn
+            - recgkFqZovgbr3pAi
+            - recJRZ55dvZRRb0mg
+            - recv3FzGZHiDlcZCj
+            - recA6SoUZemkcNXbN
+            - rec3qojm35Re7WKoh
+            - recpHoZBJxJLA065O
+            - recacSsuz24r4pOE3
+            - recz2xTRGz9XZD6dT
+            - recFtmuJvooDZ8tuS
+            - recE3aXpbLg5d8uwM
+            - recL4CaxHa8D0yYrQ
+            - recNOn1RcB3sCzCnh
+            - recRMsfahAI4RmTZe
+            - rechrwDPVS9aloOF6
+            - reczNfeuiML2gPGKV
+            - rec0rm6yYA4YUQrkh
+            - recmpe4tTxcQ9YpS5
+            - recKQACHUdXoFeBxh
+            - recmJQ1IP1YFUwTL6
+            - recA4tXUHqbDfzT8o
+            - recmGUzaFR2xi2Fjr
+            - recqqJrXdOtHg3afH
+            - recGo4Uek8ZB1jrJQ
+            - rec5LjGfCEP8klGHt
+            - recnheSkryxih4g9J
+            - rectcHsB9mjcqILqc
+            - recEyr5Zh1AmRei8o
+            - recGze7DX2rj7P6oN
+            - recBa0KTBf77IdY8c
+            - recIiCIhUqOjJTxUc
+            - recYmEy77l4REuqtF
+            - recFm6cdNCYMKcJGO
+            - recwtMY51eRtrcxh4
+            - recSvNy4JLZ5IGlYI
+            - rec58dR1ptm9m9LI1
+            - recfiTEIha0iiq7to
+            - recLggPghs0fnCfHB
+            - recIAAd2MVLAfQtAW
+            - recxSRUm1Y6pXoZmu
+            - recyVuQvM4Ue7gOd4
+            - recUDLYiodtPKHuXc
+            - recn2SX3r73jFJWhF
+            - recWLO40DcFORhMni
+            - rec3rRfDMJzuNPKNk
+            - recvcyxQJZhgpZHOW
+            - recVMHzYdllgvTo09
+            - rectDn5oa2vLcaeVF
+            - reck40BPIsL4eOuMr
+            - recVXO78PqCxhqQSg
+            - recaI10eYw8BBEqFc
+            - recIkDyjqErbTqdt0
+            - recMUZkUfOwBiZ3jk
+            - recAqIp5Uz2jF3BQD
+            - recH7JpZUIqyGxHkt
+            - recqQthL4TAHb0KeC
+            - recmCYRmiSdCy63Fc
+            - recE7x8A4WaYj4vRe
+            - recUgHX8TjNBQ3aXd
+            - recyodFnJCZMINzE6
+            - recMoCCDPVw5IzYq8
+            - recraQqUWBJDGdOcL
+            - recWqKsXPDazPbzss
+            - rec4SiJn3qzcVJbCm
+            - rec5I7GZ9sLwh0hI2
+            - recdvASnxGfjfmvDM
+            - recOCbR2kuXoxyvkq
+            - recovdiRcToKP19Bh
+            - recAcOKOsOZsosxsN
+            - rec0BAacWSGBXZ0zI
+            - recYllqCuNPptctrq
+            - recWebxxpYTeBY93z
+            - recXBYSWubfkpqNQm
+            - recBDmjsbwLbasfN3
+            - recZOriotFt9GIf6b
+            - recU9fgzUOc5OZ8xr
+            - rec1QLIVZP3KojpbY
+            - recnSrVm18Xp6I2qk
+            - rec0lXwCB3xvWjTVN
+            - recfjweXQEdOHLzsN
+            - rec9kWwxTer8CCKPM
+    events:
+      rec1JFgGFGfK07blt:
+        id: rec1JFgGFGfK07blt
+        fields:
+          title: Birth of Eber
+          start_date: "-2280"
+          duration: 1D
+          point_in_time: -2281
+          participants:
+            - recRO35quNb37mHVy
+            - recMoCCDPVw5IzYq8
+          part_of:
+            - rec3cw1D7e1QItoGc
+          predecessor:
+            - recN97j5QCkdCwVOC
+          verses:
+            - '[[genesis-11#^v14|Genesis 11:14]]'
+      rec1LWfxUiRxxCrbn:
+        id: rec1LWfxUiRxxCrbn
+        fields:
+          title: Birth of Nahor
+          start_date: "-2154"
+          duration: 1D
+          point_in_time: -2155
+          participants:
+            - recyVuQvM4Ue7gOd4
+            - rec5I7GZ9sLwh0hI2
+          part_of:
+            - recIfpeMJFEOdSQhh
+          predecessor:
+            - recfX4yWDQUMG8Oqh
+          verses:
+            - '[[genesis-11#^v22|Genesis 11:22]]'
+      rec3cw1D7e1QItoGc:
+        id: rec3cw1D7e1QItoGc
+        fields:
+          title: Lifetime of Eber
+          start_date: "-2280"
+          duration: 464Y
+          start_time: -2281
+          end_time: -1817
+          participants:
+            - recRO35quNb37mHVy
+          predecessor:
+            - rec1JFgGFGfK07blt
+          verses:
+            - '[[genesis-11#^v16|Genesis 11:16–17]]'
+      rec6BqgiWIs1ADP6z:
+        id: rec6BqgiWIs1ADP6z
+        fields:
+          title: Death of Eber
+          start_date: "-1816"
+          duration: 1D
+          point_in_time: -1817
+          participants:
+            - recRO35quNb37mHVy
+          part_of:
+            - rec3cw1D7e1QItoGc
+          predecessor:
+            - rec1JFgGFGfK07blt
+          verses:
+            - '[[genesis-11#^v17|Genesis 11:17]]'
+      rec7uQ8Nhf6h5zdfj:
+        id: rec7uQ8Nhf6h5zdfj
+        fields:
+          title: Birth of Arphaxad
+          start_date: "-2345"
+          duration: 1D
+          point_in_time: -2346
+          participants:
+            - recDncefA67SnXVsu
+            - recOCbR2kuXoxyvkq
+          part_of:
+            - recQDMfXnyQKhXj01
+          predecessor:
+            - recpUCaR0HNgYjco5
+          verses:
+            - '[[genesis-11#^v10|Genesis 11:10]]'
+      rec8LzDmLtoQ5PD6q:
+        id: rec8LzDmLtoQ5PD6q
+        fields:
+          title: Death of Reu
+          start_date: "-1977"
+          duration: 1D
+          point_in_time: -1978
+          participants:
+            - recmCYRmiSdCy63Fc
+          part_of:
+            - recZegzr6mX3DH8vc
+          predecessor:
+            - recO9NRftpoIMlYmr
+          verses:
+            - '[[genesis-11#^v21|Genesis 11:21]]'
+      rec118tvZQItG2hEI:
+        id: rec118tvZQItG2hEI
+        fields:
+          title: Death of Nahor
+          start_date: "-2006"
+          duration: 1D
+          point_in_time: -2007
+          participants:
+            - recyVuQvM4Ue7gOd4
+          part_of:
+            - recIfpeMJFEOdSQhh
+          predecessor:
+            - rec1LWfxUiRxxCrbn
+          verses:
+            - '[[genesis-11#^v25|Genesis 11:25]]'
+      recB5Rg7JlgsMcPyq:
+        id: recB5Rg7JlgsMcPyq
+        fields:
+          title: Lifetime of Terah
+          start_date: "-2125"
+          duration: 205Y
+          start_time: -2126
+          end_time: -1921
+          participants:
+            - recXBYSWubfkpqNQm
+          predecessor:
+            - recePREjv2zZ8Esoo
+          verses:
+            - '[[genesis-11#^v26|Genesis 11:26–28]]'
+      recFXC4GpemMuhURF:
+        id: recFXC4GpemMuhURF
+        fields:
+          title: Lifetime of Peleg
+          start_date: "-2246"
+          duration: 239Y
+          start_time: -2247
+          end_time: -2008
+          participants:
+            - recIkDyjqErbTqdt0
+          predecessor:
+            - recsQpAQgJcwaSk9l
+          verses:
+            - '[[genesis-11#^v18|Genesis 11:18–19]]'
+      recIfpeMJFEOdSQhh:
+        id: recIfpeMJFEOdSQhh
+        fields:
+          title: Lifetime of Nahor
+          start_date: "-2154"
+          duration: 148Y
+          start_time: -2155
+          end_time: -2007
+          participants:
+            - recyVuQvM4Ue7gOd4
+          predecessor:
+            - rec1LWfxUiRxxCrbn
+          verses:
+            - '[[genesis-11#^v24|Genesis 11:24–25]]'
+      recLx9SIvsFEIJgVo:
+        id: recLx9SIvsFEIJgVo
+        fields:
+          title: Lifetime of Serug
+          start_date: "-2184"
+          duration: 230Y
+          start_time: -2185
+          end_time: -1955
+          participants:
+            - rec5I7GZ9sLwh0hI2
+          predecessor:
+            - recfX4yWDQUMG8Oqh
+          verses:
+            - '[[genesis-11#^v22|Genesis 11:22–23]]'
+      recN97j5QCkdCwVOC:
+        id: recN97j5QCkdCwVOC
+        fields:
+          title: Birth of Salah
+          start_date: "-2310"
+          duration: 1D
+          point_in_time: -2311
+          participants:
+            - recMoCCDPVw5IzYq8
+            - recDncefA67SnXVsu
+          part_of:
+            - rectmsC3P5l7oRNpD
+          predecessor:
+            - rec7uQ8Nhf6h5zdfj
+          verses:
+            - '[[genesis-11#^v12|Genesis 11:12]]'
+      recO9NRftpoIMlYmr:
+        id: recO9NRftpoIMlYmr
+        fields:
+          title: Birth of Reu
+          start_date: "-2216"
+          duration: 1D
+          point_in_time: -2217
+          participants:
+            - recmCYRmiSdCy63Fc
+            - recIkDyjqErbTqdt0
+          part_of:
+            - recZegzr6mX3DH8vc
+          predecessor:
+            - recsQpAQgJcwaSk9l
+          verses:
+            - '[[genesis-11#^v18|Genesis 11:18]]'
+      recQDMfXnyQKhXj01:
+        id: recQDMfXnyQKhXj01
+        fields:
+          title: Lifetime of Arphaxad
+          start_date: "-2345"
+          duration: 438Y
+          start_time: -2346
+          end_time: -1908
+          participants:
+            - recDncefA67SnXVsu
+          predecessor:
+            - rec7uQ8Nhf6h5zdfj
+          verses:
+            - '[[genesis-11#^v12|Genesis 11:12–13]]'
+      recTZ4anILXT9AMbx:
+        id: recTZ4anILXT9AMbx
+        fields:
+          title: Death of Shem
+          start_date: "-1845"
+          duration: 1D
+          point_in_time: -1846
+          participants:
+            - recOCbR2kuXoxyvkq
+          part_of:
+            - recxg4gEuXG5R6PUZ
+          predecessor:
+            - recpUCaR0HNgYjco5
+          verses:
+            - '[[genesis-11#^v11|Genesis 11:11]]'
+      recXveJRjCtPNMLqs:
+        id: recXveJRjCtPNMLqs
+        fields:
+          title: Birth of Abraham
+          start_date: "-1995"
+          duration: 1D
+          point_in_time: -1996
+          participants:
+            - reccdFYIq50NyxNej
+            - recXBYSWubfkpqNQm
+          locations:
+            - recgQtoCtBjbsPwAw
+          part_of:
+            - recfnatCOLEHFYeLB
+          predecessor:
+            - recePREjv2zZ8Esoo
+          verses:
+            - '[[genesis-11#^v26|Genesis 11:26–27]]'
+      recYgh6yAIxRItDC9:
+        id: recYgh6yAIxRItDC9
+        fields:
+          title: Death of Terah
+          start_date: "-1920"
+          duration: 1D
+          point_in_time: -1921
+          participants:
+            - recXBYSWubfkpqNQm
+          locations:
+            - recyuzIRhPm1IFEu0
+          part_of:
+            - recB5Rg7JlgsMcPyq
+          predecessor:
+            - recePREjv2zZ8Esoo
+          verses:
+            - '[[genesis-11#^v32|Genesis 11:32]]'
+      recZegzr6mX3DH8vc:
+        id: recZegzr6mX3DH8vc
+        fields:
+          title: Lifetime of Reu
+          start_date: "-2216"
+          duration: 239Y
+          start_time: -2217
+          end_time: -1978
+          participants:
+            - recmCYRmiSdCy63Fc
+          predecessor:
+            - recO9NRftpoIMlYmr
+          verses:
+            - '[[genesis-11#^v20|Genesis 11:20–21]]'
+      recc78JIsfuTy7cNu:
+        id: recc78JIsfuTy7cNu
+        fields:
+          title: Sojourn in Canaan and Egypt
+          start_date: "-1920"
+          duration: 430Y
+          start_time: -1921
+          end_time: -1491
+          participants:
+            - reccdFYIq50NyxNej
+            - rechda7WMDuW1jBTq
+            - recH5aFqTzpwfDSRi
+            - recd1WK44ltaGtsK0
+          locations:
+            - recfrXyxhuYOczKTm
+          predecessor:
+            - rechJv1ksZ00ye38i
+          verses:
+            - '[[exodus-12#^v40|Exodus 12:40]]'
+            - '[[galatians-3#^v17|Galatians 3:17]]'
+      recePREjv2zZ8Esoo:
+        id: recePREjv2zZ8Esoo
+        fields:
+          title: Birth of Terah
+          start_date: "-2125"
+          duration: 1D
+          point_in_time: -2126
+          participants:
+            - recXBYSWubfkpqNQm
+            - recyVuQvM4Ue7gOd4
+          part_of:
+            - recB5Rg7JlgsMcPyq
+          predecessor:
+            - rec1LWfxUiRxxCrbn
+          verses:
+            - '[[genesis-11#^v24|Genesis 11:24]]'
+      recefHHfdDlITHHsH:
+        id: recefHHfdDlITHHsH
+        fields:
+          title: Death of Salah
+          start_date: "-1877"
+          duration: 1D
+          point_in_time: -1878
+          participants:
+            - recMoCCDPVw5IzYq8
+          part_of:
+            - rectmsC3P5l7oRNpD
+          predecessor:
+            - recN97j5QCkdCwVOC
+          verses:
+            - '[[genesis-11#^v15|Genesis 11:15]]'
+      recfX4yWDQUMG8Oqh:
+        id: recfX4yWDQUMG8Oqh
+        fields:
+          title: Birth of Serug
+          start_date: "-2184"
+          duration: 1D
+          point_in_time: -2185
+          participants:
+            - rec5I7GZ9sLwh0hI2
+            - recmCYRmiSdCy63Fc
+          part_of:
+            - recLx9SIvsFEIJgVo
+          predecessor:
+            - recO9NRftpoIMlYmr
+          verses:
+            - '[[genesis-11#^v20|Genesis 11:20]]'
+      recfnatCOLEHFYeLB:
+        id: recfnatCOLEHFYeLB
+        fields:
+          title: Lifetime of Abraham
+          start_date: "-1995"
+          duration: 175Y
+          start_time: -1996
+          end_time: -1821
+          participants:
+            - reccdFYIq50NyxNej
+          predecessor:
+            - recXveJRjCtPNMLqs
+          verses:
+            - '[[genesis-21#^v5|Genesis 21:5]]'
+            - '[[genesis-25#^v7|Genesis 25:7]]'
+      rechJv1ksZ00ye38i:
+        id: rechJv1ksZ00ye38i
+        fields:
+          title: Abraham enters Canaan
+          start_date: "-1920"
+          duration: 1D
+          point_in_time: -1921
+          participants:
+            - reccdFYIq50NyxNej
+            - recH5aFqTzpwfDSRi
+            - rechda7WMDuW1jBTq
+          locations:
+            - recRxBBePxyyV6TFO
+            - recyuzIRhPm1IFEu0
+            - recUySlrBva4ffoVs
+            - recyFR0y4HsEM2kds
+            - recedRWoiFNdeGFm4
+            - recJK76HLZSOzxTWW
+            - recsX4et9ux7g07Zg
+          part_of:
+            - recc78JIsfuTy7cNu
+          predecessor:
+            - recXveJRjCtPNMLqs
+          verses:
+            - '[[genesis-11#^v31|Genesis 11:31–32]]'
+            - '[[genesis-12#^v1|Genesis 12:1–9]]'
+      rechmkETHJXlw66eb:
+        id: rechmkETHJXlw66eb
+        fields:
+          title: Death of Serug
+          start_date: "-1954"
+          duration: 1D
+          point_in_time: -1955
+          participants:
+            - rec5I7GZ9sLwh0hI2
+          part_of:
+            - recLx9SIvsFEIJgVo
+          predecessor:
+            - recfX4yWDQUMG8Oqh
+          verses:
+            - '[[genesis-11#^v23|Genesis 11:23]]'
+      reciSatPkxfnd664i:
+        id: reciSatPkxfnd664i
+        fields:
+          title: Death of Arphaxad
+          start_date: "-1907"
+          duration: 1D
+          point_in_time: -1908
+          participants:
+            - recDncefA67SnXVsu
+          part_of:
+            - recQDMfXnyQKhXj01
+          predecessor:
+            - rec7uQ8Nhf6h5zdfj
+          verses:
+            - '[[genesis-11#^v13|Genesis 11:13]]'
+      recsQpAQgJcwaSk9l:
+        id: recsQpAQgJcwaSk9l
+        fields:
+          title: Birth of Peleg
+          start_date: "-2246"
+          duration: 1D
+          point_in_time: -2247
+          participants:
+            - recIkDyjqErbTqdt0
+            - recRO35quNb37mHVy
+          part_of:
+            - recFXC4GpemMuhURF
+          predecessor:
+            - rec1JFgGFGfK07blt
+          verses:
+            - '[[genesis-11#^v16|Genesis 11:16]]'
+      rectmsC3P5l7oRNpD:
+        id: rectmsC3P5l7oRNpD
+        fields:
+          title: Lifetime of Salah
+          start_date: "-2310"
+          duration: 433Y
+          start_time: -2311
+          end_time: -1878
+          participants:
+            - recMoCCDPVw5IzYq8
+          predecessor:
+            - recN97j5QCkdCwVOC
+          verses:
+            - '[[genesis-11#^v14|Genesis 11:14–15]]'
+      recxg4gEuXG5R6PUZ:
+        id: recxg4gEuXG5R6PUZ
+        fields:
+          title: Lifetime of Shem
+          start_date: "-2445"
+          duration: 600Y
+          start_time: -2446
+          end_time: -1846
+          participants:
+            - recOCbR2kuXoxyvkq
+          predecessor:
+            - recpUCaR0HNgYjco5
+          verses:
+            - '[[genesis-11#^v10|Genesis 11:10–11]]'
+      recy4o2BxavybTuX6:
+        id: recy4o2BxavybTuX6
+        fields:
+          title: Tower of Babel
+          start_date: "-2245"
+          duration: 1D
+          point_in_time: -2246
+          locations:
+            - recO7At5WvGRe0Xsu
+          predecessor:
+            - recFXC4GpemMuhURF
+          verses:
+            - '[[genesis-11#^v1|Genesis 11:1–9]]'
+      recyn98EnxpfPAaEq:
+        id: recyn98EnxpfPAaEq
+        fields:
+          title: Death of Peleg
+          start_date: "-2007"
+          duration: 1D
+          point_in_time: -2008
+          participants:
+            - recIkDyjqErbTqdt0
+          part_of:
+            - recFXC4GpemMuhURF
+          predecessor:
+            - recsQpAQgJcwaSk9l
+          verses:
+            - '[[genesis-11#^v19|Genesis 11:19]]'
+  tipnr:
+    Abraham@Gen.11.26-1Pe:
+      id: Abraham@Gen.11.26-1Pe
+      kind: PERSON(s)
+      description: Man living at the time of the Patriarchs
+      summary: A man living at the time of the Patriarchs, first mentioned at <ref="Gen.11.26">Gen.11.26</ref>) <br>referred to as <strong="H0085">Abraham</strong> (אַבְרָהָם), or <strong="H0087">Abram</strong> (אַבְרָם), or <strong="G0011">Abraham</strong> (Ἀβραάμ); <br> son of <strong="H8646G">Terah</strong>; <br>a brother of <strong="H5152H">Nahor</strong>, <strong="H2039G">Haran</strong> and <strong="H8283">Sarah</strong>; <br>husband of <strong="H8283">Sarah</strong>, and had concubines <strong="H1904">Hagar</strong> and <strong="H6989">Keturah</strong>; <br> father of <strong="H3458G">Ishmael</strong>, <strong="H3327">Isaac</strong>, <strong="H2175">Zimran</strong>, <strong="H3370">Jokshan</strong>, <strong="H4091">Medan</strong>, <strong="H4080G">Midian</strong>, <strong="H3435">Ishbak</strong> and <strong="H7744">Shuah</strong>.
+      briefest: Son of Terah
+      tribe: Early Patriarch
+      fathers:
+        - id: Terah@Gen.11.24-Luk
+      siblings:
+        - id: Nahor@Gen.11.26-
+        - id: Haran@Gen.11.26-
+        - id: Sarah@Gen.11.29-1Pe
+      partners:
+        - id: Sarah@Gen.11.29-1Pe
+        - id: Hagar@Gen.16.1-Gal
+        - id: Keturah@Gen.25.1-1Ch
+      offspring:
+        - id: Ishmael@Gen.16.11-Psa
+        - id: Isaac@Gen.17.19-Jas
+        - id: Zimran@Gen.25.2-1Ch
+        - id: Jokshan@Gen.25.2-1Ch
+        - id: Medan@Gen.25.2-1Ch
+        - id: Midian@Gen.25.2-1Ch
+        - id: Ishbak@Gen.25.2-1Ch
+        - id: Shuah@Gen.25.2-1Ch
+      forms:
+        - significance: Named
+          names:
+            - name: Abraham
+        - significance: Named
+          names:
+            - name: Abram
+        - significance: Greek
+          names:
+            - name: Abraham
+    Arpachshad@Gen.10.22-Luk:
+      id: Arpachshad@Gen.10.22-Luk
+      kind: PERSON(s)
+      description: Man living at the time of the Patriarchs
+      summary: A man living at the time of the Patriarchs, first mentioned at <ref="Gen.10.22">Gen.10.22</ref>) <br>referred to as <strong="H0775">Arpachshad</strong> (אַרְפַּכְשַׁד), or <strong="G0742">Arphaxad</strong> (Ἀρφαξάδ); <br> son of <strong="H8035">Shem</strong>; <br>a brother of <strong="H0804H">Asshur</strong>, <strong="H5867C">Elam</strong>, <strong="H3865">Lud</strong> and <strong="H0758G">Aram</strong>; <br> father of <strong="G2536G">Cainan</strong>.
+      briefest: Son of Shem
+      tribe: Early Patriarch
+      fathers:
+        - id: Shem@Gen.5.32-Luk
+      siblings:
+        - id: Asshur@Gen.10.22-1Ch
+        - id: Elam@Gen.10.22-1Ch
+        - id: Lud@Gen.10.22-Ezk
+        - id: Aram@Gen.10.22-1Ch
+      offspring:
+        - id: Cainan@Luk.3.36
+      forms:
+        - significance: Named
+          names:
+            - name: Arpachshad
+              translations: ESV
+            - name: Arphaxad
+              translations: NIV,KJV
+        - significance: Greek
+          names:
+            - name: Arphaxad
+    Babylon@Gen.10.10-Rev:
+      id: Babylon@Gen.10.10-Rev
+      kind: PLACE
+      openbible_name: Babylon
+      summary: A location first mentioned at <ref="Gen.10.10">Gen.10.10</ref>) <br>referred to as <strong="H0894">Babylon or Babylonia or Babel or Babylonian </strong> (בָּבֶ֫ל, בָּבֶל), or Babylon or <strong="H0895">Babylonia</strong> (Aramaic בָּבֶ֫ל, בָּבֶל), or <strong="H0896">Babylonian</strong> (בָּֽבְלַי), or <strong="H8347">Babylon</strong>   (שֵׁשַׁךְ), or <strong="H8152">Shinar</strong> (שִׁנְעָר), or <strong="H4850">Merathaim</strong> (מְרָתַיִם), or <strong="H6489">Pekod</strong> (פְּקוֹד), or <strong="G0897">Babylon</strong> (Βαβυλών).
+      forms:
+        - significance: Named
+          names:
+            - name: Babylon
+              translations: ESV,NIV,KJV
+            - name: Babylonian
+              translations: ESV,NIV,KJV
+            - name: Babylonia
+              translations: ESV
+        - significance: (same form with alt. meaning)
+          names:
+            - name: Babel
+              translations: ESV,NIV,KJV
+            - name: Babylon
+              translations: NIV
+        - significance: Named
+          names:
+            - name: Shinar
+              translations: ESV,NIV,KJV
+            - name: Babylon
+              translations: NIV,KJV
+        - significance: Aramaic
+          names:
+            - name: Babylon
+              translations: ESV,NIV,KJV
+            - name: Babylonia
+              translations: ESV
+        - significance: Group
+          names:
+            - name: Babylonian
+              translations: ESV,KJV
+            - name: Babylon
+              translations: NIV
+        - significance: Named
+          names:
+            - name: Sheshak
+              translations: NIV
+            - name: Babylon
+              translations: ESV
+            - name: Sheshach
+              translations: KJV
+        - significance: Named
+          names:
+            - name: Merathaim
+        - significance: Named
+          names:
+            - name: Pekod
+        - significance: Greek
+          names:
+            - name: Babylon
+    Canaan@Gen.10.18-Act:
+      id: Canaan@Gen.10.18-Act
+      kind: PLACE
+      openbible_name: Canaan
+      summary: A location first mentioned at <ref="Gen.10.18">Gen.10.18</ref>) <br>referred to as <strong="H3667A">Canaan or Canaanite</strong> (כְּנַ֫עַן), or <strong="H3669A">Canaanite</strong> (כְּנַעֲנִי), or <strong="H3667B">"trading"</strong>   (כְּנַ֫עַן), or Canaan  or <strong="G5477">Canaan</strong>   (Χαναάν), or <strong="G5478">Canaanite</strong> (Χανααναῖος).
+      forms:
+        - significance: Named
+          names:
+            - name: Canaan
+              translations: ESV,NIV,KJV
+            - name: Canaanite
+              translations: ESV,NIV
+        - significance: Named
+          names:
+            - name: Canaan
+              translations: ESV
+            - name: Phoenicia
+              translations: NIV
+            - name: merchant
+              translations: KJV
+        - significance: Group
+          names:
+            - name: Canaanite
+              translations: ESV,NIV,KJV
+            - name: Canaan
+              translations: NIV,KJV
+            - name: Canaanitess
+              translations: KJV
+        - significance: Group
+          names:
+            - name: Canaan
+              translations: KJV
+            - name: trading
+              translations: ESV
+            - name: merchant
+              translations: NIV
+        - significance: Greek
+          names:
+            - name: Canaan
+              translations: ESV,NIV
+            - name: Chanaan
+              translations: KJV
+        - significance: Group
+          names:
+            - name: Canaanite
+              translations: ESV,NIV
+            - name: Canaan
+              translations: KJV
+      shares_name_with:
+        - id: Canaan@Gen.9.18-1Ch
+          description: Man living at the time of the Patriarchs
+    Chaldea@Gen.11.28-Act:
+      id: Chaldea@Gen.11.28-Act
+      kind: PLACE
+      openbible_name: Chaldea
+      summary: A person from a location first mentioned at <ref="Gen.11.28">Gen.11.28</ref>) <br>referred to as <strong="H3778">Chaldea or Chaldean</strong> (כַּשְׂדִּים), or <strong="H3679">Chaldean</strong> (Aramaic כַּשְׂדָּ֑י), or Chaldean  or <strong="H3779">Chaldean</strong>   (כַּשְׂדַּי), or <strong="G5466">Chaldean</strong> (Χαλδαῖος).
+      forms:
+        - significance: Named
+          names:
+            - name: Chaldea
+              translations: ESV,NIV,KJV
+            - name: Chaldean
+              translations: ESV,NIV,KJV
+            - name: Babylon
+              translations: NIV
+            - name: Babylonian
+              translations: NIV
+            - name: Chaldee
+              translations: KJV
+        - significance: (same form with alt. meaning)
+          names:
+            - name: Chaldean
+              translations: ESV,KJV
+            - name: astrologer
+              translations: NIV
+        - significance: Aramaic
+          names:
+            - name: Chaldean
+        - significance: Name combined
+          names:
+            - name: Leb-kamai
+              translations: ESV
+            - name: Leb Kamai
+              translations: NIV
+        - significance: (same ref[s] with alt Tags)
+          names:
+            - name: in the midst of/ those that rise up
+              translations: KJV
+        - significance: Group
+          names:
+            - name: Chaldean
+              translations: ESV,KJV
+            - name: astrologer
+              translations: NIV
+            - name: Babylonian
+              translations: NIV
+        - significance: Greek
+          names:
+            - name: Chaldean
+    Eber@Gen.10.21-Luk:
+      id: Eber@Gen.10.21-Luk
+      kind: PERSON(s)
+      description: Man living at the time of the Patriarchs
+      summary: A man living at the time of the Patriarchs, first mentioned at <ref="Gen.10.21">Gen.10.21</ref>) <br>referred to as <strong="H5677G">Eber</strong> (עֵ֫בֶר), or <strong="G1443">Eber</strong> (Ἐβέρ); <br>a son of <strong="H7974">Shelah</strong>; <br> father of <strong="H6389">Peleg</strong> and <strong="H3355">Joktan</strong>.
+      briefest: Son of Shelah
+      tribe: Early Patriarch
+      fathers:
+        - id: Shelah@Gen.10.24-Luk
+      offspring:
+        - id: Peleg@Gen.10.25-Luk
+        - id: Joktan@Gen.10.25-1Ch
+          mark: '?'
+      forms:
+        - significance: Named
+          names:
+            - name: Eber
+              translations: ESV,NIV,KJV
+        - significance: Greek
+          names:
+            - name: Eber
+      shares_name_with:
+        - id: Eber@1Ch.5.13
+          description: Man living at the time of Divided Monarchy
+        - id: Eber@1Ch.8.12
+          description: Man living at the time of Divided Monarchy
+        - id: Eber@1Ch.8.22
+          description: Man living at the time of Divided Monarchy
+        - id: Eber@Neh.12.20
+          description: Man living at the time of Exile and Return
+    Haran@Gen.11.26-:
+      id: Haran@Gen.11.26-
+      kind: PERSON(s)
+      description: Man living at the time of the Patriarchs
+      summary: A man living at the time of the Patriarchs, first mentioned at <ref="Gen.11.26">Gen.11.26</ref>) <br>only referred to as <strong="H2039G">Haran</strong> (הָרָן); <br> son of <strong="H8646G">Terah</strong>; <br>a brother of <strong="H0085">Abraham</strong>, <strong="H5152H">Nahor</strong> and <strong="H8283">Sarah</strong>; <br> father of <strong="H3876G">Lot</strong>, <strong="H4435G">Milcah</strong> and <strong="H3252">Iscah</strong>.
+      briefest: Son of Terah
+      tribe: Early Patriarch
+      fathers:
+        - id: Terah@Gen.11.24-Luk
+      siblings:
+        - id: Abraham@Gen.11.26-1Pe
+        - id: Nahor@Gen.11.26-
+        - id: Sarah@Gen.11.29-1Pe
+      offspring:
+        - id: Lot@Gen.11.27-2Pe
+        - id: Milcah@Gen.11.29-
+        - id: Iscah@Gen.11.29
+      forms:
+        - significance: Named
+          names:
+            - name: Haran
+      shares_name_with:
+        - id: Haran@1Ch.2.46
+          description: Man living at the time of Egypt and Wilderness
+        - id: Haran@1Ch.23.9
+          description: Levite living at the time of Divided Monarchy
+        - id: Haran@Gen.11.31-Act
+          description: Haran
+    Haran@Gen.11.31-Act:
+      id: Haran@Gen.11.31-Act
+      kind: PLACE
+      openbible_name: Haran
+      summary: A location first mentioned at <ref="Gen.11.31">Gen.11.31</ref>) <br>referred to as <strong="H2771A">Haran</strong> (חָרָן), or <strong="G5488">Haran</strong>   (Χαρράν).
+      forms:
+        - significance: Named
+          names:
+            - name: Haran
+              translations: ESV,KJV
+            - name: Harran
+              translations: NIV
+        - significance: Greek
+          names:
+            - name: Haran
+              translations: ESV
+            - name: Harran
+              translations: NIV
+            - name: Charran
+              translations: KJV
+      shares_name_with:
+        - id: Haran@1Ch.2.46
+          description: Man living at the time of Egypt and Wilderness
+        - id: Haran@1Ch.23.9
+          description: Levite living at the time of Divided Monarchy
+        - id: Haran@Gen.11.26-
+          description: Man living at the time of the Patriarchs
+    Iscah@Gen.11.29:
+      id: Iscah@Gen.11.29
+      kind: PERSON(s)
+      description: Woman living at the time of the Patriarchs
+      summary: A woman living at the time of the Patriarchs, only mentioned at <ref="Gen.11.29">Gen.11.29</ref>) <br>only referred to as <strong="H3252">Iscah</strong> (יִסְכָּה); <br> daughter of <strong="H2039G">Haran</strong>; <br>a sister of <strong="H3876G">Lot</strong> and <strong="H4435G">Milcah</strong>.
+      briefest: Sister of Lot
+      tribe: Early Patriarch
+      fathers:
+        - id: Haran@Gen.11.26-
+      siblings:
+        - id: Lot@Gen.11.27-2Pe
+        - id: Milcah@Gen.11.29-
+      forms:
+        - significance: Named
+          names:
+            - name: Iscah
+              translations: ESV,KJV
+            - name: Iskah
+              translations: NIV
+    Lot@Gen.11.27-2Pe:
+      id: Lot@Gen.11.27-2Pe
+      kind: PERSON(s)
+      description: Man living at the time of the Patriarchs
+      summary: A man living at the time of the Patriarchs, first mentioned at <ref="Gen.11.27">Gen.11.27</ref>) <br>referred to as <strong="H3876G">Lot</strong> (לוֹט), or <strong="G3091">Lot</strong> (Λώτ); <br> son of <strong="H2039G">Haran</strong>; <br>a brother of <strong="H4435G">Milcah</strong> and <strong="H3252">Iscah</strong>; <br> father of <strong="H3876H">daughter1 of Lot</strong>, <strong="H3876I">daughter2 of Lot</strong>, <strong="H4124H">Moab</strong>, <strong="H1151">Ben-ammi</strong>.
+      briefest: Son of Haran
+      tribe: Early Patriarch
+      fathers:
+        - id: Haran@Gen.11.26-
+      siblings:
+        - id: Milcah@Gen.11.29-
+        - id: Iscah@Gen.11.29
+      partners:
+        - id: a_wife_of_Lot@Gen.19.15-
+        - id: daughter1_of_Lot@Gen.19.37
+        - id: daughter2_of_Lot@Gen.19.38
+      offspring:
+        - id: daughter1_of_Lot@Gen.19.37
+        - id: daughter2_of_Lot@Gen.19.38
+        - id: Moab@Gen.19.37a
+        - id: Ben-ammi@Gen.19.38
+      forms:
+        - significance: Named
+          names:
+            - name: Lot
+        - significance: Greek
+          names:
+            - name: Lot
+    Milcah@Gen.11.29-:
+      id: Milcah@Gen.11.29-
+      kind: PERSON(s)
+      description: Woman living at the time of the Patriarchs
+      summary: A woman living at the time of the Patriarchs, first mentioned at <ref="Gen.11.29">Gen.11.29</ref>) <br>only referred to as <strong="H4435G">Milcah</strong> (מִלְכָּה); <br> daughter of <strong="H2039G">Haran</strong>; <br>a sister of <strong="H3876G">Lot</strong> and <strong="H3252">Iscah</strong>; <br>wife of <strong="H5152H">Nahor</strong>; <br> mother of <strong="H5780H">Uz</strong>, <strong="H0938G">Buz</strong>, <strong="H7055G">Kemuel</strong>, <strong="H3777">Chesed</strong>, <strong="H2375">Hazo</strong>, <strong="H6394">Pildash</strong>, <strong="H3044">Jidlaph</strong> and <strong="H1328A">Bethuel</strong>.
+      briefest: Sister of Lot
+      tribe: Early Patriarch
+      fathers:
+        - id: Haran@Gen.11.26-
+      siblings:
+        - id: Lot@Gen.11.27-2Pe
+        - id: Iscah@Gen.11.29
+      partners:
+        - id: Nahor@Gen.11.26-
+      offspring:
+        - id: Uz@Gen.22.21
+        - id: Buz@Gen.22.21
+        - id: Kemuel@Gen.22.21
+        - id: Chesed@Gen.22.22
+        - id: Hazo@Gen.22.22
+        - id: Pildash@Gen.22.22
+        - id: Jidlaph@Gen.22.22
+        - id: Bethuel@Gen.22.22-
+      forms:
+        - significance: Named
+          names:
+            - name: Milcah
+              translations: ESV,KJV
+            - name: Milkah
+              translations: NIV
+      shares_name_with:
+        - id: Milcah@Num.26.33-Jos
+          description: Woman living at the time of Egypt and Wilderness
+    Nahor@Gen.11.22-Luk:
+      id: Nahor@Gen.11.22-Luk
+      kind: PERSON(s)
+      description: Man living at the time of the Patriarchs
+      summary: A man living at the time of the Patriarchs, first mentioned at <ref="Gen.11.22">Gen.11.22</ref>) <br>referred to as <strong="H5152G">Nahor</strong> (נָחוֹר), or <strong="G3493">Nahor</strong>   (Ναχώρ); <br>a son of <strong="H8286">Serug</strong>; <br> father of <strong="H8646G">Terah</strong>.
+      briefest: Son of Serug
+      tribe: Early Patriarch
+      fathers:
+        - id: Serug@Gen.11.20-Luk
+      offspring:
+        - id: Terah@Gen.11.24-Luk
+      forms:
+        - significance: Named
+          names:
+            - name: Nahor
+              translations: ESV,NIV,KJV
+            - name: Nachor
+              translations: KJV
+        - significance: Greek
+          names:
+            - name: Nahor
+              translations: ESV,NIV
+            - name: Nachor
+              translations: KJV
+      shares_name_with:
+        - id: Nahor@Gen.11.26-
+          description: Abraham's brother living at the time of the Patriarchs
+    Nahor@Gen.11.26-:
+      id: Nahor@Gen.11.26-
+      kind: PERSON(s)
+      description: Abraham's brother living at the time of the Patriarchs
+      summary: A man living at the time of the Patriarchs, first mentioned at <ref="Gen.11.26">Gen.11.26</ref>) <br>only referred to as <strong="H5152H">Nahor</strong> (נָחוֹר); <br> son of <strong="H8646G">Terah</strong>; <br>a brother of <strong="H0085">Abraham</strong>, <strong="H2039G">Haran</strong> and <strong="H8283">Sarah</strong>; <br>husband of <strong="H4435G">Milcah</strong> and <strong="H7208">Reumah</strong>; <br> father of <strong="H5780H">Uz</strong>, <strong="H0938G">Buz</strong>, <strong="H7055G">Kemuel</strong>, <strong="H3777">Chesed</strong>, <strong="H2375">Hazo</strong>, <strong="H6394">Pildash</strong>, <strong="H3044">Jidlaph</strong>, <strong="H1328A">Bethuel</strong>, <strong="H2875">Tebah</strong>, <strong="H1514">Gaham</strong>, <strong="H8477">Tahash</strong> and <strong="H4601G">Maacah</strong>.
+      briefest: Abraham's brother
+      tribe: Early Patriarch
+      fathers:
+        - id: Terah@Gen.11.24-Luk
+      siblings:
+        - id: Abraham@Gen.11.26-1Pe
+        - id: Haran@Gen.11.26-
+        - id: Sarah@Gen.11.29-1Pe
+      partners:
+        - id: Milcah@Gen.11.29-
+        - id: Reumah@Gen.22.24
+      offspring:
+        - id: Uz@Gen.22.21
+        - id: Buz@Gen.22.21
+        - id: Kemuel@Gen.22.21
+        - id: Chesed@Gen.22.22
+        - id: Hazo@Gen.22.22
+        - id: Pildash@Gen.22.22
+        - id: Jidlaph@Gen.22.22
+        - id: Bethuel@Gen.22.22-
+        - id: Tebah@Gen.22.24
+        - id: Gaham@Gen.22.24
+        - id: Tahash@Gen.22.24
+        - id: Maacah@Gen.22.24
+      forms:
+        - significance: Named
+          names:
+            - name: Nahor
+      shares_name_with:
+        - id: Nahor@Gen.11.22-Luk
+          description: Man living at the time of the Patriarchs
+    Peleg@Gen.10.25-Luk:
+      id: Peleg@Gen.10.25-Luk
+      kind: PERSON(s)
+      description: Man living at the time of the Patriarchs
+      summary: A man living at the time of the Patriarchs, first mentioned at <ref="Gen.10.25">Gen.10.25</ref>) <br>referred to as <strong="H6389">Peleg</strong> (פֶּ֫לֶג), or <strong="G5317">Peleg</strong>   (Φάλεκ); <br> son of <strong="H5677G">Eber</strong>; <br>a brother of <strong="H3355">Joktan</strong>; <br> father of <strong="H7466">Reu</strong>.
+      briefest: Son of Eber
+      tribe: Early Patriarch
+      fathers:
+        - id: Eber@Gen.10.21-Luk
+      siblings:
+        - id: Joktan@Gen.10.25-1Ch
+      offspring:
+        - id: Reu@Gen.11.18-Luk
+      forms:
+        - significance: Named
+          names:
+            - name: Peleg
+        - significance: Greek
+          names:
+            - name: Peleg
+              translations: ESV,NIV
+            - name: Phalec
+              translations: KJV
+    Reu@Gen.11.18-Luk:
+      id: Reu@Gen.11.18-Luk
+      kind: PERSON(s)
+      description: Man living at the time of the Patriarchs
+      summary: A man living at the time of the Patriarchs, first mentioned at <ref="Gen.11.18">Gen.11.18</ref>) <br>referred to as <strong="H7466">Reu</strong> (רְעוּ), or <strong="G4466">Reu</strong>   (Ῥαγαῦ); <br>a son of <strong="H6389">Peleg</strong>; <br> father of <strong="H8286">Serug</strong>.
+      briefest: Son of Peleg
+      tribe: Early Patriarch
+      fathers:
+        - id: Peleg@Gen.10.25-Luk
+      offspring:
+        - id: Serug@Gen.11.20-Luk
+      forms:
+        - significance: Named
+          names:
+            - name: Reu
+        - significance: Greek
+          names:
+            - name: Reu
+              translations: ESV,NIV
+            - name: Ragau
+              translations: KJV
+    Sarah@Gen.11.29-1Pe:
+      id: Sarah@Gen.11.29-1Pe
+      kind: PERSON(s)
+      description: Woman living at the time of the Patriarchs
+      summary: A woman living at the time of the Patriarchs, first mentioned at <ref="Gen.11.29">Gen.11.29</ref>) <br>referred to as <strong="H8283">Sarah</strong> (שָׂרָה), or <strong="H8297">Sarai</strong> (שָׂרַי), or <strong="G4564">Sarah</strong>   (Σάρρα); <br> daughter of <strong="H8646G">Terah</strong>; <br>a sister of <strong="H0085">Abraham</strong>, <strong="H5152H">Nahor</strong> and <strong="H2039G">Haran</strong>; <br>wife of <strong="H0085">Abraham</strong>; <br> mother of <strong="H3327">Isaac</strong>.
+      briefest: Sister of Abraham
+      tribe: Early Patriarch
+      fathers:
+        - id: Terah@Gen.11.24-Luk
+      siblings:
+        - id: Abraham@Gen.11.26-1Pe
+        - id: Nahor@Gen.11.26-
+        - id: Haran@Gen.11.26-
+      partners:
+        - id: Abraham@Gen.11.26-1Pe
+      offspring:
+        - id: Isaac@Gen.17.19-Jas
+      forms:
+        - significance: Named
+          names:
+            - name: Sarah
+        - significance: Named
+          names:
+            - name: Sarai
+        - significance: Greek
+          names:
+            - name: Sarah
+              translations: ESV,NIV
+            - name: Sara
+              translations: KJV
+    Serug@Gen.11.20-Luk:
+      id: Serug@Gen.11.20-Luk
+      kind: PERSON(s)
+      description: Man living at the time of the Patriarchs
+      summary: A man living at the time of the Patriarchs, first mentioned at <ref="Gen.11.20">Gen.11.20</ref>) <br>referred to as <strong="H8286">Serug</strong> (שְׂרוּג), or <strong="G4562">Serug</strong>   (Σαρούχ); <br>a son of <strong="H7466">Reu</strong>; <br> father of <strong="H5152G">Nahor</strong>.
+      briefest: Son of Reu
+      tribe: Early Patriarch
+      fathers:
+        - id: Reu@Gen.11.18-Luk
+      offspring:
+        - id: Nahor@Gen.11.22-Luk
+      forms:
+        - significance: Named
+          names:
+            - name: Serug
+        - significance: Greek
+          names:
+            - name: Serug
+              translations: ESV,NIV
+            - name: Saruch
+              translations: KJV
+    Shelah@Gen.10.24-Luk:
+      id: Shelah@Gen.10.24-Luk
+      kind: PERSON(s)
+      description: Man living at the time of the Patriarchs
+      summary: A man living at the time of the Patriarchs, first mentioned at <ref="Gen.10.24">Gen.10.24</ref>) <br>referred to as <strong="H7974">Shelah</strong> (שֶׁ֫לַח), or <strong="G4527H">Shelah</strong>   (Σαλά); <br>a son of <strong="G2536G">Cainan</strong>; <br> father of <strong="H5677G">Eber</strong>.
+      briefest: Son of Cainan
+      tribe: Early Patriarch
+      fathers:
+        - id: Cainan@Luk.3.36
+      offspring:
+        - id: Eber@Gen.10.21-Luk
+      forms:
+        - significance: Named
+          names:
+            - name: Shelah
+              translations: ESV,NIV,KJV
+            - name: Salah
+              translations: KJV
+        - significance: Greek
+          names:
+            - name: Shelah
+              translations: ESV,NIV
+            - name: Sala
+              translations: KJV
+      shares_name_with:
+        - id: Shelah@Gen.38.5-1Ch
+          description: Man living at the time of Egypt and Wilderness
+        - id: Shelah@Neh.2.14-Jhn
+          description: Siloam= in Jerusalem (Jerusalem@Gen.14.18-Rev=H3389)
+    Shem@Gen.5.32-Luk:
+      id: Shem@Gen.5.32-Luk
+      kind: PERSON(s)
+      description: Man living at the time of the Patriarchs
+      summary: A man living at the time of the Patriarchs, first mentioned at <ref="Gen.5.32">Gen.5.32</ref>) <br>referred to as <strong="H8035">Shem</strong> (שֵׁם), or <strong="G4590">Shem</strong>   (Σήμ); <br> son of <strong="H5146">Noah</strong>; <br>a brother of <strong="H2526G">Ham</strong> and <strong="H3315">Japheth</strong>; <br> father of <strong="H0804H">Asshur</strong>, <strong="H5867C">Elam</strong>, <strong="H0775">Arpachshad</strong>, <strong="H3865">Lud</strong> and <strong="H0758G">Aram</strong>.
+      briefest: Son of Noah
+      tribe: Early Patriarch
+      fathers:
+        - id: Noah@Gen.5.29-2Pe
+      mothers:
+        - id: Naamah@Gen.4.22
+          mark: '?'
+      siblings:
+        - id: Ham@Gen.5.32-1Ch
+        - id: Japheth@Gen.5.32-1Ch
+      offspring:
+        - id: Asshur@Gen.10.22-1Ch
+        - id: Elam@Gen.10.22-1Ch
+        - id: Arpachshad@Gen.10.22-Luk
+        - id: Lud@Gen.10.22-Ezk
+        - id: Aram@Gen.10.22-1Ch
+      forms:
+        - significance: Named
+          names:
+            - name: Shem
+        - significance: Greek
+          names:
+            - name: Shem
+              translations: ESV,NIV
+            - name: Sem
+              translations: KJV
+    Terah@Gen.11.24-Luk:
+      id: Terah@Gen.11.24-Luk
+      kind: PERSON(s)
+      description: Man living at the time of the Patriarchs
+      summary: A man living at the time of the Patriarchs, first mentioned at <ref="Gen.11.24">Gen.11.24</ref>) <br>referred to as <strong="H8646G">Terah</strong> (תֶּ֫רַח), or <strong="G2291">Terah</strong>   (Θάρα); <br>a son of <strong="H5152G">Nahor</strong>; <br> father of <strong="H0085">Abraham</strong>, <strong="H5152H">Nahor</strong>, <strong="H2039G">Haran</strong> and <strong="H8283">Sarah</strong>.
+      briefest: Son of Nahor
+      tribe: Early Patriarch
+      fathers:
+        - id: Nahor@Gen.11.22-Luk
+      offspring:
+        - id: Abraham@Gen.11.26-1Pe
+        - id: Nahor@Gen.11.26-
+        - id: Haran@Gen.11.26-
+        - id: Sarah@Gen.11.29-1Pe
+      forms:
+        - significance: Named
+          names:
+            - name: Terah
+        - significance: Greek
+          names:
+            - name: Terah
+              translations: ESV,NIV
+            - name: Thara
+              translations: KJV
+      shares_name_with:
+        - id: Terah@Num.33.27-
+          description: Terah= near Mount Hor_1 (Hor_Mount@Num.20.22-Deu=H2023G)
+    Ur@Gen.11.28-Neh:
+      id: Ur@Gen.11.28-Neh
+      kind: PLACE
+      openbible_name: Ur
+      summary: A location first mentioned at <ref="Gen.11.28">Gen.11.28</ref>) <br>only referred to as <strong="H0218B">Ur</strong> (אוּר).
+      forms:
+        - significance: Named
+          names:
+            - name: Ur
+      shares_name_with:
+        - id: Ur@1Ch.11.35
+          description: Man living at the time of Divided Monarchy
+  openbible:
+    ancient_places:
+      a6cf75c:
+        id: a6cf75c
+        name: Ur 1
+        types:
+          - region
+          - settlement
+        sites:
+          - id: aa01373
+            score:
+              total: 703
+            locations:
+              - lonlat: 46.104444,30.962222
+          - id: m240af5
+            score:
+              total: 53
+            locations:
+              - lonlat: 38.784444,37.147778
+          - id: a78592e
+            score:
+              total: 22
+            locations:
+              - lonlat: 40.226000,40.254639
+          - id: m08a591
+            score:
+              total: 12
+            locations:
+              - lonlat: 44.300381,39.702761
+        linked_id:
+          tipnr:
+            id: Ur@Gen.11.28
+          wikidata:
+            id: Q5373099
+      a6d9af3:
+        id: a6d9af3
+        name: Haran
+        types:
+          - settlement
+        sites:
+          - id: mc9a69d
+            score:
+              total: 922
+            locations:
+              - lonlat: 39.032778,36.864444
+        linked_id:
+          tipnr:
+            id: Haran@Gen.11.31
+          wikidata:
+            id: Q199547
+      a32a4f8:
+        id: a32a4f8
+        name: Chaldea
+        types:
+          - region
+        sites:
+          - id: aa01373
+            score:
+              total: 1000
+            locations:
+              - lonlat: 46.104444,30.962222
+        linked_id:
+          tipnr:
+            id: Chaldea@Gen.11.28
+          wikidata:
+            id: Q200969
+      a217d18:
+        id: a217d18
+        name: Babylon 1
+        types:
+          - settlement
+        sites:
+          - id: md561de
+            score:
+              total: 1000
+            locations:
+              - lonlat: 44.422222,32.543333
+        linked_id:
+          tipnr:
+            id: Babylon@Gen.10.10
+          wikidata:
+            id: Q5684
+      a581f0c:
+        id: a581f0c
+        name: Canaan
+        types:
+          - region
+        sites:
+          - id: m39393a
+            score:
+              total: 1000
+            locations:
+              - lonlat: 35.333333,32.766667
+        linked_id:
+          tipnr:
+            id: Canaan@Gen.10.18
+          wikidata:
+            id: Q163329
+      a8394b8:
+        id: a8394b8
+        name: Babylonia
+        types:
+          - region
+        sites:
+          - id: a217d18
+            score:
+              total: 1000
+            locations:
+              - lonlat: 44.422222,32.543333
+        linked_id:
+          tipnr:
+            id: Babylon@Gen.10.10
+          wikidata:
+            id: Q47690
+      a78592e:
+        id: a78592e
+        name: Ura
+        types:
+          - settlement
+        sites:
+          - id: m428846
+            score:
+              total: 1000
+            locations:
+              - lonlat: 40.226000,40.254639
+      aa01373:
+        id: aa01373
+        name: Ur 2
+        types:
+          - settlement
+        sites:
+          - id: m297af3
+            score:
+              total: 1000
+            locations:
+              - lonlat: 46.104444,30.962222
+        linked_id:
+          wikidata:
+            id: Q5699
+      ab8fdbc:
+        id: ab8fdbc
+        name: Babel
+        types:
+          - settlement
+        sites:
+          - id: a217d18
+            score:
+              total: 810
+            locations:
+              - lonlat: 44.422222,32.543333
+        linked_id:
+          tipnr:
+            id: Babylon@Gen.10.10
+      af725b1:
+        id: af725b1
+        name: Shinar
+        types:
+          - region
+        sites:
+          - id: a8394b8
+            score:
+              total: 1000
+            locations:
+              - lonlat: 44.422222,32.543333
+        linked_id:
+          tipnr:
+            id: Shinar@Gen.10.10
+          wikidata:
+            id: Q1404297
+    modern_places:
+      m08a591:
+        id: m08a591
+        name: Urartu
+        lonlat: 44.300381,39.702761
+        coordinates_source:
+          type: wikidata
+          id: Q72303
+      m240af5:
+        id: m240af5
+        name: Urfa
+        lonlat: 38.784444,37.147778
+        coordinates_source:
+          type: wikidata
+          id: Q805908
+      m39393a:
+        id: m39393a
+        name: Canaan
+        lonlat: 35.333333,32.766667
+        coordinates_source:
+          type: wikidata
+          id: Q163329
+      mc9a69d:
+        id: mc9a69d
+        name: Harran
+        lonlat: 39.032778,36.864444
+        coordinates_source:
+          type: wikidata
+          id: Q199547
+  names:
+    rec0BAacWSGBXZ0zI: Solomon
+    rec0lXwCB3xvWjTVN: Zerubbabel
+    rec0rm6yYA4YUQrkh: Judah (patriarch)
+    rec1JFgGFGfK07blt: Birth of Eber
+    rec1LWfxUiRxxCrbn: Birth of Nahor
+    rec1QLIVZP3KojpbY: Zebudah
+    rec1ZMFtfbEvoGC73: David
+    rec2cmOCjW7sHxc3x: Mizraim
+    rec3cw1D7e1QItoGc: Lifetime of Eber
+    rec3qojm35Re7WKoh: Jonan
+    rec3rRfDMJzuNPKNk: Nehushta
+    rec4O1x2QpHHS4lBI: Reumah
+    rec4SiJn3qzcVJbCm: Semei
+    rec5I7GZ9sLwh0hI2: Serug
+    rec5LjGfCEP8klGHt: Manasseh (son of Hezekiah)
+    rec6BqgiWIs1ADP6z: Death of Eber
+    rec7PbHkpE6zoFtYB: Ammihud
+    rec7uQ8Nhf6h5zdfj: Birth of Arphaxad
+    rec8LzDmLtoQ5PD6q: Death of Reu
+    rec9kWwxTer8CCKPM: Zorobabel
+    rec9lplwEhGgkXdOn: Jesse
+    rec48avi3AS18d5V6: Bathsheba
+    rec58dR1ptm9m9LI1: Menan
+    rec70vtYGQf1asZoN: Achim
+    rec75D3Ir3BzzypQN: Adaiah
+    rec83PZfB7PGjHMh0: Ahaziah
+    rec91wntVnuliHv7E: Ahab
+    rec118tvZQItG2hEI: Death of Nahor
+    recA4tXUHqbDfzT8o: Maacah
+    recA6SoUZemkcNXbN: Joash
+    recA9vgrqa7VKXAU6: Amminadab
+    recASuQRC4jxc1Zmv: Joktan
+    recAZ1svRqs8DDACR: Haran (brother of Abraham)
+    recAcOKOsOZsosxsN: Simeon
+    recAgyv9RNNafnPAg: Hezron
+    recAqIp5Uz2jF3BQD: Rachab
+    recB5Rg7JlgsMcPyq: Lifetime of Terah
+    recBD7sQUzjJYTdn3: Jecoliah
+    recBDmjsbwLbasfN3: Uriel
+    recBa0KTBf77IdY8c: Matthan
+    recCXcEcDhygNzJY8: Heli
+    recD5yp1lrQTH1DZp: Boaz
+    recDP070Jjn9UpFQz: Eliud
+    recDncefA67SnXVsu: Arphaxad
+    recE3aXpbLg5d8uwM: Joseph (son of Judah)
+    recE7x8A4WaYj4vRe: Rhesa
+    recEdhjnlbofKC5rc: Absalom
+    recEg9i0J2MgmkZr8: Abijah
+    recEyr5Zh1AmRei8o: Mattathias
+    recFF4kBvfcodp6aG: Lud
+    recFXC4GpemMuhURF: Lifetime of Peleg
+    recFm6cdNCYMKcJGO: Melchi
+    recFtmuJvooDZ8tuS: Joseph
+    recGc4mBQC3rOkQ8m: Canaan
+    recGo4Uek8ZB1jrJQ: Mahalaleel (line of Seth)
+    recGze7DX2rj7P6oN: Mattathias
+    recH5aFqTzpwfDSRi: Lot
+    recH7JpZUIqyGxHkt: Ram
+    recHYuXhC5e9LWWIY: Elmodam
+    recHeMSbcjy38laMS: Esli
+    recI7wWTEzcdGh3U9: Janna
+    recIAAd2MVLAfQtAW: Naamah
+    recIBopLF5RvOdeGH: Eliakim
+    recIfpeMJFEOdSQhh: Lifetime of Nahor
+    recIiCIhUqOjJTxUc: Matthat
+    recIkDyjqErbTqdt0: Peleg
+    recJK76HLZSOzxTWW: Bethel (of Palestine)
+    recJRZ55dvZRRb0mg: Jezebel
+    recKLKmdOHYlmwggw: Azubah
+    recKNb3HobCNmQcfO: Jerushah
+    recKQACHUdXoFeBxh: Levi
+    recKpOnq0kybIXqL4: Eliam
+    recL1zd3NT68owBAG: Hagar
+    recL4CaxHa8D0yYrQ: Joseph
+    recLggPghs0fnCfHB: Methuselah
+    recLx9SIvsFEIJgVo: Lifetime of Serug
+    recMUZkUfOwBiZ3jk: Pharez
+    recMoCCDPVw5IzYq8: Salah
+    recN6jpLG2OGhtemf: Ham
+    recN97j5QCkdCwVOC: Birth of Salah
+    recNOn1RcB3sCzCnh: Josiah
+    recNbjeA6w6hZvXWa: Addi
+    recNlVijtEIdQhAIm: Hezekiah
+    recNp3ESHXpHt2cUh: Ethbaal
+    recO6jj8WG1gFfhIR: Jehoiachin
+    recO7At5WvGRe0Xsu: Babel
+    recO9NRftpoIMlYmr: Birth of Reu
+    recOCbR2kuXoxyvkq: Shem
+    recPOsJsYchjChPbS: Azor
+    recQDMfXnyQKhXj01: Lifetime of Arphaxad
+    recQoq4AXnZxZhOFh: Ahaz
+    recRMsfahAI4RmTZe: Jotham
+    recRO35quNb37mHVy: Eber (Heber)
+    recRVq3v1aG0UAtsg: Jehoiakim
+    recRe0bi1uiWYdcYY: Cosam
+    recRxBBePxyyV6TFO: Canaan
+    recSlH57E2nlC5aif: Asshur
+    recSvNy4JLZ5IGlYI: Melea
+    recT8u51EoS9dm05Q: Aram (son of Shem)
+    recTZ4anILXT9AMbx: Death of Shem
+    recTm23wkG8napV5L: Iscah
+    recU9fgzUOc5OZ8xr: Zadok
+    recUDLYiodtPKHuXc: Nahshon
+    recUgHX8TjNBQ3aXd: Ruth
+    recUySlrBva4ffoVs: Shechem
+    recVMHzYdllgvTo09: Noah
+    recVXO78PqCxhqQSg: Pedaiah
+    recWLO40DcFORhMni: Naum
+    recWebxxpYTeBY93z: Tamar
+    recWqKsXPDazPbzss: Salmon
+    recXBYSWubfkpqNQm: Terah
+    recXhV7rg0zIf4OIB: Eve
+    recXuNF2yQWVO3DRE: Eliakim
+    recXveJRjCtPNMLqs: Birth of Abraham
+    recYgh6yAIxRItDC9: Death of Terah
+    recYllqCuNPptctrq: Talmai
+    recYmEy77l4REuqtF: Matthat
+    recZOriotFt9GIf6b: Uzziah
+    recZegzr6mX3DH8vc: Lifetime of Reu
+    recaI10eYw8BBEqFc: Pedaiah
+    recacSsuz24r4pOE3: Jose
+    recaraSBvlHIwaaOB: Asa
+    recc78JIsfuTy7cNu: Sojourn in Canaan and Egypt
+    reccZB8SVU5bEMcgo: God
+    reccdFYIq50NyxNej: Abraham
+    recd1WK44ltaGtsK0: Pharaoh (during Abraham's Journey)
+    recdbRKAKFLW0gNC0: Amos
+    recdvASnxGfjfmvDM: Seth
+    recdyKSVQKEwrNPHM: Eliezer
+    recePREjv2zZ8Esoo: Birth of Terah
+    recedRWoiFNdeGFm4: Ai
+    recefHHfdDlITHHsH: Death of Salah
+    receruzYNFLuIW0Kn: Amaziah
+    recfX4yWDQUMG8Oqh: Birth of Serug
+    recfiTEIha0iiq7to: Meshullemeth
+    recfjweXQEdOHLzsN: Zibiah
+    recfnatCOLEHFYeLB: Lifetime of Abraham
+    recfrXyxhuYOczKTm: Egypt
+    recgQtoCtBjbsPwAw: Ur of the Chaldees
+    recgjY9uUSXywgPBc: Hephzi-bah
+    recgkFqZovgbr3pAi: Jesus Christ
+    rechDI5vmWFtiVmYq: Jared
+    rechHR2dYztVvgNWa: Genealogy of Jesus
+    rechJv1ksZ00ye38i: Abraham enters Canaan
+    rechda7WMDuW1jBTq: Sarah
+    rechl3VIoaKFb2C9f: Shinar
+    rechmkETHJXlw66eb: Death of Serug
+    rechrwDPVS9aloOF6: Juda
+    reci84bAiBZdK8AMY: Eleazar
+    reciSatPkxfnd664i: Death of Arphaxad
+    recj26MAojx8FuOsa: Enoch (father of Methuselah)
+    recjUidl1Prwi5w5B: Haruz
+    recjyWBYEzNaB2uZC: Athaliah
+    reck2X1F3OBtxfauF: Abijah
+    reck40BPIsL4eOuMr: Omri
+    reclzT8HJe4ZJB9uN: Abiud
+    recmCYRmiSdCy63Fc: Reu
+    recmGUzaFR2xi2Fjr: Maachah
+    recmJQ1IP1YFUwTL6: Levi
+    recmpe4tTxcQ9YpS5: Lamech (father of Noah)
+    recn2SX3r73jFJWhF: Nathan
+    recnSrVm18Xp6I2qk: Zechariah
+    recnheSkryxih4g9J: Mary (Mother of Jesus)
+    reco5AjdpK6pP1m0n: Enos
+    reco9bEDv9NKzhzvv: Jacob
+    reco9eltuMG5wxarS: Nahor (brother of Abraham)
+    recovdiRcToKP19Bh: Shilhi
+    recpGmQBtXTku3y4X: Phut
+    recpHoZBJxJLA065O: Jorim
+    recpTGfTZ4ipuuSuK: Elnathan
+    recpUCaR0HNgYjco5: Birth of Shem
+    recqIoG1fkaNWJ1y0: Isaac
+    recqQthL4TAHb0KeC: Rehoboam
+    recqqJrXdOtHg3afH: Maath
+    recr0xWgepJBPsiGH: Keturah
+    recraQqUWBJDGdOcL: Salathiel
+    recsQpAQgJcwaSk9l: Birth of Peleg
+    recsU2ZSdzBvDqzgI: Jacob (Israel)
+    recsX4et9ux7g07Zg: Negeb
+    recsyU2HqpyE9PeTo: Jehoram
+    rectDn5oa2vLcaeVF: Obed
+    rectcHsB9mjcqILqc: Mattatha
+    rectmsC3P5l7oRNpD: Lifetime of Salah
+    rectyCDQXPV0r8tal: Amon
+    recu1NkHTdTZhdbo7: Milcah (wife of Nahor)
+    recu8J5n677Bmu6qP: Cush (son of Ham)
+    recuQ1FSZvCUCpQNS: Jedidah
+    reculjWbbURE9iY8o: Jehoaddan
+    recv3FzGZHiDlcZCj: Joanna
+    recvcyxQJZhgpZHOW: Neri
+    recwtMY51eRtrcxh4: Melchi
+    recwvoWxx6OGXX1eK: Elam (son of Shem)
+    recxSRUm1Y6pXoZmu: Nagge
+    recxe1obdXUDGPcZT: Cainan (son of Arphaxad)
+    recxg4gEuXG5R6PUZ: Lifetime of Shem
+    recy4o2BxavybTuX6: Tower of Babel
+    recyFR0y4HsEM2kds: Moreh (Shechem)
+    recyNusCmwtrDBSab: Jehoshaphat
+    recyQtaHyJNKHLUkO: Er
+    recyVuQvM4Ue7gOd4: Nahor (father of Terah)
+    recyYgUiSETdWFgEP: Adam
+    recya4tTkl2NXT35H: Japheth
+    recyn98EnxpfPAaEq: Death of Peleg
+    recyodFnJCZMINzE6: Sadoc
+    recyuyvniLPCMOZyl: Cainan (antediluvian patriarch)
+    recyuzIRhPm1IFEu0: Haran
+    recz2xTRGz9XZD6dT: Joseph (Mary's Husband)
+    reczNfeuiML2gPGKV: Juda

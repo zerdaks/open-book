@@ -19,7 +19,7 @@ problem contains sprintf("%s: %s: no source gives %s", [name, field, link]) if {
 compared[[chapter, kind, name, field]] := {"written": written, "given": given} if {
 	some kind, fields in link_kinds
 	some name, entry in data.docs.decisions[chapter][kind]
-	records := [data.tmp.briefs[_].brief.theographic[_][id].fields | some id in as_list(entry.theographic_id)]
+	records := [data.docs.briefs[_].brief.theographic[_][id].fields | some id in as_list(entry.theographic_id)]
 	count(records) > 0
 	some field, kinds in fields
 	not entry.choose[field]
