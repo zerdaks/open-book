@@ -39,7 +39,6 @@ flowchart TD
 flowchart TD
     S(Single-file validation<br/>JSON Schema and<br/>go-playground/<br/>validator) -.->|just check| D(Notes)
     S -.->|just check| C(Decisions)
-    S -.->|just check| F("Site's map data")
     R(Cross-file validation<br/>OPA rules) -.->|just check| C
     R -.->|just check| B(Brief)
     R -.->|just check| M(Field mappings)
@@ -47,7 +46,7 @@ flowchart TD
     classDef artifact fill:#f5efe0,stroke:#b59f6b,color:#4a3f1f
     classDef input fill:#dbeafe,stroke:#3b82f6,color:#1e3a8a
     classDef tool fill:#dcfce7,stroke:#22a55b,color:#14532d
-    class B,C,D,F artifact
+    class B,C,D artifact
     class M input
     class S,R tool
 ```
