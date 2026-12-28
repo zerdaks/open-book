@@ -51,6 +51,19 @@ flowchart TD
     class S,R tool
 ```
 
+| File                                                        | Written by     | Validated by                                    |
+| ----------------------------------------------------------- | -------------- | ----------------------------------------------- |
+| `docs/briefs/*.yaml`                                        | `just import`  | Go struct                                       |
+| `docs/decisions/*.yaml`                                     | `/add-chapter` | JSON Schema, Go struct, OPA rules               |
+| `docs/chapters.md`                                          | `/add-chapter` | -                                               |
+| `docs/borders.md`                                           | `/add-borders` | -                                               |
+| `vault/borders/*.md`                                        | `/add-borders` | JSON Schema, Go struct                          |
+| `vault/{bible,people,places,groups,events,periods}/**/*.md` | `just write`   | JSON Schema, Go struct, go-playground/validator |
+| `internal/write/mappings/*.yaml`                            | by hand        | Go map, OPA rules                               |
+| `internal/source/inconsistencies.yaml`                      | by hand        | Go struct                                       |
+| `site/src/data/**/*.json`                                   | `just build`   | Go struct                                       |
+| `site/public/places.json`                                   | `just build`   | Go struct                                       |
+
 - Single-file validation checks what a file must always have, such as an ID, and that its
   fields agree, such as a birth before a death.
 - Cross-file validation checks a file against the others, such as an event's location
