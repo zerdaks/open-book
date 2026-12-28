@@ -52,7 +52,6 @@ func main() {
 	}
 }
 
-// run downloads the files into dir, in order, up to the first that fails.
 func run(ctx context.Context, args []string, stdout io.Writer, dir string, files []file) error {
 	if len(args) > 0 {
 		return errUsage

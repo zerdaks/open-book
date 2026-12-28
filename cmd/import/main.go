@@ -33,7 +33,6 @@ func main() {
 	}
 }
 
-// run writes the chapter's brief and the sources' IDs into dir.
 func run(args []string, stdout io.Writer, folder fs.FS, dir string) error {
 	if len(args) != 1 {
 		return errUsage

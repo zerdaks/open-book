@@ -28,7 +28,6 @@ func main() {
 	}
 }
 
-// run returns the first problem in the notes, then in the decisions.
 func run(args []string, stdout io.Writer, vault, folder fs.FS) error {
 	if len(args) > 0 {
 		return errUsage
