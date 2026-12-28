@@ -15,11 +15,12 @@ problem contains sprintf("%s: %s: %s is not one of the %s", [name, field, link, 
 }
 
 leads_to(link, kinds) if {
-	some kind in kinds_of[trim(link, "[]")]
+	some kind in kinds_of[file_name(link)]
 	kind in kinds
 }
 
 link_kinds := {
+	"places": {"said_to_be_the_same_as": ["places"]},
 	"groups": {"part_of": ["groups"]},
 	"events": {
 		"location": ["places"],

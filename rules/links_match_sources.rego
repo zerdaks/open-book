@@ -22,6 +22,7 @@ compared[[chapter, kind, name, field]] := {"written": written, "given": given} i
 	records := [data.docs.briefs[_].brief.theographic[_][id].fields | some id in as_list(entry.theographic_id)]
 	count(records) > 0
 	some field, kinds in fields
+	source_fields[field]
 	not entry.choose[field]
 	written := {link | some link in as_list(object.get(entry, field, []))}
 	given := {link |
