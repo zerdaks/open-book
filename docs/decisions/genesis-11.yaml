@@ -120,6 +120,7 @@ places:
   Babylon: # "Babel" in verse 9
     theographic_id: [recpqKANUDcRgN4HU, recO7At5WvGRe0Xsu] # its records for Babylon and Babel
     openbible: a217d18 # its two records link to two places
+    said_to_be_the_same_as: ["[[shinar]]"]
   Canaan (land):
     theographic_id: recRxBBePxyyV6TFO
   Haran (city):
@@ -127,7 +128,7 @@ places:
     wikidata: Q3660711 # Carrhae; the link gives Harran, Q199547
   Shinar:
     theographic_id: rechl3VIoaKFb2C9f
-    said_to_be_the_same_as: [Babylon] # TIPNR makes it another name for Babylon
+    said_to_be_the_same_as: ["[[babylon]]"] # TIPNR makes it another name for Babylon
   Ur (city):
     theographic_id: recgQtoCtBjbsPwAw
     site: aa01373

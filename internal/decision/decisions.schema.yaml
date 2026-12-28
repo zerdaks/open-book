@@ -118,13 +118,13 @@ $defs:
         $ref: "#/$defs/name"
       said_to_be_the_same_as:
         description: >-
-          Readable names of other places a source says this one may be, as TIPNR makes
-          Shinar another name for Babylon. Written on both notes.
+          Links to other places a source says this one may be, as TIPNR makes Shinar another
+          name for Babylon. Both places need the link, each to the other.
         type: array
         minItems: 1
         uniqueItems: true
         items:
-          $ref: "#/$defs/name"
+          $ref: "#/$defs/note-link"
   group:
     type: object
     additionalProperties: false

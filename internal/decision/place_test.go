@@ -15,6 +15,6 @@ func TestPlace(t *testing.T) {
 		Choose:            PlaceChoice{LocatedIn: []string{"Shinar"}},
 		OpenBible:         "a217d18",
 		Site:              "mc9a69d",
-		SaidToBeTheSameAs: []string{"Shinar"},
+		SaidToBeTheSameAs: []string{"[[shinar]]"},
 	}}, loadTestdata(t, "place.yaml").Places)
 }
