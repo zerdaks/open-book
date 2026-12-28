@@ -1,10 +1,9 @@
 # The value types the note schemas share, each with its Wikidata datatype in
-# x-datatype. A description is what just check tells a wrong value to be. In a note
-# schema, title is a property's label on the site's pages, x-wikidata gives its Wikidata
-# ID (none: the project's own) and x-derived its inverse's names, never stored, each
-# with its label, or ~ if no page shows it. x-gap lists how a value type or a property
+# x-datatype. In a note schema, title is a property's label, x-wikidata gives its
+# Wikidata ID (none: the project's own) and x-derived its inverse's names, never stored,
+# each with its label, or ~ if it has none. x-gap lists how a value type or a property
 # falls short of Wikidata.
-# The x- keys describe; none decides whether a note passes.
+# The titles, descriptions and x- keys describe; none decides whether a note passes.
 $schema: https://json-schema.org/draft/2020-12/schema
 $defs:
   item:
