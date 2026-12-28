@@ -28,6 +28,6 @@ Go code follows the common [project layout](https://github.com/golang-standards/
 
 ## Licence
 
-The code is licensed under the [MIT License](LICENSE), and the vault under
+The code is licensed under the [MIT License](LICENSE), and the vault and `docs/` under
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). See
 [CREDITS.md](CREDITS.md) for the vault's sources and their licences.

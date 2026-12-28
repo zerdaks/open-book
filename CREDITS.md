@@ -1,7 +1,7 @@
 # Credits
 
-The vault (`vault/`) is licensed under
-[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), as its sources
+The vault (`vault/`) and the documents about it (`docs/`) are licensed under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), as their sources
 require. Everything else is licensed under the MIT License, in `LICENSE`.
 
 The vault is built from these sources.
@@ -15,3 +15,7 @@ The vault is built from these sources.
 | [TIPNR](https://github.com/STEPBible/STEPBible-Data)                                    | [STEP Bible](https://www.stepbible.org) | CC BY 4.0     |
 | [Wikipedia](https://en.wikipedia.org)                                                   | Wikipedia contributors                  | CC BY-SA 4.0  |
 | [Wikidata](https://www.wikidata.org)                                                    | Wikidata contributors                   | CC0 1.0       |
+
+Theographic Bible Metadata draws on
+[sources of its own](https://github.com/robertrouse/theographic-bible-metadata/blob/master/docs/data-source-bibliography.md),
+such as Floyd Nolen Jones's _The Chronology of the Old Testament_ for its dates.
