@@ -2,6 +2,13 @@ package checks
 
 # Entries of one type must have different IDs, or both would get that one record's facts.
 # A group and a place can share one, since TIPNR lists some groups under their land.
+#
+# Wrong, since both have the same ID:
+#
+#   Nahor (son of Serug):
+#     theographic_id: recyVuQvM4Ue7gOd4
+#   Nahor (son of Terah):
+#     theographic_id: recyVuQvM4Ue7gOd4
 problem contains sprintf("ID %s is used by more than one entry: %s", [id, concat(", ", names)]) if {
 	some [_, id], names in used_by
 	count(names) > 1
