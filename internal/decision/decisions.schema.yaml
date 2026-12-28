@@ -110,7 +110,7 @@ $defs:
       leave_out:
         $ref: "#/$defs/leave_out"
         items:
-          enum: [located_in]
+          enum: [located_in, site]
       openbible:
         description: >-
           OpenBible.info's ID for the place, where the links from its Theographic records
