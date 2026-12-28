@@ -9,7 +9,6 @@ import (
 	"github.com/zerdaks/open-book/internal/bible"
 	"github.com/zerdaks/open-book/internal/decision"
 	"github.com/zerdaks/open-book/internal/decisions"
-	"github.com/zerdaks/open-book/internal/model"
 )
 
 func TestNewPeople(t *testing.T) {
@@ -23,5 +22,5 @@ func TestNewPeople(t *testing.T) {
 
 	people, err := newPeople(allDecisions, chapter)
 	require.NoError(t, err)
-	assert.Equal(t, map[string]model.Person{"haran-son-of-terah": {}}, people)
+	assert.Empty(t, people, "no blank note")
 }

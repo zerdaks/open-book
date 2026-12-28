@@ -1,8 +1,7 @@
-// Command write writes one chapter's note, and the notes of the people, places,
-// groups, events and periods it involves, into vault. It makes them from the
-// chapter's brief in docs/briefs, the decisions in docs/decisions, and the chapter's
-// current note, if there is one. If the brief is missing, or any of these has a problem,
-// it writes nothing. It does not read the vault's other notes.
+// Command write writes one chapter's notes into vault. It makes them from the chapter's
+// brief in docs/briefs, the decisions in docs/decisions, and the chapter's current note, if
+// there is one. If the brief is missing, or any of these or a new note has a problem, it
+// writes nothing. It does not read the vault's other notes.
 //
 // Usage:
 //
@@ -73,18 +72,26 @@ func run(args []string, stdout io.Writer, briefsFolder, decisionsFolder, mapping
 		return fmt.Errorf("%s: %w", chapter, err)
 	}
 
+	files, err := newFiles(made)
+	if err != nil {
+		return fmt.Errorf("%s: %w", chapter, err)
+	}
+
+	if err = notes.Check(files); err != nil {
+		return fmt.Errorf("%s: %w", chapter, err)
+	}
+
 	root, err := os.OpenRoot(dir)
 	if err != nil {
 		return fmt.Errorf("open folder: %w", err)
 	}
 	defer func() { _ = root.Close() }()
 
-	saved, err := saveNotes(root, made)
-	if err != nil {
+	if err = saveFiles(root, files); err != nil {
 		return err
 	}
 
-	_, _ = fmt.Fprintf(stdout, "%s: notes: %d\n", dir, saved)
+	_, _ = fmt.Fprintf(stdout, "%s: notes: %d\n", dir, len(files))
 
 	return nil
 }
@@ -105,69 +112,78 @@ func loadBrief(folder fs.FS, chapter bible.Chapter) (brief.Brief, error) {
 	return loaded, nil
 }
 
-// saveNotes saves every note, and returns how many there are.
-func saveNotes(root *os.Root, made *notes.Notes) (int, error) {
+// newFiles returns each note's file by path.
+func newFiles(made *notes.Notes) (map[string][]byte, error) {
+	files := map[string][]byte{}
+
 	for name, chapter := range made.Chapters {
 		dash := strings.LastIndex(name, "-") // "1-samuel-3" is in "bible/1-samuel"
 		file := "bible/" + name[:dash] + "/" + name + ".md"
-		if err := save(root, file, chapter); err != nil {
-			return 0, fmt.Errorf("%s: %w", file, err)
+		if err := addFile(files, file, chapter); err != nil {
+			return nil, fmt.Errorf("%s: %w", file, err)
 		}
 	}
 
 	for name, person := range made.People {
 		file := "people/" + name + ".md"
-		if err := save(root, file, person); err != nil {
-			return 0, fmt.Errorf("%s: %w", file, err)
+		if err := addFile(files, file, person); err != nil {
+			return nil, fmt.Errorf("%s: %w", file, err)
 		}
 	}
 
 	for name, place := range made.Places {
 		file := "places/" + name + ".md"
-		if err := save(root, file, place); err != nil {
-			return 0, fmt.Errorf("%s: %w", file, err)
+		if err := addFile(files, file, place); err != nil {
+			return nil, fmt.Errorf("%s: %w", file, err)
 		}
 	}
 
 	for name, group := range made.Groups {
 		file := "groups/" + name + ".md"
-		if err := save(root, file, group); err != nil {
-			return 0, fmt.Errorf("%s: %w", file, err)
+		if err := addFile(files, file, group); err != nil {
+			return nil, fmt.Errorf("%s: %w", file, err)
 		}
 	}
 
 	for name, event := range made.Events {
 		file := "events/" + name + ".md"
-		if err := save(root, file, event); err != nil {
-			return 0, fmt.Errorf("%s: %w", file, err)
+		if err := addFile(files, file, event); err != nil {
+			return nil, fmt.Errorf("%s: %w", file, err)
 		}
 	}
 
 	for name, period := range made.Periods {
 		file := "periods/" + name + ".md"
-		if err := save(root, file, period); err != nil {
-			return 0, fmt.Errorf("%s: %w", file, err)
+		if err := addFile(files, file, period); err != nil {
+			return nil, fmt.Errorf("%s: %w", file, err)
 		}
 	}
 
-	return len(made.Chapters) + len(made.People) + len(made.Places) +
-		len(made.Groups) + len(made.Events) + len(made.Periods), nil
+	return files, nil
 }
 
-func save[T model.Chapter | model.Person | model.Place | model.Group | model.Event | model.Period](
-	root *os.Root, file string, note T,
+func addFile[T model.Chapter | model.Person | model.Place | model.Group | model.Event | model.Period](
+	files map[string][]byte, file string, note T,
 ) error {
 	data, err := model.SaveNote(note)
 	if err != nil {
 		return err
 	}
 
-	if err = root.MkdirAll(path.Dir(file), 0o750); err != nil {
-		return fmt.Errorf("create folder: %w", err)
-	}
+	files[file] = data
 
-	if err = root.WriteFile(file, data, 0o644); err != nil {
-		return fmt.Errorf("save: %w", err)
+	return nil
+}
+
+func saveFiles(root *os.Root, files map[string][]byte) error {
+	for file, data := range files {
+		if err := root.MkdirAll(path.Dir(file), 0o750); err != nil {
+			return fmt.Errorf("%s: create folder: %w", file, err)
+		}
+
+		if err := root.WriteFile(file, data, 0o644); err != nil {
+			return fmt.Errorf("%s: save: %w", file, err)
+		}
 	}
 
 	return nil

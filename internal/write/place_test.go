@@ -9,7 +9,6 @@ import (
 	"github.com/zerdaks/open-book/internal/bible"
 	"github.com/zerdaks/open-book/internal/decision"
 	"github.com/zerdaks/open-book/internal/decisions"
-	"github.com/zerdaks/open-book/internal/model"
 )
 
 func TestNewPlaces(t *testing.T) {
@@ -23,5 +22,5 @@ func TestNewPlaces(t *testing.T) {
 
 	places, err := newPlaces(allDecisions, chapter)
 	require.NoError(t, err)
-	assert.Equal(t, map[string]model.Place{"haran-city": {}}, places)
+	assert.Empty(t, places, "no blank note")
 }

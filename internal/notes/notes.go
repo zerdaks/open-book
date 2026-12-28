@@ -5,7 +5,9 @@ import (
 	"errors"
 	"fmt"
 	"io/fs"
+	"maps"
 	"path"
+	"slices"
 	"strings"
 
 	"github.com/zerdaks/open-book/internal/bible"
@@ -33,15 +35,7 @@ func Load(vault fs.FS) (*Notes, error) {
 		return nil, fmt.Errorf("loading schemas: %w", err)
 	}
 
-	notes := &Notes{
-		Chapters: map[string]model.Chapter{},
-		People:   map[string]model.Person{},
-		Places:   map[string]model.Place{},
-		Groups:   map[string]model.Group{},
-		Events:   map[string]model.Event{},
-		Periods:  map[string]model.Period{},
-		Borders:  map[string]model.Border{},
-	}
+	notes := newNotes()
 
 	err = fs.WalkDir(vault, ".", func(file string, entry fs.DirEntry, err error) error {
 		if err != nil {
@@ -74,6 +68,24 @@ func Load(vault fs.FS) (*Notes, error) {
 	return notes, nil
 }
 
+// Check stops at the first bad note, by path, such as "people/abraham.md".
+func Check(files map[string][]byte) error {
+	schemas, err := model.LoadSchemas(model.SchemaFiles)
+	if err != nil {
+		return fmt.Errorf("loading schemas: %w", err)
+	}
+
+	notes := newNotes()
+
+	for _, file := range slices.Sorted(maps.Keys(files)) {
+		if err := notes.add(schemas, newNoteFile(file), files[file]); err != nil {
+			return fmt.Errorf("%s: %w", file, err)
+		}
+	}
+
+	return nil
+}
+
 // LoadChapter loads only the chapter's note, which is empty if there is none yet.
 func LoadChapter(vault fs.FS, chapter bible.Chapter) (model.Chapter, error) {
 	name := chapter.String()
@@ -98,6 +110,18 @@ func LoadChapter(vault fs.FS, chapter bible.Chapter) (model.Chapter, error) {
 	}
 
 	return *note, nil
+}
+
+func newNotes() *Notes {
+	return &Notes{
+		Chapters: map[string]model.Chapter{},
+		People:   map[string]model.Person{},
+		Places:   map[string]model.Place{},
+		Groups:   map[string]model.Group{},
+		Events:   map[string]model.Event{},
+		Periods:  map[string]model.Period{},
+		Borders:  map[string]model.Border{},
+	}
 }
 
 // add leaves out a note that is in none of these folders.
