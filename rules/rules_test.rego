@@ -40,6 +40,10 @@ cases := {
 		"decisions": [{"op": "replace", "path": "places/Haran (city)/theographic_id", "value": ["recyuzIRhPm1IFEu0", "recgQtoCtBjbsPwAw"]}],
 		"problem": "Haran (city): openbible must be one of a6cf75c, a6d9af3",
 	},
+	"qualifiers": {
+		"decisions": [{"op": "add", "path": "places/Haran", "value": {}}],
+		"problem": "Haran needs a qualifier: TIPNR has several with this name",
+	},
 	"sites: missing": {
 		"decisions": [{"op": "remove", "path": "places/Ur (city)/site"}],
 		"problem": "Ur (city): site must be one of a78592e, aa01373, m08a591, m240af5",
