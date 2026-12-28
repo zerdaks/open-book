@@ -5,7 +5,7 @@
 ```mermaid
 flowchart TD
     O(Online sources) ==>|just fetch| A(Sources<br/>tmp/sources)
-    A ==>|just import| B(Brief<br/>docs/briefs)
+    A ==>|just import| B(One brief per chapter<br/>docs/briefs)
     B ==>|"agent: /add-chapter"| C(Decisions<br/>docs/decisions)
     W(Wikipedia and<br/>Wikidata) ==>|"agent: /add-chapter"| C
     C ==>|just write| D(Notes<br/>vault)
@@ -40,7 +40,7 @@ flowchart TD
     S(Single-file validation<br/>JSON Schema and<br/>go-playground/<br/>validator) -.->|just check| D(Notes)
     S -.->|just check| C(Decisions)
     R(Cross-file validation<br/>OPA rules) -.->|just check| C
-    B(Brief) -->|used by| R
+    B(One brief per chapter) -->|used by| R
     R -.->|just check| M(Field mappings)
 
     classDef artifact fill:#f5efe0,stroke:#b59f6b,color:#4a3f1f
