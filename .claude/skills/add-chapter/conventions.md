@@ -52,7 +52,7 @@ documentation, in `cmd/<recipe>/main.go`, describes it.
 ## The decisions file
 
 `docs/decisions/<book>-<chapter>.yaml` holds the chapter's decisions, in the form of
-[internal/legacywrite/decisions.schema.yaml](../../../internal/legacywrite/decisions.schema.yaml), which says what each field
+[internal/decision/decisions.schema.yaml](../../../internal/decision/decisions.schema.yaml), which says what each field
 holds and which `just write` checks. Every imported chapter has one, empty if the
 chapter names nobody.
 
@@ -123,10 +123,10 @@ relation, a role, a type, a place.
 - `Asshur (son of Shem)` and `Asshur (city)`
 - `Noah (son of Lamech)`, though the other Noah, a daughter of Zelophehad, comes later
 
-No entity keeps the bare name once it is shared, however well known it is:
-`just write` refuses one. A note is never renamed. If its name turns out wrong, such
-as after a corrected identification, `just write` stops; the user renames the note in
-Obsidian, which updates every link to it, and the decisions are then changed to match.
+No entity keeps the bare name once it is shared, however well known it is. A note is
+never renamed. If its name turns out wrong, such as after a corrected identification,
+`just write` stops; the user renames the note in Obsidian, which updates every link to
+it, and the decisions are then changed to match.
 
 ### Ambiguous names
 
@@ -175,7 +175,7 @@ an article about that happening; if not, leave it out. The article decides what 
 not the agent.
 
 - Name the event as the article is titled, and give it `wikipedia`, `verses` and
-  `wikidata`, in the form of [decisions.schema.yaml](../../../internal/legacywrite/decisions.schema.yaml). Check the
+  `wikidata`, in the form of [decisions.schema.yaml](../../../internal/decision/decisions.schema.yaml). Check the
   passage against the Berean Standard Bible. Genesis 15:7–21 has no Theographic event;
   Wikipedia's "Covenant of the pieces" covers it.
 - If a Theographic event already covers the happening, give it the article's `wikidata`
@@ -266,7 +266,13 @@ change, like a first import.
 `just check` enforces their form. Each note type has a JSON Schema in
 [internal/model](../../../internal/model), such as `person.schema.yaml`, that lists every
 property its notes can have, with its Wikidata property; `just check` validates each
-note against it. The example notes in
-`internal/vault/testdata/vault/` show one of each type but a border.
+note against it. These notes show one of each type but a border:
+
+- chapter: [genesis-11](../../../vault/bible/genesis/genesis-11.md)
+- person: [abraham](../../../vault/people/abraham.md)
+- place: [haran-city](../../../vault/places/haran-city.md)
+- group: [chaldeans](../../../vault/groups/chaldeans.md)
+- event: [tower-of-babel](../../../vault/events/tower-of-babel.md)
+- period: [lifetime-of-abraham](../../../vault/periods/lifetime-of-abraham.md)
 
 Only chapter notes have text after their front matter.
