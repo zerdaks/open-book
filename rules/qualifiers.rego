@@ -13,7 +13,7 @@ problem contains sprintf("%s needs a qualifier: TIPNR has several with this name
 }
 
 tipnr_ids_by_name[name] contains id if {
-	# Not tribes, which have no entries of their own.
+	# Tribes are left out, since some are places listed again, such as Italy.
 	some kind in ["people", "places", "others"]
 	some id in all_ids.tipnr[kind]
 	name := split(id, "@")[0]
