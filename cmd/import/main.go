@@ -1,5 +1,6 @@
 // Command import gathers what the sources in tmp/sources say about one chapter, and
-// writes its brief into docs/briefs. If the sources have a problem, it keeps the old brief.
+// writes its brief into docs/briefs, with every ID in the sources in source-ids.yaml. If
+// the sources have a problem, it keeps the old files.
 //
 // Usage:
 //
@@ -21,6 +22,8 @@ import (
 	"github.com/zerdaks/open-book/internal/sources"
 )
 
+const sourceIDsFile = "source-ids.yaml"
+
 var errUsage = errors.New("usage: import <chapter>")
 
 func main() {
@@ -30,7 +33,7 @@ func main() {
 	}
 }
 
-// run writes the chapter's brief into dir.
+// run writes the chapter's brief and the sources' IDs into dir.
 func run(args []string, stdout io.Writer, folder fs.FS, dir string) error {
 	if len(args) != 1 {
 		return errUsage
@@ -59,6 +62,17 @@ func run(args []string, stdout io.Writer, folder fs.FS, dir string) error {
 	}
 
 	_, _ = fmt.Fprintf(stdout, "%s/%s: verses: %d\n", dir, file, len(made.Verses))
+
+	ids, err := brief.SaveSourceIDs(brief.NewSourceIDs(all))
+	if err != nil {
+		return fmt.Errorf("%s: %w", sourceIDsFile, err)
+	}
+
+	if err = save(dir, sourceIDsFile, ids); err != nil {
+		return fmt.Errorf("%s: %w", sourceIDsFile, err)
+	}
+
+	_, _ = fmt.Fprintf(stdout, "%s/%s\n", dir, sourceIDsFile)
 
 	return nil
 }
