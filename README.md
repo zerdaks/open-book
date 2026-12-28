@@ -26,6 +26,10 @@ To read or edit the notes, open `vault/` in Obsidian.
 
 Go code follows the common [project layout](https://github.com/golang-standards/project-layout) convention.
 
+## Architecture
+
+See [docs/architecture.md](docs/architecture.md).
+
 ## Licence
 
 The code is licensed under the [MIT License](LICENSE), and the vault and `docs/` under
