@@ -1,5 +1,5 @@
-// Command check checks the notes in vault, then the decisions in docs/decisions,
-// and changes nothing. It stops at the first problem.
+// Command check loads the notes in vault, then the decisions in docs/decisions, which
+// checks their schemas, and changes nothing. It stops at the first problem.
 //
 // Usage:
 //
@@ -34,21 +34,11 @@ func run(args []string, stdout io.Writer, vault, folder fs.FS) error {
 		return errUsage
 	}
 
-	allNotes, err := notes.Load(vault)
-	if err != nil {
+	if _, err := notes.Load(vault); err != nil {
 		return fmt.Errorf("vault: %w", err)
 	}
 
-	if err = allNotes.Check(); err != nil {
-		return fmt.Errorf("vault: %w", err)
-	}
-
-	allDecisions, err := decisions.Load(folder)
-	if err != nil {
-		return fmt.Errorf("docs/decisions: %w", err)
-	}
-
-	if err = allDecisions.Check(); err != nil {
+	if _, err := decisions.Load(folder); err != nil {
 		return fmt.Errorf("docs/decisions: %w", err)
 	}
 

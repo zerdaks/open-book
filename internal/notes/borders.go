@@ -34,7 +34,7 @@ func firstVerse(verses []model.Link) model.Link {
 
 // compareVerses compares two links to verses in Bible order.
 func compareVerses(a, b model.Link) int {
-	chapterA, _ := bible.ParseChapter(a.Note) // Check refuses a link to no chapter
+	chapterA, _ := bible.ParseChapter(a.Note)
 	chapterB, _ := bible.ParseChapter(b.Note)
 	verseA, _ := a.Verses()
 	verseB, _ := b.Verses()

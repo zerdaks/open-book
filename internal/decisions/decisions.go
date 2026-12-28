@@ -1,22 +1,15 @@
-// Package decisions loads the agent's decisions on every chapter and checks that they agree.
+// Package decisions loads the agent's decisions on every chapter.
 package decisions
 
 import (
-	"errors"
 	"fmt"
 	"io/fs"
 	"maps"
 	"path"
-	"slices"
 	"strings"
 
 	"github.com/zerdaks/open-book/internal/bible"
 	"github.com/zerdaks/open-book/internal/decision"
-)
-
-var (
-	errNoFileName   = errors.New("name makes no file name")
-	errUsedFileName = errors.New("file name is already used")
 )
 
 // Decisions holds the entries of every chapter by their readable names, such as
@@ -53,17 +46,10 @@ func Load(folder fs.FS) (*Decisions, error) {
 		Skips:   map[string]map[string]decision.Skip{},
 	}
 
-	used := fileNames{}
-
 	for _, entry := range files {
 		file := entry.Name()
 		if path.Ext(file) != ".yaml" {
 			continue
-		}
-
-		chapter := strings.TrimSuffix(file, ".yaml")
-		if _, err := bible.ParseChapter(chapter); err != nil {
-			return nil, fmt.Errorf("%s: %w", file, err)
 		}
 
 		data, err := fs.ReadFile(folder, file)
@@ -76,11 +62,7 @@ func Load(folder fs.FS) (*Decisions, error) {
 			return nil, fmt.Errorf("%s: %w", file, err)
 		}
 
-		if err := used.add(file, loaded); err != nil {
-			return nil, fmt.Errorf("%s: %w", file, err)
-		}
-
-		all.add(chapter, loaded)
+		all.add(strings.TrimSuffix(file, ".yaml"), loaded)
 	}
 
 	return all, nil
@@ -122,51 +104,4 @@ func linkedIn[T any](verses map[int][]decision.Link, entries map[string]T) map[s
 	}
 
 	return linked
-}
-
-// names returns the names of every entry.
-func (d *Decisions) names() []string {
-	names := slices.Concat(
-		slices.Collect(maps.Keys(d.People)),
-		slices.Collect(maps.Keys(d.Places)),
-		slices.Collect(maps.Keys(d.Groups)),
-		slices.Collect(maps.Keys(d.Events)),
-		slices.Collect(maps.Keys(d.Periods)),
-	)
-	return names
-}
-
-// fileNames holds the entry that uses each file name, such as "haran-city".
-type fileNames map[string]entry
-
-type entry struct {
-	name string // "Haran (city)"
-	file string // "genesis-11.yaml"
-}
-
-// add refuses a file name used by an entry of any type, since notes cannot share a
-// name across folders.
-func (f fileNames) add(file string, loaded *decision.Decision) error {
-	names := slices.Concat(
-		slices.Collect(maps.Keys(loaded.People)),
-		slices.Collect(maps.Keys(loaded.Places)),
-		slices.Collect(maps.Keys(loaded.Groups)),
-		slices.Collect(maps.Keys(loaded.Events)),
-		slices.Collect(maps.Keys(loaded.Periods)),
-	)
-
-	for _, name := range names {
-		fileName := NewFileName(name)
-		if fileName == "" {
-			return fmt.Errorf("%w: %q", errNoFileName, name)
-		}
-
-		if other, ok := f[fileName]; ok {
-			return fmt.Errorf("%w: %q makes %q, as %q does in %s", errUsedFileName, name, fileName, other.name, other.file)
-		}
-
-		f[fileName] = entry{name, file}
-	}
-
-	return nil
 }

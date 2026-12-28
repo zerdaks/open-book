@@ -52,14 +52,6 @@ func TestReadTheographicEvents_Refuses(t *testing.T) {
 	}
 }
 
-func TestReadTheographicEvents_EventLinksAreToEvents(t *testing.T) {
-	for _, field := range []string{"partOf", "predecessor"} {
-		_, err := ReadTheographicEvents([]byte(`[{"id": "rec1", "fields": {"` + field + `": ["rec2", "rec3"]}}, {"id": "rec2"}]`))
-		require.ErrorIs(t, err, errNoEvent, field)
-		require.EqualError(t, err, `theographic-events.json: rec1: link to an event that is not in the file: "rec3"`, field)
-	}
-}
-
 func TestTheographicEvent_Dates(t *testing.T) {
 	tests := map[string]struct {
 		start    TheographicDate

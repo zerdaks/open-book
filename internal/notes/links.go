@@ -39,22 +39,3 @@ func (n *Notes) Period(link model.Link) (model.Period, bool) {
 
 	return note, ok
 }
-
-func (n *Notes) Border(link model.Link) (model.Border, bool) {
-	note, ok := n.Borders[link.Note]
-
-	return note, ok
-}
-
-// exists reports whether a link has a note of any type.
-func (n *Notes) exists(link model.Link) bool {
-	_, chapter := n.Chapter(link)
-	_, person := n.Person(link)
-	_, place := n.Place(link)
-	_, group := n.Group(link)
-	_, event := n.Event(link)
-	_, period := n.Period(link)
-	_, border := n.Border(link)
-
-	return chapter || person || place || group || event || period || border
-}

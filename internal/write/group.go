@@ -30,7 +30,7 @@ func newGroups(document []byte, groupMap map[string][]string, allDecisions *deci
 			return nil, fmt.Errorf("%s: %w", name, err)
 		}
 
-		groups[decisions.NewFileName(name)] = note
+		groups[newFileName(name)] = note
 	}
 
 	return groups, nil

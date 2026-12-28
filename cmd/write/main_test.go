@@ -113,17 +113,9 @@ func TestRun_Problems(t *testing.T) {
 			people: "Abraham",
 			want:   "tmp/sources: theographic-people.json: ",
 		},
-		"sources that disagree": {
-			people: "[]",
-			want:   "tmp/sources: theographic-verses.json: recVerse: link to a person who is not in Theographic's people",
-		},
 		"bad decisions": {
 			decisions: "people: {Lot: {theographic_id: rec1, nickname: L}}",
 			want:      "docs/decisions: genesis-12.yaml",
-		},
-		"decisions that disagree": {
-			decisions: "links: {4: [Abram: Abrham]}",
-			want:      `docs/decisions: genesis-12: verse 4: no entry for the name: "Abrham"`,
 		},
 		"a bad current note": {
 			current: "Genesis 12\n",

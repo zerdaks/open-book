@@ -28,7 +28,7 @@ func newPeriods(document []byte, periodMap map[string][]string, inChapter map[st
 			return nil, fmt.Errorf("%s: %w", name, err)
 		}
 
-		periods[decisions.NewFileName(name)] = note
+		periods[newFileName(name)] = note
 	}
 
 	return periods, nil

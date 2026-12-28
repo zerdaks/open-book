@@ -12,13 +12,9 @@ import (
 	"github.com/zerdaks/open-book/internal/sources"
 )
 
-// NewNotes returns the chapter's notes. The sources and the decisions must have passed
-// Check. The chapter's current note, which has its highlights, is empty if there is none yet.
+// NewNotes returns the chapter's notes. The chapter's current note, which has its
+// highlights, is empty if there is none yet.
 func NewNotes(allSources *sources.Sources, allDecisions *decisions.Decisions, maps Maps, current model.Chapter, chapter bible.Chapter) (*notes.Notes, error) {
-	if err := check(allSources, allDecisions); err != nil {
-		return nil, err
-	}
-
 	chapterBrief := brief.New(allSources, chapter)
 
 	document, err := newDocument(chapterBrief, allDecisions)

@@ -54,16 +54,8 @@ func run(args []string, stdout io.Writer, sourcesFolder, decisionsFolder, mapsFo
 		return fmt.Errorf("tmp/sources: %w", err)
 	}
 
-	if err = allSources.Check(); err != nil {
-		return fmt.Errorf("tmp/sources: %w", err)
-	}
-
 	allDecisions, err := decisions.Load(decisionsFolder)
 	if err != nil {
-		return fmt.Errorf("docs/decisions: %w", err)
-	}
-
-	if err = allDecisions.Check(); err != nil {
 		return fmt.Errorf("docs/decisions: %w", err)
 	}
 

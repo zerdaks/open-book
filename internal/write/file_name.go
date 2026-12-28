@@ -1,4 +1,4 @@
-package decisions
+package write
 
 import (
 	"regexp"
@@ -10,9 +10,9 @@ var (
 	notInFileName = regexp.MustCompile(`[^a-z0-9]+`)
 )
 
-// NewFileName returns the file name of an entry's note, such as "haran-city" for
+// newFileName returns the file name of an entry's note, such as "haran-city" for
 // "Haran (city)", or nothing if the name has no letter from A to Z or digit.
-func NewFileName(name string) string {
+func newFileName(name string) string {
 	name = apostrophes.Replace(strings.ToLower(name))
 
 	return strings.Trim(notInFileName.ReplaceAllString(name, "-"), "-")

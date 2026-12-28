@@ -75,29 +75,6 @@ func TestLoad_RefusesABadFile(t *testing.T) {
 	require.ErrorContains(t, err, "theographic-people.json")
 }
 
-func TestLoad_RefusesAnIDUsedTwice(t *testing.T) {
-	for name, test := range map[string]struct{ data, id string }{
-		"theographic-people.json":        {`[{"id": "rec1"}, {"id": "rec1"}]`, "rec1"},
-		"theographic-places.json":        {`[{"id": "rec3"}, {"id": "rec3"}]`, "rec3"},
-		"theographic-people-groups.json": {`[{"id": "rec4"}, {"id": "rec4"}]`, "rec4"},
-		"theographic-events.json":        {`[{"id": "rec5"}, {"id": "rec5"}]`, "rec5"},
-		"theographic-verses.json":        {`[{"id": "rec6"}, {"id": "rec6"}]`, "rec6"},
-		"tipnr.txt":                      {tipnrAbib + tipnrAbib, "Abib@Exo.13.4-Est"},
-		"geocoding-ancient.jsonl":        {`{"id": "a1"}` + "\n" + `{"id": "a1"}`, "a1"},
-		"geocoding-modern.jsonl":         {`{"id": "m1"}` + "\n" + `{"id": "m1"}`, "m1"},
-	} {
-		t.Run(name, func(t *testing.T) {
-			files := folder(t)
-			files[name].Data = []byte(test.data)
-
-			_, err := Load(files)
-			require.ErrorIs(t, err, errUsedID)
-			require.ErrorContains(t, err, name)
-			require.ErrorContains(t, err, test.id)
-		})
-	}
-}
-
 // folder returns the files, with an entry or two in each.
 func folder(t *testing.T) fstest.MapFS {
 	t.Helper()

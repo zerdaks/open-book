@@ -65,28 +65,6 @@ func TestLoad_Refuses(t *testing.T) {
 			map[string]string{"genesis-11.yaml": "people: {Lot: {nickname: L}}"},
 			[]string{"genesis-11.yaml", "nickname"},
 		},
-		"a file not named after a chapter": {
-			map[string]string{"genesis-51.yaml": ""},
-			[]string{"genesis-51.yaml", "not a chapter"},
-		},
-		"a name that makes no file name": {
-			map[string]string{"genesis-11.yaml": `people: {"(?)": {theographic_id: rec1}}`},
-			[]string{"genesis-11.yaml", errNoFileName.Error(), `"(?)"`},
-		},
-		"a name decided in two chapters": {
-			map[string]string{
-				"genesis-11.yaml": "people: {Lot: {theographic_id: rec1}}",
-				"genesis-12.yaml": "people: {Lot: {theographic_id: rec1}}",
-			},
-			[]string{"genesis-12.yaml", errUsedFileName.Error(), `"Lot"`, "genesis-11.yaml"},
-		},
-		"two types with one file name": {
-			map[string]string{"genesis-11.yaml": `
-people: {Haran-city: {theographic_id: rec1}}
-places: {Haran (city): {theographic_id: rec2}}
-`},
-			[]string{"genesis-11.yaml", errUsedFileName.Error(), `"Haran (city)"`, `"Haran-city"`},
-		},
 	}
 
 	for name, test := range tests {

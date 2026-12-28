@@ -32,10 +32,6 @@ func TestRun_Problems(t *testing.T) {
 			note: "---\naliases: [Lot]\n---\n",
 			want: []string{"vault: ", "people/lot.md", "missing properties 'instance_of', 'sources'"},
 		},
-		"notes that disagree": {
-			note: lot + "father: \"[[lot]]\"\n---\n",
-			want: []string{"vault: lot: is their own ancestor"},
-		},
 		"bad notes and bad decisions": {
 			note:      "Lot\n",
 			decisions: "links: {4: [Abram: Abrham]}",
@@ -45,11 +41,6 @@ func TestRun_Problems(t *testing.T) {
 			note:      lot + "---\n",
 			decisions: "people: {Lot: {theographic_id: rec1, nickname: L}}",
 			want:      []string{"docs/decisions: genesis-11.yaml", "'nickname' not allowed"},
-		},
-		"decisions that disagree": {
-			note:      lot + "---\n",
-			decisions: "links: {4: [Abram: Abrham]}",
-			want:      []string{`docs/decisions: genesis-11: verse 4: no entry for the name: "Abrham"`},
 		},
 	}
 

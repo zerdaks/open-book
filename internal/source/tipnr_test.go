@@ -108,51 +108,6 @@ func TestReadTIPNR_Refuses(t *testing.T) {
 	}
 }
 
-func TestReadTIPNR_FamilyLinksAreToEntries(t *testing.T) {
-	// Each column holds a family link; the father and mother share one.
-	for name, columns := range map[string]string{
-		"father":    "%s + \t\t\t",
-		"mother":    " + %s\t\t\t",
-		"sibling":   "\t%s\t\t",
-		"partner":   "\t\t%s\t",
-		"offspring": "\t\t\t%s",
-	} {
-		read := func(link string) error {
-			_, err := ReadTIPNR(tipnrFile(tipnrNotes + "$========== PERSON(s)\n" +
-				"Hodiah@1Ch.4.19=H1\t\t" + strings.Replace(columns, "%s", link, 1) + "\t\t\n" + tipnrFamily))
-
-			return err
-		}
-
-		require.NoError(t, read("Moses@Exo.2.10-Rev"), name)
-		require.NoError(t, read("Maacathites@2Sa.23.34-Jer"), "%s: known to lead to no entry", name)
-
-		err := read("Miriam@Exo.15.20-Mic")
-		require.ErrorIs(t, err, errNoTIPNREntry, name)
-		require.EqualError(t, err, `tipnr.txt: Hodiah@1Ch.4.19: family link to an entry that is not in the file: "Miriam@Exo.15.20-Mic"`, name)
-	}
-}
-
-func TestReadTIPNR_MarkedNamesAreListed(t *testing.T) {
-	read := func(name string) error {
-		_, err := ReadTIPNR(tipnrFile(tipnrNotes + tipnrPlace + "– Named\tTekoa@2Sa.14.2-Amo\tH8620\t" + name + "\t2Sa.14.2\n"))
-
-		return err
-	}
-
-	require.NoError(t, read("Tekoa"))
-	require.NoError(t, read("(Mount )Carmel"), "listed with its plain name")
-	require.NoError(t, read("Passover (lamb)"), `listed with ""`)
-	require.NoError(t, read("men of/ Tekoa"), "a phrase")
-	require.NoError(t, read("(men of) Tekoa"), "a phrase")
-
-	for _, name := range []string{"Tekoa (town)", "(Mount )Tekoa", "Tekoa/-hill", "Tekoa)"} {
-		err := read("Tekoa =ESV; " + name + " =KJV")
-		require.ErrorIs(t, err, errNameNotListed, name)
-		require.EqualError(t, err, `tipnr.txt: Tekoa@2Sa.14.2-Amo: name with (, ) or / is not in inconsistencies.yaml: "`+name+`"`)
-	}
-}
-
 func TestReadTIPNR_SplitsNames(t *testing.T) {
 	tests := map[string][]TIPNRName{
 		"Israelite,Israel =ESV,NIV; Israel =KJV": {

@@ -29,7 +29,7 @@ func newEvents(document []byte, eventMap map[string][]string, inChapter map[stri
 			return nil, fmt.Errorf("%s: %w", name, err)
 		}
 
-		events[decisions.NewFileName(name)] = note
+		events[newFileName(name)] = note
 	}
 
 	return events, nil

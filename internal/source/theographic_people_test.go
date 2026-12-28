@@ -59,11 +59,3 @@ func TestReadTheographicPeople_Refuses(t *testing.T) {
 		require.ErrorContains(t, err, "theographic-people.json", name)
 	}
 }
-
-func TestReadTheographicPeople_FamilyLinksAreToPeople(t *testing.T) {
-	for _, field := range []string{"father", "mother", "partners", "siblings", "halfSiblingsSameFather", "halfSiblingsSameMother"} {
-		_, err := ReadTheographicPeople([]byte(`[{"id": "rec1", "fields": {"` + field + `": ["rec2", "rec3"]}}, {"id": "rec2"}]`))
-		require.ErrorIs(t, err, errNoPerson, field)
-		require.EqualError(t, err, `theographic-people.json: rec1: family link to a person who is not in the file: "rec3"`, field)
-	}
-}

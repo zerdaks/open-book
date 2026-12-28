@@ -11,7 +11,7 @@ func newPlaces(_ *sources.Sources, allDecisions *decisions.Decisions, chapter bi
 	places := map[string]model.Place{}
 
 	for name := range allDecisions.PlacesIn(chapter) {
-		places[decisions.NewFileName(name)] = model.Place{}
+		places[newFileName(name)] = model.Place{}
 	}
 
 	return places, nil

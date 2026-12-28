@@ -1,5 +1,7 @@
 package sources
 
+import "strings"
+
 // tipnrBooks holds each book's code in package bible, by TIPNR's code for it.
 var tipnrBooks = map[string]string{
 	"Gen": "Gen",
@@ -68,4 +70,12 @@ var tipnrBooks = map[string]string{
 	"3Jn": "3John",
 	"Jud": "Jude",
 	"Rev": "Rev",
+}
+
+// TIPNRVerse returns "Exod.7.10" and "b" for TIPNR's "Exo.7.10b", its second use there.
+func TIPNRVerse(verse string) (string, string) {
+	book, rest, _ := strings.Cut(verse, ".")
+	number := strings.TrimRight(rest, "abcde")
+
+	return tipnrBooks[book] + "." + number, strings.TrimPrefix(rest, number)
 }
