@@ -24,5 +24,5 @@ func TestNewNotes(t *testing.T) {
 	assert.Empty(t, made.Groups)
 	assert.Empty(t, made.Events)
 	assert.Empty(t, made.Periods)
-	assert.Empty(t, made.Chapters)
+	assert.Equal(t, map[string]model.Chapter{"genesis-11": {}}, made.Chapters)
 }
