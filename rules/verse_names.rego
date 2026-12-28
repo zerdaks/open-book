@@ -9,7 +9,7 @@ package checks
 #       - Terah: Terah (son of Nahor)
 #       - Haran: Haran (son of Terah)
 problem contains sprintf("%s: verse %s: %s is not linked or skipped", [chapter, verse.number, id]) if {
-	some chapter, file in data.tmp.briefs
+	some chapter, file in data.docs.briefs
 	data.docs.decisions[chapter]
 	some verse in file.brief.verses
 	some id in found_in(verse, file.brief)
@@ -19,7 +19,7 @@ problem contains sprintf("%s: verse %s: %s is not linked or skipped", [chapter, 
 
 # Every event the sources find in a verse must have an entry, or be skipped there.
 problem contains sprintf("%s: verse %s: the event %s has no entry", [chapter, verse.number, id]) if {
-	some chapter, file in data.tmp.briefs
+	some chapter, file in data.docs.briefs
 	data.docs.decisions[chapter]
 	some verse in file.brief.verses
 	some id in verse.events

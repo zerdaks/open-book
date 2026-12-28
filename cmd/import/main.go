@@ -1,5 +1,5 @@
 // Command import gathers what the sources in tmp/sources say about one chapter, and
-// writes its brief into tmp/briefs. If the sources have a problem, it keeps the old brief.
+// writes its brief into docs/briefs. If the sources have a problem, it keeps the old brief.
 //
 // Usage:
 //
@@ -24,7 +24,7 @@ import (
 var errUsage = errors.New("usage: import <chapter>")
 
 func main() {
-	if err := run(os.Args[1:], os.Stdout, os.DirFS("tmp/sources"), "tmp/briefs"); err != nil {
+	if err := run(os.Args[1:], os.Stdout, os.DirFS("tmp/sources"), "docs/briefs"); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
