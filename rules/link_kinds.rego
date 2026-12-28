@@ -1,6 +1,11 @@
 package checks
 
 # A link must lead to an entry of the right kind, such as a place for an event's location.
+#
+# Wrong, since Shem is a person:
+#
+#   Birth of Abraham:
+#     location: ["[[shem]]"]
 problem contains sprintf("%s: %s: %s is not one of the %s", [name, field, link, concat(" or ", kinds)]) if {
 	some kind, fields in link_kinds
 	some name, entry in data.docs.decisions[_][kind]

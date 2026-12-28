@@ -1,6 +1,11 @@
 package checks
 
 # Entries must have different file names, or they would overwrite each other's note.
+#
+# Wrong, since both make haran-city.md:
+#
+#   Haran (city):
+#   Haran City:
 problem contains sprintf("%s.md is made by more than one entry: %s", [file, concat(", ", entries)]) if {
 	some file, entries in made_by
 	count(entries) > 1
