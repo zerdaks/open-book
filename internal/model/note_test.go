@@ -73,39 +73,6 @@ func TestLoadNote_File(t *testing.T) {
 	}
 }
 
-func TestSaveNote_RealNotes(t *testing.T) {
-	schemas := readSchemas(t)
-
-	checkSaved[Chapter](t, schemas.Chapter, "bible/*")
-	checkSaved[Person](t, schemas.Person, "people")
-	checkSaved[Place](t, schemas.Place, "places")
-	checkSaved[Group](t, schemas.Group, "groups")
-	checkSaved[Event](t, schemas.Event, "events")
-	checkSaved[Period](t, schemas.Period, "periods")
-}
-
-func checkSaved[T Chapter | Person | Place | Group | Event | Period | Border](t *testing.T, schema Schema, folder string) {
-	t.Helper()
-
-	vault := os.DirFS("../../vault")
-
-	files, err := fs.Glob(vault, folder+"/*.md")
-	require.NoError(t, err)
-	require.NotEmpty(t, files, folder)
-
-	for _, file := range files {
-		data, err := fs.ReadFile(vault, file)
-		require.NoError(t, err)
-
-		note, err := LoadNote[T](schema, data)
-		require.NoError(t, err, file)
-
-		saved, err := SaveNote(*note)
-		require.NoError(t, err, file)
-		assert.Equal(t, string(data), string(saved), file)
-	}
-}
-
 func TestSaveNote_Testdata(t *testing.T) {
 	schemas := readSchemas(t)
 

@@ -170,7 +170,7 @@ failed contains name if {
 }
 
 causes_problem(test) if {
-	decisions := json.patch(data.docs.decisions["genesis-11"], object.get(test, "decisions", []))
+	decisions := json.patch(data.testdata.decisions, object.get(test, "decisions", []))
 	mappings := json.patch(data.internal.write.mappings, object.get(test, "mappings", []))
 	test.problem in data.checks.problem with data.docs.decisions as {"genesis-11": decisions}
 		with data.internal.write.mappings as mappings
