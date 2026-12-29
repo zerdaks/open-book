@@ -5,9 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"io/fs"
-	"maps"
 	"path"
-	"slices"
 	"strings"
 
 	"github.com/zerdaks/open-book/internal/bible"
@@ -68,19 +66,10 @@ func Load(vault fs.FS) (*Notes, error) {
 	return notes, nil
 }
 
-// Check stops at the first bad note, by path, such as "people/abraham.md".
-func Check(files map[string][]byte) error {
-	schemas, err := model.LoadSchemas(model.SchemaFiles)
-	if err != nil {
-		return fmt.Errorf("loading schemas: %w", err)
-	}
-
-	notes := newNotes()
-
-	for _, file := range slices.Sorted(maps.Keys(files)) {
-		if err := notes.add(schemas, newNoteFile(file), files[file]); err != nil {
-			return fmt.Errorf("%s: %w", file, err)
-		}
+// Check checks one note, by its path, such as "people/abraham.md".
+func Check(schemas *model.Schemas, file string, data []byte) error {
+	if err := newNotes().add(schemas, newNoteFile(file), data); err != nil {
+		return fmt.Errorf("%s: %w", file, err)
 	}
 
 	return nil

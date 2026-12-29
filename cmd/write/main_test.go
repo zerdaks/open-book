@@ -206,9 +206,12 @@ func TestSaveNotes(t *testing.T) {
 
 	defer func() { _ = root.Close() }()
 
+	schemas, err := model.LoadSchemas(model.SchemaFiles)
+	require.NoError(t, err)
+
 	sources, ids := []string{"Theographic Bible Metadata"}, []string{"rec1"}
 
-	saved, err := saveNotes(root, &notes.Notes{
+	saved, err := saveNotes(root, schemas, &notes.Notes{
 		Chapters: map[string]model.Chapter{"1-samuel-3": {Aliases: model.Aliases{"1 Samuel 3"}}},
 		People: map[string]model.Person{"lot": {
 			Aliases: model.Aliases{"Lot"}, Sources: sources, TheographicID: ids,
@@ -255,9 +258,12 @@ func TestSaveNotes_CannotWrite(t *testing.T) {
 
 	defer func() { _ = root.Close() }()
 
+	schemas, err := model.LoadSchemas(model.SchemaFiles)
+	require.NoError(t, err)
+
 	sources, ids := []string{"Theographic Bible Metadata"}, []string{"rec1"}
 
-	_, err = saveNotes(root, &notes.Notes{People: map[string]model.Person{"lot": {
+	_, err = saveNotes(root, schemas, &notes.Notes{People: map[string]model.Person{"lot": {
 		Aliases: model.Aliases{"Lot"}, Sources: sources, TheographicID: ids,
 	}}})
 	require.ErrorContains(t, err, "people/lot.md: save: ")
