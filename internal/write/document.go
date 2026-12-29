@@ -10,10 +10,9 @@ import (
 	"github.com/zerdaks/open-book/internal/decisions"
 )
 
-// newDocument joins a chapter's brief and every chapter's decisions into one JSON
-// document, with the same field names as their YAML files. Links and skips are by chapter,
-// then as in the file.
-func newDocument(chapterBrief brief.Brief, allDecisions *decisions.Decisions) ([]byte, error) {
+// newDocument joins a chapter's brief and the decisions its notes are made from into one
+// JSON document, with the same field names as their YAML files.
+func newDocument(chapterBrief brief.Brief, inChapter *decisions.Decisions) ([]byte, error) {
 	saved, err := brief.Save(chapterBrief)
 	if err != nil {
 		return nil, err
@@ -25,7 +24,7 @@ func newDocument(chapterBrief brief.Brief, allDecisions *decisions.Decisions) ([
 		return nil, fmt.Errorf("brief: %w", err)
 	}
 
-	document["decisions"] = allDecisions
+	document["decisions"] = inChapter
 
 	data, err := json.Marshal(document)
 	if err != nil {

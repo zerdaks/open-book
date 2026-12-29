@@ -14,7 +14,16 @@ import (
 // NewNotes returns the notes of the brief's chapter. The chapter's current note, which has its
 // highlights, is empty if there is none yet.
 func NewNotes(chapterBrief brief.Brief, allDecisions *decisions.Decisions, mappings Mappings, current model.Chapter, chapter bible.Chapter) (*notes.Notes, error) {
-	document, err := newDocument(chapterBrief, allDecisions)
+	// Links and skips are left out, since no mapping reads them.
+	inChapter := &decisions.Decisions{
+		People:  allDecisions.PeopleIn(chapter),
+		Places:  allDecisions.PlacesIn(chapter),
+		Groups:  allDecisions.GroupsIn(chapter),
+		Events:  eventsIn(chapterBrief.Theographic.Events, allDecisions, chapter),
+		Periods: periodsIn(chapterBrief.Theographic.Events, allDecisions),
+	}
+
+	document, err := newDocument(chapterBrief, inChapter)
 	if err != nil {
 		return nil, err
 	}
