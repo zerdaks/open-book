@@ -226,8 +226,8 @@ func TestRun_Usage(t *testing.T) {
 func TestDeleteFiles(t *testing.T) {
 	dir := t.TempDir()
 
-	for _, folder := range []string{"bible", "borders", "people", "places", "groups", "events", "periods"} {
-		require.NoError(t, os.Mkdir(filepath.Join(dir, folder), 0o750))
+	for _, folder := range []string{"bible/genesis", "borders", "people", "places", "groups", "events", "periods"} {
+		require.NoError(t, os.MkdirAll(filepath.Join(dir, folder), 0o750))
 		require.NoError(t, os.WriteFile(filepath.Join(dir, folder, "note.md"), []byte("old"), 0o600))
 	}
 
@@ -237,7 +237,7 @@ func TestDeleteFiles(t *testing.T) {
 	defer func() { _ = root.Close() }()
 
 	require.NoError(t, deleteFiles(root))
-	assert.Equal(t, map[string]string{"bible/note.md": "old", "borders/note.md": "old"}, contents(t, dir))
+	assert.Equal(t, map[string]string{"borders/note.md": "old"}, contents(t, dir))
 }
 
 func TestSaveNotes(t *testing.T) {
