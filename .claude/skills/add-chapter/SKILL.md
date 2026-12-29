@@ -18,9 +18,12 @@ Write only to `docs/decisions/` and `docs/chapters.md`.
 5. Show the new lines.
 6. Leave everything uncommitted.
 
-Take facts from the brief alone, not from your own knowledge. Only Wikidata IDs, such as
-Q9181 for Abraham, are looked up online. If the sources disagree, are unsure, or contradict
-the text, leave the fact out.
+Take facts from the brief alone, not from your own knowledge. If a source is unsure of a
+person's link, or another source or the verse disagrees with it, list the link in
+`uncertain`. If a source is wrong, leave the fact out and list its field in `leave_out`.
+
+Give everything its Wikidata ID, such as Q9181 for Abraham, if it has one. Look it up
+online.
 
 Name an entry by its best-known name, such as Abraham, not Abram. If it needs a qualifier,
 use the shortest that tells it apart, such as Haran (city).
