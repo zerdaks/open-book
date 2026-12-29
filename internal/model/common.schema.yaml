@@ -100,7 +100,7 @@ $defs:
     uniqueItems: true
     items:
       type: string
-      pattern: ^[^)]+\)?$
+      pattern: ^[^)/]+\)?$
   place-type:
     description: One of OpenBible.info's place types, such as region.
     x-datatype: string

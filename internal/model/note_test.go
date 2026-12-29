@@ -53,6 +53,7 @@ func TestLoadNote_Names(t *testing.T) {
 	require.NoError(t, load("Haran"))
 	require.NoError(t, load("Haran (city)"))
 	require.ErrorContains(t, load("Haran (city) north"), "aliases")
+	require.ErrorContains(t, load("Paddan/ Aram"), "aliases")
 }
 
 func TestLoadNote_File(t *testing.T) {
