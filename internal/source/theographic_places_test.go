@@ -24,7 +24,7 @@ func TestReadTheographicPlaces(t *testing.T) {
 			DisplayTitle: "Abana",
 			ESVName:      "Abanah",
 			KJVName:      "Abana river",
-			Aliases:      "Barada, Amana",
+			Aliases:      TheographicNames{"Barada", "Amana"},
 			OtherNames:   []string{"rec2"},
 			FeatureType:  "Water",
 			Latitude:     "33.514135",
@@ -34,9 +34,27 @@ func TestReadTheographicPlaces(t *testing.T) {
 			Verses:       []string{"recVerse1", "recVerse2"},
 			VerseCount:   2,
 		}},
-		{ID: "rec2", Fields: TheographicPlaceFields{DisplayTitle: "Amana", KJVName: "Amana"}},
+		{ID: "rec2", Fields: TheographicPlaceFields{DisplayTitle: "Amana", KJVName: "Amana", VerseCount: 2}},
 		{ID: "rec3"},
 	}, places)
+}
+
+func TestReadTheographicPlaces_VerseCount(t *testing.T) {
+	places, err := ReadTheographicPlaces([]byte(`[
+		{"id": "recBabel", "fields": {"verses": ["recVerse1", "recVerse2"]}},
+		{"id": "recBabylon", "fields": {"otherNames": ["recBabel", "recPekod"], "verses": ["recVerse3", "recVerse4"]}},
+		{"id": "recPekod", "fields": {"verses": ["recVerse4", "recVerse5"]}},
+		{"id": "recUr", "fields": {"verses": ["recVerse1"]}}
+	]`))
+	require.NoError(t, err)
+
+	counts := map[string]int{}
+	for _, place := range places {
+		counts[place.ID] = place.Fields.VerseCount
+	}
+
+	// Babylon and Pekod share recVerse4.
+	assert.Equal(t, map[string]int{"recBabel": 5, "recBabylon": 5, "recPekod": 5, "recUr": 1}, counts)
 }
 
 func TestReadTheographicPlaces_Refuses(t *testing.T) {

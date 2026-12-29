@@ -25,11 +25,13 @@ func TestReadTheographicPeople(t *testing.T) {
 		{ID: "rec1", Fields: TheographicPersonFields{
 			Name:                   "Judas",
 			DisplayTitle:           "Judas (Iscariot)",
-			AlsoCalled:             "Judah,Jude",
+			AlsoCalled:             TheographicNames{"Judah", "Jude"},
 			Surname:                "Iscariot",
 			Gender:                 "Male",
 			BirthYear:              "-5",
 			DeathYear:              "30",
+			DateOfBirth:            -6,
+			DateOfDeath:            30,
 			BirthPlace:             []string{"recBorn"},
 			DeathPlace:             []string{"recDied"},
 			Father:                 []string{"recFather"},
@@ -54,6 +56,8 @@ func TestReadTheographicPeople_Refuses(t *testing.T) {
 	for name, file := range map[string]string{
 		"an empty file":        "",
 		"not a list":           `{"id": "rec1"}`,
+		"a bad birth year":     `[{"id": "rec1", "fields": {"birthYear": "30 AD"}}]`,
+		"a bad death year":     `[{"id": "rec1", "fields": {"deathYear": "30 AD"}}]`,
 		"a father, not a list": `[{"id": "rec1", "fields": {"father": "recFather"}}]`,
 	} {
 		_, err := ReadTheographicPeople([]byte(file))

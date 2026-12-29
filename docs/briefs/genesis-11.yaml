@@ -1315,10 +1315,13 @@ brief:
         fields:
           name: Serug
           display_title: Serug
-          also_called: Saruch
+          also_called:
+            - Saruch
           gender: Male
           birth_year: "-2184"
           death_year: "-1954"
+          date_of_birth: -2185
+          date_of_death: -1955
           father:
             - recmCYRmiSdCy63Fc
           member_of:
@@ -1349,6 +1352,8 @@ brief:
           gender: Male
           birth_year: "-2345"
           death_year: "-1907"
+          date_of_birth: -2346
+          date_of_death: -1908
           father:
             - recOCbR2kuXoxyvkq
           siblings:
@@ -1364,7 +1369,9 @@ brief:
         fields:
           name: Canaan
           display_title: Canaan
-          also_called: Canaanites,Canaanite
+          also_called:
+            - Canaanites
+            - Canaanite
           gender: Male
           father:
             - recN6jpLG2OGhtemf
@@ -1390,10 +1397,13 @@ brief:
         fields:
           name: Peleg
           display_title: Peleg
-          also_called: Phalec
+          also_called:
+            - Phalec
           gender: Male
           birth_year: "-2246"
           death_year: "-2007"
+          date_of_birth: -2247
+          date_of_death: -2008
           father:
             - recRO35quNb37mHVy
           siblings:
@@ -1406,10 +1416,13 @@ brief:
         fields:
           name: Salah
           display_title: Salah
-          also_called: Shelah
+          also_called:
+            - Shelah
           gender: Male
           birth_year: "-2310"
           death_year: "-1877"
+          date_of_birth: -2311
+          date_of_death: -1878
           father:
             - recxe1obdXUDGPcZT
           member_of:
@@ -1420,10 +1433,13 @@ brief:
         fields:
           name: Shem
           display_title: Shem
-          also_called: Sem
+          also_called:
+            - Sem
           gender: Male
           birth_year: "-2445"
           death_year: "-1845"
+          date_of_birth: -2446
+          date_of_death: -1846
           father:
             - recVMHzYdllgvTo09
           siblings:
@@ -1437,10 +1453,13 @@ brief:
         fields:
           name: Eber
           display_title: Eber (Heber)
-          also_called: Heber
+          also_called:
+            - Heber
           gender: Male
           birth_year: "-2280"
           death_year: "-1816"
+          date_of_birth: -2281
+          date_of_death: -1817
           father:
             - recMoCCDPVw5IzYq8
           member_of:
@@ -1463,10 +1482,13 @@ brief:
         fields:
           name: Terah
           display_title: Terah
-          also_called: Thara
+          also_called:
+            - Thara
           gender: Male
           birth_year: "-2125"
           death_year: "-1920"
+          date_of_birth: -2126
+          date_of_death: -1921
           death_place:
             - recyuzIRhPm1IFEu0
           father:
@@ -1479,7 +1501,24 @@ brief:
         fields:
           name: God
           display_title: God
-          also_called: LORD,Lord,Father,hosts,Almighty,Holy,GOD,Saviour,last,JEHOVAH,Judge,father,lawgiver,Fathers,dayspring,host,Ancient
+          also_called:
+            - LORD
+            - Lord
+            - Father
+            - hosts
+            - Almighty
+            - Holy
+            - GOD
+            - Saviour
+            - last
+            - JEHOVAH
+            - Judge
+            - father
+            - lawgiver
+            - Fathers
+            - dayspring
+            - host
+            - Ancient
           gender: Male
           member_of:
             - rechHR2dYztVvgNWa
@@ -1489,10 +1528,13 @@ brief:
         fields:
           name: Abraham
           display_title: Abraham
-          also_called: Abram
+          also_called:
+            - Abram
           gender: Male
           birth_year: "-1995"
           death_year: "-1820"
+          date_of_birth: -1996
+          date_of_death: -1821
           birth_place:
             - recgQtoCtBjbsPwAw
           father:
@@ -1512,10 +1554,13 @@ brief:
         fields:
           name: Sarah
           display_title: Sarah
-          also_called: Sarai
+          also_called:
+            - Sarai
           gender: Female
           birth_year: "-1986"
           death_year: "-1859"
+          date_of_birth: -1987
+          date_of_death: -1860
           father:
             - recXBYSWubfkpqNQm
           partners:
@@ -1529,10 +1574,13 @@ brief:
         fields:
           name: Reu
           display_title: Reu
-          also_called: Ragau
+          also_called:
+            - Ragau
           gender: Male
           birth_year: "-2216"
           death_year: "-1977"
+          date_of_birth: -2217
+          date_of_death: -1978
           father:
             - recIkDyjqErbTqdt0
           member_of:
@@ -1575,10 +1623,13 @@ brief:
         fields:
           name: Nahor
           display_title: Nahor (father of Terah)
-          also_called: Nachor
+          also_called:
+            - Nachor
           gender: Male
           birth_year: "-2154"
           death_year: "-2006"
+          date_of_birth: -2155
+          date_of_death: -2007
           father:
             - rec5I7GZ9sLwh0hI2
           member_of:
@@ -1595,14 +1646,15 @@ brief:
           latitude: "32.537297"
           longitude: "44.424978"
           openbible_uri: https://www.openbible.info/geo/ancient/ab8fdbc
-          verse_count: 2
+          verse_count: 259
       recRxBBePxyyV6TFO:
         id: recRxBBePxyyV6TFO
         fields:
           display_title: Canaan
           esv_name: Canaan
           kjv_name: Canaan
-          aliases: Promised Land
+          aliases:
+            - Promised Land
           feature_type: Region
           latitude: "31.69352950368834"
           longitude: "34.84388288576839"
@@ -1644,7 +1696,7 @@ brief:
           latitude: "32.537297"
           longitude: "44.424978"
           openbible_uri: https://www.openbible.info/geo/ancient/a217d18
-          verse_count: 255
+          verse_count: 259
       recyuzIRhPm1IFEu0:
         id: recyuzIRhPm1IFEu0
         fields:
