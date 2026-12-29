@@ -1630,6 +1630,21 @@ brief:
           longitude: "44.42088287373876"
           openbible_uri: https://www.openbible.info/geo/ancient/af725b1
           verse_count: 8
+      recpqKANUDcRgN4HU:
+        id: recpqKANUDcRgN4HU
+        fields:
+          display_title: Babylon
+          esv_name: Babylon
+          kjv_name: Babylon
+          other_names:
+            - recO7At5WvGRe0Xsu
+            - rec2006YHGi4zadxa
+            - reciqLEHEJ42oR4bN
+          feature_type: City
+          latitude: "32.537297"
+          longitude: "44.424978"
+          openbible_uri: https://www.openbible.info/geo/ancient/a217d18
+          verse_count: 255
       recyuzIRhPm1IFEu0:
         id: recyuzIRhPm1IFEu0
         fields:
@@ -3140,6 +3155,7 @@ brief:
     rec83PZfB7PGjHMh0: Ahaziah
     rec91wntVnuliHv7E: Ahab
     rec118tvZQItG2hEI: Death of Nahor
+    rec2006YHGi4zadxa: Merathaim
     recA4tXUHqbDfzT8o: Maacah
     recA6SoUZemkcNXbN: Joash
     recA9vgrqa7VKXAU6: Amminadab
@@ -3262,6 +3278,7 @@ brief:
     rechrwDPVS9aloOF6: Juda
     reci84bAiBZdK8AMY: Eleazar
     reciSatPkxfnd664i: Death of Arphaxad
+    reciqLEHEJ42oR4bN: Pekod
     recj26MAojx8FuOsa: Enoch (father of Methuselah)
     recjUidl1Prwi5w5B: Haruz
     recjyWBYEzNaB2uZC: Athaliah
@@ -3283,6 +3300,7 @@ brief:
     recpHoZBJxJLA065O: Jorim
     recpTGfTZ4ipuuSuK: Elnathan
     recpUCaR0HNgYjco5: Birth of Shem
+    recpqKANUDcRgN4HU: Babylon
     recqIoG1fkaNWJ1y0: Isaac
     recqQthL4TAHb0KeC: Rehoboam
     recqqJrXdOtHg3afH: Maath
