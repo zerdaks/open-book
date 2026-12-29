@@ -11,6 +11,7 @@ import (
 	"github.com/zerdaks/open-book/internal/brief"
 	"github.com/zerdaks/open-book/internal/decisions"
 	"github.com/zerdaks/open-book/internal/model"
+	"github.com/zerdaks/open-book/internal/write/mappings"
 )
 
 func TestNewChapter(t *testing.T) {
@@ -28,13 +29,13 @@ func TestNewChapter(t *testing.T) {
 }
 
 func TestChapterMapping(t *testing.T) {
-	mappings, err := LoadMappings(os.DirFS("mappings"))
+	allMappings, err := mappings.Load(os.DirFS("mappings"))
 	require.NoError(t, err)
 
 	document, err := newDocument(brief.Brief{Chapter: "Genesis 11"}, &decisions.Decisions{})
 	require.NoError(t, err)
 
-	fields, err := mapFields(document, nil, mappings.Chapter)
+	fields, err := mapFields(document, nil, allMappings.Chapter)
 	require.NoError(t, err)
 	assert.JSONEq(t, `{"aliases": ["Genesis 11"]}`, string(fields))
 }

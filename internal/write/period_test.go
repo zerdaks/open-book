@@ -12,6 +12,7 @@ import (
 	"github.com/zerdaks/open-book/internal/decisions"
 	"github.com/zerdaks/open-book/internal/model"
 	"github.com/zerdaks/open-book/internal/source"
+	"github.com/zerdaks/open-book/internal/write/mappings"
 )
 
 func TestNewPeriods(t *testing.T) {
@@ -33,7 +34,7 @@ func TestNewPeriods(t *testing.T) {
 func TestPeriodMapping(t *testing.T) {
 	const lifetime = "recB5Rg7JlgsMcPyq"
 
-	mappings, err := LoadMappings(os.DirFS("mappings"))
+	allMappings, err := mappings.Load(os.DirFS("mappings"))
 	require.NoError(t, err)
 
 	allDecisions, err := decisions.Load(os.DirFS("../../docs/decisions"))
@@ -49,7 +50,7 @@ func TestPeriodMapping(t *testing.T) {
 
 	ids := map[string][]string{"name": {"Lifetime of Terah"}, "theographic_id": {lifetime}}
 
-	fields, err := mapFields(document, ids, mappings.Period)
+	fields, err := mapFields(document, ids, allMappings.Period)
 	require.NoError(t, err)
 	assert.JSONEq(t, `{
 		"aliases": ["Lifetime of Terah"],

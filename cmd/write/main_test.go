@@ -15,7 +15,7 @@ import (
 	"github.com/zerdaks/open-book/internal/notes"
 )
 
-var mappings = os.DirFS("../../internal/write/mappings")
+var mappingsFolder = os.DirFS("../../internal/write/mappings")
 
 const genesis12 = "---\naliases: [Genesis 12]\n---\n\n1 Then ==the LORD== said to Abram ^v1\n"
 
@@ -71,7 +71,7 @@ func TestRun(t *testing.T) {
 
 	dir := newVault(t, "a bad note") // the vault's other notes are not read
 	decisionsFolder := fstest.MapFS{"genesis-12.yaml": {}}
-	require.NoError(t, run(nil, &stdout, madeUp(), decisionsFolder, mappings, dir))
+	require.NoError(t, run(nil, &stdout, madeUp(), decisionsFolder, mappingsFolder, dir))
 	assert.Equal(t, dir+": notes: 1\n", stdout.String())
 	assert.Equal(t, map[string]string{
 		"bible/genesis/genesis-12.md": "---\naliases:\n  - Genesis 12\n---\n",
@@ -99,7 +99,7 @@ func TestRun_TwoChapters(t *testing.T) {
 
 	var stdout bytes.Buffer
 
-	require.NoError(t, run(nil, &stdout, briefs, decisionsFolder, mappings, dir))
+	require.NoError(t, run(nil, &stdout, briefs, decisionsFolder, mappingsFolder, dir))
 	assert.Equal(t, dir+": notes: 3\n", stdout.String())
 
 	files := contents(t, dir)
@@ -158,7 +158,7 @@ brief:
 
 			var stdout bytes.Buffer
 
-			err := run(nil, &stdout, files, fstest.MapFS{"genesis-12.yaml": {Data: []byte(test.decisions)}}, mappings, dir)
+			err := run(nil, &stdout, files, fstest.MapFS{"genesis-12.yaml": {Data: []byte(test.decisions)}}, mappingsFolder, dir)
 			require.ErrorContains(t, err, test.want)
 			assert.Empty(t, stdout.String())
 			assert.Equal(t, map[string]string{"bible/genesis/genesis-12.md": current}, contents(t, dir), "nothing is written")
@@ -169,7 +169,7 @@ brief:
 func TestRun_NoBrief(t *testing.T) {
 	dir := newVault(t, "Lot")
 
-	err := run(nil, nil, madeUp(), fstest.MapFS{"genesis-13.yaml": {}}, mappings, dir)
+	err := run(nil, nil, madeUp(), fstest.MapFS{"genesis-13.yaml": {}}, mappingsFolder, dir)
 	require.ErrorIs(t, err, fs.ErrNotExist)
 	require.ErrorContains(t, err, "docs/briefs: reading brief: open genesis-13.yaml: ")
 	assert.Equal(t, map[string]string{"people/lot.md": "Lot"}, contents(t, dir), "nothing is written")

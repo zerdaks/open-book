@@ -27,6 +27,7 @@ import (
 	"github.com/zerdaks/open-book/internal/model"
 	"github.com/zerdaks/open-book/internal/notes"
 	"github.com/zerdaks/open-book/internal/write"
+	"github.com/zerdaks/open-book/internal/write/mappings"
 )
 
 var errUsage = errors.New("usage: write")
@@ -56,7 +57,7 @@ func run(args []string, stdout io.Writer, briefsFolder, decisionsFolder, mapping
 		return fmt.Errorf("docs/decisions: %w", err)
 	}
 
-	mappings, err := write.LoadMappings(mappingsFolder)
+	allMappings, err := mappings.Load(mappingsFolder)
 	if err != nil {
 		return fmt.Errorf("internal/write/mappings: %w", err)
 	}
@@ -67,29 +68,31 @@ func run(args []string, stdout io.Writer, briefsFolder, decisionsFolder, mapping
 	}
 	defer func() { _ = root.Close() }()
 
-	files := map[string][]byte{}
+	allFiles := map[string][]byte{}
 
 	for _, chapter := range bible.Chapters {
 		if _, ok := allDecisions.Links[chapter.String()]; !ok {
 			continue
 		}
 
-		chapterBrief, err := loadBrief(briefsFolder, chapter)
+		chapterBrief, err := brief.LoadChapter(briefsFolder, chapter)
 		if err != nil {
 			return fmt.Errorf("docs/briefs: %w", err)
 		}
 
-		current, err := notes.LoadChapter(os.DirFS(dir), chapter)
+		chapterNote, err := notes.LoadChapter(os.DirFS(dir), chapter)
 		if err != nil {
 			return fmt.Errorf("vault: %w", err)
 		}
 
-		made, err := write.NewNotes(chapterBrief, allDecisions, mappings, current, chapter)
+		chapterNotes, err := write.NewNotes(
+			chapterBrief, allDecisions, allMappings, chapterNote, chapter,
+		)
 		if err != nil {
 			return fmt.Errorf("%s: %w", chapter, err)
 		}
 
-		chapterFiles, err := newFiles(made)
+		chapterFiles, err := newFiles(chapterNotes)
 		if err != nil {
 			return fmt.Errorf("%s: %w", chapter, err)
 		}
@@ -98,32 +101,16 @@ func run(args []string, stdout io.Writer, briefsFolder, decisionsFolder, mapping
 			return fmt.Errorf("%s: %w", chapter, err)
 		}
 
-		maps.Copy(files, chapterFiles)
+		maps.Copy(allFiles, chapterFiles)
 	}
 
-	if err := saveFiles(root, files); err != nil {
+	if err := saveFiles(root, allFiles); err != nil {
 		return err
 	}
 
-	_, _ = fmt.Fprintf(stdout, "%s: notes: %d\n", dir, len(files))
+	_, _ = fmt.Fprintf(stdout, "%s: notes: %d\n", dir, len(allFiles))
 
 	return nil
-}
-
-func loadBrief(folder fs.FS, chapter bible.Chapter) (brief.Brief, error) {
-	file := chapter.String() + ".yaml"
-
-	data, err := fs.ReadFile(folder, file)
-	if err != nil {
-		return brief.Brief{}, fmt.Errorf("reading brief: %w", err)
-	}
-
-	loaded, err := brief.Load(data)
-	if err != nil {
-		return brief.Brief{}, fmt.Errorf("%s: %w", file, err)
-	}
-
-	return loaded, nil
 }
 
 // newFiles returns each note's file by path.

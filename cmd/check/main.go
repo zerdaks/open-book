@@ -29,7 +29,7 @@ func main() {
 	}
 }
 
-func run(args []string, stdout io.Writer, vault, folder fs.FS) error {
+func run(args []string, stdout io.Writer, vault, decisionsFolder fs.FS) error {
 	if len(args) > 0 {
 		return errUsage
 	}
@@ -38,7 +38,7 @@ func run(args []string, stdout io.Writer, vault, folder fs.FS) error {
 		return fmt.Errorf("vault: %w", err)
 	}
 
-	if _, err := decisions.Load(folder); err != nil {
+	if _, err := decisions.Load(decisionsFolder); err != nil {
 		return fmt.Errorf("docs/decisions: %w", err)
 	}
 

@@ -1,4 +1,5 @@
-package write
+// Package mappings loads the paths that say where the value of each field in a note comes from.
+package mappings
 
 import (
 	"fmt"
@@ -15,7 +16,7 @@ type Mappings struct {
 	Chapter map[string][]string
 }
 
-func LoadMappings(folder fs.FS) (Mappings, error) {
+func Load(folder fs.FS) (Mappings, error) {
 	group, err := loadMapping(folder, "group.yaml")
 	if err != nil {
 		return Mappings{}, err
