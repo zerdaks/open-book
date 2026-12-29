@@ -19,11 +19,12 @@ Write only to `docs/decisions/` and `docs/chapters.md`.
 5. Show the new lines.
 6. Leave everything uncommitted.
 
-Take facts from the brief alone, not from your own knowledge. List a doubtful link in
-`uncertain`, and leave out a wrong one.
+Take facts from the brief alone, not from your own knowledge. List a link in `uncertain`
+only if TIPNR marks it with `?`, or another source or the text contradicts it. Leave out
+one that is clearly wrong.
 
 Give everything its Wikidata ID, if it has one. If the sources lack something in the
-chapter, add it with only that ID.
+chapter, and no other entry covers it, add it with only that ID.
 
 Use the site OpenBible scores highest.
 
