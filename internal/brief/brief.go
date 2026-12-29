@@ -41,12 +41,18 @@ type OpenBible struct {
 
 // Verse gives the IDs of the entries that the sources name in it.
 type Verse struct {
-	Number        string                  `yaml:"number"`
-	Text          string                  `yaml:"text"` // empty if the BSB leaves the verse out
-	Names         Names                   `yaml:"names,omitempty"`
-	Places        Places                  `yaml:"places,omitempty"`
-	Events        []string                `yaml:"events,omitempty"` // Theographic's
-	RelatedVerses []source.CrossReference `yaml:"related_verses,omitempty"`
+	Number        string         `yaml:"number"`
+	Text          string         `yaml:"text"` // empty if the BSB leaves the verse out
+	Names         Names          `yaml:"names,omitempty"`
+	Places        Places         `yaml:"places,omitempty"`
+	Events        []string       `yaml:"events,omitempty"`         // Theographic's
+	RelatedVerses []RelatedVerse `yaml:"related_verses,omitempty"` // the highest score first
+}
+
+// RelatedVerse is a verse, or a range of them, that a cross-reference points to.
+type RelatedVerse struct {
+	Link  string `yaml:"link"`  // "[[isaiah-41#^v6|Isaiah 41:6–7]]"
+	Score int    `yaml:"score"` // how relevant readers find it; can be negative
 }
 
 type Names struct {

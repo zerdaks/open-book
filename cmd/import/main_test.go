@@ -76,10 +76,8 @@ func TestRun(t *testing.T) {
         theographic:
           - recAbraham
       related_verses:
-        - from: Gen.12.1
-          to_first: Gen.12.2
-          to_last: Gen.12.2
-          votes: 14
+        - link: '[[genesis-12#^v2|Genesis 12:2]]'
+          score: 14
     - number: "2"
       text: I will make you
   theographic:

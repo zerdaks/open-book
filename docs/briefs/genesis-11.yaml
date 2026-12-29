@@ -6,18 +6,12 @@ brief:
       events:
         - recy4o2BxavybTuX6
       related_verses:
-        - from: Gen.11.1
-          to_first: Isa.19.18
-          to_last: Isa.19.18
-          votes: 2
-        - from: Gen.11.1
-          to_first: Acts.2.6
-          to_last: Acts.2.6
-          votes: 16
-        - from: Gen.11.1
-          to_first: Zeph.3.9
-          to_last: Zeph.3.9
-          votes: 16
+        - link: '[[zephaniah-3#^v9|Zephaniah 3:9]]'
+          score: 16
+        - link: '[[acts-2#^v6|Acts 2:6]]'
+          score: 16
+        - link: '[[isaiah-19#^v18|Isaiah 19:18]]'
+          score: 2
     - number: "2"
       text: And as people journeyed eastward, they found a plain in the land of Shinar and settled there.
       names:
@@ -36,176 +30,96 @@ brief:
       events:
         - recy4o2BxavybTuX6
       related_verses:
-        - from: Gen.11.2
-          to_first: Gen.14.1
-          to_last: Gen.14.1
-          votes: 6
-        - from: Gen.11.2
-          to_first: Gen.11.9
-          to_last: Gen.11.9
-          votes: 0
-        - from: Gen.11.2
-          to_first: Zech.5.11
-          to_last: Zech.5.11
-          votes: 5
-        - from: Gen.11.2
-          to_first: Gen.10.10
-          to_last: Gen.10.10
-          votes: 8
-        - from: Gen.11.2
-          to_first: Dan.1.2
-          to_last: Dan.1.2
-          votes: 8
-        - from: Gen.11.2
-          to_first: Gen.13.11
-          to_last: Gen.13.11
-          votes: 1
-        - from: Gen.11.2
-          to_first: Isa.11.11
-          to_last: Isa.11.11
-          votes: 5
+        - link: '[[genesis-10#^v10|Genesis 10:10]]'
+          score: 8
+        - link: '[[daniel-1#^v2|Daniel 1:2]]'
+          score: 8
+        - link: '[[genesis-14#^v1|Genesis 14:1]]'
+          score: 6
+        - link: '[[isaiah-11#^v11|Isaiah 11:11]]'
+          score: 5
+        - link: '[[zechariah-5#^v11|Zechariah 5:11]]'
+          score: 5
+        - link: '[[genesis-13#^v11|Genesis 13:11]]'
+          score: 1
+        - link: '[[genesis-11#^v9|Genesis 11:9]]'
+          score: 0
     - number: "3"
       text: And they said to one another, “Come, let us make bricks and bake them thoroughly.” So they used brick instead of stone, and tar instead of mortar.
       events:
         - recy4o2BxavybTuX6
       related_verses:
-        - from: Gen.11.3
-          to_first: Prov.1.11
-          to_last: Prov.1.11
-          votes: 2
-        - from: Gen.11.3
-          to_first: Exod.2.3
-          to_last: Exod.2.3
-          votes: 7
-        - from: Gen.11.3
-          to_first: Eccl.2.1
-          to_last: Eccl.2.1
-          votes: 2
-        - from: Gen.11.3
-          to_first: Isa.5.5
-          to_last: Isa.5.5
-          votes: 2
-        - from: Gen.11.3
-          to_first: Ps.64.5
-          to_last: Ps.64.5
-          votes: 2
-        - from: Gen.11.3
-          to_first: Gen.11.4
-          to_last: Gen.11.4
-          votes: 2
-        - from: Gen.11.3
-          to_first: Isa.41.6
-          to_last: Isa.41.7
-          votes: 3
-        - from: Gen.11.3
-          to_first: Jas.4.13
-          to_last: Jas.4.13
-          votes: 2
-        - from: Gen.11.3
-          to_first: Jas.5.1
-          to_last: Jas.5.1
-          votes: 4
-        - from: Gen.11.3
-          to_first: Heb.3.13
-          to_last: Heb.3.13
-          votes: 3
-        - from: Gen.11.3
-          to_first: Gen.11.7
-          to_last: Gen.11.7
-          votes: 2
-        - from: Gen.11.3
-          to_first: Isa.9.10
-          to_last: Isa.9.10
-          votes: 3
-        - from: Gen.11.3
-          to_first: Exod.1.14
-          to_last: Exod.1.14
-          votes: 8
-        - from: Gen.11.3
-          to_first: Heb.10.24
-          to_last: Heb.10.24
-          votes: 4
-        - from: Gen.11.3
-          to_first: Exod.5.7
-          to_last: Exod.5.18
-          votes: 3
-        - from: Gen.11.3
-          to_first: Isa.65.3
-          to_last: Isa.65.3
-          votes: 3
-        - from: Gen.11.3
-          to_first: Nah.3.14
-          to_last: Nah.3.14
-          votes: 4
-        - from: Gen.11.3
-          to_first: 2Sam.12.31
-          to_last: 2Sam.12.31
-          votes: 3
-        - from: Gen.11.3
-          to_first: Gen.14.10
-          to_last: Gen.14.10
-          votes: 9
+        - link: '[[genesis-14#^v10|Genesis 14:10]]'
+          score: 9
+        - link: '[[exodus-1#^v14|Exodus 1:14]]'
+          score: 8
+        - link: '[[exodus-2#^v3|Exodus 2:3]]'
+          score: 7
+        - link: '[[nahum-3#^v14|Nahum 3:14]]'
+          score: 4
+        - link: '[[hebrews-10#^v24|Hebrews 10:24]]'
+          score: 4
+        - link: '[[james-5#^v1|James 5:1]]'
+          score: 4
+        - link: '[[exodus-5#^v7|Exodus 5:7–18]]'
+          score: 3
+        - link: '[[2-samuel-12#^v31|2 Samuel 12:31]]'
+          score: 3
+        - link: '[[isaiah-9#^v10|Isaiah 9:10]]'
+          score: 3
+        - link: '[[isaiah-41#^v6|Isaiah 41:6–7]]'
+          score: 3
+        - link: '[[isaiah-65#^v3|Isaiah 65:3]]'
+          score: 3
+        - link: '[[hebrews-3#^v13|Hebrews 3:13]]'
+          score: 3
+        - link: '[[genesis-11#^v4|Genesis 11:4]]'
+          score: 2
+        - link: '[[genesis-11#^v7|Genesis 11:7]]'
+          score: 2
+        - link: '[[psalm-64#^v5|Psalm 64:5]]'
+          score: 2
+        - link: '[[proverbs-1#^v11|Proverbs 1:11]]'
+          score: 2
+        - link: '[[ecclesiastes-2#^v1|Ecclesiastes 2:1]]'
+          score: 2
+        - link: '[[isaiah-5#^v5|Isaiah 5:5]]'
+          score: 2
+        - link: '[[james-4#^v13|James 4:13]]'
+          score: 2
     - number: "4"
       text: “Come,” they said, “let us build for ourselves a city with a tower that reaches to the heavens, that we may make a name for ourselves and not be scattered over the face of all the earth.”
       events:
         - recy4o2BxavybTuX6
       related_verses:
-        - from: Gen.11.4
-          to_first: Deut.4.27
-          to_last: Deut.4.27
-          votes: 4
-        - from: Gen.11.4
-          to_first: Dan.4.11
-          to_last: Dan.4.11
-          votes: 4
-        - from: Gen.11.4
-          to_first: Luke.1.51
-          to_last: Luke.1.51
-          votes: 10
-        - from: Gen.11.4
-          to_first: Deut.9.1
-          to_last: Deut.9.1
-          votes: 8
-        - from: Gen.11.4
-          to_first: 2Sam.8.13
-          to_last: 2Sam.8.13
-          votes: 5
-        - from: Gen.11.4
-          to_first: Prov.10.7
-          to_last: Prov.10.7
-          votes: 6
-        - from: Gen.11.4
-          to_first: Ps.92.9
-          to_last: Ps.92.9
-          votes: 4
-        - from: Gen.11.4
-          to_first: Gen.11.8
-          to_last: Gen.11.9
-          votes: 4
-        - from: Gen.11.4
-          to_first: Ps.49.11
-          to_last: Ps.49.13
-          votes: 6
-        - from: Gen.11.4
-          to_first: Gen.6.4
-          to_last: Gen.6.4
-          votes: 4
-        - from: Gen.11.4
-          to_first: Deut.1.28
-          to_last: Deut.1.28
-          votes: 14
-        - from: Gen.11.4
-          to_first: Dan.4.30
-          to_last: Dan.4.30
-          votes: 7
-        - from: Gen.11.4
-          to_first: Dan.4.22
-          to_last: Dan.4.22
-          votes: 3
-        - from: Gen.11.4
-          to_first: John.5.44
-          to_last: John.5.44
-          votes: 13
+        - link: '[[deuteronomy-1#^v28|Deuteronomy 1:28]]'
+          score: 14
+        - link: '[[john-5#^v44|John 5:44]]'
+          score: 13
+        - link: '[[luke-1#^v51|Luke 1:51]]'
+          score: 10
+        - link: '[[deuteronomy-9#^v1|Deuteronomy 9:1]]'
+          score: 8
+        - link: '[[daniel-4#^v30|Daniel 4:30]]'
+          score: 7
+        - link: '[[psalm-49#^v11|Psalm 49:11–13]]'
+          score: 6
+        - link: '[[proverbs-10#^v7|Proverbs 10:7]]'
+          score: 6
+        - link: '[[2-samuel-8#^v13|2 Samuel 8:13]]'
+          score: 5
+        - link: '[[genesis-6#^v4|Genesis 6:4]]'
+          score: 4
+        - link: '[[genesis-11#^v8|Genesis 11:8–9]]'
+          score: 4
+        - link: '[[deuteronomy-4#^v27|Deuteronomy 4:27]]'
+          score: 4
+        - link: '[[psalm-92#^v9|Psalm 92:9]]'
+          score: 4
+        - link: '[[daniel-4#^v11|Daniel 4:11]]'
+          score: 4
+        - link: '[[daniel-4#^v22|Daniel 4:22]]'
+          score: 3
     - number: "5"
       text: Then the LORD came down to see the city and the tower that the sons of men were building.
       names:
@@ -214,46 +128,26 @@ brief:
       events:
         - recy4o2BxavybTuX6
       related_verses:
-        - from: Gen.11.5
-          to_first: Ps.33.13
-          to_last: Ps.33.14
-          votes: 11
-        - from: Gen.11.5
-          to_first: Exod.3.8
-          to_last: Exod.3.8
-          votes: 2
-        - from: Gen.11.5
-          to_first: Heb.4.13
-          to_last: Heb.4.13
-          votes: 6
-        - from: Gen.11.5
-          to_first: Exod.19.18
-          to_last: Exod.19.18
-          votes: 2
-        - from: Gen.11.5
-          to_first: Gen.18.21
-          to_last: Gen.18.21
-          votes: 10
-        - from: Gen.11.5
-          to_first: Exod.19.11
-          to_last: Exod.19.11
-          votes: 5
-        - from: Gen.11.5
-          to_first: John.3.13
-          to_last: John.3.13
-          votes: 9
-        - from: Gen.11.5
-          to_first: Jer.23.23
-          to_last: Jer.23.24
-          votes: 6
-        - from: Gen.11.5
-          to_first: Ps.11.4
-          to_last: Ps.11.4
-          votes: 4
-        - from: Gen.11.5
-          to_first: Exod.19.20
-          to_last: Exod.19.20
-          votes: 4
+        - link: '[[psalm-33#^v13|Psalm 33:13–14]]'
+          score: 11
+        - link: '[[genesis-18#^v21|Genesis 18:21]]'
+          score: 10
+        - link: '[[john-3#^v13|John 3:13]]'
+          score: 9
+        - link: '[[jeremiah-23#^v23|Jeremiah 23:23–24]]'
+          score: 6
+        - link: '[[hebrews-4#^v13|Hebrews 4:13]]'
+          score: 6
+        - link: '[[exodus-19#^v11|Exodus 19:11]]'
+          score: 5
+        - link: '[[exodus-19#^v20|Exodus 19:20]]'
+          score: 4
+        - link: '[[psalm-11#^v4|Psalm 11:4]]'
+          score: 4
+        - link: '[[exodus-3#^v8|Exodus 3:8]]'
+          score: 2
+        - link: '[[exodus-19#^v18|Exodus 19:18]]'
+          score: 2
     - number: "6"
       text: And the LORD said, “If they have begun to do this as one people speaking the same language, then nothing they devise will be beyond them.
       names:
@@ -262,127 +156,69 @@ brief:
       events:
         - recy4o2BxavybTuX6
       related_verses:
-        - from: Gen.11.6
-          to_first: Ps.2.1
-          to_last: Ps.2.4
-          votes: 13
-        - from: Gen.11.6
-          to_first: Gen.6.5
-          to_last: Gen.6.5
-          votes: 5
-        - from: Gen.11.6
-          to_first: Gen.9.19
-          to_last: Gen.9.19
-          votes: 5
-        - from: Gen.11.6
-          to_first: Judg.10.14
-          to_last: Judg.10.14
-          votes: 1
-        - from: Gen.11.6
-          to_first: Gen.3.22
-          to_last: Gen.3.22
-          votes: 8
-        - from: Gen.11.6
-          to_first: Luke.1.51
-          to_last: Luke.1.51
-          votes: 6
-        - from: Gen.11.6
-          to_first: 1Kgs.18.27
-          to_last: 1Kgs.18.27
-          votes: 0
-        - from: Gen.11.6
-          to_first: Eccl.11.9
-          to_last: Eccl.11.9
-          votes: 6
-        - from: Gen.11.6
-          to_first: Gen.8.21
-          to_last: Gen.8.21
-          votes: 4
-        - from: Gen.11.6
-          to_first: Acts.17.26
-          to_last: Acts.17.26
-          votes: 2
-        - from: Gen.11.6
-          to_first: Gen.11.1
-          to_last: Gen.11.1
-          votes: 8
+        - link: '[[psalm-2#^v1|Psalm 2:1–4]]'
+          score: 13
+        - link: '[[genesis-3#^v22|Genesis 3:22]]'
+          score: 8
+        - link: '[[genesis-11#^v1|Genesis 11:1]]'
+          score: 8
+        - link: '[[ecclesiastes-11#^v9|Ecclesiastes 11:9]]'
+          score: 6
+        - link: '[[luke-1#^v51|Luke 1:51]]'
+          score: 6
+        - link: '[[genesis-6#^v5|Genesis 6:5]]'
+          score: 5
+        - link: '[[genesis-9#^v19|Genesis 9:19]]'
+          score: 5
+        - link: '[[genesis-8#^v21|Genesis 8:21]]'
+          score: 4
+        - link: '[[acts-17#^v26|Acts 17:26]]'
+          score: 2
+        - link: '[[judges-10#^v14|Judges 10:14]]'
+          score: 1
+        - link: '[[1-kings-18#^v27|1 Kings 18:27]]'
+          score: 0
     - number: "7"
       text: Come, let Us go down and confuse their language, so that they will not understand one another’s speech.”
       events:
         - recy4o2BxavybTuX6
       related_verses:
-        - from: Gen.11.7
-          to_first: 1Cor.14.23
-          to_last: 1Cor.14.23
-          votes: 4
-        - from: Gen.11.7
-          to_first: Gen.1.26
-          to_last: Gen.1.26
-          votes: 8
-        - from: Gen.11.7
-          to_first: Gen.11.5
-          to_last: Gen.11.5
-          votes: 2
-        - from: Gen.11.7
-          to_first: Acts.2.4
-          to_last: Acts.2.11
-          votes: 4
-        - from: Gen.11.7
-          to_first: Gen.3.22
-          to_last: Gen.3.22
-          votes: 3
-        - from: Gen.11.7
-          to_first: Jer.5.15
-          to_last: Jer.5.15
-          votes: 3
-        - from: Gen.11.7
-          to_first: Gen.10.32
-          to_last: Gen.10.32
-          votes: 1
-        - from: Gen.11.7
-          to_first: Gen.10.20
-          to_last: Gen.10.20
-          votes: 2
-        - from: Gen.11.7
-          to_first: Gen.10.5
-          to_last: Gen.10.5
-          votes: 1
-        - from: Gen.11.7
-          to_first: Ps.2.4
-          to_last: Ps.2.4
-          votes: 3
-        - from: Gen.11.7
-          to_first: Job.12.20
-          to_last: Job.12.20
-          votes: 3
-        - from: Gen.11.7
-          to_first: Deut.28.49
-          to_last: Deut.28.49
-          votes: 3
-        - from: Gen.11.7
-          to_first: 1Cor.14.2
-          to_last: 1Cor.14.11
-          votes: 5
-        - from: Gen.11.7
-          to_first: Ps.55.9
-          to_last: Ps.55.9
-          votes: 7
-        - from: Gen.11.7
-          to_first: Isa.6.8
-          to_last: Isa.6.8
-          votes: 2
-        - from: Gen.11.7
-          to_first: Job.5.12
-          to_last: Job.5.13
-          votes: 8
-        - from: Gen.11.7
-          to_first: Gen.42.23
-          to_last: Gen.42.23
-          votes: 4
-        - from: Gen.11.7
-          to_first: Ps.33.10
-          to_last: Ps.33.10
-          votes: 11
+        - link: '[[psalm-33#^v10|Psalm 33:10]]'
+          score: 11
+        - link: '[[genesis-1#^v26|Genesis 1:26]]'
+          score: 8
+        - link: '[[job-5#^v12|Job 5:12–13]]'
+          score: 8
+        - link: '[[psalm-55#^v9|Psalm 55:9]]'
+          score: 7
+        - link: '[[1-corinthians-14#^v2|1 Corinthians 14:2–11]]'
+          score: 5
+        - link: '[[genesis-42#^v23|Genesis 42:23]]'
+          score: 4
+        - link: '[[acts-2#^v4|Acts 2:4–11]]'
+          score: 4
+        - link: '[[1-corinthians-14#^v23|1 Corinthians 14:23]]'
+          score: 4
+        - link: '[[genesis-3#^v22|Genesis 3:22]]'
+          score: 3
+        - link: '[[deuteronomy-28#^v49|Deuteronomy 28:49]]'
+          score: 3
+        - link: '[[job-12#^v20|Job 12:20]]'
+          score: 3
+        - link: '[[psalm-2#^v4|Psalm 2:4]]'
+          score: 3
+        - link: '[[jeremiah-5#^v15|Jeremiah 5:15]]'
+          score: 3
+        - link: '[[genesis-10#^v20|Genesis 10:20]]'
+          score: 2
+        - link: '[[genesis-11#^v5|Genesis 11:5]]'
+          score: 2
+        - link: '[[isaiah-6#^v8|Isaiah 6:8]]'
+          score: 2
+        - link: '[[genesis-10#^v5|Genesis 10:5]]'
+          score: 1
+        - link: '[[genesis-10#^v32|Genesis 10:32]]'
+          score: 1
     - number: "8"
       text: So the LORD scattered them from there over the face of all the earth, and they stopped building the city.
       names:
@@ -391,34 +227,20 @@ brief:
       events:
         - recy4o2BxavybTuX6
       related_verses:
-        - from: Gen.11.8
-          to_first: Gen.11.4
-          to_last: Gen.11.4
-          votes: 2
-        - from: Gen.11.8
-          to_first: Luke.1.51
-          to_last: Luke.1.51
-          votes: 13
-        - from: Gen.11.8
-          to_first: Gen.11.9
-          to_last: Gen.11.9
-          votes: 2
-        - from: Gen.11.8
-          to_first: Deut.32.8
-          to_last: Deut.32.8
-          votes: 5
-        - from: Gen.11.8
-          to_first: Gen.10.25
-          to_last: Gen.10.25
-          votes: 6
-        - from: Gen.11.8
-          to_first: Gen.10.32
-          to_last: Gen.10.32
-          votes: 5
-        - from: Gen.11.8
-          to_first: Gen.49.7
-          to_last: Gen.49.7
-          votes: 1
+        - link: '[[luke-1#^v51|Luke 1:51]]'
+          score: 13
+        - link: '[[genesis-10#^v25|Genesis 10:25]]'
+          score: 6
+        - link: '[[genesis-10#^v32|Genesis 10:32]]'
+          score: 5
+        - link: '[[deuteronomy-32#^v8|Deuteronomy 32:8]]'
+          score: 5
+        - link: '[[genesis-11#^v4|Genesis 11:4]]'
+          score: 2
+        - link: '[[genesis-11#^v9|Genesis 11:9]]'
+          score: 2
+        - link: '[[genesis-49#^v7|Genesis 49:7]]'
+          score: 1
     - number: "9"
       text: That is why it is called Babel, for there the LORD confused the language of the whole world, and from that place the LORD scattered them over the face of all the earth.
       names:
@@ -439,42 +261,24 @@ brief:
       events:
         - recy4o2BxavybTuX6
       related_verses:
-        - from: Gen.11.9
-          to_first: 1Cor.14.23
-          to_last: 1Cor.14.23
-          votes: 7
-        - from: Gen.11.9
-          to_first: Gen.10.5
-          to_last: Gen.10.5
-          votes: 10
-        - from: Gen.11.9
-          to_first: Gen.10.25
-          to_last: Gen.10.25
-          votes: 5
-        - from: Gen.11.9
-          to_first: Gen.10.20
-          to_last: Gen.10.20
-          votes: 9
-        - from: Gen.11.9
-          to_first: Acts.17.26
-          to_last: Acts.17.26
-          votes: 9
-        - from: Gen.11.9
-          to_first: Gen.10.10
-          to_last: Gen.10.10
-          votes: 10
-        - from: Gen.11.9
-          to_first: Isa.13.1
-          to_last: Isa.13.14
-          votes: 3
-        - from: Gen.11.9
-          to_first: Jer.50.1
-          to_last: Jer.50.46
-          votes: 4
-        - from: Gen.11.9
-          to_first: Gen.10.31
-          to_last: Gen.10.32
-          votes: 3
+        - link: '[[genesis-10#^v5|Genesis 10:5]]'
+          score: 10
+        - link: '[[genesis-10#^v10|Genesis 10:10]]'
+          score: 10
+        - link: '[[genesis-10#^v20|Genesis 10:20]]'
+          score: 9
+        - link: '[[acts-17#^v26|Acts 17:26]]'
+          score: 9
+        - link: '[[1-corinthians-14#^v23|1 Corinthians 14:23]]'
+          score: 7
+        - link: '[[genesis-10#^v25|Genesis 10:25]]'
+          score: 5
+        - link: '[[jeremiah-50#^v1|Jeremiah 50:1–46]]'
+          score: 4
+        - link: '[[genesis-10#^v31|Genesis 10:31–32]]'
+          score: 3
+        - link: '[[isaiah-13#^v1|Isaiah 13:1–14]]'
+          score: 3
     - number: "10"
       text: This is the account of Shem. Two years after the flood, when Shem was 100 years old, he became the father of Arphaxad.
       names:
@@ -500,22 +304,14 @@ brief:
         - recxg4gEuXG5R6PUZ
         - rec7uQ8Nhf6h5zdfj
       related_verses:
-        - from: Gen.11.10
-          to_first: 1Chr.1.17
-          to_last: 1Chr.1.27
-          votes: 3
-        - from: Gen.11.10
-          to_first: Gen.11.27
-          to_last: Gen.11.27
-          votes: 2
-        - from: Gen.11.10
-          to_first: Luke.3.34
-          to_last: Luke.3.36
-          votes: 2
-        - from: Gen.11.10
-          to_first: Gen.10.21
-          to_last: Gen.10.22
-          votes: 2
+        - link: '[[1-chronicles-1#^v17|1 Chronicles 1:17–27]]'
+          score: 3
+        - link: '[[genesis-10#^v21|Genesis 10:21–22]]'
+          score: 2
+        - link: '[[genesis-11#^v27|Genesis 11:27]]'
+          score: 2
+        - link: '[[luke-3#^v34|Luke 3:34–36]]'
+          score: 2
     - number: "11"
       text: And after he had become the father of Arphaxad, Shem lived 500 years and had other sons and daughters.
       names:
@@ -536,30 +332,18 @@ brief:
         - recxg4gEuXG5R6PUZ
         - recTZ4anILXT9AMbx
       related_verses:
-        - from: Gen.11.11
-          to_first: Ps.127.3
-          to_last: Ps.127.4
-          votes: 2
-        - from: Gen.11.11
-          to_first: Ps.128.3
-          to_last: Ps.128.4
-          votes: 2
-        - from: Gen.11.11
-          to_first: Gen.9.7
-          to_last: Gen.9.7
-          votes: 3
-        - from: Gen.11.11
-          to_first: Gen.5.4
-          to_last: Gen.5.32
-          votes: 2
-        - from: Gen.11.11
-          to_first: Gen.1.28
-          to_last: Gen.1.28
-          votes: 2
-        - from: Gen.11.11
-          to_first: Ps.144.12
-          to_last: Ps.144.12
-          votes: 2
+        - link: '[[genesis-9#^v7|Genesis 9:7]]'
+          score: 3
+        - link: '[[genesis-1#^v28|Genesis 1:28]]'
+          score: 2
+        - link: '[[genesis-5#^v4|Genesis 5:4–32]]'
+          score: 2
+        - link: '[[psalm-127#^v3|Psalm 127:3–4]]'
+          score: 2
+        - link: '[[psalm-128#^v3|Psalm 128:3–4]]'
+          score: 2
+        - link: '[[psalm-144#^v12|Psalm 144:12]]'
+          score: 2
     - number: "12"
       text: When Arphaxad was 35 years old, he became the father of Shelah.
       names:
@@ -583,10 +367,8 @@ brief:
         - recQDMfXnyQKhXj01
         - recN97j5QCkdCwVOC
       related_verses:
-        - from: Gen.11.12
-          to_first: Luke.3.36
-          to_last: Luke.3.36
-          votes: 2
+        - link: '[[luke-3#^v36|Luke 3:36]]'
+          score: 2
     - number: "13"
       text: And after he had become the father of Shelah, Arphaxad lived 403 years and had other sons and daughters.
       names:
@@ -667,26 +449,16 @@ brief:
         - rec3cw1D7e1QItoGc
         - recsQpAQgJcwaSk9l
       related_verses:
-        - from: Gen.11.16
-          to_first: Gen.10.21
-          to_last: Gen.10.21
-          votes: 2
-        - from: Gen.11.16
-          to_first: Gen.10.25
-          to_last: Gen.10.25
-          votes: 2
-        - from: Gen.11.16
-          to_first: Luke.3.35
-          to_last: Luke.3.35
-          votes: 2
-        - from: Gen.11.16
-          to_first: Num.24.24
-          to_last: Num.24.24
-          votes: 2
-        - from: Gen.11.16
-          to_first: 1Chr.1.19
-          to_last: 1Chr.1.19
-          votes: 2
+        - link: '[[genesis-10#^v21|Genesis 10:21]]'
+          score: 2
+        - link: '[[genesis-10#^v25|Genesis 10:25]]'
+          score: 2
+        - link: '[[numbers-24#^v24|Numbers 24:24]]'
+          score: 2
+        - link: '[[1-chronicles-1#^v19|1 Chronicles 1:19]]'
+          score: 2
+        - link: '[[luke-3#^v35|Luke 3:35]]'
+          score: 2
     - number: "17"
       text: And after he had become the father of Peleg, Eber lived 430 years and had other sons and daughters.
       names:
@@ -721,10 +493,8 @@ brief:
         - recFXC4GpemMuhURF
         - recO9NRftpoIMlYmr
       related_verses:
-        - from: Gen.11.18
-          to_first: Luke.3.35
-          to_last: Luke.3.35
-          votes: 2
+        - link: '[[luke-3#^v35|Luke 3:35]]'
+          score: 2
     - number: "19"
       text: And after he had become the father of Reu, Peleg lived 209 years and had other sons and daughters.
       names:
@@ -758,10 +528,8 @@ brief:
         - recZegzr6mX3DH8vc
         - recfX4yWDQUMG8Oqh
       related_verses:
-        - from: Gen.11.20
-          to_first: Luke.3.35
-          to_last: Luke.3.35
-          votes: 3
+        - link: '[[luke-3#^v35|Luke 3:35]]'
+          score: 3
     - number: "21"
       text: And after he had become the father of Serug, Reu lived 207 years and had other sons and daughters.
       names:
@@ -798,10 +566,8 @@ brief:
         - recLx9SIvsFEIJgVo
         - rec1LWfxUiRxxCrbn
       related_verses:
-        - from: Gen.11.22
-          to_first: Josh.24.2
-          to_last: Josh.24.2
-          votes: 2
+        - link: '[[joshua-24#^v2|Joshua 24:2]]'
+          score: 2
     - number: "23"
       text: And after he had become the father of Nahor, Serug lived 200 years and had other sons and daughters.
       names:
@@ -841,14 +607,10 @@ brief:
         - recIfpeMJFEOdSQhh
         - recePREjv2zZ8Esoo
       related_verses:
-        - from: Gen.11.24
-          to_first: Luke.3.34
-          to_last: Luke.3.34
-          votes: 3
-        - from: Gen.11.24
-          to_first: Josh.24.2
-          to_last: Josh.24.2
-          votes: 2
+        - link: '[[luke-3#^v34|Luke 3:34]]'
+          score: 3
+        - link: '[[joshua-24#^v2|Joshua 24:2]]'
+          score: 2
     - number: "25"
       text: And after he had become the father of Terah, Nahor lived 119 years and had other sons and daughters.
       names:
@@ -893,26 +655,16 @@ brief:
         - recB5Rg7JlgsMcPyq
         - recXveJRjCtPNMLqs
       related_verses:
-        - from: Gen.11.26
-          to_first: Gen.12.4
-          to_last: Gen.12.5
-          votes: 3
-        - from: Gen.11.26
-          to_first: Gen.29.4
-          to_last: Gen.29.5
-          votes: 1
-        - from: Gen.11.26
-          to_first: Gen.22.20
-          to_last: Gen.22.24
-          votes: 2
-        - from: Gen.11.26
-          to_first: 1Chr.1.26
-          to_last: 1Chr.1.27
-          votes: 3
-        - from: Gen.11.26
-          to_first: Josh.24.2
-          to_last: Josh.24.2
-          votes: 5
+        - link: '[[joshua-24#^v2|Joshua 24:2]]'
+          score: 5
+        - link: '[[genesis-12#^v4|Genesis 12:4–5]]'
+          score: 3
+        - link: '[[1-chronicles-1#^v26|1 Chronicles 1:26–27]]'
+          score: 3
+        - link: '[[genesis-22#^v20|Genesis 22:20–24]]'
+          score: 2
+        - link: '[[genesis-29#^v4|Genesis 29:4–5]]'
+          score: 1
     - number: "27"
       text: This is the account of Terah. Terah became the father of Abram, Nahor, and Haran. And Haran became the father of Lot.
       names:
@@ -952,30 +704,18 @@ brief:
         - recB5Rg7JlgsMcPyq
         - recXveJRjCtPNMLqs
       related_verses:
-        - from: Gen.11.27
-          to_first: Gen.11.31
-          to_last: Gen.11.31
-          votes: 4
-        - from: Gen.11.27
-          to_first: Gen.13.1
-          to_last: Gen.13.11
-          votes: 2
-        - from: Gen.11.27
-          to_first: Gen.19.1
-          to_last: Gen.19.29
-          votes: 2
-        - from: Gen.11.27
-          to_first: 2Pet.2.7
-          to_last: 2Pet.2.7
-          votes: 3
-        - from: Gen.11.27
-          to_first: Gen.14.12
-          to_last: Gen.14.12
-          votes: 4
-        - from: Gen.11.27
-          to_first: Gen.12.4
-          to_last: Gen.12.4
-          votes: 4
+        - link: '[[genesis-11#^v31|Genesis 11:31]]'
+          score: 4
+        - link: '[[genesis-12#^v4|Genesis 12:4]]'
+          score: 4
+        - link: '[[genesis-14#^v12|Genesis 14:12]]'
+          score: 4
+        - link: '[[2-peter-2#^v7|2 Peter 2:7]]'
+          score: 3
+        - link: '[[genesis-13#^v1|Genesis 13:1–11]]'
+          score: 2
+        - link: '[[genesis-19#^v1|Genesis 19:1–29]]'
+          score: 2
     - number: "28"
       text: During his father Terah’s lifetime, Haran died in his native land, in Ur of the Chaldeans.
       names:
@@ -1013,22 +753,14 @@ brief:
       events:
         - recB5Rg7JlgsMcPyq
       related_verses:
-        - from: Gen.11.28
-          to_first: Acts.7.2
-          to_last: Acts.7.4
-          votes: 2
-        - from: Gen.11.28
-          to_first: Gen.11.31
-          to_last: Gen.11.31
-          votes: 2
-        - from: Gen.11.28
-          to_first: Gen.15.7
-          to_last: Gen.15.7
-          votes: 3
-        - from: Gen.11.28
-          to_first: Neh.9.7
-          to_last: Neh.9.7
-          votes: 2
+        - link: '[[genesis-15#^v7|Genesis 15:7]]'
+          score: 3
+        - link: '[[genesis-11#^v31|Genesis 11:31]]'
+          score: 2
+        - link: '[[nehemiah-9#^v7|Nehemiah 9:7]]'
+          score: 2
+        - link: '[[acts-7#^v2|Acts 7:2–4]]'
+          score: 2
     - number: "29"
       text: And Abram and Nahor took wives for themselves. Abram’s wife was named Sarai, and Nahor’s wife was named Milcah; she was the daughter of Haran, who was the father of both Milcah and Iscah.
       names:
@@ -1083,22 +815,14 @@ brief:
           - recAZ1svRqs8DDACR
           - recTm23wkG8napV5L
       related_verses:
-        - from: Gen.11.29
-          to_first: Gen.17.15
-          to_last: Gen.17.15
-          votes: 5
-        - from: Gen.11.29
-          to_first: Gen.24.15
-          to_last: Gen.24.15
-          votes: 3
-        - from: Gen.11.29
-          to_first: Gen.20.12
-          to_last: Gen.20.12
-          votes: 3
-        - from: Gen.11.29
-          to_first: Gen.22.20
-          to_last: Gen.22.20
-          votes: 5
+        - link: '[[genesis-17#^v15|Genesis 17:15]]'
+          score: 5
+        - link: '[[genesis-22#^v20|Genesis 22:20]]'
+          score: 5
+        - link: '[[genesis-20#^v12|Genesis 20:12]]'
+          score: 3
+        - link: '[[genesis-24#^v15|Genesis 24:15]]'
+          score: 3
     - number: "30"
       text: But Sarai was barren; she had no children.
       names:
@@ -1109,54 +833,30 @@ brief:
         theographic:
           - rechda7WMDuW1jBTq
       related_verses:
-        - from: Gen.11.30
-          to_first: Luke.1.7
-          to_last: Luke.1.7
-          votes: 2
-        - from: Gen.11.30
-          to_first: Judg.13.2
-          to_last: Judg.13.2
-          votes: 2
-        - from: Gen.11.30
-          to_first: Ps.113.9
-          to_last: Ps.113.9
-          votes: 2
-        - from: Gen.11.30
-          to_first: Gen.15.2
-          to_last: Gen.15.3
-          votes: 2
-        - from: Gen.11.30
-          to_first: Luke.1.36
-          to_last: Luke.1.36
-          votes: 2
-        - from: Gen.11.30
-          to_first: Gen.30.1
-          to_last: Gen.30.2
-          votes: 2
-        - from: Gen.11.30
-          to_first: 1Sam.1.2
-          to_last: 1Sam.1.2
-          votes: 2
-        - from: Gen.11.30
-          to_first: Gen.29.31
-          to_last: Gen.29.31
-          votes: 2
-        - from: Gen.11.30
-          to_first: Gen.25.21
-          to_last: Gen.25.21
-          votes: 2
-        - from: Gen.11.30
-          to_first: Gen.16.1
-          to_last: Gen.16.2
-          votes: 2
-        - from: Gen.11.30
-          to_first: Gen.21.1
-          to_last: Gen.21.2
-          votes: 2
-        - from: Gen.11.30
-          to_first: Gen.18.11
-          to_last: Gen.18.12
-          votes: 2
+        - link: '[[genesis-15#^v2|Genesis 15:2–3]]'
+          score: 2
+        - link: '[[genesis-16#^v1|Genesis 16:1–2]]'
+          score: 2
+        - link: '[[genesis-18#^v11|Genesis 18:11–12]]'
+          score: 2
+        - link: '[[genesis-21#^v1|Genesis 21:1–2]]'
+          score: 2
+        - link: '[[genesis-25#^v21|Genesis 25:21]]'
+          score: 2
+        - link: '[[genesis-29#^v31|Genesis 29:31]]'
+          score: 2
+        - link: '[[genesis-30#^v1|Genesis 30:1–2]]'
+          score: 2
+        - link: '[[judges-13#^v2|Judges 13:2]]'
+          score: 2
+        - link: '[[1-samuel-1#^v2|1 Samuel 1:2]]'
+          score: 2
+        - link: '[[psalm-113#^v9|Psalm 113:9]]'
+          score: 2
+        - link: '[[luke-1#^v7|Luke 1:7]]'
+          score: 2
+        - link: '[[luke-1#^v36|Luke 1:36]]'
+          score: 2
     - number: "31"
       text: And Terah took his son Abram, his grandson Lot son of Haran, and his daughter-in-law Sarai the wife of Abram, and they set out from Ur of the Chaldeans for the land of Canaan. But when they arrived in Haran, they settled there.
       names:
@@ -1228,58 +928,32 @@ brief:
       events:
         - rechJv1ksZ00ye38i
       related_verses:
-        - from: Gen.11.31
-          to_first: Gen.15.7
-          to_last: Gen.15.7
-          votes: 6
-        - from: Gen.11.31
-          to_first: Gen.10.19
-          to_last: Gen.10.19
-          votes: 4
-        - from: Gen.11.31
-          to_first: Josh.24.2
-          to_last: Josh.24.3
-          votes: 6
-        - from: Gen.11.31
-          to_first: Neh.9.7
-          to_last: Neh.9.7
-          votes: 11
-        - from: Gen.11.31
-          to_first: Gen.11.26
-          to_last: Gen.11.28
-          votes: 3
-        - from: Gen.11.31
-          to_first: Gen.12.4
-          to_last: Gen.12.4
-          votes: 6
-        - from: Gen.11.31
-          to_first: Gen.27.43
-          to_last: Gen.27.43
-          votes: 4
-        - from: Gen.11.31
-          to_first: Heb.11.8
-          to_last: Heb.11.8
-          votes: 3
-        - from: Gen.11.31
-          to_first: Acts.7.2
-          to_last: Acts.7.4
-          votes: 8
-        - from: Gen.11.31
-          to_first: Gen.11.32
-          to_last: Gen.12.1
-          votes: 5
-        - from: Gen.11.31
-          to_first: Gen.24.10
-          to_last: Gen.24.10
-          votes: 6
-        - from: Gen.11.31
-          to_first: Gen.29.4
-          to_last: Gen.29.5
-          votes: 2
-        - from: Gen.11.31
-          to_first: Gen.24.15
-          to_last: Gen.24.15
-          votes: 3
+        - link: '[[nehemiah-9#^v7|Nehemiah 9:7]]'
+          score: 11
+        - link: '[[acts-7#^v2|Acts 7:2–4]]'
+          score: 8
+        - link: '[[genesis-12#^v4|Genesis 12:4]]'
+          score: 6
+        - link: '[[genesis-15#^v7|Genesis 15:7]]'
+          score: 6
+        - link: '[[genesis-24#^v10|Genesis 24:10]]'
+          score: 6
+        - link: '[[joshua-24#^v2|Joshua 24:2–3]]'
+          score: 6
+        - link: '[[genesis-11#^v32|Genesis 11:32–12:1]]'
+          score: 5
+        - link: '[[genesis-10#^v19|Genesis 10:19]]'
+          score: 4
+        - link: '[[genesis-27#^v43|Genesis 27:43]]'
+          score: 4
+        - link: '[[genesis-11#^v26|Genesis 11:26–28]]'
+          score: 3
+        - link: '[[genesis-24#^v15|Genesis 24:15]]'
+          score: 3
+        - link: '[[hebrews-11#^v8|Hebrews 11:8]]'
+          score: 3
+        - link: '[[genesis-29#^v4|Genesis 29:4–5]]'
+          score: 2
     - number: "32"
       text: Terah lived 205 years, and he died in Haran.
       names:
