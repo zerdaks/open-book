@@ -26,6 +26,10 @@ cases := {
 		"decisions": [{"op": "replace", "path": "people/Lot/father", "value": "[[ur-city]]"}],
 		"problem": "Lot: father: [[ur-city]] is not one of the people",
 	},
+	"link_kinds: place": {
+		"decisions": [{"op": "add", "path": "places/Ur (city)/located_in", "value": "[[shem]]"}],
+		"problem": "Ur (city): located_in: [[shem]] is not one of the places",
+	},
 	"links_both_ways": {
 		"decisions": [{"op": "remove", "path": "places/Babylon/said_to_be_the_same_as"}],
 		"problem": "Shinar: said_to_be_the_same_as: [[babylon]] does not link back",
@@ -52,6 +56,10 @@ cases := {
 	"links_match_sources: missing sibling that only TIPNR gives": {
 		"decisions": [{"op": "replace", "path": "people/Abraham/sibling", "value": ["[[haran-son-of-terah]]", "[[nahor-son-of-terah]]"]}],
 		"problem": "Abraham: sibling: the sources give [[sarah]]",
+	},
+	"links_match_sources: wrong place": {
+		"decisions": [{"op": "add", "path": "places/Ur (city)/located_in", "value": "[[shinar]]"}],
+		"problem": "Ur (city): located_in: no source gives [[shinar]]",
 	},
 	"no_loops": {
 		"decisions": [
