@@ -77,7 +77,8 @@ func run(args []string, stdout io.Writer, folder fs.FS) error {
 	return nil
 }
 
-// load reads only the first YAML document, since a note's text after it is not YAML.
+// load reads only the first YAML document, since a note's text after it is not YAML. It
+// returns nil for an empty file, such as the decisions on a chapter that names nobody.
 func load(folder fs.FS, file string) (any, error) {
 	data, err := fs.ReadFile(folder, file)
 	if err != nil {
@@ -85,7 +86,9 @@ func load(folder fs.FS, file string) (any, error) {
 	}
 
 	var document any
-	if err = yaml.NewDecoder(bytes.NewReader(data)).Decode(&document); err != nil {
+
+	err = yaml.NewDecoder(bytes.NewReader(data)).Decode(&document)
+	if err != nil && !errors.Is(err, io.EOF) {
 		return nil, fmt.Errorf("load: %w", err)
 	}
 
@@ -93,7 +96,8 @@ func load(folder fs.FS, file string) (any, error) {
 }
 
 func add(data map[string]any, file string, document any) {
-	keys := strings.Split(strings.ReplaceAll(strings.TrimSuffix(file, path.Ext(file)), ".", "/"), "/")
+	name := strings.TrimSuffix(file, path.Ext(file))
+	keys := strings.Split(strings.ReplaceAll(name, ".", "/"), "/")
 	last := len(keys) - 1
 
 	for _, key := range keys[:last] {
