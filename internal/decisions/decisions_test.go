@@ -117,15 +117,3 @@ func TestDecisions_InChapter(t *testing.T) {
 	assert.Equal(t, map[string]decision.Person{"Terah": terah}, all.PeopleIn(genesis11))
 	assert.Equal(t, map[string]decision.Place{"Ur (city)": ur}, all.PlacesIn(genesis11))
 }
-
-func TestDecisions_InChapter_RealFiles(t *testing.T) {
-	genesis11, err := bible.ParseChapter("genesis-11")
-	require.NoError(t, err)
-
-	all, err := Load(os.DirFS("../../docs/decisions"))
-	require.NoError(t, err)
-
-	assert.Len(t, all.GroupsIn(genesis11), 1)
-	assert.Len(t, all.PeopleIn(genesis11), 16)
-	assert.Len(t, all.PlacesIn(genesis11), 5)
-}

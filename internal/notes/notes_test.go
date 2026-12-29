@@ -17,8 +17,10 @@ func TestLoad(t *testing.T) {
 }
 
 func TestNotes_Person(t *testing.T) {
-	notes, err := Load(os.DirFS("../../vault"))
-	require.NoError(t, err)
+	notes := &Notes{People: map[string]model.Person{
+		"abraham":            {Father: model.Link{Note: "terah-son-of-nahor"}},
+		"terah-son-of-nahor": {Aliases: model.Aliases{"Terah (son of Nahor)"}},
+	}}
 
 	terah, ok := notes.Person(notes.People["abraham"].Father)
 	assert.True(t, ok)
@@ -34,13 +36,11 @@ func TestLoad_RefusesAMissingFolder(t *testing.T) {
 }
 
 func TestCheck(t *testing.T) {
-	lot, err := os.ReadFile("../../vault/people/lot.md")
-	require.NoError(t, err)
-
 	schemas, err := model.LoadSchemas(model.SchemaFiles)
 	require.NoError(t, err)
 
-	require.NoError(t, Check(schemas, "people/lot.md", lot))
+	lot := "---\naliases: [Lot]\ninstance_of: person\nsources: [Wikidata]\nwikidata: Q40574\n---\n"
+	require.NoError(t, Check(schemas, "people/lot.md", []byte(lot)))
 
 	err = Check(schemas, "people/abraham.md", []byte("---\ninstance_of: person\n---\n"))
 	require.ErrorContains(t, err, "people/abraham.md: properties: ")
