@@ -59,6 +59,11 @@ func run(args []string, stdout io.Writer, briefsFolder, decisionsFolder, mapping
 		return fmt.Errorf("internal/write/mappings: %w", err)
 	}
 
+	schemas, err := model.LoadSchemas(model.SchemaFiles)
+	if err != nil {
+		return fmt.Errorf("loading schemas: %w", err)
+	}
+
 	root, err := os.OpenRoot(dir)
 	if err != nil {
 		return fmt.Errorf("open folder: %w", err)
@@ -93,7 +98,7 @@ func run(args []string, stdout io.Writer, briefsFolder, decisionsFolder, mapping
 			return fmt.Errorf("%s: %w", chapter, err)
 		}
 
-		count, err := saveNotes(root, chapterNotes)
+		count, err := saveNotes(root, schemas, chapterNotes)
 		if err != nil {
 			return fmt.Errorf("%s: %w", chapter, err)
 		}
@@ -106,13 +111,13 @@ func run(args []string, stdout io.Writer, briefsFolder, decisionsFolder, mapping
 	return nil
 }
 
-func saveNotes(root *os.Root, made *notes.Notes) (int, error) {
+func saveNotes(root *os.Root, schemas *model.Schemas, made *notes.Notes) (int, error) {
 	saved := 0
 
 	for name, chapter := range made.Chapters {
 		dash := strings.LastIndex(name, "-") // "1-samuel-3" is in "bible/1-samuel"
 		file := "bible/" + name[:dash] + "/" + name + ".md"
-		if err := saveNote(root, file, chapter); err != nil {
+		if err := saveNote(root, schemas, file, chapter); err != nil {
 			return 0, err
 		}
 
@@ -121,7 +126,7 @@ func saveNotes(root *os.Root, made *notes.Notes) (int, error) {
 
 	for name, person := range made.People {
 		file := "people/" + name + ".md"
-		if err := saveNote(root, file, person); err != nil {
+		if err := saveNote(root, schemas, file, person); err != nil {
 			return 0, err
 		}
 
@@ -130,7 +135,7 @@ func saveNotes(root *os.Root, made *notes.Notes) (int, error) {
 
 	for name, place := range made.Places {
 		file := "places/" + name + ".md"
-		if err := saveNote(root, file, place); err != nil {
+		if err := saveNote(root, schemas, file, place); err != nil {
 			return 0, err
 		}
 
@@ -139,7 +144,7 @@ func saveNotes(root *os.Root, made *notes.Notes) (int, error) {
 
 	for name, group := range made.Groups {
 		file := "groups/" + name + ".md"
-		if err := saveNote(root, file, group); err != nil {
+		if err := saveNote(root, schemas, file, group); err != nil {
 			return 0, err
 		}
 
@@ -148,7 +153,7 @@ func saveNotes(root *os.Root, made *notes.Notes) (int, error) {
 
 	for name, event := range made.Events {
 		file := "events/" + name + ".md"
-		if err := saveNote(root, file, event); err != nil {
+		if err := saveNote(root, schemas, file, event); err != nil {
 			return 0, err
 		}
 
@@ -157,7 +162,7 @@ func saveNotes(root *os.Root, made *notes.Notes) (int, error) {
 
 	for name, period := range made.Periods {
 		file := "periods/" + name + ".md"
-		if err := saveNote(root, file, period); err != nil {
+		if err := saveNote(root, schemas, file, period); err != nil {
 			return 0, err
 		}
 
@@ -168,14 +173,14 @@ func saveNotes(root *os.Root, made *notes.Notes) (int, error) {
 }
 
 func saveNote[T model.Chapter | model.Person | model.Place | model.Group | model.Event | model.Period](
-	root *os.Root, file string, note T,
+	root *os.Root, schemas *model.Schemas, file string, note T,
 ) error {
 	data, err := model.SaveNote(note)
 	if err != nil {
 		return fmt.Errorf("%s: %w", file, err)
 	}
 
-	if err := notes.Check(map[string][]byte{file: data}); err != nil {
+	if err := notes.Check(schemas, file, data); err != nil {
 		return err
 	}
 

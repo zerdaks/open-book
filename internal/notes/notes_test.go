@@ -39,16 +39,13 @@ func TestCheck(t *testing.T) {
 	lot, err := os.ReadFile("../../vault/people/lot.md")
 	require.NoError(t, err)
 
-	files := map[string][]byte{"people/lot.md": lot}
-	require.NoError(t, Check(files))
+	schemas, err := model.LoadSchemas(model.SchemaFiles)
+	require.NoError(t, err)
 
-	files["people/terah.md"] = []byte("Terah\n")
-	files["places/ur.md"] = []byte("Ur\n")
-	files["people/abraham.md"] = []byte("---\ninstance_of: person\n---\n")
+	require.NoError(t, Check(schemas, "people/lot.md", lot))
 
-	for range 10 { // map order varies
-		require.ErrorContains(t, Check(files), "people/abraham.md: properties: ")
-	}
+	err = Check(schemas, "people/abraham.md", []byte("---\ninstance_of: person\n---\n"))
+	require.ErrorContains(t, err, "people/abraham.md: properties: ")
 }
 
 func TestLoadChapter(t *testing.T) {
