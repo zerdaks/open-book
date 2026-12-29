@@ -14,7 +14,8 @@ Write only to `docs/decisions/` and `docs/chapters.md`.
 2. Write `docs/decisions/$ARGUMENTS.yaml`, following
    `internal/decision/decisions.schema.yaml`.
 3. Run `just check` until it finds no problem.
-4. Log each decision in `docs/chapters.md` with the reason or any doubts.
+4. Log each decision that needed judgement in `docs/chapters.md`, with the reason or any
+   doubts.
 5. Show the new lines.
 6. Leave everything uncommitted.
 
