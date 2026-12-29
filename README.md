@@ -20,7 +20,7 @@ just install
 just run
 ```
 
-To read or edit the notes, open `vault/` in Obsidian.
+To read the notes, open `vault/` in Obsidian.
 
 ## Layout
 
