@@ -12,6 +12,13 @@ func TestPerson(t *testing.T) {
 		TIPNRID:       "Abraham@Gen.11.26-1Pe",
 		Wikidata:      "Q9181",
 		Certainty:     "probable",
+		Father:        "[[terah-son-of-nahor]]",
+		Mother:        "[[amathlaah]]",
+		Spouse:        []string{"[[hagar]]", "[[sarah]]"},
+		Sibling:       []string{"[[haran-son-of-terah]]", "[[sarah]]"},
+		PlaceOfBirth:  "[[ur-city]]",
+		PlaceOfDeath:  "[[hebron]]",
+		MemberOf:      []string{"[[hebrews]]"},
 		LeaveOut:      []string{"father", "spouse"},
 	}}, loadTestdata(t, "person.yaml").People)
 }

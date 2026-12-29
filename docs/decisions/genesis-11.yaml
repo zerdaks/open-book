@@ -3,55 +3,85 @@ people:
     theographic_id: reccdFYIq50NyxNej
     tipnr_id: Abraham@Gen.11.26-1Pe
     wikidata: Q9181
+    father: "[[terah-son-of-nahor]]"
+    spouse: ["[[hagar]]", "[[keturah]]", "[[sarah]]"]
+    sibling: ["[[haran-son-of-terah]]", "[[nahor-son-of-terah]]", "[[sarah]]"]
+    place_of_birth: "[[ur-city]]"
   Arphaxad:
     theographic_id: recDncefA67SnXVsu
     tipnr_id: Arpachshad@Gen.10.22-Luk
     wikidata: Q457520
+    father: "[[shem]]"
+    sibling: ["[[aram-son-of-shem]]", "[[asshur]]", "[[elam-son-of-shem]]", "[[lud]]"]
   Eber (son of Shelah):
     theographic_id: recRO35quNb37mHVy
     tipnr_id: Eber@Gen.10.21-Luk
     wikidata: Q502282
+    father: "[[shelah-son-of-arphaxad]]"
   Haran (son of Terah):
     theographic_id: recAZ1svRqs8DDACR
     tipnr_id: Haran@Gen.11.26-
     wikidata: Q1199156
+    father: "[[terah-son-of-nahor]]"
+    sibling: ["[[abraham]]", "[[nahor-son-of-terah]]", "[[sarah]]"]
+    place_of_birth: "[[ur-city]]"
+    place_of_death: "[[ur-city]]"
   Iscah:
     theographic_id: recTm23wkG8napV5L
     tipnr_id: Iscah@Gen.11.29
     wikidata: Q6079192
+    father: "[[haran-son-of-terah]]"
+    sibling: ["[[lot]]", "[[milcah-daughter-of-haran]]"]
   Lot:
     theographic_id: recH5aFqTzpwfDSRi
     tipnr_id: Lot@Gen.11.27-2Pe
     wikidata: Q40574
+    father: "[[haran-son-of-terah]]"
+    sibling: ["[[iscah]]", "[[milcah-daughter-of-haran]]"]
     leave_out: [spouse] # TIPNR lists an unnamed wife, and his daughters as partners
   Milcah (daughter of Haran):
     theographic_id: recu1NkHTdTZhdbo7
     tipnr_id: Milcah@Gen.11.29-
     wikidata: Q1752707
+    father: "[[haran-son-of-terah]]"
+    spouse: ["[[nahor-son-of-terah]]"]
+    sibling: ["[[iscah]]", "[[lot]]"]
   Nahor (son of Serug):
     theographic_id: recyVuQvM4Ue7gOd4
     tipnr_id: Nahor@Gen.11.22-Luk
     wikidata: Q888890
+    father: "[[serug]]"
   Nahor (son of Terah):
     theographic_id: reco9eltuMG5wxarS
     tipnr_id: Nahor@Gen.11.26-
     wikidata: Q6323112
+    father: "[[terah-son-of-nahor]]"
+    spouse: ["[[milcah-daughter-of-haran]]", "[[reumah]]"]
+    sibling: ["[[abraham]]", "[[haran-son-of-terah]]", "[[sarah]]"]
+    place_of_birth: "[[ur-city]]"
   Peleg:
     theographic_id: recIkDyjqErbTqdt0
     tipnr_id: Peleg@Gen.10.25-Luk
     wikidata: Q1648259
+    father: "[[eber-son-of-shelah]]"
+    sibling: ["[[joktan]]"]
   Reu:
     theographic_id: recmCYRmiSdCy63Fc
     tipnr_id: Reu@Gen.11.18-Luk
     wikidata: Q2040793
+    father: "[[peleg]]"
   Sarah:
     theographic_id: rechda7WMDuW1jBTq
     tipnr_id: Sarah@Gen.11.29-1Pe
     wikidata: Q194808
+    father: "[[terah-son-of-nahor]]"
+    spouse: ["[[abraham]]"]
+    sibling: ["[[haran-son-of-terah]]", "[[nahor-son-of-terah]]", "[[abraham]]"]
   Serug:
     theographic_id: rec5I7GZ9sLwh0hI2
     tipnr_id: Serug@Gen.11.20-Luk
     wikidata: Q1161313
+    father: "[[reu]]"
   Shelah (son of Arphaxad):
     theographic_id: recMoCCDPVw5IzYq8
     tipnr_id: Shelah@Gen.10.24-Luk
@@ -61,48 +91,61 @@ people:
     theographic_id: recOCbR2kuXoxyvkq
     tipnr_id: Shem@Gen.5.32-Luk
     wikidata: Q200902
+    father: "[[noah-son-of-lamech]]"
+    sibling: ["[[japheth]]", "[[ham-son-of-noah]]"]
     leave_out: [mother] # TIPNR is uncertain of Naamah
   Terah (son of Nahor):
     theographic_id: recXBYSWubfkpqNQm
     tipnr_id: Terah@Gen.11.24-Luk
     wikidata: Q586541
+    father: "[[nahor-son-of-serug]]"
+    place_of_death: "[[haran-city]]"
   # Not in this chapter, but named by its people's records.
   Aram (son of Shem):
     theographic_id: recT8u51EoS9dm05Q
     tipnr_id: Aram@Gen.10.22-1Ch
     wikidata: Q625667
+    sibling: ["[[arphaxad]]"]
   Asshur:
     theographic_id: recSlH57E2nlC5aif
     tipnr_id: Asshur@Gen.10.22-1Ch
     wikidata: Q2426606
+    sibling: ["[[arphaxad]]"]
   Elam (son of Shem):
     theographic_id: recwvoWxx6OGXX1eK
     tipnr_id: Elam@Gen.10.22-1Ch
     wikidata: Q1147704
+    sibling: ["[[arphaxad]]"]
   Hagar:
     theographic_id: recL1zd3NT68owBAG
     tipnr_id: Hagar@Gen.16.1-Gal
     wikidata: Q214617
+    spouse: ["[[abraham]]"]
   Ham (son of Noah):
     theographic_id: recN6jpLG2OGhtemf
     tipnr_id: Ham@Gen.5.32-1Ch
     wikidata: Q229702
+    sibling: ["[[shem]]"]
   Japheth:
     theographic_id: recya4tTkl2NXT35H
     tipnr_id: Japheth@Gen.5.32-1Ch
     wikidata: Q200637
+    sibling: ["[[shem]]"]
   Joktan:
     theographic_id: recASuQRC4jxc1Zmv
     tipnr_id: Joktan@Gen.10.25-1Ch
     wikidata: Q1553059
+    sibling: ["[[peleg]]"]
   Keturah:
     theographic_id: recr0xWgepJBPsiGH
     tipnr_id: Keturah@Gen.25.1-1Ch
     wikidata: Q908531
+    spouse: ["[[abraham]]"]
   Lud:
     theographic_id: recFF4kBvfcodp6aG
     tipnr_id: Lud@Gen.10.22-Ezk
     wikidata: Q1815870
+    sibling: ["[[arphaxad]]"]
   Noah (son of Lamech):
     theographic_id: recVMHzYdllgvTo09
     tipnr_id: Noah@Gen.5.29-2Pe
@@ -113,6 +156,7 @@ people:
   Reumah:
     theographic_id: rec4O1x2QpHHS4lBI
     tipnr_id: Reumah@Gen.22.24
+    spouse: ["[[nahor-son-of-terah]]"]
 places:
   Babylon: # "Babel" in verse 9
     theographic_id: [recpqKANUDcRgN4HU, recO7At5WvGRe0Xsu] # its records for Babylon and Babel
