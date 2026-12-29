@@ -18,7 +18,23 @@ problem contains sprintf("%s: %s: no source gives %s", [name, field, link]) if {
 	some link in (links.written - links.given)
 }
 
-compared[[chapter, kind, name, field]] := {"written": written, "given": given} if {
+# An ID that the sources link to must have an entry, unless it is skipped everywhere.
+#
+# Wrong, if Noah has no entry, since the sources say he is Shem's father:
+#
+#   Shem:
+#     theographic_id: recOCbR2kuXoxyvkq
+problem contains sprintf("%s: %s: the sources give %s, which has no entry", [name, field, id]) if {
+	some [chapter, kind, name, field], links in compared
+	some id in ((links.given_ids - entry_ids) - ids_skipped_everywhere)
+	not field in object.get(data.docs.decisions[chapter][kind][name], "leave_out", [])
+}
+
+ids_skipped_everywhere contains id if {
+	some id, "everywhere" in data.docs.decisions[_].skip
+}
+
+compared[[chapter, kind, name, field]] := {"written": written, "given": given, "given_ids": given_ids} if {
 	some kind, fields in link_kinds
 	some name, entry in data.docs.decisions[chapter][kind]
 	records := array.concat(
@@ -29,12 +45,15 @@ compared[[chapter, kind, name, field]] := {"written": written, "given": given} i
 	some field, kinds in fields
 	source_fields[field]
 	written := {link | some link in as_list(object.get(entry, field, []))}
-	given := {link |
+	given_ids := {id_of(linked) |
 		some record in records
 		some source_field in source_fields[field]
 		some linked in as_list(record[source_field])
+	}
+	given := {link |
+		some id in given_ids
 		some linked_kind in kinds
-		some link in links_to[[linked_kind, id_of(linked)]]
+		some link in links_to[[linked_kind, id]]
 	}
 }
 

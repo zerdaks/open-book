@@ -65,6 +65,10 @@ cases := {
 		"decisions": [{"op": "add", "path": "places/Ur (city)/located_in", "value": "[[shinar]]"}],
 		"problem": "Ur (city): located_in: no source gives [[shinar]]",
 	},
+	"links_match_sources: no entry": {
+		"decisions": [{"op": "remove", "path": "people/Noah (son of Lamech)"}],
+		"problem": "Shem: father: the sources give recVMHzYdllgvTo09, which has no entry",
+	},
 	"no_loops": {
 		"decisions": [
 			{"op": "add", "path": "people/Terah (son of Nahor)/father", "value": "[[abraham]]"},
