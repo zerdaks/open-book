@@ -28,13 +28,13 @@ against it, and `just write` makes the notes from it, so all three work from the
 
 ## The layers
 
-| Layer                   | Where it lives                         | What it does                                           |
-| ----------------------- | -------------------------------------- | ------------------------------------------------------ |
-| Inconsistencies         | `internal/source/inconsistencies.yaml` | corrects names, verse numbers and links in the sources |
-| JSON Schema             | `internal/decision`, `internal/model`  | checks the form of decisions and notes                 |
-| go-playground/validator | `validate` tags in `internal/model`    | checks that a note's fields agree with each other      |
-| OPA rules               | `rules`                                | checks that files agree with each other                |
-| Field mappings          | `internal/write/mappings`              | says where a note's values come from                   |
+| Layer                   | Where it lives                                               | What it does                                           |
+| ----------------------- | ------------------------------------------------------------ | ------------------------------------------------------ |
+| Inconsistencies         | `internal/source/inconsistencies.yaml`                       | corrects names, verse numbers and links in the sources |
+| JSON Schema             | `internal/decision`, `internal/highlights`, `internal/model` | checks the form of decisions, highlights and notes     |
+| go-playground/validator | `validate` tags in `internal/highlights`, `internal/model`   | checks that the fields in a note or highlights agree   |
+| OPA rules               | `rules`                                                      | checks that files agree with each other                |
+| Field mappings          | `internal/write/mappings`                                    | says where a note's values come from                   |
 
 ## Derived fields
 
