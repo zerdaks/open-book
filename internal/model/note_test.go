@@ -244,7 +244,6 @@ border_places:
   - "[[sidon]]"
   - "[[gaza]]"
   - "[[sodom]]"
-style: 2
 sources:
   - Berean Standard Bible
 ---

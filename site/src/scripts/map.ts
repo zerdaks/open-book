@@ -42,10 +42,10 @@ function addMap(dialog: HTMLDialogElement, link: HTMLAnchorElement) {
 
   // Draws only the outlines whose buttons are pressed.
   function shownOutlines(): FilterSpecification {
-    const styles = outlineButtons
+    const positions = outlineButtons
       .filter((button) => button.getAttribute("aria-pressed") === "true")
-      .map((button) => Number(button.dataset.style));
-    return ["in", ["get", "style"], ["literal", styles]];
+      .map((button) => Number(button.dataset.position));
+    return ["in", ["get", "position"], ["literal", positions]];
   }
 
   async function draw(view: HTMLElement) {
@@ -174,12 +174,15 @@ function outlineList(buttons: HTMLButtonElement[]): HTMLUListElement {
 
 // Returns the button that shows or hides an outline, beside a sample of its
 // line.
-function outlineButton({ label, style }: Outline): HTMLButtonElement {
-  const { dash, width } = lineStyle(style);
+function outlineButton(
+  { label }: Outline,
+  position: number,
+): HTMLButtonElement {
+  const { dash, width } = lineStyle(position);
   const button = document.createElement("button");
   button.type = "button";
   button.setAttribute("aria-pressed", "true");
-  button.dataset.style = String(style);
+  button.dataset.position = String(position);
   button.title = `Show or hide the border of ${label}`;
   const svg = "http://www.w3.org/2000/svg";
   const sample = document.createElementNS(svg, "svg");

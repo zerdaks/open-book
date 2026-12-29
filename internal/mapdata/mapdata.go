@@ -22,7 +22,6 @@ type Place struct {
 
 type Outline struct {
 	Label       string      `json:"label"` // "Genesis 10:19–20"
-	Style       int         `json:"style"`
 	Coordinates [][]float64 `json:"coordinates"`
 }
 
@@ -72,7 +71,7 @@ func outlinesOf(all *notes.Notes, region string) []Outline {
 
 	for _, border := range all.BordersOf(region) {
 		if coordinates, ok := coordinatesOf(all, border.BorderPlaces); ok {
-			outlines = append(outlines, Outline{border.Reference(), border.Style, coordinates})
+			outlines = append(outlines, Outline{border.Reference(), coordinates})
 		}
 	}
 

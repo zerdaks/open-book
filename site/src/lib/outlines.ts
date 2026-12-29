@@ -2,7 +2,6 @@
 // places' latitudes and longitudes, in the order the text names them.
 export interface Outline {
   label: string;
-  style: number;
   coordinates: [number, number][];
 }
 
@@ -15,7 +14,7 @@ export interface LineStyle {
   fill: number;
 }
 
-// The line of each style, the first for style 1. Past the end, they repeat.
+// The line of each outline, by its position in the list. Past the end, they repeat.
 export const lineStyles: LineStyle[] = [
   { dash: [1, 0], width: 0.5, fill: 0.14 },
   { dash: [10, 6], width: 0.5, fill: 0.08 },
@@ -23,10 +22,9 @@ export const lineStyles: LineStyle[] = [
   { dash: [16, 6, 0.1, 6], width: 0.5, fill: 0.05 },
 ];
 
-// Returns the line of a style, a whole number from 1.
-export function lineStyle(style: number): LineStyle {
-  const n = lineStyles.length;
-  return lineStyles[(((style - 1) % n) + n) % n];
+// Returns the line of the outline at a position in the list, from 0.
+export function lineStyle(position: number): LineStyle {
+  return lineStyles[position % lineStyles.length];
 }
 
 // The outlines as GeoJSON, the form the map draws.
@@ -35,17 +33,17 @@ export interface OutlineFeatures {
   features: {
     type: "Feature";
     geometry: { type: "Polygon"; coordinates: [number, number][][] };
-    properties: { label: string; style: number } & LineStyle;
+    properties: { label: string; position: number } & LineStyle;
   }[];
 }
 
 // Returns the outlines as closed shapes, in longitude and latitude as the map
-// takes them, each with its style's line. The map fills them and draws their
+// takes them, each with its position's line. The map fills them and draws their
 // edges.
 export function outlineFeatures(outlines: Outline[]): OutlineFeatures {
   return {
     type: "FeatureCollection",
-    features: outlines.map(({ label, style, coordinates }) => {
+    features: outlines.map(({ label, coordinates }, position) => {
       const points = coordinates.map(
         ([latitude, longitude]): [number, number] => [longitude, latitude],
       );
@@ -55,7 +53,7 @@ export function outlineFeatures(outlines: Outline[]): OutlineFeatures {
           type: "Polygon" as const,
           coordinates: [[...points, points[0]]],
         },
-        properties: { label, style, ...lineStyle(style) },
+        properties: { label, position, ...lineStyle(position) },
       };
     }),
   };

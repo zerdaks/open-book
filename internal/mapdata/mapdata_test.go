@@ -12,13 +12,13 @@ import (
 )
 
 func TestPlaces(t *testing.T) {
-	border := func(style int, verse model.Link, places ...string) model.Border {
+	border := func(verse model.Link, places ...string) model.Border {
 		links := make([]model.Link, 0, len(places))
 		for _, place := range places {
 			links = append(links, model.Link{Note: place})
 		}
 
-		return model.Border{BorderOf: model.Link{Note: "canaan"}, Style: style, Verses: []model.Link{verse}, BorderPlaces: links}
+		return model.Border{BorderOf: model.Link{Note: "canaan"}, Verses: []model.Link{verse}, BorderPlaces: links}
 	}
 
 	sidon, gaza, lasha := []float64{33.56, 35.37}, []float64{31.5, 34.46}, []float64{31.6, 35.5}
@@ -31,9 +31,9 @@ func TestPlaces(t *testing.T) {
 			"zedad":  {Aliases: model.Aliases{"Zedad"}},
 		},
 		Borders: map[string]model.Border{
-			"a": border(1, model.Link{Note: "numbers-34", Verse: "v2", Text: "Numbers 34:2"}, "gaza", "lasha", "sidon"),
-			"b": border(2, model.Link{Note: "genesis-10", Verse: "v19", Text: "Genesis 10:19"}, "sidon", "gaza", "lasha"),
-			"c": border(3, model.Link{Note: "joshua-1", Verse: "v4", Text: "Joshua 1:4"}, "sidon", "zedad", "gaza"),
+			"a": border(model.Link{Note: "numbers-34", Verse: "v2", Text: "Numbers 34:2"}, "gaza", "lasha", "sidon"),
+			"b": border(model.Link{Note: "genesis-10", Verse: "v19", Text: "Genesis 10:19"}, "sidon", "gaza", "lasha"),
+			"c": border(model.Link{Note: "joshua-1", Verse: "v4", Text: "Joshua 1:4"}, "sidon", "zedad", "gaza"),
 		},
 	}
 
@@ -43,8 +43,8 @@ func TestPlaces(t *testing.T) {
 		{
 			Name: "Canaan", Coordinates: []float64{32.5, 35}, Href: "/places/canaan/", Kind: Region,
 			Outlines: []Outline{
-				{"Genesis 10:19", 2, [][]float64{sidon, gaza, lasha}},
-				{"Numbers 34:2", 1, [][]float64{gaza, lasha, sidon}},
+				{"Genesis 10:19", [][]float64{sidon, gaza, lasha}},
+				{"Numbers 34:2", [][]float64{gaza, lasha, sidon}},
 			},
 			View: View{Bounds: [][2]float64{{31.5, 34.46}, {33.56, 35.5}}},
 		},
