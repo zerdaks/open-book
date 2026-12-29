@@ -4,7 +4,9 @@ import (
 	"bytes"
 	"io/fs"
 	"os"
+	"path"
 	"path/filepath"
+	"strings"
 	"testing"
 	"testing/fstest"
 
@@ -66,6 +68,22 @@ func contents(t *testing.T, dir string) map[string]string {
 	}))
 
 	return files
+}
+
+func TestVault(t *testing.T) {
+	want := map[string]string{}
+
+	for file, note := range contents(t, "../../vault") {
+		if path.Ext(file) == ".md" && !strings.HasPrefix(file, "borders/") { // write makes no borders
+			want[file] = note
+		}
+	}
+
+	dir := t.TempDir()
+	docs := os.DirFS("../../docs")
+	briefs, decisionsFolder := os.DirFS("../../docs/briefs"), os.DirFS("../../docs/decisions")
+	require.NoError(t, run(nil, &bytes.Buffer{}, briefs, decisionsFolder, mappingsFolder, docs, dir))
+	assert.Equal(t, want, contents(t, dir))
 }
 
 func TestRun(t *testing.T) {

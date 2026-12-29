@@ -25,11 +25,6 @@ jobs:
           curl -sSfL https://golangci-lint.run/install.sh | sh -s -- -b $(go env GOPATH)/bin v2.15.0
           cd site && npm ci
       - run: just check
-      - name: Check that the notes match the decisions
-        run: |
-          just write
-          git add vault
-          git diff --cached --exit-code vault
       - run: just lint
       - run: just test
       - run: just build
