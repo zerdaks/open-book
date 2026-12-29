@@ -10,6 +10,8 @@ import (
 
 // Mappings holds the paths to each field of a note.
 type Mappings struct {
+	Person  map[string][]string
+	Place   map[string][]string
 	Group   map[string][]string
 	Event   map[string][]string
 	Period  map[string][]string
@@ -17,6 +19,16 @@ type Mappings struct {
 }
 
 func Load(folder fs.FS) (Mappings, error) {
+	person, err := loadMapping(folder, "person.yaml")
+	if err != nil {
+		return Mappings{}, err
+	}
+
+	place, err := loadMapping(folder, "place.yaml")
+	if err != nil {
+		return Mappings{}, err
+	}
+
 	group, err := loadMapping(folder, "group.yaml")
 	if err != nil {
 		return Mappings{}, err
@@ -37,7 +49,7 @@ func Load(folder fs.FS) (Mappings, error) {
 		return Mappings{}, err
 	}
 
-	return Mappings{Group: group, Event: event, Period: period, Chapter: chapter}, nil
+	return Mappings{Person: person, Place: place, Group: group, Event: event, Period: period, Chapter: chapter}, nil
 }
 
 // loadMapping returns the paths to each field, by its name in the note.

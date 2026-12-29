@@ -1,0 +1,30 @@
+# The paths to the value of each field in a place's note.
+aliases:
+  - decisions.places.@keys.#(=="{name}")# # the note's own name first
+  - "[brief.theographic.places.{theographic_id}.fields.esv_name]"
+  - "[brief.theographic.places.{theographic_id}.fields.kjv_name]"
+  - '[brief.theographic.places.{theographic_id}.fields.display_title]|#(!%"*(*")#' # not "Moreh (Shechem)"
+  - brief.theographic.places.{theographic_id}.fields.aliases.#(<"a")# # names start with a capital
+  - brief.tipnr.{tipnr_id}.forms.#(significance!="Group")#.names|@flatten|#(name<"a")#.name
+located_in:
+  - decisions.places.{name}.located_in
+said_to_be_the_same_as:
+  - decisions.places.{name}.said_to_be_the_same_as
+place_type:
+  - brief.openbible.ancient_places.{openbible}.types
+coordinate_location:
+  - brief.openbible.ancient_places.{openbible}.sites.#(id=="{site}").locations.0.lat_lon
+coordinate_confidence:
+  - brief.openbible.ancient_places.{openbible}.sites.#(id=="{site}").score.total
+verse_count:
+  - brief.theographic.places.{theographic_id}.fields.verse_count
+sources:
+  - decisions.places.{name}.{"Theographic Bible Metadata":theographic_id,"OpenBible.info Bible Geocoding":openbible,"TIPNR":tipnr_id,"Wikidata":wikidata}.@keys
+certainty:
+  - decisions.places.{name}.certainty
+wikidata:
+  - decisions.places.{name}.wikidata
+theographic_id:
+  - decisions.places.{name}.theographic_id
+tipnr_id:
+  - decisions.places.{name}.tipnr_id

@@ -1,8 +1,8 @@
 ---
 aliases:
   - Shelah (son of Arphaxad)
-  - Shelah
   - Salah
+  - Shelah
   - Sala
 instance_of: person
 date_of_birth: -2311

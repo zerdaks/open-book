@@ -12,7 +12,6 @@ verse_count: 8
 sources:
   - Theographic Bible Metadata
   - OpenBible.info Bible Geocoding
-  - TIPNR
   - Wikidata
 wikidata: Q1404297
 theographic_id:
