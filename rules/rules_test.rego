@@ -119,6 +119,10 @@ cases := {
 		"decisions": [{"op": "replace", "path": "links/28", "value": [{"Haran": "Haran (son of Terah)"}, {"Terah": "Terah (son of Nahor)"}]}],
 		"problem": "genesis-11: verse 28: its text does not have these words in this order: Haran, Terah",
 	},
+	"wikidata": {
+		"decisions": [{"op": "remove", "path": "places/Haran (city)/wikidata"}],
+		"problem": "Haran (city) needs a wikidata: OpenBible gives Q199547",
+	},
 	"mapping_fields": {
 		"mappings": [{"op": "add", "path": "event/loction", "value": []}],
 		"problem": "event mapping: no such field: loction",

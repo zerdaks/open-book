@@ -294,13 +294,10 @@ $defs:
     $comment: >-
       TIPNR lists a people under its land or ancestor, with the same ID, so a group can
       share its tipnr_id with a place or a person. A group TIPNR gives only as someone's
-      tribe has the tribe's name, such as Tribe of Levi. For a place, only where
-      OpenBible.info's link gives none, several or a wrong one.
+      tribe has the tribe's name, such as Tribe of Levi.
     $ref: "#/$defs/tipnr-id"
   wikidata:
-    $comment: >-
-      The Wikidata item of the entity itself, not of a modern site. For a place, only
-      where OpenBible.info's link gives none, several or a wrong one.
+    $comment: The Wikidata item of the entity itself, not of a modern site.
     $ref: "#/$defs/item-id"
   certainty:
     $comment: How sure the identification is. Leave it out when certain.
