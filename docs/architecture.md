@@ -43,6 +43,7 @@ flowchart TD
     S(Single-file validation<br/>JSON Schema and<br/>go-playground/<br/>validator) -.->|just check| D(Notes)
     S -.->|just check| C(Decisions)
     R(Cross-file validation<br/>OPA rules) -.->|just check| C
+    R -.->|just check| D
     B(One brief per chapter) -->|used by| R
     R -.->|just check| M(Field mappings)
 
@@ -60,7 +61,7 @@ flowchart TD
 | `docs/decisions/*.yaml`                                     | `/add-chapter` | JSON Schema, Go struct, OPA rules               |
 | `docs/chapters.md`                                          | `/add-chapter` | -                                               |
 | `docs/borders.md`                                           | `/add-borders` | -                                               |
-| `vault/borders/*.md`                                        | `/add-borders` | JSON Schema, Go struct                          |
+| `vault/borders/*.md`                                        | `/add-borders` | JSON Schema, Go struct, OPA rules               |
 | `vault/{bible,people,places,groups,events,periods}/**/*.md` | `just write`   | JSON Schema, Go struct, go-playground/validator |
 | `internal/write/mappings/*.yaml`                            | by hand        | Go map, OPA rules                               |
 | `internal/source/inconsistencies.yaml`                      | by hand        | Go struct                                       |
