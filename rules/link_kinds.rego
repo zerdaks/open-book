@@ -20,6 +20,15 @@ leads_to(link, kinds) if {
 }
 
 link_kinds := {
+	"people": {
+		"father": ["people"],
+		"mother": ["people"],
+		"spouse": ["people"],
+		"sibling": ["people"],
+		"place_of_birth": ["places"],
+		"place_of_death": ["places"],
+		"member_of": ["groups"],
+	},
 	"places": {"said_to_be_the_same_as": ["places"]},
 	"groups": {"part_of": ["groups"]},
 	"events": {
