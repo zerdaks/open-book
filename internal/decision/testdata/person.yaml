@@ -4,4 +4,11 @@ people:
     tipnr_id: Abraham@Gen.11.26-1Pe
     wikidata: Q9181
     certainty: probable
+    father: "[[terah-son-of-nahor]]"
+    mother: "[[amathlaah]]"
+    spouse: ["[[hagar]]", "[[sarah]]"]
+    sibling: ["[[haran-son-of-terah]]", "[[sarah]]"]
+    place_of_birth: "[[ur-city]]"
+    place_of_death: "[[hebron]]"
+    member_of: ["[[hebrews]]"]
     leave_out: [father, spouse]

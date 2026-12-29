@@ -86,15 +86,49 @@ $defs:
     anyOf:
       - required: [theographic_id]
       - required: [tipnr_id]
-    properties: &identified
-      theographic_id:
-        $ref: "#/$defs/theographic_id"
-      tipnr_id:
-        $ref: "#/$defs/tipnr_id"
-      wikidata:
-        $ref: "#/$defs/wikidata"
-      certainty:
-        $ref: "#/$defs/certainty"
+    properties:
+      <<: &identified
+        theographic_id:
+          $ref: "#/$defs/theographic_id"
+        tipnr_id:
+          $ref: "#/$defs/tipnr_id"
+        wikidata:
+          $ref: "#/$defs/wikidata"
+        certainty:
+          $ref: "#/$defs/certainty"
+      father:
+        description: The person's father.
+        $ref: "#/$defs/note-link"
+      mother:
+        description: The person's mother.
+        $ref: "#/$defs/note-link"
+      spouse:
+        description: The person's spouses. Both people need the link, each to the other.
+        type: array
+        minItems: 1
+        uniqueItems: true
+        items:
+          $ref: "#/$defs/note-link"
+      sibling:
+        description: The person's siblings. Both people need the link, each to the other.
+        type: array
+        minItems: 1
+        uniqueItems: true
+        items:
+          $ref: "#/$defs/note-link"
+      place_of_birth:
+        description: The place the person was born in.
+        $ref: "#/$defs/note-link"
+      place_of_death:
+        description: The place the person died in.
+        $ref: "#/$defs/note-link"
+      member_of:
+        description: The groups the person is a member of.
+        type: array
+        minItems: 1
+        uniqueItems: true
+        items:
+          $ref: "#/$defs/note-link"
       leave_out:
         $ref: "#/$defs/leave_out"
         items:
