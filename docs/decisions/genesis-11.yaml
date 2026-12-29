@@ -193,14 +193,17 @@ places:
   # Not in this chapter, but places of Abraham's entry into Canaan.
   Ai (Benjamin):
     theographic_id: recedRWoiFNdeGFm4
+    openbible: a7e13e1
     site: m902bcf
     certainty: probable
   Bethel (Benjamin):
     theographic_id: recJK76HLZSOzxTWW
+    openbible: a64f355
     site: me58522
     certainty: probable
   Moreh (oak):
     theographic_id: recyFR0y4HsEM2kds
+    openbible: a38ad9f
     site: adf74d4
   Negev:
     theographic_id: recsX4et9ux7g07Zg

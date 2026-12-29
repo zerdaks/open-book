@@ -52,6 +52,8 @@ func TestLoad_Rules(t *testing.T) {
 		"an empty leave_out":     {"people: {Lot: {theographic_id: rec1, leave_out: []}}", "/people/Lot/leave_out"},
 		"an ID repeated":         {"people: {Lot: {theographic_id: [rec1, rec1]}}", "/people/Lot/theographic_id"},
 		"a place repeated":       {"places: {Ur: {theographic_id: rec1, said_to_be_the_same_as: [\"[[babel]]\", \"[[babel]]\"]}}", "/places/Ur/said_to_be_the_same_as"},
+		"an openbible, no site":  {"places: {Ur: {theographic_id: rec1, openbible: a6cf75c}}", "'site'"},
+		"a site, no openbible":   {"places: {Ur: {theographic_id: rec1, site: aa01373}}", "'openbible'"},
 		"a passage repeated":     {"events: {Flood: {wikipedia: Flood, wikidata: Q1, verses: [\"[[genesis-6#^v1]]\", \"[[genesis-6#^v1]]\"]}}", "/events/Flood/verses"},
 		"verses not as links":    {"events: {Flood: {wikipedia: Flood, wikidata: Q1, verses: [Gen.6.1]}}", "/events/Flood/verses/0"},
 		"a skipped verse twice":  {"skip: {rec1: [2, 2]}", "/skip/rec1"},
@@ -64,6 +66,16 @@ func TestLoad_Rules(t *testing.T) {
 			require.ErrorContains(t, err, test.want)
 		})
 	}
+}
+
+func TestLoad_SiteLeftOut(t *testing.T) {
+	decision, err := Load(readSchema(t), []byte("places: {Ur: {theographic_id: rec1, openbible: a6cf75c, leave_out: [site]}}"))
+	require.NoError(t, err)
+	assert.Equal(t, map[string]Place{"Ur": {
+		TheographicID: OneOrMore{"rec1"},
+		OpenBible:     "a6cf75c",
+		LeaveOut:      []string{"site"},
+	}}, decision.Places)
 }
 
 func readSchema(t *testing.T) *Schema {
