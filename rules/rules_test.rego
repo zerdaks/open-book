@@ -30,6 +30,10 @@ cases := {
 		"decisions": [{"op": "add", "path": "places/Ur (city)/located_in", "value": "[[shem]]"}],
 		"problem": "Ur (city): located_in: [[shem]] is not one of the places",
 	},
+	"linked_names": {
+		"decisions": [{"op": "replace", "path": "links/30", "value": [{"Sarai": "Sarai"}]}],
+		"problem": "genesis-11: verse 30: Sarai has no entry",
+	},
 	"links_both_ways": {
 		"decisions": [{"op": "remove", "path": "places/Babylon/said_to_be_the_same_as"}],
 		"problem": "Shinar: said_to_be_the_same_as: [[babylon]] does not link back",
