@@ -8,5 +8,6 @@ type Place struct {
 	LeaveOut          []string  `json:"leave_out,omitzero"              yaml:"leave_out"`
 	OpenBible         string    `json:"openbible,omitzero"              yaml:"openbible"`
 	Site              string    `json:"site,omitzero"                   yaml:"site"`
+	LocatedIn         string    `json:"located_in,omitzero"             yaml:"located_in"` // "[[canaan-land]]"
 	SaidToBeTheSameAs []string  `json:"said_to_be_the_same_as,omitzero" yaml:"said_to_be_the_same_as"`
 }

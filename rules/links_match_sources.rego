@@ -52,6 +52,7 @@ source_fields := {
 	"place_of_birth": ["birth_place"],
 	"place_of_death": ["death_place"],
 	"member_of": ["member_of"],
+	"located_in": ["part_of"],
 	"location": ["locations"],
 	"participant": ["participants", "groups"],
 	"part_of": ["part_of"],

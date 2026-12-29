@@ -153,6 +153,9 @@ $defs:
       site:
         description: Which of the place's candidate sites, if OpenBible.info gives several.
         $ref: "#/$defs/name"
+      located_in:
+        description: The place this one is in.
+        $ref: "#/$defs/note-link"
       said_to_be_the_same_as:
         description: >-
           Links to other places a source says this one may be, as TIPNR makes Shinar another
