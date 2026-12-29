@@ -1,5 +1,5 @@
-// Command check loads the notes in vault, then the decisions in docs/decisions, which
-// checks their schemas, and changes nothing. It stops at the first problem.
+// Command check checks the notes in vault, then the decisions in docs/decisions, against
+// their schemas, and changes nothing. It stops at the first problem.
 //
 // Usage:
 //

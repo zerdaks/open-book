@@ -1,6 +1,7 @@
-// Command write deletes the notes in vault, except in bible and borders, then writes every
-// chapter's from docs/briefs, docs/decisions and docs/highlights.yaml. It stops at the first
-// problem.
+// Command write deletes the notes in vault, except in bible and borders, then writes those of
+// every chapter that has decisions, from docs/briefs, docs/decisions, docs/highlights.yaml
+// and internal/write/mappings. It stops at the first problem, and does not restore the
+// deleted notes.
 //
 // Usage:
 //

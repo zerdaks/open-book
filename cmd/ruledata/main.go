@@ -1,14 +1,13 @@
 // Command ruledata prints one YAML document with everything the rules in rules check. It
 // puts the first YAML document of each file, which in a note is its front matter, under the
 // file's path without the extension, split at "/" and ".". So
-// docs/decisions/genesis-11.yaml is data.docs.decisions["genesis-11"] in a rule, and
-// internal/model/place.schema.yaml is data.internal.model.place.schema.
+// internal/model/place.schema.yaml is data.internal.model.place.schema in a rule.
 //
 // Usage:
 //
 //	ruledata
 //
-// It exits 1 if it cannot read a file or is given arguments.
+// It exits 1 if it finds a problem, cannot read a file or is given arguments.
 package main
 
 import (
