@@ -75,13 +75,13 @@ cases := {
 		],
 		"problem": "Haran (city): openbible must be one of a6cf75c, a6d9af3",
 	},
+	"openbible: one link": {
+		"decisions": [{"op": "remove", "path": "places/Shinar/openbible"}],
+		"problem": "Shinar: openbible must be one of af725b1",
+	},
 	"qualifiers": {
 		"decisions": [{"op": "add", "path": "places/Haran", "value": {}}],
 		"problem": "Haran needs a qualifier: TIPNR has several with this name",
-	},
-	"sites: missing": {
-		"decisions": [{"op": "remove", "path": "places/Ur (city)/site"}],
-		"problem": "Ur (city): site must be one of a78592e, aa01373, m08a591, m240af5",
 	},
 	"sites: wrong": {
 		"decisions": [{"op": "replace", "path": "places/Ur (city)/site", "value": "mc9a69d"}],

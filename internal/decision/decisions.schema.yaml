@@ -139,12 +139,24 @@ $defs:
     anyOf:
       - required: [theographic_id]
       - required: [tipnr_id]
+    dependentRequired:
+      site: [openbible]
+    # A place with an openbible needs a site, unless leave_out has site.
+    dependentSchemas:
+      openbible:
+        anyOf:
+          - required: [site]
+          - required: [leave_out]
+            properties:
+              leave_out:
+                contains:
+                  const: site
     properties:
       <<: *identified
       leave_out:
         $ref: "#/$defs/leave_out"
         items:
-          enum: [located_in, site]
+          enum: [located_in, openbible, site]
       openbible:
         description: The place's OpenBible.info ID.
         $ref: "#/$defs/name"
