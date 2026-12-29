@@ -26,7 +26,7 @@ overlap.
   involves.
 - **One bar per life.** Theographic records most lifetimes three times: the person's
   dates, a "Lifetime of X" period, and birth and death events. In Genesis 11, 10 of the
-  11 periods are lifetimes and 19 of the 20 events are births or deaths. Each life is
+  11 periods are lifetimes and 18 of the 20 events are births or deaths. Each life is
   drawn once, from the person's dates.
 
 Left out:
