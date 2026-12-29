@@ -1,0 +1,36 @@
+# The paths to the value of each field in a person's note.
+aliases:
+  - decisions.people.@keys.#(=="{name}")# # the note's own name first
+  - "[brief.theographic.people.{theographic_id}.fields.name]"
+  - brief.theographic.people.{theographic_id}.fields.also_called.#(<"a")# # names start with a capital
+  - brief.tipnr.{tipnr_id}.forms.#(significance!="Group")#.names|@flatten|#(name<"a")#.name
+father:
+  - decisions.people.{name}.father
+mother:
+  - decisions.people.{name}.mother
+spouse:
+  - decisions.people.{name}.spouse
+sibling:
+  - decisions.people.{name}.sibling
+date_of_birth:
+  - brief.theographic.people.{theographic_id}.fields.date_of_birth
+date_of_death:
+  - brief.theographic.people.{theographic_id}.fields.date_of_death
+place_of_birth:
+  - decisions.people.{name}.place_of_birth
+place_of_death:
+  - decisions.people.{name}.place_of_death
+member_of:
+  - decisions.people.{name}.member_of
+verse_count:
+  - brief.theographic.people.{theographic_id}.fields.verse_count
+sources:
+  - decisions.people.{name}.{"Theographic Bible Metadata":theographic_id,"TIPNR":tipnr_id,"Wikidata":wikidata}.@keys
+certainty:
+  - decisions.people.{name}.certainty
+wikidata:
+  - decisions.people.{name}.wikidata
+theographic_id:
+  - decisions.people.{name}.theographic_id
+tipnr_id:
+  - decisions.people.{name}.tipnr_id

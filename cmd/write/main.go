@@ -1,6 +1,5 @@
-// Command write deletes the notes in groups, events and periods in vault, then writes the
-// notes of every chapter in docs/decisions, from its brief in docs/briefs, the decisions
-// and its current note. It stops at the first problem.
+// Command write deletes the notes in vault, except in bible and borders, then writes every
+// chapter's from docs/briefs and docs/decisions. It stops at the first problem.
 //
 // Usage:
 //
@@ -196,7 +195,7 @@ func saveNote[T model.Chapter | model.Person | model.Place | model.Group | model
 }
 
 func deleteFiles(root *os.Root) error {
-	for _, pattern := range []string{"groups/*.md", "events/*.md", "periods/*.md"} {
+	for _, pattern := range []string{"people/*.md", "places/*.md", "groups/*.md", "events/*.md", "periods/*.md"} {
 		files, _ := fs.Glob(root.FS(), pattern) // it fails only on a malformed pattern
 
 		for _, file := range files {

@@ -2,13 +2,13 @@
 aliases:
   - Babylon
   - Babel
-  - Merathaim
-  - Pekod
   - Babylonian
   - Babylonia
   - Shinar
   - Sheshak
   - Sheshach
+  - Merathaim
+  - Pekod
 instance_of: place
 said_to_be_the_same_as:
   - "[[shinar]]"
@@ -16,7 +16,7 @@ place_type:
   - settlement
 coordinate_location: [32.543333, 44.422222]
 coordinate_confidence: 1000
-verse_count: 257
+verse_count: 259
 sources:
   - Theographic Bible Metadata
   - OpenBible.info Bible Geocoding

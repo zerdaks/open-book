@@ -69,13 +69,12 @@ func contents(t *testing.T, dir string) map[string]string {
 func TestRun(t *testing.T) {
 	var stdout bytes.Buffer
 
-	dir := newVault(t, "a bad note") // the vault's other notes are not read
+	dir := newVault(t, "a bad note") // it is deleted, not read
 	decisionsFolder := fstest.MapFS{"genesis-12.yaml": {}}
 	require.NoError(t, run(nil, &stdout, madeUp(), decisionsFolder, mappingsFolder, dir))
 	assert.Equal(t, dir+": notes: 1\n", stdout.String())
 	assert.Equal(t, map[string]string{
 		"bible/genesis/genesis-12.md": "---\naliases:\n  - Genesis 12\n---\n",
-		"people/lot.md":               "a bad note",
 	}, contents(t, dir))
 }
 
@@ -186,7 +185,7 @@ func TestRun_NoBrief(t *testing.T) {
 	err := run(nil, nil, madeUp(), fstest.MapFS{"genesis-13.yaml": {}}, mappingsFolder, dir)
 	require.ErrorIs(t, err, fs.ErrNotExist)
 	require.ErrorContains(t, err, "docs/briefs: reading brief: open genesis-13.yaml: ")
-	assert.Equal(t, map[string]string{"people/lot.md": "Lot"}, contents(t, dir), "nothing is written")
+	assert.Empty(t, contents(t, dir), "nothing is written")
 }
 
 func TestRun_BadMappings(t *testing.T) {
@@ -196,6 +195,23 @@ func TestRun_BadMappings(t *testing.T) {
 
 func TestRun_Usage(t *testing.T) {
 	require.ErrorIs(t, run([]string{"genesis-11"}, nil, nil, nil, nil, ""), errUsage)
+}
+
+func TestDeleteFiles(t *testing.T) {
+	dir := t.TempDir()
+
+	for _, folder := range []string{"bible", "borders", "people", "places", "groups", "events", "periods"} {
+		require.NoError(t, os.Mkdir(filepath.Join(dir, folder), 0o750))
+		require.NoError(t, os.WriteFile(filepath.Join(dir, folder, "note.md"), []byte("old"), 0o600))
+	}
+
+	root, err := os.OpenRoot(dir)
+	require.NoError(t, err)
+
+	defer func() { _ = root.Close() }()
+
+	require.NoError(t, deleteFiles(root))
+	assert.Equal(t, map[string]string{"bible/note.md": "old", "borders/note.md": "old"}, contents(t, dir))
 }
 
 func TestSaveNotes(t *testing.T) {

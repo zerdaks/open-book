@@ -31,11 +31,11 @@ func NewNotes(chapterBrief brief.Brief, allDecisions *decisions.Decisions, allMa
 
 	var made notes.Notes
 
-	if made.People, err = newPeople(allDecisions, chapter); err != nil {
+	if made.People, err = newPeople(document, allMappings.Person, allDecisions, chapter); err != nil {
 		return nil, fmt.Errorf("people: %w", err)
 	}
 
-	if made.Places, err = newPlaces(allDecisions, chapter); err != nil {
+	if made.Places, err = newPlaces(document, allMappings.Place, allDecisions, chapter); err != nil {
 		return nil, fmt.Errorf("places: %w", err)
 	}
 
