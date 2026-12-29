@@ -36,6 +36,16 @@ against it, and `just write` makes the notes from it, so all three work from the
 | OPA rules               | `rules`                                | checks that files agree with each other                |
 | Field mappings          | `internal/write/mappings`              | says where a note's values come from                   |
 
+## Derived fields
+
+A derived field is a value that no source gives as it is, so our code works it out. For
+example, a person's `verse_count` is the number of verses that Theographic lists for them.
+Their purpose is to support the mappings, which have only paths and simple filters.
+
+- They live in the sources or the brief packages.
+- They are super simple. If one isn't, the agent decides it.
+- They can't easily be done in a mapping.
+
 ## Validation
 
 ```mermaid
