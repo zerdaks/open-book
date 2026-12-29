@@ -56,9 +56,10 @@ and not the claim that links them.
    Claims never link to each other: claims about the same verse or entry are shown side
    by side, and that is how they relate.
 4. **Tags.** Tags group related claims and come from a whitelist, which grows on
-   review. `just check` enforces it, so it sits beside that code. Tradition tags
-   start with `tradition/`, can nest, such as `tradition/christian/reformed`, and go on
-   the work, not the claim. A work's claims take its traditions.
+   review. It is in the notes' schemas in `internal/model`, so `just check` enforces it.
+   Tradition tags start with `tradition/`, can nest, such as
+   `tradition/christian/reformed`, and go on the work, not the claim. A work's claims take
+   its traditions.
 5. **When a claim can be added.** Once at least one chapter it points to is imported.
    Links to verses and entities not yet imported are written anyway and stay unresolved
    until their chapters come in, as they do today.
@@ -74,20 +75,20 @@ and not the claim that links them.
    | Step    | Chapters                        | Claims                           |
    | ------- | ------------------------------- | -------------------------------- |
    | fetch   | `just fetch`                    | `just fetch-works`               |
-   | input   | `/add-chapter <chapter>`        | `/add-claim "<sentence>"`        |
    | gather  | `just import <chapter>`         | none                             |
+   | input   | `/add-chapter <chapter>`        | `/add-claim "<sentence>"`        |
    | read    | the `/add-chapter` skill        | the `/add-claim` skill           |
    | search  | none                            | agent, in the fetched works      |
    | confirm | none                            | you choose which matches to add  |
    | decide  | `docs/decisions/<chapter>.yaml` | `docs/claims/<claim>.yaml`       |
-   | write   | `just write`                    | `just write-claims <claim>`      |
    | check   | `just check`                    | `just check`                     |
-   | report  | `docs/reports/<chapter>.md`     | `docs/claims/reports/<claim>.md` |
+   | log     | `docs/chapters.md`              | `docs/claims.md`                 |
+   | write   | `just write`                    | `just write-claims <claim>`      |
    | review  | you, uncommitted                | you, uncommitted                 |
 
 7. **The reading site:**
    - Claims sit in the margin beside their verse, stacked with the other notes, with
-     the same "+" overflow and one pill, and open in the side panel.
+     the same "+" overflow and one pill to show or hide them, and link to their pages.
    - Each claim, work and item has a small page. A claim's page has a plain "Claim"
      pill, and shows its source, passage, traditions and links to everything it is
      about. Works and items have an outline pill named by their instance of, and list
@@ -149,6 +150,7 @@ Provisional. These build on `establish-open-book`. The change skips specs.
 ## Impact
 
 - The Bible side, `/add-chapter`, `just import` and `just write` are unchanged.
-- `just check` learns the claim, work and item notes and the tag whitelist.
+- `just check` learns the claim, work and item notes and the tag whitelist, from new
+  schemas in `internal/model`, and from rules in `rules` for what compares files.
 - `CREDITS.md` gains a table for works. CC BY-SA texts are compatible with the vault's
   CC BY-SA 4.0.
