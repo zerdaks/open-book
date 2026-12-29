@@ -25,6 +25,9 @@ person's link, or another source or the verse disagrees with it, list the link i
 Give everything its Wikidata ID, such as Q9181 for Abraham, if it has one. Look it up
 online.
 
+Use the site OpenBible scores highest. If that one has no location, such as Nod's, list
+`site` in `leave_out`.
+
 Name an entry by its best-known name, such as Abraham, not Abram. If it needs a qualifier,
 use the shortest that tells it apart, such as Haran (city).
 
