@@ -11,7 +11,12 @@ import (
 	"github.com/zerdaks/open-book/internal/source"
 )
 
-func newPeriods(document []byte, periodMapping map[string][]string, inChapter map[string]source.TheographicEvent, allDecisions *decisions.Decisions) (map[string]model.Period, error) {
+func newPeriods(
+	document []byte,
+	periodMapping map[string][]string,
+	inChapter map[string]source.TheographicEvent,
+	allDecisions *decisions.Decisions,
+) (map[string]model.Period, error) {
 	periods := map[string]model.Period{}
 
 	for name, period := range periodsIn(inChapter, allDecisions) {
@@ -35,7 +40,10 @@ func newPeriods(document []byte, periodMapping map[string][]string, inChapter ma
 }
 
 // periodsIn returns the periods with an event in the chapter, by name.
-func periodsIn(inChapter map[string]source.TheographicEvent, allDecisions *decisions.Decisions) map[string]decision.Period {
+func periodsIn(
+	inChapter map[string]source.TheographicEvent,
+	allDecisions *decisions.Decisions,
+) map[string]decision.Period {
 	periods := map[string]decision.Period{}
 
 	for name, period := range allDecisions.Periods {

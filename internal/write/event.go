@@ -12,7 +12,13 @@ import (
 	"github.com/zerdaks/open-book/internal/source"
 )
 
-func newEvents(document []byte, eventMapping map[string][]string, inChapter map[string]source.TheographicEvent, allDecisions *decisions.Decisions, chapter bible.Chapter) (map[string]model.Event, error) {
+func newEvents(
+	document []byte,
+	eventMapping map[string][]string,
+	inChapter map[string]source.TheographicEvent,
+	allDecisions *decisions.Decisions,
+	chapter bible.Chapter,
+) (map[string]model.Event, error) {
 	events := map[string]model.Event{}
 
 	for name, event := range eventsIn(inChapter, allDecisions, chapter) {
@@ -36,7 +42,11 @@ func newEvents(document []byte, eventMapping map[string][]string, inChapter map[
 }
 
 // eventsIn returns the events in the chapter, by name.
-func eventsIn(inChapter map[string]source.TheographicEvent, allDecisions *decisions.Decisions, chapter bible.Chapter) map[string]decision.Event {
+func eventsIn(
+	inChapter map[string]source.TheographicEvent,
+	allDecisions *decisions.Decisions,
+	chapter bible.Chapter,
+) map[string]decision.Event {
 	events := map[string]decision.Event{}
 
 	for name, event := range allDecisions.Events {

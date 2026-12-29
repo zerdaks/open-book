@@ -29,7 +29,11 @@ func TestNewGroups(t *testing.T) {
 		},
 	}
 
-	groups, err := newGroups([]byte(`{"names": {"Chaldeans": "Q1"}}`), map[string][]string{"wikidata": {"names.{name}"}}, allDecisions, chapter)
+	groups, err := newGroups(
+		[]byte(`{"names": {"Chaldeans": "Q1"}}`),
+		map[string][]string{"wikidata": {"names.{name}"}},
+		allDecisions, chapter,
+	)
 	require.NoError(t, err)
 	assert.Equal(t, map[string]model.Group{"chaldeans": {Wikidata: "Q1"}}, groups)
 }

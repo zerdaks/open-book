@@ -10,7 +10,12 @@ import (
 	"github.com/zerdaks/open-book/internal/model"
 )
 
-func newGroups(document []byte, groupMapping map[string][]string, allDecisions *decisions.Decisions, chapter bible.Chapter) (map[string]model.Group, error) {
+func newGroups(
+	document []byte,
+	groupMapping map[string][]string,
+	allDecisions *decisions.Decisions,
+	chapter bible.Chapter,
+) (map[string]model.Group, error) {
 	groups := map[string]model.Group{}
 
 	for name, group := range allDecisions.GroupsIn(chapter) {
