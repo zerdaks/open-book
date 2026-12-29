@@ -1,6 +1,9 @@
 package pages
 
-import "github.com/zerdaks/open-book/internal/notes"
+import (
+	"github.com/zerdaks/open-book/internal/model"
+	"github.com/zerdaks/open-book/internal/notes"
+)
 
 // Person is what a person's page shows.
 type Person struct {
@@ -35,14 +38,14 @@ func NewPerson(all *notes.Notes, file string) Person {
 		Born:         person.DateOfBirth.String(),
 		Died:         person.DateOfDeath.String(),
 		Chronology:   person.Chronology,
-		Father:       maybeLink(all, person.Father, linkToPerson),
-		Mother:       maybeLink(all, person.Mother, linkToPerson),
-		Spouses:      links(all, person.Spouse, linkToPerson),
-		Siblings:     links(all, all.Siblings(file), linkToPerson),
+		Father:       maybePersonLink(all, person, person.Father, linkToPerson),
+		Mother:       maybePersonLink(all, person, person.Mother, linkToPerson),
+		Spouses:      personLinks(all, person, person.Spouse, linkToPerson),
+		Siblings:     personLinks(all, person, all.Siblings(file), linkToPerson),
 		Children:     links(all, all.Children(file), linkToPerson),
-		PlaceOfBirth: maybeLink(all, person.PlaceOfBirth, linkToPlace),
-		PlaceOfDeath: maybeLink(all, person.PlaceOfDeath, linkToPlace),
-		MemberOf:     links(all, person.MemberOf, linkToGroup),
+		PlaceOfBirth: maybePersonLink(all, person, person.PlaceOfBirth, linkToPlace),
+		PlaceOfDeath: maybePersonLink(all, person, person.PlaceOfDeath, linkToPlace),
+		MemberOf:     personLinks(all, person, person.MemberOf, linkToGroup),
 		Certainty:    person.Certainty,
 		FamilyTree:   newFamilyTree(all, file),
 		Events:       links(all, all.EventsOf(file), linkToEvent),
@@ -50,4 +53,24 @@ func NewPerson(all *notes.Notes, file string) Person {
 		Mentions:     newMentions(all, file),
 		Sources:      person.Sources,
 	}
+}
+
+// maybePersonLink is maybeLink for one of the person's own links, which may be uncertain.
+func maybePersonLink(all *notes.Notes, person model.Person, link model.Link, to linkTo) *Link {
+	made := maybeLink(all, link, to)
+	if made != nil {
+		made.Uncertain = person.IsUncertain(link)
+	}
+
+	return made
+}
+
+// personLinks is links for the person's own links, which may be uncertain.
+func personLinks(all *notes.Notes, person model.Person, list []model.Link, to linkTo) []Link {
+	made := links(all, list, to)
+	for i, link := range list {
+		made[i].Uncertain = person.IsUncertain(link)
+	}
+
+	return made
 }

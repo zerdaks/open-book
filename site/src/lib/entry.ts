@@ -5,6 +5,8 @@
 export interface Link {
   name: string;
   href?: string;
+  // Only on a person's page, for a link that may be wrong.
+  uncertain?: boolean;
 }
 
 // A row of facts, left out if it has neither text nor links.

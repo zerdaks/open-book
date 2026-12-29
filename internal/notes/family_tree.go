@@ -8,8 +8,13 @@ import (
 )
 
 type FamilyTree struct {
-	Ancestors   []model.Link // earliest first
+	Ancestors   []Ancestor // earliest first
 	Descendants []Descendant
+}
+
+type Ancestor struct {
+	Person    model.Link
+	Uncertain bool // as the parent of the next in the line
 }
 
 type Descendant struct {
@@ -26,8 +31,8 @@ func (n *Notes) FamilyTree(person string) FamilyTree {
 }
 
 // lineOfAncestors goes through each father, or the mother if there is none.
-func (n *Notes) lineOfAncestors(person string) []model.Link {
-	var line []model.Link
+func (n *Notes) lineOfAncestors(person string) []Ancestor {
+	var line []Ancestor
 
 	child := n.People[person]
 	for {
@@ -36,7 +41,7 @@ func (n *Notes) lineOfAncestors(person string) []model.Link {
 			break
 		}
 
-		line = append(line, parent)
+		line = append(line, Ancestor{Person: parent, Uncertain: child.IsUncertain(parent)})
 		child = n.People[parent.Note]
 	}
 

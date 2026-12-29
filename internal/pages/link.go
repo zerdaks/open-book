@@ -9,13 +9,14 @@ import (
 )
 
 type Link struct {
-	Name string `json:"name"`
-	Href string `json:"href,omitempty"` // empty if it has no note yet
+	Name      string `json:"name"`
+	Href      string `json:"href,omitempty"`      // empty if it has no note yet
+	Uncertain bool   `json:"uncertain,omitempty"` // only on a person's page
 }
 
 func linkToPerson(all *notes.Notes, link model.Link) Link {
 	if person, ok := all.Person(link); ok {
-		return Link{person.Aliases.Name(), "/people/" + link.Note + "/"}
+		return Link{Name: person.Aliases.Name(), Href: "/people/" + link.Note + "/"}
 	}
 
 	return Link{Name: nameFromLink(link)}
@@ -23,7 +24,7 @@ func linkToPerson(all *notes.Notes, link model.Link) Link {
 
 func linkToPlace(all *notes.Notes, link model.Link) Link {
 	if place, ok := all.Place(link); ok {
-		return Link{place.Aliases.Name(), "/places/" + link.Note + "/"}
+		return Link{Name: place.Aliases.Name(), Href: "/places/" + link.Note + "/"}
 	}
 
 	return Link{Name: nameFromLink(link)}
@@ -31,7 +32,7 @@ func linkToPlace(all *notes.Notes, link model.Link) Link {
 
 func linkToGroup(all *notes.Notes, link model.Link) Link {
 	if group, ok := all.Group(link); ok {
-		return Link{group.Aliases.Name(), "/groups/" + link.Note + "/"}
+		return Link{Name: group.Aliases.Name(), Href: "/groups/" + link.Note + "/"}
 	}
 
 	return Link{Name: nameFromLink(link)}
@@ -39,7 +40,7 @@ func linkToGroup(all *notes.Notes, link model.Link) Link {
 
 func linkToEvent(all *notes.Notes, link model.Link) Link {
 	if event, ok := all.Event(link); ok {
-		return Link{event.Aliases.Name(), "/events/" + link.Note + "/"}
+		return Link{Name: event.Aliases.Name(), Href: "/events/" + link.Note + "/"}
 	}
 
 	return Link{Name: nameFromLink(link)}
@@ -47,7 +48,7 @@ func linkToEvent(all *notes.Notes, link model.Link) Link {
 
 func linkToPeriod(all *notes.Notes, link model.Link) Link {
 	if period, ok := all.Period(link); ok {
-		return Link{period.Aliases.Name(), "/periods/" + link.Note + "/"}
+		return Link{Name: period.Aliases.Name(), Href: "/periods/" + link.Note + "/"}
 	}
 
 	return Link{Name: nameFromLink(link)}
@@ -68,7 +69,7 @@ func linkToParticipant(all *notes.Notes, link model.Link) Link {
 // linkToVerse has no address if the chapter is not in the vault.
 func linkToVerse(all *notes.Notes, verse model.Link) Link {
 	if _, ok := all.Chapter(verse); ok {
-		return Link{verse.Text, chapterHref(verse.Note) + "#" + verse.Verse}
+		return Link{Name: verse.Text, Href: chapterHref(verse.Note) + "#" + verse.Verse}
 	}
 
 	return Link{Name: verse.Text}

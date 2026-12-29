@@ -18,12 +18,12 @@ func TestLinkTo(t *testing.T) {
 		Periods: map[string]model.Period{"exile": {Aliases: model.Aliases{"Exile"}}},
 	}
 
-	assert.Equal(t, Link{"Terah (son of Nahor)", "/people/terah-son-of-nahor/"},
+	assert.Equal(t, Link{Name: "Terah (son of Nahor)", Href: "/people/terah-son-of-nahor/"},
 		linkToPerson(all, model.Link{Note: "terah-son-of-nahor"}))
-	assert.Equal(t, Link{"Ur (city)", "/places/ur-city/"}, linkToPlace(all, model.Link{Note: "ur-city"}))
-	assert.Equal(t, Link{"Hebrews", "/groups/hebrews/"}, linkToGroup(all, model.Link{Note: "hebrews"}))
-	assert.Equal(t, Link{"Flood", "/events/flood/"}, linkToEvent(all, model.Link{Note: "flood"}))
-	assert.Equal(t, Link{"Exile", "/periods/exile/"}, linkToPeriod(all, model.Link{Note: "exile"}))
+	assert.Equal(t, Link{Name: "Ur (city)", Href: "/places/ur-city/"}, linkToPlace(all, model.Link{Note: "ur-city"}))
+	assert.Equal(t, Link{Name: "Hebrews", Href: "/groups/hebrews/"}, linkToGroup(all, model.Link{Note: "hebrews"}))
+	assert.Equal(t, Link{Name: "Flood", Href: "/events/flood/"}, linkToEvent(all, model.Link{Note: "flood"}))
+	assert.Equal(t, Link{Name: "Exile", Href: "/periods/exile/"}, linkToPeriod(all, model.Link{Note: "exile"}))
 
 	// Without a note.
 	assert.Equal(t, Link{Name: "Hagar"}, linkToPerson(all, model.Link{Note: "hagar"}))
@@ -39,15 +39,15 @@ func TestLinkToParticipant(t *testing.T) {
 		Groups: map[string]model.Group{"hebrews": {Aliases: model.Aliases{"Hebrews"}}},
 	}
 
-	assert.Equal(t, Link{"Abraham", "/people/abraham/"}, linkToParticipant(all, model.Link{Note: "abraham"}))
-	assert.Equal(t, Link{"Hebrews", "/groups/hebrews/"}, linkToParticipant(all, model.Link{Note: "hebrews"}))
+	assert.Equal(t, Link{Name: "Abraham", Href: "/people/abraham/"}, linkToParticipant(all, model.Link{Note: "abraham"}))
+	assert.Equal(t, Link{Name: "Hebrews", Href: "/groups/hebrews/"}, linkToParticipant(all, model.Link{Note: "hebrews"}))
 	assert.Equal(t, Link{Name: "Pharaoh"}, linkToParticipant(all, model.Link{Note: "pharaoh"}))
 }
 
 func TestLinkToVerse(t *testing.T) {
 	all := &notes.Notes{Chapters: map[string]model.Chapter{"genesis-11": {}}}
 
-	assert.Equal(t, Link{"Genesis 11:31–32", "/bible/genesis/11/#v31"},
+	assert.Equal(t, Link{Name: "Genesis 11:31–32", Href: "/bible/genesis/11/#v31"},
 		linkToVerse(all, model.Link{Note: "genesis-11", Verse: "v31", Text: "Genesis 11:31–32"}))
 	assert.Equal(t, Link{Name: "Genesis 12:1–9"},
 		linkToVerse(all, model.Link{Note: "genesis-12", Verse: "v1", Text: "Genesis 12:1–9"}))

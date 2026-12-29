@@ -619,8 +619,9 @@ main > ul:has(a[href*="/bible/"]) + p {
   color: var(--muted);
 }
 
-/* "Traditional chronology", beside a date */
-.entry > p:first-child + ul em {
+/* "Traditional chronology", beside a date, and "uncertain", beside a link */
+.entry > p:first-child + ul em,
+#family-tree + ol em {
   margin-left: 0.4rem;
   font-size: 0.75rem;
   font-style: normal;
