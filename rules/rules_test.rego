@@ -111,6 +111,14 @@ cases := {
 		"decisions": [{"op": "remove", "path": "places/Ur (city)/tipnr_id"}],
 		"problem": "genesis-11: verse 28: Ur@Gen.11.28-Neh is not linked or skipped",
 	},
+	"verse_names: place that only OpenBible finds": {
+		"decisions": [{"op": "remove", "path": "skip/a32a4f8"}],
+		"problem": "genesis-11: verse 28: a32a4f8 is not linked or skipped",
+	},
+	"verse_names: verse where OpenBible finds no place": {
+		"decisions": [{"op": "remove", "path": "links/30"}],
+		"problem": "genesis-11: verse 30: rechda7WMDuW1jBTq is not linked or skipped",
+	},
 	"verse_names: event": {
 		"decisions": [{"op": "remove", "path": "events/Tower of Babel"}],
 		"problem": "genesis-11: verse 1: the event recy4o2BxavybTuX6 has no entry",

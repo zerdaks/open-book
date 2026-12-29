@@ -27,7 +27,12 @@ problem contains sprintf("%s: verse %s: the event %s has no entry", [chapter, ve
 	not skipped(chapter, verse, id)
 }
 
-found_in(verse) := ({id | some id in verse.names.theographic} | {id | some id in verse.places.theographic}) | {name.id | some name in verse.names.tipnr}
+found_in(verse) := union({
+	{id | some id in verse.names.theographic},
+	{name.id | some name in verse.names.tipnr},
+	{id | some id in verse.places.theographic},
+	{id | some id in verse.places.openbible},
+})
 
 linked_in(chapter, verse) := {id |
 	some words in data.docs.decisions[chapter].links[verse.number]
@@ -38,7 +43,7 @@ linked_in(chapter, verse) := {id |
 ids_by_name[name] contains id if {
 	some kind in ["people", "places", "groups", "events", "periods"]
 	some name, entry in data.docs.decisions[_][kind]
-	some field in ["theographic_id", "tipnr_id"]
+	some field in ["theographic_id", "tipnr_id", "openbible"]
 	some id in as_list(entry[field])
 }
 
