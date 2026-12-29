@@ -20,7 +20,7 @@ func TestNewMentions(t *testing.T) {
 
 	// Both of his names are marked, and nobody else's.
 	assert.Equal(t, []Mention{{
-		Verse: Link{"Genesis 11:29", "/bible/genesis/11/#v29"},
+		Verse: Link{Name: "Genesis 11:29", Href: "/bible/genesis/11/#v29"},
 		Text: []MentionPart{
 			{"Abram", true}, {Text: " and "}, {Text: "Nahor"}, {Text: " took wives. The wife of "}, {"Abram", true}, {Text: " was Sarai"},
 		},

@@ -40,13 +40,13 @@ func TestNewGroup(t *testing.T) {
 	assert.Equal(t, Group{
 		Name:       "Hebrews",
 		OtherNames: []string{"Hebrew"},
-		Members:    []Link{{"Abraham", "/people/abraham/"}},
+		Members:    []Link{{Name: "Abraham", Href: "/people/abraham/"}},
 		PartOf:     &Link{Name: "Semites"},
-		Subgroups:  []Link{{"Levites", "/groups/levites/"}},
+		Subgroups:  []Link{{Name: "Levites", Href: "/groups/levites/"}},
 		Certainty:  "probable",
-		Events:     []Link{{"Exodus", "/events/exodus/"}},
-		Periods:    []Link{{"Exile", "/periods/exile/"}},
-		Mentions:   []Mention{{Link{"Genesis 14:13", "/bible/genesis/14/#v13"}, []MentionPart{{Text: "Abram the "}, {"Hebrew", true}}}},
+		Events:     []Link{{Name: "Exodus", Href: "/events/exodus/"}},
+		Periods:    []Link{{Name: "Exile", Href: "/periods/exile/"}},
+		Mentions:   []Mention{{Link{Name: "Genesis 14:13", Href: "/bible/genesis/14/#v13"}, []MentionPart{{Text: "Abram the "}, {"Hebrew", true}}}},
 		Sources:    []string{"TIPNR"},
 	}, NewGroup(all, "hebrews"))
 

@@ -33,12 +33,12 @@ func TestNewMargin(t *testing.T) {
 	}
 
 	assert.Equal(t, Margin{
-		Periods: []Link{{"Sojourn", "/periods/sojourn/"}},
-		Events:  []Link{{"Call", "/events/call/"}, {"Journey (1–9)", "/events/journey/"}},
+		Periods: []Link{{Name: "Sojourn", Href: "/periods/sojourn/"}},
+		Events:  []Link{{Name: "Call", Href: "/events/call/"}, {Name: "Journey (1–9)", Href: "/events/journey/"}},
 		Related: []RelatedVerse{
 			{Link{Name: "Acts 7:3"}, &score}, // Acts 7 has no note
-			{Link{"Acts 2:6–8", "/bible/acts/2/#v6"}, &zero},
-			{Link{"Acts 2:1", "/bible/acts/2/#v1"}, nil},
+			{Link{Name: "Acts 2:6–8", Href: "/bible/acts/2/#v6"}, &zero},
+			{Link{Name: "Acts 2:1", Href: "/bible/acts/2/#v1"}, nil},
 		},
 	}, newMargin(all, "genesis-12", model.Verse{Number: "1", ID: "v1"}))
 	assert.Empty(t, newMargin(all, "genesis-12", model.Verse{Number: "2", ID: "v2"}))

@@ -17,9 +17,21 @@ func newFamilyTree(all *notes.Notes, file string) FamilyTree {
 	tree := all.FamilyTree(file)
 
 	return FamilyTree{
-		Ancestors:   links(all, tree.Ancestors, linkToPerson),
+		Ancestors:   newAncestors(all, tree.Ancestors),
 		Descendants: newDescendants(all, tree.Descendants),
 	}
+}
+
+func newAncestors(all *notes.Notes, list []notes.Ancestor) []Link {
+	made := make([]Link, 0, len(list)) // not nil
+
+	for _, ancestor := range list {
+		link := linkToPerson(all, ancestor.Person)
+		link.Uncertain = ancestor.Uncertain
+		made = append(made, link)
+	}
+
+	return made
 }
 
 func newDescendants(all *notes.Notes, list []notes.Descendant) []Descendant {

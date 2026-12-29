@@ -8,9 +8,15 @@ interface Props {
 }
 ---
 
-{Astro.props.links.map(({ name, href }, i) => (
+{Astro.props.links.map(({ name, href, uncertain }, i) => (
   <>
     {i > 0 && ", "}
     {href ? <a href={href}>{curly(name)}</a> : curly(name)}
+    {uncertain && (
+      <>
+        {" "}
+        <em>uncertain</em>
+      </>
+    )}
   </>
 ))}

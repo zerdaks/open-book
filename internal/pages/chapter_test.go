@@ -34,7 +34,7 @@ func TestNewChapter(t *testing.T) {
 		Name:        "Genesis 9",
 		Description: "Genesis 9: Then Abram left Ur with Lot.",
 		Previous:    &Link{Name: "Genesis 8"},
-		Next:        &Link{"Genesis 10", "/bible/genesis/10/"},
+		Next:        &Link{Name: "Genesis 10", Href: "/bible/genesis/10/"},
 		Verses: []VerseText{
 			{Number: "1", Text: []VersePart{
 				{Text: "Then "},
@@ -44,7 +44,7 @@ func TestNewChapter(t *testing.T) {
 				{Text: "Ur", Href: "/places/ur-city/"},
 			}},
 			{Number: "2", Text: []VersePart{}, Margin: Margin{
-				Events: []Link{{"Birth of Lot", "/events/birth-of-lot/"}},
+				Events: []Link{{Name: "Birth of Lot", Href: "/events/birth-of-lot/"}},
 			}},
 			{Number: "3", Text: []VersePart{{Text: "with "}, {Text: "Lot"}, {Text: "."}}},
 		},

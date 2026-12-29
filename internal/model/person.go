@@ -22,6 +22,17 @@ type Person struct {
 	TIPNRID       string   `yaml:"tipnr_id,omitempty"`
 }
 
+// IsUncertain says if the link is one of those that may be wrong.
+func (p Person) IsUncertain(link Link) bool {
+	for _, uncertain := range p.Uncertain {
+		if uncertain.Note == link.Note {
+			return true
+		}
+	}
+
+	return false
+}
+
 func (p Person) withInstanceOf() any { p.InstanceOf = "person"; return p }
 
 func (p Person) withShortName() any { p.Aliases = p.Aliases.withShortName(); return p }
