@@ -12,7 +12,7 @@ problem contains sprintf("%s: verse %s: %s is not linked or skipped", [chapter, 
 	some chapter, file in data.docs.briefs
 	data.docs.decisions[chapter]
 	some verse in file.brief.verses
-	some id in found_in(verse, file.brief)
+	some id in found_in(verse)
 	not id in linked_in(chapter, verse)
 	not skipped(chapter, verse, id)
 }
@@ -27,16 +27,7 @@ problem contains sprintf("%s: verse %s: the event %s has no entry", [chapter, ve
 	not skipped(chapter, verse, id)
 }
 
-found_in(verse, brief) := {id | some id in verse.names.theographic} | ({id | some id in verse.places.theographic} | {name.id |
-	some name in verse.names.tipnr
-	not place_without_entry(name.id, brief)
-})
-
-# A place's entry can leave out its tipnr_id. Its Theographic ID is compared anyway.
-place_without_entry(id, brief) if {
-	brief.tipnr[id].kind == "PLACE"
-	not id in entry_ids
-}
+found_in(verse) := ({id | some id in verse.names.theographic} | {id | some id in verse.places.theographic}) | {name.id | some name in verse.names.tipnr}
 
 linked_in(chapter, verse) := {id |
 	some words in data.docs.decisions[chapter].links[verse.number]
