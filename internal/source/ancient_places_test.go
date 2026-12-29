@@ -30,7 +30,7 @@ func TestReadAncientPlaces(t *testing.T) {
 			Types:  []string{"settlement"},
 			Verses: []PlaceVerse{{"Gen.11.31"}, {"Gen.12.4"}},
 			Sites: []Site{
-				{ID: "mc9a69d", Score: Score{922}, Locations: []Location{{"39.032778,36.864444"}, {"39.1,36.9"}}},
+				{ID: "mc9a69d", Score: Score{922}, Locations: []Location{{LatLon{36.864444, 39.032778}}, {LatLon{36.9, 39.1}}}},
 				{Special: "not_a_place", Score: Score{-5}, Locations: []Location{{}}},
 			},
 			LinkedID: LinkedID{TIPNR: TIPNRID{ID: "Haran@Gen.11.31"}, Wikidata: WikidataID{ID: "Q199547"}},
@@ -50,9 +50,15 @@ func TestReadAncientPlaces(t *testing.T) {
 
 func TestReadAncientPlaces_Refuses(t *testing.T) {
 	for name, line := range map[string]string{
-		"a blank line":     "",
-		"not JSON":         "Haran",
-		"a score in words": `{"identifications": [{"score": {"time_total": "high"}}]}`,
+		"a blank line":       "",
+		"not JSON":           "Haran",
+		"a score in words":   `{"identifications": [{"score": {"time_total": "high"}}]}`,
+		"a lonlat in words":  `{"identifications": [{"resolutions": [{"lonlat": "east,north"}]}]}`,
+		"an empty lonlat":    `{"identifications": [{"resolutions": [{"lonlat": ""}]}]}`,
+		"one number":         `{"identifications": [{"resolutions": [{"lonlat": "39.032778"}]}]}`,
+		"three numbers":      `{"identifications": [{"resolutions": [{"lonlat": "39.032778,36.864444,1"}]}]}`,
+		"NaN":                `{"identifications": [{"resolutions": [{"lonlat": "NaN,36.864444"}]}]}`,
+		"a lonlat, not text": `{"identifications": [{"resolutions": [{"lonlat": 39.032778}]}]}`,
 	} {
 		_, err := ReadAncientPlaces([]byte(oneLine(haran) + "\n" + line + "\n"))
 		require.ErrorContains(t, err, "geocoding-ancient.jsonl: line 2", name)
