@@ -40,9 +40,10 @@ func TestReadTheographicPeople(t *testing.T) {
 			HalfSiblingsSameMother: []string{"recHalf3"},
 			MemberOf:               []string{"recGroup"},
 			Verses:                 []string{"recVerse1", "recVerse2"},
+			VerseCount:             2,
 		}},
 		{ID: "rec2", Fields: TheographicPersonFields{
-			Name: "Adah", DisplayTitle: "Adah", Gender: "Female", Verses: []string{"recVerse3"},
+			Name: "Adah", DisplayTitle: "Adah", Gender: "Female", Verses: []string{"recVerse3"}, VerseCount: 1,
 		}},
 		{ID: "recFather"}, {ID: "recMother"}, {ID: "recPartner"}, {ID: "recSibling"},
 		{ID: "recHalf1"}, {ID: "recHalf2"}, {ID: "recHalf3"},

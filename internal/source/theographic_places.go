@@ -23,6 +23,7 @@ type TheographicPlaceFields struct {
 	PartOf       []string `json:"partOf"       yaml:"part_of,omitempty"`       // places
 	OpenBibleURI string   `json:"openBibleUri" yaml:"openbible_uri,omitempty"` // "https://www.openbible.info/geo/ancient/aea17b7"
 	Verses       []string `json:"verses"       yaml:"-"`
+	VerseCount   int      `json:"-"            yaml:"verse_count,omitempty"` // worked out from Verses
 }
 
 // ReadTheographicPlaces reads theographic-places.json: a list of places.
@@ -30,6 +31,10 @@ func ReadTheographicPlaces(file []byte) ([]TheographicPlace, error) {
 	var places []TheographicPlace
 	if err := json.Unmarshal(file, &places); err != nil {
 		return nil, fmt.Errorf("theographic-places.json: %w", err)
+	}
+
+	for i, place := range places {
+		places[i].Fields.VerseCount = len(place.Fields.Verses)
 	}
 
 	return places, nil

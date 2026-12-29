@@ -29,6 +29,7 @@ type TheographicPersonFields struct {
 	HalfSiblingsSameMother []string        `json:"halfSiblingsSameMother" yaml:"half_siblings_same_mother,omitempty"`
 	MemberOf               []string        `json:"memberOf"               yaml:"member_of,omitempty"` // groups
 	Verses                 []string        `json:"verses"                 yaml:"-"`
+	VerseCount             int             `json:"-"                      yaml:"verse_count,omitempty"` // worked out from Verses
 }
 
 // ReadTheographicPeople reads theographic-people.json: a list of people.
@@ -36,6 +37,10 @@ func ReadTheographicPeople(file []byte) ([]TheographicPerson, error) {
 	var people []TheographicPerson
 	if err := json.Unmarshal(file, &people); err != nil {
 		return nil, fmt.Errorf("theographic-people.json: %w", err)
+	}
+
+	for i, person := range people {
+		people[i].Fields.VerseCount = len(person.Fields.Verses)
 	}
 
 	return people, nil

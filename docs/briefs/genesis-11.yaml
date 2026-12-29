@@ -1323,6 +1323,7 @@ brief:
             - recmCYRmiSdCy63Fc
           member_of:
             - rechHR2dYztVvgNWa
+          verse_count: 6
       recAZ1svRqs8DDACR:
         id: recAZ1svRqs8DDACR
         fields:
@@ -1339,6 +1340,7 @@ brief:
             - reccdFYIq50NyxNej
             - reco9eltuMG5wxarS
             - rechda7WMDuW1jBTq
+          verse_count: 5
       recDncefA67SnXVsu:
         id: recDncefA67SnXVsu
         fields:
@@ -1356,6 +1358,7 @@ brief:
             - recFF4kBvfcodp6aG
           member_of:
             - rechHR2dYztVvgNWa
+          verse_count: 10
       recGc4mBQC3rOkQ8m:
         id: recGc4mBQC3rOkQ8m
         fields:
@@ -1369,6 +1372,7 @@ brief:
             - recu8J5n677Bmu6qP
             - rec2cmOCjW7sHxc3x
             - recpGmQBtXTku3y4X
+          verse_count: 84
       recH5aFqTzpwfDSRi:
         id: recH5aFqTzpwfDSRi
         fields:
@@ -1380,6 +1384,7 @@ brief:
           siblings:
             - recTm23wkG8napV5L
             - recu1NkHTdTZhdbo7
+          verse_count: 34
       recIkDyjqErbTqdt0:
         id: recIkDyjqErbTqdt0
         fields:
@@ -1395,6 +1400,7 @@ brief:
             - recASuQRC4jxc1Zmv
           member_of:
             - rechHR2dYztVvgNWa
+          verse_count: 8
       recMoCCDPVw5IzYq8:
         id: recMoCCDPVw5IzYq8
         fields:
@@ -1408,6 +1414,7 @@ brief:
             - recxe1obdXUDGPcZT
           member_of:
             - rechHR2dYztVvgNWa
+          verse_count: 8
       recOCbR2kuXoxyvkq:
         id: recOCbR2kuXoxyvkq
         fields:
@@ -1424,6 +1431,7 @@ brief:
             - recN6jpLG2OGhtemf
           member_of:
             - rechHR2dYztVvgNWa
+          verse_count: 17
       recRO35quNb37mHVy:
         id: recRO35quNb37mHVy
         fields:
@@ -1437,6 +1445,7 @@ brief:
             - recMoCCDPVw5IzYq8
           member_of:
             - rechHR2dYztVvgNWa
+          verse_count: 12
       recTm23wkG8napV5L:
         id: recTm23wkG8napV5L
         fields:
@@ -1448,6 +1457,7 @@ brief:
           siblings:
             - recH5aFqTzpwfDSRi
             - recu1NkHTdTZhdbo7
+          verse_count: 1
       recXBYSWubfkpqNQm:
         id: recXBYSWubfkpqNQm
         fields:
@@ -1463,6 +1473,7 @@ brief:
             - recyVuQvM4Ue7gOd4
           member_of:
             - rechHR2dYztVvgNWa
+          verse_count: 10
       reccZB8SVU5bEMcgo:
         id: reccZB8SVU5bEMcgo
         fields:
@@ -1472,6 +1483,7 @@ brief:
           gender: Male
           member_of:
             - rechHR2dYztVvgNWa
+          verse_count: 8587
       reccdFYIq50NyxNej:
         id: reccdFYIq50NyxNej
         fields:
@@ -1494,6 +1506,7 @@ brief:
             - reco9eltuMG5wxarS
           member_of:
             - rechHR2dYztVvgNWa
+          verse_count: 277
       rechda7WMDuW1jBTq:
         id: rechda7WMDuW1jBTq
         fields:
@@ -1510,6 +1523,7 @@ brief:
           siblings:
             - recAZ1svRqs8DDACR
             - reco9eltuMG5wxarS
+          verse_count: 48
       recmCYRmiSdCy63Fc:
         id: recmCYRmiSdCy63Fc
         fields:
@@ -1523,6 +1537,7 @@ brief:
             - recIkDyjqErbTqdt0
           member_of:
             - rechHR2dYztVvgNWa
+          verse_count: 6
       reco9eltuMG5wxarS:
         id: reco9eltuMG5wxarS
         fields:
@@ -1540,6 +1555,7 @@ brief:
             - reccdFYIq50NyxNej
             - recAZ1svRqs8DDACR
             - rechda7WMDuW1jBTq
+          verse_count: 10
       recu1NkHTdTZhdbo7:
         id: recu1NkHTdTZhdbo7
         fields:
@@ -1553,6 +1569,7 @@ brief:
           siblings:
             - recTm23wkG8napV5L
             - recH5aFqTzpwfDSRi
+          verse_count: 6
       recyVuQvM4Ue7gOd4:
         id: recyVuQvM4Ue7gOd4
         fields:
@@ -1566,6 +1583,7 @@ brief:
             - rec5I7GZ9sLwh0hI2
           member_of:
             - rechHR2dYztVvgNWa
+          verse_count: 7
     places:
       recO7At5WvGRe0Xsu:
         id: recO7At5WvGRe0Xsu
@@ -1577,6 +1595,7 @@ brief:
           latitude: "32.537297"
           longitude: "44.424978"
           openbible_uri: https://www.openbible.info/geo/ancient/ab8fdbc
+          verse_count: 2
       recRxBBePxyyV6TFO:
         id: recRxBBePxyyV6TFO
         fields:
@@ -1588,6 +1607,7 @@ brief:
           latitude: "31.69352950368834"
           longitude: "34.84388288576839"
           openbible_uri: https://www.openbible.info/geo/ancient/a581f0c
+          verse_count: 76
       recgQtoCtBjbsPwAw:
         id: recgQtoCtBjbsPwAw
         fields:
@@ -1598,6 +1618,7 @@ brief:
           latitude: "30.96205205"
           longitude: "46.10374196"
           openbible_uri: https://www.openbible.info/geo/ancient/a6cf75c
+          verse_count: 4
       rechl3VIoaKFb2C9f:
         id: rechl3VIoaKFb2C9f
         fields:
@@ -1608,6 +1629,7 @@ brief:
           latitude: "32.53650368616845"
           longitude: "44.42088287373876"
           openbible_uri: https://www.openbible.info/geo/ancient/af725b1
+          verse_count: 8
       recyuzIRhPm1IFEu0:
         id: recyuzIRhPm1IFEu0
         fields:
@@ -1618,6 +1640,7 @@ brief:
           latitude: "36.863594"
           longitude: "39.03075"
           openbible_uri: https://www.openbible.info/geo/ancient/a6d9af3
+          verse_count: 10
     groups:
       rechHR2dYztVvgNWa:
         id: rechHR2dYztVvgNWa

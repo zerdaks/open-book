@@ -32,6 +32,7 @@ func TestReadTheographicPlaces(t *testing.T) {
 			PartOf:       []string{"rec3"},
 			OpenBibleURI: "https://www.openbible.info/geo/ancient/aea17b7",
 			Verses:       []string{"recVerse1", "recVerse2"},
+			VerseCount:   2,
 		}},
 		{ID: "rec2", Fields: TheographicPlaceFields{DisplayTitle: "Amana", KJVName: "Amana"}},
 		{ID: "rec3"},
