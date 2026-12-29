@@ -4,7 +4,6 @@ type Person struct {
 	TheographicID OneOrMore `json:"theographic_id,omitzero" yaml:"theographic_id"`
 	TIPNRID       string    `json:"tipnr_id,omitzero"       yaml:"tipnr_id"`
 	Wikidata      string    `json:"wikidata,omitzero"       yaml:"wikidata"`
-	Certainty     string    `json:"certainty,omitzero"      yaml:"certainty"`
 	Father        string    `json:"father,omitzero"         yaml:"father"` // "[[terah-son-of-nahor]]"
 	Mother        string    `json:"mother,omitzero"         yaml:"mother"`
 	Spouse        []string  `json:"spouse,omitzero"         yaml:"spouse"` // "[[sarah]]"

@@ -14,7 +14,6 @@ type Place struct {
 	Coordinates []float64 `json:"coordinate_location"` // latitude and longitude
 	Href        string    `json:"href"`                // "/places/haran-city/"
 	Kind        Kind      `json:"kind"`
-	Certainty   string    `json:"certainty,omitempty"`
 	VerseCount  int       `json:"verse_count,omitempty"`
 	Outlines    []Outline `json:"outlines,omitempty"`
 	View        View      `json:"view"`
@@ -53,7 +52,6 @@ func Places(all *notes.Notes) []Place {
 			Coordinates: place.CoordinateLocation,
 			Href:        "/places/" + file + "/",
 			Kind:        kind,
-			Certainty:   place.Certainty,
 			VerseCount:  place.VerseCount,
 			Outlines:    outlines,
 			View:        newView(kind, outlines),

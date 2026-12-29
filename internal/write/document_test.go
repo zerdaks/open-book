@@ -24,7 +24,6 @@ people:
 places:
   Haran (city):
     theographic_id: [rec5, rec6]
-    certainty: probable
 links:
   27:
     - Haran: Haran (son of Terah)
@@ -61,7 +60,7 @@ skip:
 				"Lot": {"theographic_id": ["rec1"], "leave_out": ["spouse"]},
 				"Peleg": {"theographic_id": ["rec2"]}
 			},
-			"places": {"Haran (city)": {"theographic_id": ["rec5", "rec6"], "certainty": "probable"}},
+			"places": {"Haran (city)": {"theographic_id": ["rec5", "rec6"]}},
 			"groups": {}, "events": {}, "periods": {},
 			"links": {"genesis-11": {"27": [{"Haran": "Haran (son of Terah)"}, {"Lot": null}]}},
 			"skip": {"genesis-11": {"rec3": "everywhere", "rec4": [27]}}

@@ -11,7 +11,6 @@ type Event struct {
 	Wikipedia     string    `json:"wikipedia,omitzero"      yaml:"wikipedia"`
 	Verses        []string  `json:"verses,omitzero"         yaml:"verses"` // "[[genesis-15#^v7|Genesis 15:7–21]]"
 	Wikidata      string    `json:"wikidata,omitzero"       yaml:"wikidata"`
-	Certainty     string    `json:"certainty,omitzero"      yaml:"certainty"`
 	PartOf        string    `json:"part_of,omitzero"        yaml:"part_of"`     // "[[exodus-from-egypt]]"
 	Participant   []string  `json:"participant,omitzero"    yaml:"participant"` // "[[abraham]]"
 	Location      []string  `json:"location,omitzero"       yaml:"location"`    // "[[ur-city]]"

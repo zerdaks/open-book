@@ -22,7 +22,6 @@ if (dialog && link) addMap(dialog, link);
 function addMap(dialog: HTMLDialogElement, link: HTMLAnchorElement) {
   const view = dialog.querySelector<HTMLElement>(".view");
   const modern = dialog.querySelector<HTMLButtonElement>(".modern");
-  const legend = dialog.querySelector<HTMLElement>(".legend");
   if (!view) return;
   // The buttons that show or hide each of the place's outlines, made when the
   // map opens.
@@ -105,16 +104,10 @@ function addMap(dialog: HTMLDialogElement, link: HTMLAnchorElement) {
       map.once("styledata", () => {
         for (const [kind, name] of Object.entries(dotColours)) {
           const size = kind === "other" ? 3.5 : 5;
-          for (const shape of ["dot", "ring"] as const) {
-            map?.addImage(`${shape}-${kind}`, mark(colour(name), shape, size), {
-              pixelRatio: 2,
-            });
-          }
+          map?.addImage(`dot-${kind}`, dot(colour(name), size), {
+            pixelRatio: 2,
+          });
         }
-      });
-      // The legend explains the ring while one is in view.
-      map.on("idle", () => {
-        if (legend) legend.hidden = !map || !ringInView(map);
       });
     } catch {
       view.textContent = "The map could not be loaded.";
@@ -151,7 +144,6 @@ function addMap(dialog: HTMLDialogElement, link: HTMLAnchorElement) {
     if (event.target === dialog) dialog.close();
   });
   dialog.addEventListener("close", () => {
-    if (legend) legend.hidden = true;
     dialog.querySelector(".outlines")?.remove();
     outlineButtons = [];
     map?.remove();
@@ -244,38 +236,15 @@ const dotColours: Record<Exclude<Kind, "region" | "water">, string> = {
   other: "--other-place",
 };
 
-// Draws the mark beside a name: a dot of the given radius, or a ring for a
-// place whose location is only possible. It is an image so that the two are
-// hidden together where names would overlap.
-function mark(
-  colour: string,
-  shape: "dot" | "ring",
-  radius: number,
-): ImageData {
+// Draws the dot beside a name, of the given radius. It is an image so that the
+// two are hidden together where names would overlap.
+function dot(colour: string, radius: number): ImageData {
   const pen = new OffscreenCanvas(12, 12).getContext("2d");
   if (!pen) return new ImageData(12, 12);
-  if (shape === "dot") {
-    pen.fillStyle = colour;
-    pen.arc(6, 6, radius, 0, 2 * Math.PI);
-    pen.fill();
-  } else {
-    pen.strokeStyle = colour;
-    pen.lineWidth = 2;
-    pen.arc(6, 6, radius - 1, 0, 2 * Math.PI);
-    pen.stroke();
-  }
+  pen.fillStyle = colour;
+  pen.arc(6, 6, radius, 0, 2 * Math.PI);
+  pen.fill();
   return pen.getImageData(0, 0, 12, 12);
-}
-
-// Returns whether a place whose location is only possible is drawn in view.
-function ringInView(map: Map): boolean {
-  return map
-    .queryRenderedFeatures({ layers: ["this-place", "names"] })
-    .some(
-      ({ properties }) =>
-        properties.certainty === "possible" &&
-        !unmarked.includes(properties.kind),
-    );
 }
 
 // The count above which a place's name is larger.
@@ -326,7 +295,6 @@ function style(
               name: place.name,
               kind: place.kind,
               here: place === here,
-              certainty: place.certainty,
               verse_count: place.verse_count,
             },
           })),
@@ -445,26 +413,10 @@ function style(
         source: "places",
         filter: ["all", ["get", "here"], ["!", isUnmarked]],
         paint: {
-          // A ring, if its location is only possible.
-          "circle-color": [
-            "case",
-            ["==", ["get", "certainty"], "possible"],
-            paper,
-            colour("--places"),
-          ],
+          "circle-color": colour("--places"),
           "circle-radius": 3.5,
-          "circle-stroke-color": [
-            "case",
-            ["==", ["get", "certainty"], "possible"],
-            colour("--places"),
-            paper,
-          ],
-          "circle-stroke-width": [
-            "case",
-            ["==", ["get", "certainty"], "possible"],
-            1.5,
-            1,
-          ],
+          "circle-stroke-color": paper,
+          "circle-stroke-width": 1,
         },
       },
       {
@@ -480,16 +432,7 @@ function style(
             "case",
             ["any", ["get", "here"], isUnmarked],
             "",
-            [
-              "concat",
-              [
-                "case",
-                ["==", ["get", "certainty"], "possible"],
-                "ring-",
-                "dot-",
-              ],
-              ["get", "kind"],
-            ],
+            ["concat", "dot-", ["get", "kind"]],
           ],
           "text-field": ["get", "name"],
           "text-font": [

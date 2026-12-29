@@ -7,7 +7,6 @@ export interface Group {
   members: Link[];
   part_of?: Link;
   subgroups: Link[];
-  certainty?: string;
   events: Link[];
   periods: Link[];
   mentions: Mention[];

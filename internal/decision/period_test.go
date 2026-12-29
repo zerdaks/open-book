@@ -10,7 +10,6 @@ func TestPeriod(t *testing.T) {
 	assert.Equal(t, map[string]Period{"Lifetime of Abraham": {
 		TheographicID: OneOrMore{"recfnatCOLEHFYeLB"},
 		Wikidata:      "Q2",
-		Certainty:     "probable",
 		Participant:   []string{"[[abraham]]", "[[sarah]]"},
 		Follows:       "[[lifetime-of-terah]]",
 		LeaveOut:      []string{"follows"},

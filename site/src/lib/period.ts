@@ -14,6 +14,5 @@ export interface Period {
   events: Link[];
   before: DatedEntry[];
   after: DatedEntry[];
-  certainty?: string;
   sources: string[];
 }

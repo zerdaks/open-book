@@ -18,6 +18,5 @@ export interface Event {
   verses: Link[];
   before: DatedEntry[];
   after: DatedEntry[];
-  certainty?: string;
   sources: string[];
 }

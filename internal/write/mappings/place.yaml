@@ -20,8 +20,6 @@ verse_count:
   - brief.theographic.places.{theographic_id}.fields.verse_count
 sources:
   - decisions.places.{name}.{"Theographic Bible Metadata":theographic_id,"OpenBible.info Bible Geocoding":openbible,"TIPNR":tipnr_id,"Wikidata":wikidata}.@keys
-certainty:
-  - decisions.places.{name}.certainty
 wikidata:
   - decisions.places.{name}.wikidata
 theographic_id:

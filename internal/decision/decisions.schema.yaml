@@ -15,7 +15,6 @@
 #       wikidata: Q3660711
 #       openbible: a6d9af3
 #       site: mc9a69d
-#       certainty: probable
 #       leave_out: [located_in]
 #   events:
 #     Covenant of the pieces:           # an event Theographic lacks
@@ -95,8 +94,6 @@ $defs:
           $ref: "#/$defs/tipnr_id"
         wikidata:
           $ref: "#/$defs/wikidata"
-        certainty:
-          $ref: "#/$defs/certainty"
       father:
         description: The person's father.
         $ref: "#/$defs/note-link"
@@ -229,8 +226,6 @@ $defs:
           $ref: "#/$defs/verse-link"
       wikidata:
         $ref: "#/$defs/wikidata"
-      certainty:
-        $ref: "#/$defs/certainty"
       part_of:
         description: The larger event this one is part of.
         $ref: "#/$defs/note-link"
@@ -267,8 +262,6 @@ $defs:
         $ref: "#/$defs/theographic_id"
       wikidata:
         $ref: "#/$defs/wikidata"
-      certainty:
-        $ref: "#/$defs/certainty"
       participant:
         description: The people and groups in the period.
         type: array
@@ -307,10 +300,6 @@ $defs:
   wikidata:
     $comment: The Wikidata item of the entity itself, not of a modern site.
     $ref: "#/$defs/item-id"
-  certainty:
-    $comment: How sure the identification is. Leave it out when certain.
-    description: '"probable" or "possible".'
-    enum: [probable, possible]
   leave_out:
     description: >-
       The fields that leave out, on purpose, something the sources give, such as [spouse].

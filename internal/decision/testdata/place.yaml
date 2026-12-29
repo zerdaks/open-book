@@ -3,7 +3,6 @@ places:
     theographic_id: [recpqKANUDcRgN4HU, recO7At5WvGRe0Xsu]
     tipnr_id: Babylon@Gen.10.10-Rev
     wikidata: Q5684
-    certainty: possible
     leave_out: [located_in]
     openbible: a217d18
     site: mc9a69d

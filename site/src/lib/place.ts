@@ -14,7 +14,6 @@ export interface Place {
   // Latitude and longitude
   coordinate_location?: [number, number];
   coordinate_confidence?: number;
-  certainty?: string;
   events: Link[];
   mentions: Mention[];
   sources: string[];

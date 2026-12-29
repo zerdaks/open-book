@@ -25,7 +25,6 @@ func TestNewPerson(t *testing.T) {
 				MemberOf:     []model.Link{{Note: "hebrews"}},
 				Uncertain:    []model.Link{{Note: "abraham"}, {Note: "ishmael"}},
 				Chronology:   "traditional",
-				Certainty:    "probable",
 				Sources:      []string{"TIPNR"},
 			},
 			"abraham": {Aliases: model.Aliases{"Abraham"}, Sources: []string{"TIPNR"}},
@@ -62,7 +61,6 @@ func TestNewPerson(t *testing.T) {
 		PlaceOfBirth: &Link{Name: "Gerar"},
 		PlaceOfDeath: &Link{Name: "Hebron", Href: "/places/hebron/"},
 		MemberOf:     []Link{{Name: "Hebrews", Href: "/groups/hebrews/"}},
-		Certainty:    "probable",
 		FamilyTree: FamilyTree{
 			Ancestors:   []Link{{Name: "Abraham", Href: "/people/abraham/", Uncertain: true}},
 			Descendants: []Descendant{{Link{Name: "Jacob", Href: "/people/jacob/"}, []Descendant{{Link{Name: "Judah", Href: "/people/judah/"}, []Descendant{}}}}},

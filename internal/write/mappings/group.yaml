@@ -7,8 +7,6 @@ sources:
   - decisions.groups.{name}.{"Theographic Bible Metadata":theographic_id,"TIPNR":tipnr_id,"Wikidata":wikidata}.@keys
 part_of:
   - decisions.groups.{name}.part_of
-certainty:
-  - decisions.groups.{name}.certainty
 wikidata:
   - decisions.groups.{name}.wikidata
 theographic_id:
