@@ -68,6 +68,17 @@ cases := {
 		],
 		"problem": "abraham leads back to itself",
 	},
+	"no_loops: event": {
+		"decisions": [{"op": "add", "path": "events/Birth of Shem/follows", "value": "[[birth-of-arphaxad]]"}],
+		"problem": "birth-of-shem leads back to itself",
+	},
+	"no_loops: period": {
+		"decisions": [
+			{"op": "add", "path": "periods/Lifetime of Shem/follows", "value": "[[lifetime-of-arphaxad]]"},
+			{"op": "add", "path": "periods/Lifetime of Arphaxad/follows", "value": "[[lifetime-of-shem]]"},
+		],
+		"problem": "lifetime-of-shem leads back to itself",
+	},
 	"openbible": {
 		"decisions": [
 			{"op": "replace", "path": "places/Haran (city)/theographic_id", "value": ["recyuzIRhPm1IFEu0", "recgQtoCtBjbsPwAw"]},
