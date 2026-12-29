@@ -13,7 +13,7 @@ import (
 )
 
 func TestNewDocument(t *testing.T) {
-	allDecisions, err := decisions.Load(fstest.MapFS{
+	inChapter, err := decisions.Load(fstest.MapFS{
 		"genesis-11.yaml": {Data: []byte(`
 people:
   Lot:
@@ -21,6 +21,10 @@ people:
     leave_out: [spouse]
   Peleg:
     theographic_id: rec2
+places:
+  Haran (city):
+    theographic_id: [rec5, rec6]
+    certainty: probable
 links:
   27:
     - Haran: Haran (son of Terah)
@@ -29,7 +33,6 @@ skip:
   rec3: everywhere
   rec4: [27]
 `)},
-		"genesis-12.yaml": {Data: []byte("places: {Shechem: {theographic_id: [rec5, rec6], certainty: probable}}")},
 	})
 	require.NoError(t, err)
 
@@ -38,7 +41,7 @@ skip:
 		Theographic: brief.Theographic{People: map[string]source.TheographicPerson{
 			"rec1": {ID: "rec1", Fields: source.TheographicPersonFields{Name: "Lot", BirthYear: "-1950"}},
 		}},
-	}, allDecisions)
+	}, inChapter)
 	require.NoError(t, err)
 
 	assert.JSONEq(t, `{
@@ -58,10 +61,10 @@ skip:
 				"Lot": {"theographic_id": ["rec1"], "leave_out": ["spouse"]},
 				"Peleg": {"theographic_id": ["rec2"]}
 			},
-			"places": {"Shechem": {"theographic_id": ["rec5", "rec6"], "certainty": "probable"}},
+			"places": {"Haran (city)": {"theographic_id": ["rec5", "rec6"], "certainty": "probable"}},
 			"groups": {}, "events": {}, "periods": {},
-			"links": {"genesis-11": {"27": [{"Haran": "Haran (son of Terah)"}, {"Lot": null}]}, "genesis-12": null},
-			"skip": {"genesis-11": {"rec3": "everywhere", "rec4": [27]}, "genesis-12": null}
+			"links": {"genesis-11": {"27": [{"Haran": "Haran (son of Terah)"}, {"Lot": null}]}},
+			"skip": {"genesis-11": {"rec3": "everywhere", "rec4": [27]}}
 		}
 	}`, string(document))
 }
