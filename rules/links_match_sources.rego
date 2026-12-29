@@ -21,7 +21,10 @@ problem contains sprintf("%s: %s: no source gives %s", [name, field, link]) if {
 compared[[chapter, kind, name, field]] := {"written": written, "given": given} if {
 	some kind, fields in link_kinds
 	some name, entry in data.docs.decisions[chapter][kind]
-	records := [data.docs.briefs[_].brief.theographic[_][id].fields | some id in as_list(entry.theographic_id)]
+	records := array.concat(
+		[data.docs.briefs[_].brief.theographic[_][id].fields | some id in as_list(entry.theographic_id)],
+		[record | record := data.docs.briefs[_].brief.tipnr[entry.tipnr_id]],
+	)
 	count(records) > 0
 	some field, kinds in fields
 	source_fields[field]
@@ -29,14 +32,26 @@ compared[[chapter, kind, name, field]] := {"written": written, "given": given} i
 	given := {link |
 		some record in records
 		some source_field in source_fields[field]
-		some id in as_list(record[source_field])
+		some linked in as_list(record[source_field])
 		some linked_kind in kinds
-		some link in links_to[[linked_kind, id]]
+		some link in links_to[[linked_kind, id_of(linked)]]
 	}
 }
 
-# What Theographic calls each field.
+# Theographic links to an ID, and TIPNR to an entry with one.
+id_of(linked) := linked if is_string(linked)
+
+id_of(linked) := linked.id if is_object(linked)
+
+# What the sources call each field.
 source_fields := {
+	"father": ["father", "fathers"],
+	"mother": ["mother", "mothers"],
+	"spouse": ["partners"],
+	"sibling": ["siblings", "half_siblings_same_father", "half_siblings_same_mother"],
+	"place_of_birth": ["birth_place"],
+	"place_of_death": ["death_place"],
+	"member_of": ["member_of"],
 	"location": ["locations"],
 	"participant": ["participants", "groups"],
 	"part_of": ["part_of"],
@@ -47,5 +62,6 @@ source_fields := {
 links_to[[kind, id]] contains sprintf("[[%s]]", [file_name(name)]) if {
 	some kind in ["people", "places", "groups", "events", "periods"]
 	some name, entry in data.docs.decisions[_][kind]
-	some id in as_list(entry.theographic_id)
+	some field in ["theographic_id", "tipnr_id"]
+	some id in as_list(entry[field])
 }
