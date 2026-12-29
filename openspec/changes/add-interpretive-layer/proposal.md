@@ -80,7 +80,7 @@ and not the claim that links them.
    | search  | none                            | agent, in the fetched works      |
    | confirm | none                            | you choose which matches to add  |
    | decide  | `docs/decisions/<chapter>.yaml` | `docs/claims/<claim>.yaml`       |
-   | write   | `just write <chapter>`          | `just write-claims <claim>`      |
+   | write   | `just write`                    | `just write-claims <claim>`      |
    | check   | `just check`                    | `just check`                     |
    | report  | `docs/reports/<chapter>.md`     | `docs/claims/reports/<claim>.md` |
    | review  | you, uncommitted                | you, uncommitted                 |

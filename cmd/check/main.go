@@ -22,7 +22,8 @@ import (
 var errUsage = errors.New("usage: check")
 
 func main() {
-	if err := run(os.Args[1:], os.Stdout, os.DirFS("vault"), os.DirFS("docs/decisions")); err != nil {
+	err := run(os.Args[1:], os.Stdout, os.DirFS("vault"), os.DirFS("docs/decisions"))
+	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}

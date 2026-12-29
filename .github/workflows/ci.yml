@@ -27,9 +27,7 @@ jobs:
       - run: just check
       - name: Check that the notes match the decisions
         run: |
-          for file in docs/decisions/*.yaml; do
-            just write "$(basename "$file" .yaml)"
-          done
+          just write
           git add vault
           git diff --cached --exit-code vault
       - run: just lint

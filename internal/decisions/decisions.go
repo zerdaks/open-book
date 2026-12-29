@@ -52,6 +52,11 @@ func Load(folder fs.FS) (*Decisions, error) {
 			continue
 		}
 
+		chapter, err := bible.ParseChapter(strings.TrimSuffix(file, ".yaml"))
+		if err != nil {
+			return nil, fmt.Errorf("%s: %w", file, err)
+		}
+
 		data, err := fs.ReadFile(folder, file)
 		if err != nil {
 			return nil, fmt.Errorf("reading decisions: %w", err)
@@ -62,7 +67,7 @@ func Load(folder fs.FS) (*Decisions, error) {
 			return nil, fmt.Errorf("%s: %w", file, err)
 		}
 
-		all.add(strings.TrimSuffix(file, ".yaml"), loaded)
+		all.add(chapter.String(), loaded)
 	}
 
 	return all, nil

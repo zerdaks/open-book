@@ -15,7 +15,7 @@ The agent imports one chapter at a time. For Genesis 12, from the repository roo
    every entity involved.
 3. Record the decisions in `docs/decisions/genesis-12.yaml` (see
    [The decisions file](#the-decisions-file)).
-4. `just write genesis-12` writes the chapter's notes into the vault, and lists what the
+4. `just write` writes every chapter's notes into the vault, and lists what the
    sources say that no decision covers. Decide each item, or report it as a conflict,
    and run it again until only conflicts are left. It also lists the family facts
    that only one source gives, to settle, and the facts left blank, for the report's gaps.

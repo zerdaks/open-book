@@ -84,11 +84,11 @@ import chapter:
     echo "{{RED}}{{BOLD}}Gathering {{chapter}}...{{RESET}}"
     go run ./cmd/import {{chapter}}
 
-# Write one chapter's notes, such as genesis-12, from docs/briefs and docs/decisions
+# Write every chapter's notes from docs/briefs and docs/decisions
 [group('vault')]
-write chapter: check
-    echo "{{RED}}{{BOLD}}Writing {{chapter}}...{{RESET}}"
-    go run ./cmd/write {{chapter}}
+write: check
+    echo "{{RED}}{{BOLD}}Writing the notes...{{RESET}}"
+    go run ./cmd/write
 
 # Check the vault, the decisions and the field mappings
 [group('vault')]
