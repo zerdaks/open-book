@@ -26,8 +26,9 @@ one that is clearly wrong.
 Add an entry for every named person, place and event the sources link to, even if the
 chapter doesn't name it.
 
-Give everything its Wikidata ID, if it has one. If the sources lack something in the
-chapter, and no other entry covers it, add it with only that ID.
+Give everything its Wikidata ID, if it has one. If the chapter names or describes
+something the sources lack, and no other entry covers it, add it with only that ID. A
+passing mention, such as the flood in Genesis 11:10, doesn't count.
 
 Use the site OpenBible scores highest.
 
