@@ -24,7 +24,7 @@ func TestSave(t *testing.T) {
 				},
 				Places:        Places{Theographic: []string{"recUr"}, OpenBible: []string{"a6cf75c"}},
 				Events:        []string{"recLifetime"},
-				RelatedVerses: []source.CrossReference{{From: "Gen.11.28", ToFirst: "Acts.7.2", ToLast: "Acts.7.4", Votes: 0}},
+				RelatedVerses: []RelatedVerse{{Link: "[[acts-7#^v2|Acts 7:2–4]]", Score: 0}},
 			},
 			{Number: "29"},
 		},
@@ -72,10 +72,8 @@ func TestSave(t *testing.T) {
       events:
         - recLifetime
       related_verses:
-        - from: Gen.11.28
-          to_first: Acts.7.2
-          to_last: Acts.7.4
-          votes: 0
+        - link: '[[acts-7#^v2|Acts 7:2–4]]'
+          score: 0
     - number: "29"
       text: ""
   theographic:

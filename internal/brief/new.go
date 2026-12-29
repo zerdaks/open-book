@@ -29,6 +29,7 @@ func New(all *sources.Sources, chapter bible.Chapter) Brief {
 
 func newVerses(all *sources.Sources, chapter bible.Chapter) []Verse {
 	tipnr, theographic, ancientPlaces := tipnrNames(all), theographicVerses(all), ancientPlaceIDs(all)
+	positions := versePositions(all)
 
 	var verses []Verse
 
@@ -46,7 +47,7 @@ func newVerses(all *sources.Sources, chapter bible.Chapter) []Verse {
 			Names:         Names{TIPNR: tipnr[id], Theographic: slices.Concat(named.People, named.Groups)},
 			Places:        Places{Theographic: named.Places, OpenBible: ancientPlaces[id]},
 			Events:        named.Events,
-			RelatedVerses: all.CrossReferences[id],
+			RelatedVerses: newRelatedVerses(all, positions, all.CrossReferences[id]),
 		})
 	}
 
@@ -159,7 +160,7 @@ func verseLinks(all *sources.Sources, ids []string) []string {
 
 	links := make([]string, 0, len(ranges))
 	for _, verses := range ranges {
-		links = append(links, verseLink(verses))
+		links = append(links, verseLink(verses[0], verses[len(verses)-1]))
 	}
 
 	return links
@@ -193,17 +194,72 @@ func verseRanges(all *sources.Sources, ids []string) [][]source.Verse {
 	return ranges
 }
 
-// verseLink returns "[[genesis-11#^v26|Genesis 11:26–27]]".
-func verseLink(together []source.Verse) string {
-	first, last := together[0], together[len(together)-1]
-	chapter := first.Chapter
+// verseLink returns "[[genesis-11#^v26|Genesis 11:26–27]]". The last verse can be the first, or
+// in a later chapter or book.
+func verseLink(first, last source.Verse) string {
+	text := verseName(first)
 
-	text := fmt.Sprintf("%s %d:%s", chapter.Book.Name, chapter.Number, first.Number)
-	if last.Number != first.Number {
+	switch {
+	case last == first:
+	case last.Chapter == first.Chapter:
 		text += "–" + last.Number
+	case last.Chapter.Book == first.Chapter.Book:
+		text += fmt.Sprintf("–%d:%s", last.Chapter.Number, last.Number)
+	default:
+		text += "–" + verseName(last)
 	}
 
-	return fmt.Sprintf("[[%s#^v%s|%s]]", chapter, first.Number, text)
+	return fmt.Sprintf("[[%s#^v%s|%s]]", first.Chapter, first.Number, text)
+}
+
+// verseName returns "Genesis 11:26".
+func verseName(verse source.Verse) string {
+	return fmt.Sprintf("%s %d:%s", verse.Chapter.Book.Name, verse.Chapter.Number, verse.Number)
+}
+
+// relatedRange holds the positions of a cross-reference's verses in the Bible.
+type relatedRange struct {
+	first, last, score int
+}
+
+func newRelatedVerses(
+	all *sources.Sources,
+	positions map[string]int,
+	references []source.CrossReference,
+) []RelatedVerse {
+	if len(references) == 0 {
+		return nil
+	}
+
+	ranges := make([]relatedRange, 0, len(references))
+	for _, reference := range references {
+		ranges = append(ranges, relatedRange{positions[reference.ToFirst], positions[reference.ToLast], reference.Votes})
+	}
+
+	slices.SortFunc(ranges, compareRelated)
+
+	related := make([]RelatedVerse, 0, len(ranges))
+	for _, verses := range ranges {
+		link := verseLink(all.BibleText[verses.first], all.BibleText[verses.last])
+		related = append(related, RelatedVerse{Link: link, Score: verses.score})
+	}
+
+	return related
+}
+
+// compareRelated puts the highest score first, then follows the Bible's order.
+func compareRelated(a, b relatedRange) int {
+	return cmp.Or(cmp.Compare(b.score, a.score), cmp.Compare(a.first, b.first), cmp.Compare(a.last, b.last))
+}
+
+// versePositions returns the position of each verse, such as "Gen.11.26", in the Bible.
+func versePositions(all *sources.Sources) map[string]int {
+	positions := make(map[string]int, len(all.BibleText))
+	for i, verse := range all.BibleText {
+		positions[osisRef(verse)] = i
+	}
+
+	return positions
 }
 
 // osisRef returns "Gen.11.26".

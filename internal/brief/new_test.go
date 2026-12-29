@@ -45,11 +45,6 @@ func TestNew(t *testing.T) {
 	linkedPlagues := recPlagues
 	linkedPlagues.Fields.Verses = []string{"[[exodus-7#^v10|Exodus 7:10]]"}
 
-	related := []source.CrossReference{
-		{From: "Exod.7.10", ToFirst: "Exod.4.3", ToLast: "Exod.4.3", Votes: 5},
-		{From: "Exod.7.10", ToFirst: "Exod.7.9", ToLast: "Exod.7.9", Votes: 8},
-	}
-
 	all := &sources.Sources{
 		BibleText: []source.Verse{
 			{Chapter: exodus7, Number: "10", Text: "Aaron threw his staff down"},
@@ -87,8 +82,11 @@ func TestNew(t *testing.T) {
 		AncientPlaces: map[string]source.AncientPlace{"a1": egypt, "a2": goshen, "a3": {ID: "a3"}},
 		ModernPlaces:  map[string]source.ModernPlace{"m1": {ID: "m1"}, "m2": {ID: "m2"}},
 		CrossReferences: map[string][]source.CrossReference{
-			"Exod.7.10": related,
-			"Exod.8.5":  {{From: "Exod.8.5", ToFirst: "Exod.7.19", ToLast: "Exod.7.19"}},
+			"Exod.7.10": {
+				{From: "Exod.7.10", ToFirst: "Exod.7.11", ToLast: "Exod.7.11", Votes: 5},
+				{From: "Exod.7.10", ToFirst: "Exod.8.5", ToLast: "Exod.8.5", Votes: 8},
+			},
+			"Exod.8.5": {{From: "Exod.8.5", ToFirst: "Exod.7.19", ToLast: "Exod.7.19"}},
 		},
 	}
 
@@ -105,9 +103,12 @@ func TestNew(t *testing.T) {
 					},
 					Theographic: []string{"recAaron", "recNation"},
 				},
-				Places:        Places{Theographic: []string{"recEgypt"}},
-				Events:        []string{"recPlagues"},
-				RelatedVerses: related, // in the source's order, not by votes
+				Places: Places{Theographic: []string{"recEgypt"}},
+				Events: []string{"recPlagues"},
+				RelatedVerses: []RelatedVerse{
+					{Link: "[[exodus-8#^v5|Exodus 8:5]]", Score: 8},
+					{Link: "[[exodus-7#^v11|Exodus 7:11]]", Score: 5},
+				},
 			},
 			{
 				Number: "11",
@@ -195,4 +196,43 @@ func TestVerseLinks(t *testing.T) {
 		"[[genesis-12#^v1|Genesis 12:1–2]]",
 	}, verseLinks(all, []string{"rec2", "rec32", "rec27", "rec1", "rec26"}))
 	assert.Empty(t, verseLinks(all, nil))
+}
+
+func TestNewRelatedVerses(t *testing.T) {
+	var all sources.Sources
+
+	for _, chapter := range []struct {
+		name    string
+		numbers []string
+	}{
+		{"genesis-11", []string{"31", "32"}},
+		{"genesis-12", []string{"1"}},
+		{"isaiah-41", []string{"6", "7"}},
+		{"ephesians-6", []string{"23"}},
+		{"philippians-1", []string{"2"}},
+	} {
+		parsed, err := bible.ParseChapter(chapter.name)
+		require.NoError(t, err)
+
+		for _, number := range chapter.numbers {
+			all.BibleText = append(all.BibleText, source.Verse{Chapter: parsed, Number: number})
+		}
+	}
+
+	assert.Equal(t, []RelatedVerse{
+		{Link: "[[isaiah-41#^v6|Isaiah 41:6–7]]", Score: 9},
+		{Link: "[[genesis-11#^v32|Genesis 11:32]]", Score: 3}, // the same score, so in the Bible's order
+		{Link: "[[genesis-11#^v32|Genesis 11:32–12:1]]", Score: 3},
+		{Link: "[[isaiah-41#^v7|Isaiah 41:7]]", Score: 3},
+		{Link: "[[ephesians-6#^v23|Ephesians 6:23–Philippians 1:2]]", Score: 0},
+		{Link: "[[genesis-12#^v1|Genesis 12:1]]", Score: -2},
+	}, newRelatedVerses(&all, versePositions(&all), []source.CrossReference{
+		{ToFirst: "Gen.12.1", ToLast: "Gen.12.1", Votes: -2},
+		{ToFirst: "Isa.41.7", ToLast: "Isa.41.7", Votes: 3},
+		{ToFirst: "Eph.6.23", ToLast: "Phil.1.2", Votes: 0},
+		{ToFirst: "Gen.11.32", ToLast: "Gen.12.1", Votes: 3},
+		{ToFirst: "Isa.41.6", ToLast: "Isa.41.7", Votes: 9},
+		{ToFirst: "Gen.11.32", ToLast: "Gen.11.32", Votes: 3},
+	}))
+	assert.Empty(t, newRelatedVerses(&all, nil, nil))
 }
