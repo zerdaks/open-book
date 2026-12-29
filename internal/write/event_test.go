@@ -13,6 +13,7 @@ import (
 	"github.com/zerdaks/open-book/internal/decisions"
 	"github.com/zerdaks/open-book/internal/model"
 	"github.com/zerdaks/open-book/internal/source"
+	"github.com/zerdaks/open-book/internal/write/mappings"
 )
 
 func TestNewEvents(t *testing.T) {
@@ -50,7 +51,7 @@ func TestNewEvents_NotInTheographic(t *testing.T) {
 func TestEventMapping(t *testing.T) {
 	const birth = "recXveJRjCtPNMLqs"
 
-	mappings, err := LoadMappings(os.DirFS("mappings"))
+	allMappings, err := mappings.Load(os.DirFS("mappings"))
 	require.NoError(t, err)
 
 	allDecisions, err := decisions.Load(os.DirFS("../../docs/decisions"))
@@ -67,7 +68,7 @@ func TestEventMapping(t *testing.T) {
 
 	ids := map[string][]string{"name": {"Birth of Abraham"}, "theographic_id": {birth}}
 
-	fields, err := mapFields(document, ids, mappings.Event)
+	fields, err := mapFields(document, ids, allMappings.Event)
 	require.NoError(t, err)
 	assert.JSONEq(t, `{
 		"aliases": ["Birth of Abraham"],
@@ -83,7 +84,7 @@ func TestEventMapping(t *testing.T) {
 }
 
 func TestEventMapping_NotInTheographic(t *testing.T) {
-	mappings, err := LoadMappings(os.DirFS("mappings"))
+	allMappings, err := mappings.Load(os.DirFS("mappings"))
 	require.NoError(t, err)
 
 	document, err := newDocument(brief.Brief{}, &decisions.Decisions{Events: map[string]decision.Event{
@@ -95,7 +96,7 @@ func TestEventMapping_NotInTheographic(t *testing.T) {
 	}})
 	require.NoError(t, err)
 
-	fields, err := mapFields(document, map[string][]string{"name": {"Covenant of the pieces"}, "theographic_id": nil}, mappings.Event)
+	fields, err := mapFields(document, map[string][]string{"name": {"Covenant of the pieces"}, "theographic_id": nil}, allMappings.Event)
 	require.NoError(t, err)
 	assert.JSONEq(t, `{
 		"aliases": ["Covenant of the pieces"],

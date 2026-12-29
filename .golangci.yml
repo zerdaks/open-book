@@ -39,7 +39,7 @@ linters:
     depguard:
       rules:
         base: # standard library, and the module's own internal packages
-          files: ["$all", "!**/internal/model/*.go", "!**/internal/notes/*.go", "!**/internal/pages/*.go", "!**/internal/brief/*.go", "!**/internal/decision/*.go", "!**/internal/decisions/*.go", "!**/internal/source/inconsistencies.go", "!**/internal/write/mapper.go", "!**/internal/write/document.go", "!**/internal/write/mappings.go", "!**/internal/write/group.go", "!**/internal/write/event.go", "!**/internal/write/period.go", "!**/internal/write/chapter.go", "!**/cmd/**/*.go", "!$test"]
+          files: ["$all", "!**/internal/model/*.go", "!**/internal/notes/*.go", "!**/internal/pages/*.go", "!**/internal/brief/*.go", "!**/internal/decision/*.go", "!**/internal/decisions/*.go", "!**/internal/source/inconsistencies.go", "!**/internal/write/mapper.go", "!**/internal/write/document.go", "!**/internal/write/mappings/mappings.go", "!**/internal/write/group.go", "!**/internal/write/event.go", "!**/internal/write/period.go", "!**/internal/write/chapter.go", "!**/cmd/**/*.go", "!$test"]
           allow: [$gostd, github.com/zerdaks/open-book/internal]
         inconsistencies: # reads inconsistencies.yaml
           files: ["**/internal/source/inconsistencies.go"]
@@ -69,7 +69,7 @@ linters:
           files: ["**/internal/write/document.go"]
           allow: [$gostd, go.yaml.in/yaml/v3, github.com/zerdaks/open-book/internal/brief, github.com/zerdaks/open-book/internal/decisions]
         notes-from-mappings: # reads the mappings, and loads what they find into notes, both as YAML
-          files: ["**/internal/write/mappings.go", "**/internal/write/group.go", "**/internal/write/event.go", "**/internal/write/period.go", "**/internal/write/chapter.go"]
+          files: ["**/internal/write/mappings/mappings.go", "**/internal/write/group.go", "**/internal/write/event.go", "**/internal/write/period.go", "**/internal/write/chapter.go"]
           allow: [$gostd, go.yaml.in/yaml/v3, github.com/zerdaks/open-book/internal]
         cmd:
           files: ["**/cmd/**/*.go", "!**/cmd/ruledata/*.go", "!$test"]
