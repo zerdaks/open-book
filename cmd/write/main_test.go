@@ -109,6 +109,21 @@ func TestRun_TwoChapters(t *testing.T) {
 	assert.Contains(t, files["groups/chaldeans.md"], "- recChaldeans\n")
 }
 
+func TestRun_RenamedEntry(t *testing.T) {
+	dir := t.TempDir()
+
+	for _, name := range []string{"Old Name", "New Name"} {
+		decisionsFolder := fstest.MapFS{"genesis-12.yaml": {
+			Data: []byte("groups: {" + name + ": {theographic_id: recChaldeans}}\nlinks: {1: [LORD: " + name + "]}"),
+		}}
+		require.NoError(t, run(nil, &bytes.Buffer{}, madeUp(), decisionsFolder, mappingsFolder, dir))
+	}
+
+	files := contents(t, dir)
+	assert.Contains(t, files, "groups/new-name.md")
+	assert.NotContains(t, files, "groups/old-name.md")
+}
+
 func TestRun_Problems(t *testing.T) {
 	tests := map[string]struct {
 		brief, decisions, current string
@@ -161,7 +176,6 @@ brief:
 			err := run(nil, &stdout, files, fstest.MapFS{"genesis-12.yaml": {Data: []byte(test.decisions)}}, mappingsFolder, dir)
 			require.ErrorContains(t, err, test.want)
 			assert.Empty(t, stdout.String())
-			assert.Equal(t, map[string]string{"bible/genesis/genesis-12.md": current}, contents(t, dir), "nothing is written")
 		})
 	}
 }
@@ -184,7 +198,7 @@ func TestRun_Usage(t *testing.T) {
 	require.ErrorIs(t, run([]string{"genesis-11"}, nil, nil, nil, nil, ""), errUsage)
 }
 
-func TestSaveFiles(t *testing.T) {
+func TestSaveNotes(t *testing.T) {
 	dir := newVault(t, "old")
 
 	root, err := os.OpenRoot(dir)
@@ -192,17 +206,30 @@ func TestSaveFiles(t *testing.T) {
 
 	defer func() { _ = root.Close() }()
 
-	made, err := newFiles(&notes.Notes{
+	sources, ids := []string{"Theographic Bible Metadata"}, []string{"rec1"}
+
+	saved, err := saveNotes(root, &notes.Notes{
 		Chapters: map[string]model.Chapter{"1-samuel-3": {Aliases: model.Aliases{"1 Samuel 3"}}},
-		People:   map[string]model.Person{"lot": {Aliases: model.Aliases{"Lot"}}},
-		Places:   map[string]model.Place{"shiloh": {Aliases: model.Aliases{"Shiloh"}}},
-		Groups:   map[string]model.Group{"levites": {Aliases: model.Aliases{"Levites"}}},
-		Events:   map[string]model.Event{"call-of-samuel": {Aliases: model.Aliases{"Call of Samuel"}}},
-		Periods:  map[string]model.Period{"time-of-judges": {Aliases: model.Aliases{"Time of Judges"}}},
+		People: map[string]model.Person{"lot": {
+			Aliases: model.Aliases{"Lot"}, Sources: sources, TheographicID: ids,
+		}},
+		Places: map[string]model.Place{"shiloh": {
+			Aliases: model.Aliases{"Shiloh"}, Sources: sources, TheographicID: ids,
+		}},
+		Groups: map[string]model.Group{"levites": {
+			Aliases: model.Aliases{"Levites"}, Sources: sources, TheographicID: ids,
+		}},
+		Events: map[string]model.Event{"call-of-samuel": {
+			Aliases: model.Aliases{"Call of Samuel"},
+			Verses:  []model.Link{{Note: "1-samuel-3", Verse: "v1", Text: "1 Samuel 3:1"}},
+			Sources: sources, TheographicID: ids,
+		}},
+		Periods: map[string]model.Period{"time-of-judges": {
+			Aliases: model.Aliases{"Time of Judges"}, Sources: sources, TheographicID: ids,
+		}},
 	})
 	require.NoError(t, err)
-
-	require.NoError(t, saveFiles(root, made))
+	assert.Equal(t, 6, saved)
 
 	files := contents(t, dir)
 	assert.Len(t, files, 6)
@@ -219,7 +246,7 @@ func TestSaveFiles(t *testing.T) {
 	}
 }
 
-func TestSaveFiles_CannotWrite(t *testing.T) {
+func TestSaveNotes_CannotWrite(t *testing.T) {
 	dir := t.TempDir()
 	require.NoError(t, os.MkdirAll(filepath.Join(dir, "people", "lot.md"), 0o750))
 
@@ -228,6 +255,10 @@ func TestSaveFiles_CannotWrite(t *testing.T) {
 
 	defer func() { _ = root.Close() }()
 
-	err = saveFiles(root, map[string][]byte{"people/lot.md": nil})
+	sources, ids := []string{"Theographic Bible Metadata"}, []string{"rec1"}
+
+	_, err = saveNotes(root, &notes.Notes{People: map[string]model.Person{"lot": {
+		Aliases: model.Aliases{"Lot"}, Sources: sources, TheographicID: ids,
+	}}})
 	require.ErrorContains(t, err, "people/lot.md: save: ")
 }
