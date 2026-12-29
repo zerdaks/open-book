@@ -1,0 +1,37 @@
+# The form of docs/highlights.yaml, which `just write` checks it against. It is empty if
+# nothing is highlighted.
+#
+# It looks like this:
+#
+#   - chapter: genesis-11               # the name of the chapter's note
+#     verses:
+#       - verse: 4
+#         highlights:
+#           - a city with a tower       # exactly as it is in the verse
+$schema: https://json-schema.org/draft/2020-12/schema
+type: [array, "null"]
+items:
+  type: object
+  additionalProperties: false
+  required: [chapter, verses]
+  properties:
+    chapter:
+      type: string
+    verses:
+      type: array
+      minItems: 1
+      items:
+        type: object
+        additionalProperties: false
+        required: [verse, highlights]
+        properties:
+          verse:
+            type: integer
+            minimum: 1
+          highlights:
+            type: array
+            minItems: 1
+            uniqueItems: true
+            items:
+              type: string
+              pattern: \S

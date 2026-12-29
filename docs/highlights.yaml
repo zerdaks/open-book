@@ -1,0 +1,6 @@
+# The text to highlight in each verse, exactly as it is in the verse.
+- chapter: genesis-11
+  verses:
+    - verse: 4
+      highlights:
+        - “Come,” they said, “let us build for ourselves a city with a tower that reaches to the heavens, that we may make a name for ourselves and not be scattered over the face of all the earth.”
