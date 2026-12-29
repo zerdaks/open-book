@@ -19,18 +19,15 @@ Write only to `docs/decisions/` and `docs/chapters.md`.
 5. Show the new lines.
 6. Leave everything uncommitted.
 
-Take facts from the brief alone, not from your own knowledge. If a source is unsure of a
-person's link, or another source or the verse disagrees with it, list the link in
-`uncertain`. If a source is wrong, leave the fact out and list its field in `leave_out`.
+Take facts from the brief alone, not from your own knowledge. List a doubtful link in
+`uncertain`, and leave out a wrong one.
 
-Give everything its Wikidata ID, such as Q9181 for Abraham, if it has one. Look it up
-online.
+Give everything its Wikidata ID, if it has one. If the sources lack something in the
+chapter, add it with only that ID.
 
-Use the site OpenBible scores highest. If that one has no location, such as Nod's, list
-`site` in `leave_out`.
+Use the site OpenBible scores highest.
 
 Name an entry by its best-known name, such as Abraham, not Abram. If it needs a qualifier,
 use the shortest that tells it apart, such as Haran (city).
 
-Link every use of a name, but not words like "he" or "his wife". Link Jesus by name only,
-not by a title, such as "the Lord".
+Link every use of a name.
