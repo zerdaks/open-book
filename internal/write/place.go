@@ -10,7 +10,12 @@ import (
 	"github.com/zerdaks/open-book/internal/model"
 )
 
-func newPlaces(document []byte, placeMapping map[string][]string, allDecisions *decisions.Decisions, chapter bible.Chapter) (map[string]model.Place, error) {
+func newPlaces(
+	document []byte,
+	placeMapping map[string][]string,
+	allDecisions *decisions.Decisions,
+	chapter bible.Chapter,
+) (map[string]model.Place, error) {
 	places := map[string]model.Place{}
 
 	for name, place := range allDecisions.PlacesIn(chapter) {

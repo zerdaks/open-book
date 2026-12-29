@@ -10,7 +10,12 @@ import (
 	"github.com/zerdaks/open-book/internal/model"
 )
 
-func newPeople(document []byte, personMapping map[string][]string, allDecisions *decisions.Decisions, chapter bible.Chapter) (map[string]model.Person, error) {
+func newPeople(
+	document []byte,
+	personMapping map[string][]string,
+	allDecisions *decisions.Decisions,
+	chapter bible.Chapter,
+) (map[string]model.Person, error) {
 	people := map[string]model.Person{}
 
 	for name, person := range allDecisions.PeopleIn(chapter) {

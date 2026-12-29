@@ -28,7 +28,11 @@ func TestNewEvents(t *testing.T) {
 		"Tower of Babel":         {TheographicID: []string{"recBabel"}},
 	}}
 
-	events, err := newEvents([]byte(`{"names": {"The beginning": "Q1"}}`), map[string][]string{"wikidata": {"names.{name}"}}, inChapter, allDecisions, chapter)
+	events, err := newEvents(
+		[]byte(`{"names": {"The beginning": "Q1"}}`),
+		map[string][]string{"wikidata": {"names.{name}"}},
+		inChapter, allDecisions, chapter,
+	)
 	require.NoError(t, err)
 	assert.Equal(t, map[string]model.Event{
 		"creation-of-all-things": {},
@@ -96,7 +100,9 @@ func TestEventMapping_NotInTheographic(t *testing.T) {
 	}})
 	require.NoError(t, err)
 
-	fields, err := mapFields(document, map[string][]string{"name": {"Covenant of the pieces"}, "theographic_id": nil}, allMappings.Event)
+	ids := map[string][]string{"name": {"Covenant of the pieces"}, "theographic_id": nil}
+
+	fields, err := mapFields(document, ids, allMappings.Event)
 	require.NoError(t, err)
 	assert.JSONEq(t, `{
 		"aliases": ["Covenant of the pieces"],
