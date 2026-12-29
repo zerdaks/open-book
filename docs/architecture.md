@@ -15,7 +15,7 @@ flowchart TD
 
     I(Inconsistencies) -->|just import| B
     M(Field mappings) -->|just write| D
-    H(Highlights<br/>vault/bible) -->|just write| D
+    H(Highlights<br/>docs/highlights.yaml) -->|just write| D
 
     classDef artifact fill:#f5efe0,stroke:#b59f6b,color:#4a3f1f
     classDef input fill:#dbeafe,stroke:#3b82f6,color:#1e3a8a
@@ -59,6 +59,7 @@ flowchart TD
 | ----------------------------------------------------------- | -------------- | ----------------------------------------------- |
 | `docs/briefs/*.yaml`                                        | `just import`  | Go struct                                       |
 | `docs/decisions/*.yaml`                                     | `/add-chapter` | JSON Schema, Go struct, OPA rules               |
+| `docs/highlights.yaml`                                      | by hand        | JSON Schema, Go struct, go-playground/validator |
 | `docs/chapters.md`                                          | `/add-chapter` | -                                               |
 | `docs/borders.md`                                           | `/add-borders` | -                                               |
 | `vault/borders/*.md`                                        | `/add-borders` | JSON Schema, Go struct, OPA rules               |

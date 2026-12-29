@@ -84,7 +84,7 @@ import chapter:
     echo "{{RED}}{{BOLD}}Gathering {{chapter}}...{{RESET}}"
     go run ./cmd/import {{chapter}}
 
-# Write every chapter's notes from docs/briefs and docs/decisions
+# Write every chapter's notes from docs/briefs, docs/decisions and docs/highlights.yaml
 [group('vault')]
 write: check
     echo "{{RED}}{{BOLD}}Writing the notes...{{RESET}}"
