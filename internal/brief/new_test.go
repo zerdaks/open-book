@@ -90,6 +90,8 @@ func TestNew(t *testing.T) {
 		},
 	}
 
+	made, err := New(all, exodus7)
+	require.NoError(t, err)
 	assert.Equal(t, Brief{
 		Chapter: "Exodus 7",
 		Verses: []Verse{
@@ -145,7 +147,7 @@ func TestNew(t *testing.T) {
 			"recExodus":    "Exodus",
 			"recMosesLife": "Lifetime of Moses",
 		},
-	}, New(all, exodus7))
+	}, made)
 }
 
 func TestNewTheographic_OtherNames(t *testing.T) {
@@ -219,6 +221,15 @@ func TestNewRelatedVerses(t *testing.T) {
 		}
 	}
 
+	related, err := newRelatedVerses(&all, versePositions(&all), []source.CrossReference{
+		{ToFirst: "Gen.12.1", ToLast: "Gen.12.1", Votes: -2},
+		{ToFirst: "Isa.41.7", ToLast: "Isa.41.7", Votes: 3},
+		{ToFirst: "Eph.6.23", ToLast: "Phil.1.2", Votes: 0},
+		{ToFirst: "Gen.11.32", ToLast: "Gen.12.1", Votes: 3},
+		{ToFirst: "Isa.41.6", ToLast: "Isa.41.7", Votes: 9},
+		{ToFirst: "Gen.11.32", ToLast: "Gen.11.32", Votes: 3},
+	})
+	require.NoError(t, err)
 	assert.Equal(t, []RelatedVerse{
 		{Link: "[[isaiah-41#^v6|Isaiah 41:6–7]]", Score: 9},
 		{Link: "[[genesis-11#^v32|Genesis 11:32]]", Score: 3}, // the same score, so in the Bible's order
@@ -226,13 +237,17 @@ func TestNewRelatedVerses(t *testing.T) {
 		{Link: "[[isaiah-41#^v7|Isaiah 41:7]]", Score: 3},
 		{Link: "[[ephesians-6#^v23|Ephesians 6:23–Philippians 1:2]]", Score: 0},
 		{Link: "[[genesis-12#^v1|Genesis 12:1]]", Score: -2},
-	}, newRelatedVerses(&all, versePositions(&all), []source.CrossReference{
-		{ToFirst: "Gen.12.1", ToLast: "Gen.12.1", Votes: -2},
-		{ToFirst: "Isa.41.7", ToLast: "Isa.41.7", Votes: 3},
-		{ToFirst: "Eph.6.23", ToLast: "Phil.1.2", Votes: 0},
-		{ToFirst: "Gen.11.32", ToLast: "Gen.12.1", Votes: 3},
-		{ToFirst: "Isa.41.6", ToLast: "Isa.41.7", Votes: 9},
-		{ToFirst: "Gen.11.32", ToLast: "Gen.11.32", Votes: 3},
-	}))
-	assert.Empty(t, newRelatedVerses(&all, nil, nil))
+	}, related)
+}
+
+func TestNewRelatedVerses_NotInTheBibleText(t *testing.T) {
+	positions := map[string]int{"Gen.11.32": 0}
+
+	for name, reference := range map[string]source.CrossReference{
+		"the first verse": {ToFirst: "Gen.11.33", ToLast: "Gen.11.32"},
+		"the last verse":  {ToFirst: "Gen.11.32", ToLast: "Gen.11.33"},
+	} {
+		_, err := newRelatedVerses(nil, positions, []source.CrossReference{reference})
+		require.EqualError(t, err, "related verse not in the Bible text: Gen.11.33", name)
+	}
 }

@@ -13,8 +13,12 @@ import (
 )
 
 // New gathers what the sources say about a chapter.
-func New(all *sources.Sources, chapter bible.Chapter) Brief {
-	verses := newVerses(all, chapter)
+func New(all *sources.Sources, chapter bible.Chapter) (Brief, error) {
+	verses, err := newVerses(all, chapter)
+	if err != nil {
+		return Brief{}, err
+	}
+
 	theographic := newTheographic(all, verses)
 
 	return Brief{
@@ -24,10 +28,10 @@ func New(all *sources.Sources, chapter bible.Chapter) Brief {
 		TIPNR:       newTIPNREntries(all, verses),
 		OpenBible:   newOpenBible(all, verses),
 		Names:       newNames(all, theographic),
-	}
+	}, nil
 }
 
-func newVerses(all *sources.Sources, chapter bible.Chapter) []Verse {
+func newVerses(all *sources.Sources, chapter bible.Chapter) ([]Verse, error) {
 	tipnr, theographic, ancientPlaces := tipnrNames(all), theographicVerses(all), ancientPlaceIDs(all)
 	positions := versePositions(all)
 
@@ -41,17 +45,22 @@ func newVerses(all *sources.Sources, chapter bible.Chapter) []Verse {
 		id := osisRef(verse)
 		named := theographic[id]
 
+		related, err := newRelatedVerses(all, positions, all.CrossReferences[id])
+		if err != nil {
+			return nil, fmt.Errorf("%s: %w", id, err)
+		}
+
 		verses = append(verses, Verse{
 			Number:        verse.Number,
 			Text:          verse.Text,
 			Names:         Names{TIPNR: tipnr[id], Theographic: slices.Concat(named.People, named.Groups)},
 			Places:        Places{Theographic: named.Places, OpenBible: ancientPlaces[id]},
 			Events:        named.Events,
-			RelatedVerses: newRelatedVerses(all, positions, all.CrossReferences[id]),
+			RelatedVerses: related,
 		})
 	}
 
-	return verses
+	return verses, nil
 }
 
 // tipnrNames returns the names that TIPNR gives for each verse, such as "Gen.11.26".
@@ -226,14 +235,24 @@ func newRelatedVerses(
 	all *sources.Sources,
 	positions map[string]int,
 	references []source.CrossReference,
-) []RelatedVerse {
+) ([]RelatedVerse, error) {
 	if len(references) == 0 {
-		return nil
+		return nil, nil
 	}
 
 	ranges := make([]relatedRange, 0, len(references))
 	for _, reference := range references {
-		ranges = append(ranges, relatedRange{positions[reference.ToFirst], positions[reference.ToLast], reference.Votes})
+		first, ok := positions[reference.ToFirst]
+		if !ok {
+			return nil, fmt.Errorf("related verse not in the Bible text: %s", reference.ToFirst)
+		}
+
+		last, ok := positions[reference.ToLast]
+		if !ok {
+			return nil, fmt.Errorf("related verse not in the Bible text: %s", reference.ToLast)
+		}
+
+		ranges = append(ranges, relatedRange{first, last, reference.Votes})
 	}
 
 	slices.SortFunc(ranges, compareRelated)
@@ -244,7 +263,7 @@ func newRelatedVerses(
 		related = append(related, RelatedVerse{Link: link, Score: verses.score})
 	}
 
-	return related
+	return related, nil
 }
 
 // compareRelated puts the highest score first, then follows the Bible's order.
