@@ -44,8 +44,9 @@ func TestGroupMapping(t *testing.T) {
 	allMappings, err := mappings.Load(os.DirFS("mappings"))
 	require.NoError(t, err)
 
-	allDecisions, err := decisions.Load(os.DirFS("../../docs/decisions"))
-	require.NoError(t, err)
+	allDecisions := &decisions.Decisions{Groups: map[string]decision.Group{
+		"Chaldeans": {TIPNRID: chaldea, Wikidata: "Q130293850"},
+	}}
 
 	// The Chaldeans' entry in TIPNR, without some of its forms.
 	document, err := newDocument(brief.Brief{TIPNR: map[string]brief.TIPNREntry{chaldea: {TIPNREntry: source.TIPNREntry{

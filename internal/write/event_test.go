@@ -58,8 +58,15 @@ func TestEventMapping(t *testing.T) {
 	allMappings, err := mappings.Load(os.DirFS("mappings"))
 	require.NoError(t, err)
 
-	allDecisions, err := decisions.Load(os.DirFS("../../docs/decisions"))
-	require.NoError(t, err)
+	allDecisions := &decisions.Decisions{Events: map[string]decision.Event{
+		"Birth of Abraham": {
+			TheographicID: []string{birth},
+			Participant:   []string{"[[abraham]]", "[[terah-son-of-nahor]]"},
+			Location:      []string{"[[ur-city]]"},
+			TimePeriod:    "[[lifetime-of-abraham]]",
+			Follows:       "[[birth-of-terah]]",
+		},
+	}}
 
 	document, err := newDocument(brief.Brief{Theographic: brief.Theographic{Events: map[string]source.TheographicEvent{
 		birth: {ID: birth, Fields: source.TheographicEventFields{

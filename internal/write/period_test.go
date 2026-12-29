@@ -41,8 +41,9 @@ func TestPeriodMapping(t *testing.T) {
 	allMappings, err := mappings.Load(os.DirFS("mappings"))
 	require.NoError(t, err)
 
-	allDecisions, err := decisions.Load(os.DirFS("../../docs/decisions"))
-	require.NoError(t, err)
+	allDecisions := &decisions.Decisions{Periods: map[string]decision.Period{
+		"Lifetime of Terah": {TheographicID: []string{lifetime}, Participant: []string{"[[terah-son-of-nahor]]"}},
+	}}
 
 	document, err := newDocument(brief.Brief{Theographic: brief.Theographic{Events: map[string]source.TheographicEvent{
 		lifetime: {ID: lifetime, Fields: source.TheographicEventFields{
