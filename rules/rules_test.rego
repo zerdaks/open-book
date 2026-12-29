@@ -64,6 +64,10 @@ cases := {
 		"decisions": [{"op": "replace", "path": "people/Lot/theographic_id", "value": "reccdFYIq50NyxNej"}],
 		"problem": "ID reccdFYIq50NyxNej is used by more than one entry: Abraham, Lot",
 	},
+	"verse_links": {
+		"decisions": [{"op": "add", "path": "events/Call of Abraham", "value": {"verses": ["[[genesis-11#^v50|Genesis 11:50]]"]}}],
+		"problem": "Call of Abraham: genesis-11 has no verse 50",
+	},
 	"verse_names: person": {
 		"decisions": [{"op": "replace", "path": "links/27", "value": []}],
 		"problem": "genesis-11: verse 27: Lot@Gen.11.27-2Pe is not linked or skipped",
