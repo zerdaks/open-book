@@ -48,6 +48,7 @@ $defs:
       - "Links to notes, where Wikidata links items."
     type: array
     minItems: 3
+    uniqueItems: true
     items:
       $ref: "#/$defs/item"
   time:
