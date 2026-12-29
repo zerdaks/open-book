@@ -101,7 +101,7 @@ func TestEventMapping_NotInTheographic(t *testing.T) {
 	document, err := newDocument(brief.Brief{}, &decisions.Decisions{Events: map[string]decision.Event{
 		"Covenant of the pieces": {
 			Verses:   []string{"[[genesis-15#^v7|Genesis 15:7–21]]"},
-			Wikidata: "Q2914214",
+			Wikidata: "Q5179022",
 		},
 	}})
 	require.NoError(t, err)
@@ -114,6 +114,6 @@ func TestEventMapping_NotInTheographic(t *testing.T) {
 		"aliases": ["Covenant of the pieces"],
 		"verses": ["[[genesis-15#^v7|Genesis 15:7–21]]"],
 		"sources": ["Wikidata"],
-		"wikidata": "Q2914214"
+		"wikidata": "Q5179022"
 	}`, string(fields))
 }
