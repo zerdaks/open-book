@@ -42,7 +42,7 @@ func NewPerson(all *notes.Notes, file string) Person {
 		Mother:       maybePersonLink(all, person, person.Mother, linkToPerson),
 		Spouses:      personLinks(all, person, person.Spouse, linkToPerson),
 		Siblings:     personLinks(all, person, all.Siblings(file), linkToPerson),
-		Children:     links(all, all.Children(file), linkToPerson),
+		Children:     childLinks(all, file),
 		PlaceOfBirth: maybePersonLink(all, person, person.PlaceOfBirth, linkToPlace),
 		PlaceOfDeath: maybePersonLink(all, person, person.PlaceOfDeath, linkToPlace),
 		MemberOf:     personLinks(all, person, person.MemberOf, linkToGroup),
@@ -71,6 +71,25 @@ func personLinks(all *notes.Notes, person model.Person, list []model.Link, to li
 	for i, link := range list {
 		made[i].Uncertain = person.IsUncertain(link)
 	}
+
+	return made
+}
+
+func childLinks(all *notes.Notes, parent string) []Link {
+	children := all.Children(parent)
+	made := make([]Link, 0, len(children)) // not nil
+
+	for _, child := range children {
+		made = append(made, linkToChild(all, parent, child))
+	}
+
+	return made
+}
+
+// linkToChild is uncertain if the child's note says the parent is.
+func linkToChild(all *notes.Notes, parent string, child model.Link) Link {
+	made := linkToPerson(all, child)
+	made.Uncertain = all.People[child.Note].IsUncertain(model.Link{Note: parent})
 
 	return made
 }

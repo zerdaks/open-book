@@ -88,3 +88,19 @@ func TestNewPerson(t *testing.T) {
 		Sources:    []string{"TIPNR"},
 	}, NewPerson(all, "terah"))
 }
+
+func TestNewPerson_UncertainChild(t *testing.T) {
+	naamah := model.Link{Note: "naamah"}
+	all := &notes.Notes{People: map[string]model.Person{
+		"naamah":   {Aliases: model.Aliases{"Naamah"}},
+		"shem":     {Aliases: model.Aliases{"Shem"}, Mother: naamah, Uncertain: []model.Link{naamah}},
+		"arphaxad": {Aliases: model.Aliases{"Arphaxad"}, Father: model.Link{Note: "shem"}},
+	}}
+
+	shem := Link{Name: "Shem", Href: "/people/shem/", Uncertain: true}
+	arphaxad := Link{Name: "Arphaxad", Href: "/people/arphaxad/"}
+
+	person := NewPerson(all, "naamah")
+	assert.Equal(t, []Link{shem}, person.Children)
+	assert.Equal(t, []Descendant{{shem, []Descendant{{arphaxad, []Descendant{}}}}}, person.FamilyTree.Descendants)
+}

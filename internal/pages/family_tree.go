@@ -18,7 +18,7 @@ func newFamilyTree(all *notes.Notes, file string) FamilyTree {
 
 	return FamilyTree{
 		Ancestors:   newAncestors(all, tree.Ancestors),
-		Descendants: newDescendants(all, tree.Descendants),
+		Descendants: newDescendants(all, file, tree.Descendants),
 	}
 }
 
@@ -34,13 +34,13 @@ func newAncestors(all *notes.Notes, list []notes.Ancestor) []Link {
 	return made
 }
 
-func newDescendants(all *notes.Notes, list []notes.Descendant) []Descendant {
+func newDescendants(all *notes.Notes, parent string, list []notes.Descendant) []Descendant {
 	made := make([]Descendant, 0, len(list)) // not nil
 
 	for _, descendant := range list {
 		made = append(made, Descendant{
-			Link:     linkToPerson(all, descendant.Person),
-			Children: newDescendants(all, descendant.Children),
+			Link:     linkToChild(all, parent, descendant.Person),
+			Children: newDescendants(all, descendant.Person.Note, descendant.Children),
 		})
 	}
 
