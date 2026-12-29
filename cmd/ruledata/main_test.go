@@ -54,6 +54,13 @@ vault:
 `, stdout.String())
 }
 
+func TestRun_EmptyFile(t *testing.T) {
+	var stdout bytes.Buffer
+
+	require.NoError(t, run(nil, &stdout, fstest.MapFS{"docs/decisions/genesis-12.yaml": {}}))
+	assert.Equal(t, "docs:\n    decisions:\n        genesis-12: null\n", stdout.String())
+}
+
 func TestRun_Usage(t *testing.T) {
 	require.ErrorIs(t, run([]string{"vault"}, nil, nil), errUsage)
 }
