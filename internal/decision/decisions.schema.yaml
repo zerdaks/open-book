@@ -146,12 +146,10 @@ $defs:
         items:
           enum: [located_in, site]
       openbible:
-        description: >-
-          OpenBible.info's ID for the place, where the links from its Theographic records
-          give none, several or a wrong one.
+        description: The place's OpenBible.info ID.
         $ref: "#/$defs/name"
       site:
-        description: Which of the place's candidate sites, if OpenBible.info gives several.
+        description: The site we use for the place, one of those OpenBible.info gives.
         $ref: "#/$defs/name"
       located_in:
         description: The place this one is in.

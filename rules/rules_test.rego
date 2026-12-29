@@ -69,7 +69,10 @@ cases := {
 		"problem": "abraham leads back to itself",
 	},
 	"openbible": {
-		"decisions": [{"op": "replace", "path": "places/Haran (city)/theographic_id", "value": ["recyuzIRhPm1IFEu0", "recgQtoCtBjbsPwAw"]}],
+		"decisions": [
+			{"op": "replace", "path": "places/Haran (city)/theographic_id", "value": ["recyuzIRhPm1IFEu0", "recgQtoCtBjbsPwAw"]},
+			{"op": "remove", "path": "places/Haran (city)/openbible"},
+		],
 		"problem": "Haran (city): openbible must be one of a6cf75c, a6d9af3",
 	},
 	"qualifiers": {
