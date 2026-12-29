@@ -22,6 +22,10 @@ cases := {
 		"decisions": [{"op": "replace", "path": "events/Birth of Abraham/location", "value": ["[[shem]]"]}],
 		"problem": "Birth of Abraham: location: [[shem]] is not one of the places",
 	},
+	"link_kinds: person": {
+		"decisions": [{"op": "replace", "path": "people/Lot/father", "value": "[[ur-city]]"}],
+		"problem": "Lot: father: [[ur-city]] is not one of the people",
+	},
 	"links_both_ways": {
 		"decisions": [{"op": "remove", "path": "places/Babylon/said_to_be_the_same_as"}],
 		"problem": "Shinar: said_to_be_the_same_as: [[babylon]] does not link back",
