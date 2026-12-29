@@ -15,7 +15,6 @@ type Person struct {
 	VerseCount    int      `yaml:"verse_count,omitempty"`
 	Chronology    string   `yaml:"chronology,omitempty"`
 	Sources       []string `yaml:"sources,omitempty"`
-	Certainty     string   `yaml:"certainty,omitempty"`
 	Uncertain     []Link   `yaml:"uncertain,omitempty"`
 	Wikidata      string   `yaml:"wikidata,omitempty"`
 	TheographicID []string `yaml:"theographic_id,omitempty"`

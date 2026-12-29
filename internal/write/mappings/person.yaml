@@ -26,8 +26,6 @@ verse_count:
   - brief.theographic.people.{theographic_id}.fields.verse_count
 sources:
   - decisions.people.{name}.{"Theographic Bible Metadata":theographic_id,"TIPNR":tipnr_id,"Wikidata":wikidata}.@keys
-certainty:
-  - decisions.people.{name}.certainty
 uncertain:
   - decisions.people.{name}.uncertain
 wikidata:

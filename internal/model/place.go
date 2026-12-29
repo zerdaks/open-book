@@ -10,7 +10,6 @@ type Place struct {
 	CoordinateConfidence int         `yaml:"coordinate_confidence,omitempty"`
 	VerseCount           int         `yaml:"verse_count,omitempty"`
 	Sources              []string    `yaml:"sources,omitempty"`
-	Certainty            string      `yaml:"certainty,omitempty"`
 	Wikidata             string      `yaml:"wikidata,omitempty"`
 	TheographicID        []string    `yaml:"theographic_id,omitempty"`
 	TIPNRID              string      `yaml:"tipnr_id,omitempty"`

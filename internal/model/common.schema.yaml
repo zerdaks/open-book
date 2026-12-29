@@ -130,9 +130,6 @@ $defs:
     type: integer
     minimum: 0
     maximum: 1000
-  certainty:
-    description: '"probable" or "possible".'
-    enum: [probable, possible]
   chronology:
     description: '"traditional".'
     const: traditional

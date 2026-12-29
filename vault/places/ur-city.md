@@ -15,7 +15,6 @@ sources:
   - OpenBible.info Bible Geocoding
   - TIPNR
   - Wikidata
-certainty: probable
 wikidata: Q5373099
 theographic_id:
   - recgQtoCtBjbsPwAw

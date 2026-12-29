@@ -13,10 +13,9 @@ func TestNewGroup(t *testing.T) {
 	all := &notes.Notes{
 		Groups: map[string]model.Group{
 			"hebrews": {
-				Aliases:   model.Aliases{"Hebrews", "Hebrew"},
-				PartOf:    model.Link{Note: "semites"},
-				Certainty: "probable",
-				Sources:   []string{"TIPNR"},
+				Aliases: model.Aliases{"Hebrews", "Hebrew"},
+				PartOf:  model.Link{Note: "semites"},
+				Sources: []string{"TIPNR"},
 			},
 			"levites":   {Aliases: model.Aliases{"Levites"}, PartOf: model.Link{Note: "hebrews"}, Sources: []string{"TIPNR"}},
 			"chaldeans": {Aliases: model.Aliases{"Chaldeans"}, Sources: []string{"TIPNR"}},
@@ -43,7 +42,6 @@ func TestNewGroup(t *testing.T) {
 		Members:    []Link{{Name: "Abraham", Href: "/people/abraham/"}},
 		PartOf:     &Link{Name: "Semites"},
 		Subgroups:  []Link{{Name: "Levites", Href: "/groups/levites/"}},
-		Certainty:  "probable",
 		Events:     []Link{{Name: "Exodus", Href: "/events/exodus/"}},
 		Periods:    []Link{{Name: "Exile", Href: "/periods/exile/"}},
 		Mentions:   []Mention{{Link{Name: "Genesis 14:13", Href: "/bible/genesis/14/#v13"}, []MentionPart{{Text: "Abram the "}, {"Hebrew", true}}}},

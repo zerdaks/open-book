@@ -13,8 +13,6 @@ end_time:
   - brief.theographic.events.{theographic_id}.fields.end_time
 sources:
   - decisions.periods.{name}.{"Theographic Bible Metadata":theographic_id,"Wikidata":wikidata}.@keys
-certainty:
-  - decisions.periods.{name}.certainty
 wikidata:
   - decisions.periods.{name}.wikidata
 theographic_id:

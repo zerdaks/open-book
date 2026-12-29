@@ -15,7 +15,6 @@ export interface Person {
   place_of_birth?: Link;
   place_of_death?: Link;
   member_of: Link[];
-  certainty?: string;
   family_tree: { ancestors: Link[]; descendants: Descendant[] };
   events: Link[];
   periods: Link[];

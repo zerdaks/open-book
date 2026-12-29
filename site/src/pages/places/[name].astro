@@ -45,7 +45,6 @@ const facts = [
     text: confidence && `${confidence} out of 1000`,
     note: "from OpenBible.info",
   },
-  { label: "Certainty", text: place.certainty },
 ];
 ---
 
@@ -60,11 +59,6 @@ const facts = [
   <LinkList id="events" heading="Events" links={place.events} />
   <Mentions mentions={place.mentions} />
   {place.coordinate_location && (
-    <Map
-      slot="map"
-      name={place.name}
-      types={place.types}
-      certainty={place.certainty}
-    />
+    <Map slot="map" name={place.name} types={place.types} />
   )}
 </Entry>

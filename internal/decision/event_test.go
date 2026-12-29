@@ -14,7 +14,6 @@ func TestEvent(t *testing.T) {
 		"Tower of Babel": {
 			TheographicID: OneOrMore{"recy4o2BxavybTuX6"},
 			Wikidata:      "Q41213",
-			Certainty:     "probable",
 			PartOf:        "[[primeval-history]]",
 			Participant:   []string{"[[noah]]", "[[shem]]"},
 			Location:      []string{"[[babylon]]", "[[shinar]]"},

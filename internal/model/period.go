@@ -12,7 +12,6 @@ type Period struct {
 	EndTime       Year     `validate:"omitempty,gtefield=StartTime" yaml:"end_time,omitempty"`
 	Chronology    string   `yaml:"chronology,omitempty"`
 	Sources       []string `yaml:"sources,omitempty"`
-	Certainty     string   `yaml:"certainty,omitempty"`
 	Wikidata      string   `yaml:"wikidata,omitempty"`
 	TheographicID []string `yaml:"theographic_id,omitempty"`
 }

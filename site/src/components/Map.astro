@@ -3,12 +3,11 @@
 interface Props {
   name: string;
   types: string[];
-  certainty?: string;
 }
 
-const { name, types, certainty } = Astro.props;
-// Such as "Region · Settlement · Probable location"
-const about = [...types, ...(certainty ? [`${certainty} location`] : [])]
+const { name, types } = Astro.props;
+// Such as "Region · Settlement"
+const about = types
   .map((part) => `${part[0].toUpperCase()}${part.slice(1)}`)
   .join(" · ");
 ---
@@ -46,12 +45,6 @@ const about = [...types, ...(certainty ? [`${certainty} location`] : [])]
     </button>
   </div>
   <div class="view" />
-  <p class="legend" hidden>
-    <svg viewBox="0 0 12 12" aria-hidden="true">
-      <circle cx="6" cy="6" r="4" />
-    </svg>
-    Possible location
-  </p>
 </dialog>
 
 <script>

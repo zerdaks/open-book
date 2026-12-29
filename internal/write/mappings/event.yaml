@@ -22,8 +22,6 @@ end_time:
   - brief.theographic.events.{theographic_id}.fields.end_time
 sources:
   - decisions.events.{name}.{"Theographic Bible Metadata":theographic_id,"Wikipedia":wikipedia,"Wikidata":wikidata}.@keys
-certainty:
-  - decisions.events.{name}.certainty
 wikidata:
   - decisions.events.{name}.wikidata
 theographic_id:

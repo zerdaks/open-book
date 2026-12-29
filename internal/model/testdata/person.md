@@ -13,7 +13,6 @@ member_of: ["[[hebrews]]"]
 verse_count: 127
 chronology: traditional
 sources: [Theographic Bible Metadata, TIPNR]
-certainty: probable
 uncertain: ["[[midian]]"]
 wikidata: Q1
 theographic_id: [recA1, recB2]

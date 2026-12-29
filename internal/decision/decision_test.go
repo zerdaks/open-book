@@ -21,7 +21,6 @@ func TestLoad_Refuses(t *testing.T) {
 	tests := map[string]struct{ data, want string }{
 		"an unknown field":     {"people: {Lot: {tipnr_id: Lot@Gen.11.27-2Pe, nickname: L}}", "nickname"},
 		"a wrong value":        {"people: {Lot: {tipnr_id: Lot@Gen.11.27-2Pe, wikidata: Lot}}", "/people/Lot/wikidata"},
-		"an unknown certainty": {"people: {Lot: {tipnr_id: Lot@Gen.11.27-2Pe, certainty: sure}}", "/people/Lot/certainty"},
 		"verse 0":              {"links: {0: [Abram: Abraham]}", "/links"},
 		"an empty name":        {`links: {4: [Abram: ""]}`, "/links/4/0/Abram"},
 		"links without verses": {"links: ~", "/links"},

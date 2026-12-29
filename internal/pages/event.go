@@ -23,7 +23,6 @@ type Event struct {
 	Verses       []Link       `json:"verses"`
 	Before       []DatedEntry `json:"before"` // up to three
 	After        []DatedEntry `json:"after"`  // up to three
-	Certainty    string       `json:"certainty,omitempty"`
 	Sources      []string     `json:"sources"`
 }
 
@@ -48,7 +47,6 @@ func NewEvent(all *notes.Notes, file string) Event {
 		Verses:       links(all, event.Verses, linkToVerse),
 		Before:       datedEvents(all, before),
 		After:        datedEvents(all, after),
-		Certainty:    event.Certainty,
 		Sources:      event.Sources,
 	}
 }

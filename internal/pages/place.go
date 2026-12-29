@@ -18,7 +18,6 @@ type Place struct {
 	Borders              []Link    `json:"borders"`
 	Coordinates          []float64 `json:"coordinate_location,omitempty"` // latitude and longitude
 	CoordinateConfidence int       `json:"coordinate_confidence,omitempty"`
-	Certainty            string    `json:"certainty,omitempty"`
 	Events               []Link    `json:"events"`
 	Mentions             []Mention `json:"mentions"`
 	Sources              []string  `json:"sources"`
@@ -41,7 +40,6 @@ func NewPlace(all *notes.Notes, file string) Place {
 		Borders:              linksToBorders(all, all.BordersOf(file)),
 		Coordinates:          place.CoordinateLocation,
 		CoordinateConfidence: place.CoordinateConfidence,
-		Certainty:            place.Certainty,
 		Events:               links(all, all.EventsAt(file), linkToEvent),
 		Mentions:             newMentions(all, file),
 		Sources:              place.Sources,

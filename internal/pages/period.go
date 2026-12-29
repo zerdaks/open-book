@@ -17,7 +17,6 @@ type Period struct {
 	Events       []Link       `json:"events"`
 	Before       []DatedEntry `json:"before"` // up to three
 	After        []DatedEntry `json:"after"`  // up to three
-	Certainty    string       `json:"certainty,omitempty"`
 	Sources      []string     `json:"sources"`
 }
 
@@ -38,7 +37,6 @@ func NewPeriod(all *notes.Notes, file string) Period {
 		Events:       links(all, all.EventsIn(file), linkToEvent),
 		Before:       datedPeriods(all, before),
 		After:        datedPeriods(all, after),
-		Certainty:    period.Certainty,
 		Sources:      period.Sources,
 	}
 }

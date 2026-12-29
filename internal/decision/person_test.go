@@ -11,7 +11,6 @@ func TestPerson(t *testing.T) {
 		TheographicID: OneOrMore{"reccdFYIq50NyxNej"},
 		TIPNRID:       "Abraham@Gen.11.26-1Pe",
 		Wikidata:      "Q9181",
-		Certainty:     "probable",
 		Father:        "[[terah-son-of-nahor]]",
 		Mother:        "[[amathlaah]]",
 		Spouse:        []string{"[[hagar]]", "[[sarah]]"},

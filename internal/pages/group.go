@@ -9,7 +9,6 @@ type Group struct {
 	Members    []Link    `json:"members"`
 	PartOf     *Link     `json:"part_of,omitempty"`
 	Subgroups  []Link    `json:"subgroups"`
-	Certainty  string    `json:"certainty,omitempty"`
 	Events     []Link    `json:"events"`
 	Periods    []Link    `json:"periods"`
 	Mentions   []Mention `json:"mentions"`
@@ -27,7 +26,6 @@ func NewGroup(all *notes.Notes, file string) Group {
 		Members:    links(all, all.Members(file), linkToPerson),
 		PartOf:     maybeLink(all, group.PartOf, linkToGroup),
 		Subgroups:  links(all, all.Subgroups(file), linkToGroup),
-		Certainty:  group.Certainty,
 		Events:     links(all, all.EventsOf(file), linkToEvent),
 		Periods:    links(all, all.PeriodsOf(file), linkToPeriod),
 		Mentions:   newMentions(all, file),

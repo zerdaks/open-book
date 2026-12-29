@@ -60,7 +60,7 @@ func TestPlaces_JSON(t *testing.T) {
 		"haran": {Aliases: model.Aliases{"Haran"}, PlaceType: []string{"region"}, CoordinateLocation: at},
 		"haran-city": {
 			Aliases: model.Aliases{"Haran (city)"}, PlaceType: []string{"settlement"}, CoordinateLocation: at,
-			Certainty: "probable", VerseCount: 10,
+			VerseCount: 10,
 		},
 	}}
 
@@ -68,7 +68,7 @@ func TestPlaces_JSON(t *testing.T) {
 	require.NoError(t, err)
 	assert.JSONEq(t, `[
 		{"name": "Haran", "coordinate_location": [36.86, 39.03], "href": "/places/haran-city/", "kind": "settlement",
-			"certainty": "probable", "verse_count": 10, "view": {"zoom": 7.3}},
+			"verse_count": 10, "view": {"zoom": 7.3}},
 		{"name": "Haran", "coordinate_location": [36.86, 39.03], "href": "/places/haran/", "kind": "region", "view": {"zoom": 5}}
 	]`, string(data))
 }
