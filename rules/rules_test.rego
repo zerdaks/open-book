@@ -41,6 +41,18 @@ cases := {
 		],
 		"problem": "Birth of Abraham: location: no source gives [[babylon]]",
 	},
+	"links_match_sources: missing father": {
+		"decisions": [{"op": "remove", "path": "people/Lot/father"}],
+		"problem": "Lot: father: the sources give [[haran-son-of-terah]]",
+	},
+	"links_match_sources: wrong father": {
+		"decisions": [{"op": "replace", "path": "people/Lot/father", "value": "[[abraham]]"}],
+		"problem": "Lot: father: no source gives [[abraham]]",
+	},
+	"links_match_sources: missing sibling that only TIPNR gives": {
+		"decisions": [{"op": "replace", "path": "people/Abraham/sibling", "value": ["[[haran-son-of-terah]]", "[[nahor-son-of-terah]]"]}],
+		"problem": "Abraham: sibling: the sources give [[sarah]]",
+	},
 	"no_loops": {
 		"decisions": [
 			{"op": "add", "path": "people/Terah (son of Nahor)/father", "value": "[[abraham]]"},
