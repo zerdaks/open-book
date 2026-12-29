@@ -31,7 +31,6 @@ var patterns = []string{
 	"internal/write/mappings/*.yaml",
 	"internal/model/*.yaml",
 	"vault/*/*.md",
-	"vault/bible/*/*.md",
 }
 
 func main() {
