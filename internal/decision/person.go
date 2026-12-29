@@ -12,5 +12,6 @@ type Person struct {
 	PlaceOfBirth  string    `json:"place_of_birth,omitzero" yaml:"place_of_birth"` // "[[ur-city]]"
 	PlaceOfDeath  string    `json:"place_of_death,omitzero" yaml:"place_of_death"`
 	MemberOf      []string  `json:"member_of,omitzero"      yaml:"member_of"` // "[[nation-of-israel]]"
+	Uncertain     []string  `json:"uncertain,omitzero"      yaml:"uncertain"` // links in the fields above that may be wrong
 	LeaveOut      []string  `json:"leave_out,omitzero"      yaml:"leave_out"`
 }

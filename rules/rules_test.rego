@@ -106,6 +106,14 @@ cases := {
 		"decisions": [{"op": "add", "path": "skip/recH5aFqTzpwfDSRi", "value": "everywhere"}],
 		"problem": "Lot: recH5aFqTzpwfDSRi has an entry, but is skipped everywhere",
 	},
+	"uncertain: in no other field": {
+		"decisions": [{"op": "add", "path": "people/Lot/uncertain", "value": ["[[abraham]]"]}],
+		"problem": "Lot: uncertain: [[abraham]] is not in any other field",
+	},
+	"uncertain: marked with ? in TIPNR": {
+		"decisions": [{"op": "remove", "path": "people/Shem/uncertain"}],
+		"problem": "Shem: mother: [[naamah-daughter-of-lamech]] must be in uncertain: TIPNR marks it with ?",
+	},
 	"unique_file_names": {
 		"decisions": [{"op": "add", "path": "places/Haran City", "value": {}}],
 		"problem": "haran-city.md is made by more than one entry: Haran (city) in genesis-11's places, Haran City in genesis-11's places",

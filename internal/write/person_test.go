@@ -37,6 +37,7 @@ func TestNewPeople(t *testing.T) {
 				Father:        "[[terah-son-of-nahor]]",
 				Spouse:        []string{"[[milcah-daughter-of-haran]]", "[[reumah]]"},
 				PlaceOfBirth:  "[[ur-city]]",
+				Uncertain:     []string{"[[reumah]]"},
 			},
 			"Reumah": {}, // not in the chapter
 		},
@@ -63,6 +64,7 @@ func TestNewPeople(t *testing.T) {
 		PlaceOfBirth:  model.Link{Note: "ur-city"},
 		VerseCount:    10,
 		Sources:       []string{"Theographic Bible Metadata", "TIPNR", "Wikidata"},
+		Uncertain:     []model.Link{{Note: "reumah"}},
 		Wikidata:      "Q6323112",
 		TheographicID: []string{recNahor},
 		TIPNRID:       tipnr,

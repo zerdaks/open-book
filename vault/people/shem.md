@@ -4,6 +4,7 @@ aliases:
   - Sem
 instance_of: person
 father: "[[noah-son-of-lamech]]"
+mother: "[[naamah-daughter-of-lamech]]"
 sibling:
   - "[[japheth]]"
   - "[[ham-son-of-noah]]"
@@ -15,6 +16,8 @@ sources:
   - Theographic Bible Metadata
   - TIPNR
   - Wikidata
+uncertain:
+  - "[[naamah-daughter-of-lamech]]"
 wikidata: Q200902
 theographic_id:
   - recOCbR2kuXoxyvkq
