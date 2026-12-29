@@ -13,7 +13,6 @@ The vault is built from these sources.
 | [OpenBible.info Bible Geocoding](https://github.com/openbibleinfo/Bible-Geocoding-Data) | OpenBible.info                          | CC BY 4.0     |
 | [OpenBible.info Cross References](https://www.openbible.info/labs/cross-references/)    | OpenBible.info                          | CC BY 4.0     |
 | [TIPNR](https://github.com/STEPBible/STEPBible-Data)                                    | [STEP Bible](https://www.stepbible.org) | CC BY 4.0     |
-| [Wikipedia](https://en.wikipedia.org)                                                   | Wikipedia contributors                  | CC BY-SA 4.0  |
 | [Wikidata](https://www.wikidata.org)                                                    | Wikidata contributors                   | CC0 1.0       |
 
 Theographic Bible Metadata draws on

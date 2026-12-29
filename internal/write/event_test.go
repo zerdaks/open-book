@@ -93,9 +93,8 @@ func TestEventMapping_NotInTheographic(t *testing.T) {
 
 	document, err := newDocument(brief.Brief{}, &decisions.Decisions{Events: map[string]decision.Event{
 		"Covenant of the pieces": {
-			Wikipedia: "Covenant of the pieces",
-			Verses:    []string{"[[genesis-15#^v7|Genesis 15:7–21]]"},
-			Wikidata:  "Q2914214",
+			Verses:   []string{"[[genesis-15#^v7|Genesis 15:7–21]]"},
+			Wikidata: "Q2914214",
 		},
 	}})
 	require.NoError(t, err)
@@ -107,7 +106,7 @@ func TestEventMapping_NotInTheographic(t *testing.T) {
 	assert.JSONEq(t, `{
 		"aliases": ["Covenant of the pieces"],
 		"verses": ["[[genesis-15#^v7|Genesis 15:7–21]]"],
-		"sources": ["Wikipedia", "Wikidata"],
+		"sources": ["Wikidata"],
 		"wikidata": "Q2914214"
 	}`, string(fields))
 }

@@ -18,9 +18,8 @@
 #       leave_out: [located_in]
 #   events:
 #     Covenant of the pieces:           # an event Theographic lacks
-#       wikipedia: Covenant of the pieces
 #       verses: ["[[genesis-15#^v7|Genesis 15:7–21]]"]
-#       wikidata: Q…                    # the article's Wikidata item
+#       wikidata: Q2914214
 #   links:
 #     4:
 #       - Abram: Abraham
@@ -86,6 +85,7 @@ $defs:
     anyOf:
       - required: [theographic_id]
       - required: [tipnr_id]
+      - required: [wikidata]
     properties:
       <<: &identified
         theographic_id:
@@ -144,6 +144,7 @@ $defs:
     anyOf:
       - required: [theographic_id]
       - required: [tipnr_id]
+      - required: [wikidata]
     dependentRequired:
       site: [openbible]
     # A place with an openbible needs a site, unless leave_out has site.
@@ -186,6 +187,7 @@ $defs:
     anyOf:
       - required: [theographic_id]
       - required: [tipnr_id]
+      - required: [wikidata]
     properties:
       <<: *identified
       part_of:
@@ -200,25 +202,17 @@ $defs:
     additionalProperties: false
     anyOf:
       - required: [theographic_id]
-      - required: [wikipedia]
-    # An event Theographic lacks is written from its wikipedia article.
-    dependentRequired:
-      wikipedia: [verses, wikidata]
-      verses: [wikipedia]
+      - required: [wikidata, verses]
+    # Only an event Theographic lacks has verses.
     dependentSchemas:
-      wikipedia:
+      verses:
         properties:
           theographic_id: false
     properties:
       theographic_id:
         $ref: "#/$defs/theographic_id"
-      wikipedia:
-        description: >-
-          The title of the Wikipedia article about an event Theographic lacks, such as
-          Covenant of the pieces.
-        $ref: "#/$defs/name"
       verses:
-        description: The verses the wikipedia article gives the event, one link for each range in a chapter.
+        description: The verses of an event Theographic lacks, one link for each range in a chapter.
         type: array
         minItems: 1
         uniqueItems: true
