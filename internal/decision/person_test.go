@@ -19,6 +19,7 @@ func TestPerson(t *testing.T) {
 		PlaceOfBirth:  "[[ur-city]]",
 		PlaceOfDeath:  "[[hebron]]",
 		MemberOf:      []string{"[[hebrews]]"},
+		Uncertain:     []string{"[[amathlaah]]"},
 		LeaveOut:      []string{"father", "spouse"},
 	}}, loadTestdata(t, "person.yaml").People)
 }

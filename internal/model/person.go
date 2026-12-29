@@ -16,6 +16,7 @@ type Person struct {
 	Chronology    string   `yaml:"chronology,omitempty"`
 	Sources       []string `yaml:"sources,omitempty"`
 	Certainty     string   `yaml:"certainty,omitempty"`
+	Uncertain     []Link   `yaml:"uncertain,omitempty"`
 	Wikidata      string   `yaml:"wikidata,omitempty"`
 	TheographicID []string `yaml:"theographic_id,omitempty"`
 	TIPNRID       string   `yaml:"tipnr_id,omitempty"`

@@ -14,6 +14,7 @@ verse_count: 127
 chronology: traditional
 sources: [Theographic Bible Metadata, TIPNR]
 certainty: probable
+uncertain: ["[[midian]]"]
 wikidata: Q1
 theographic_id: [recA1, recB2]
 tipnr_id: Isaac@Gen.17.19-1Pe

@@ -11,4 +11,5 @@ people:
     place_of_birth: "[[ur-city]]"
     place_of_death: "[[hebron]]"
     member_of: ["[[hebrews]]"]
+    uncertain: ["[[amathlaah]]"]
     leave_out: [father, spouse]

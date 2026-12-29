@@ -120,6 +120,16 @@ properties:
       - >-
         On the note, where P1480 is a qualifier. Won't fix: Obsidian does not support
         nested properties.
+  uncertain:
+    title: Uncertain
+    description: The links in the note's other properties that may be wrong.
+    $ref: common.schema.yaml#/$defs/items
+    x-wikidata: P1480
+    x-gap:
+      - "The links themselves, where P1480 takes an item, such as possibly."
+      - >-
+        On the note, where P1480 is a qualifier. Won't fix: Obsidian does not support
+        nested properties.
   wikidata:
     description: The entity's own Wikidata item.
     $ref: common.schema.yaml#/$defs/item-id

@@ -130,6 +130,13 @@ $defs:
         uniqueItems: true
         items:
           $ref: "#/$defs/note-link"
+      uncertain:
+        description: The links in the person's other fields that may be wrong.
+        type: array
+        minItems: 1
+        uniqueItems: true
+        items:
+          $ref: "#/$defs/note-link"
       leave_out:
         $ref: "#/$defs/leave_out"
         items:

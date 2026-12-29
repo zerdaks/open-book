@@ -86,14 +86,16 @@ people:
     theographic_id: recMoCCDPVw5IzYq8
     tipnr_id: Shelah@Gen.10.24-Luk
     wikidata: Q1827950
-    leave_out: [father] # Genesis 11:12 gives Arphaxad, the sources Cainan
+    father: "[[cainan-son-of-arphaxad]]"
+    uncertain: ["[[cainan-son-of-arphaxad]]"] # Genesis 11:12 gives Arphaxad
   Shem:
     theographic_id: recOCbR2kuXoxyvkq
     tipnr_id: Shem@Gen.5.32-Luk
     wikidata: Q200902
     father: "[[noah-son-of-lamech]]"
+    mother: "[[naamah-daughter-of-lamech]]"
     sibling: ["[[japheth]]", "[[ham-son-of-noah]]"]
-    leave_out: [mother] # TIPNR is uncertain of Naamah
+    uncertain: ["[[naamah-daughter-of-lamech]]"] # TIPNR marks her with ?
   Terah (son of Nahor):
     theographic_id: recXBYSWubfkpqNQm
     tipnr_id: Terah@Gen.11.24-Luk
@@ -111,6 +113,9 @@ people:
     tipnr_id: Asshur@Gen.10.22-1Ch
     wikidata: Q2426606
     sibling: ["[[arphaxad]]"]
+  Cainan (son of Arphaxad):
+    theographic_id: recxe1obdXUDGPcZT
+    tipnr_id: Cainan@Luk.3.36
   Elam (son of Shem):
     theographic_id: recwvoWxx6OGXX1eK
     tipnr_id: Elam@Gen.10.22-1Ch
@@ -146,6 +151,8 @@ people:
     tipnr_id: Lud@Gen.10.22-Ezk
     wikidata: Q1815870
     sibling: ["[[arphaxad]]"]
+  Naamah (daughter of Lamech):
+    tipnr_id: Naamah@Gen.4.22
   Noah (son of Lamech):
     theographic_id: recVMHzYdllgvTo09
     tipnr_id: Noah@Gen.5.29-2Pe
