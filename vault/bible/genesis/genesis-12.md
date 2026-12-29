@@ -13,7 +13,7 @@ aliases:
 
 5 And [[abraham|Abram]] took his wife [[sarah|Sarai]], his nephew [[lot|Lot]], and all the possessions and people they had acquired in [[haran-city|Haran]], and set out for the land of [[canaan-land|Canaan]]. When they came to the land of [[canaan-land|Canaan]], ^v5
 
-6 [[abraham|Abram]] traveled through the land as far as the site of the [[moreh-oak|Oak of Moreh]] at [[shechem-city|Shechem]]. And at that time the [[canaanites|Canaanites]] were in the land. ^v6
+6 [[abraham|Abram]] traveled through the land as far as the site of the [[oak-of-moreh|Oak of Moreh]] at [[shechem-city|Shechem]]. And at that time the [[canaanites|Canaanites]] were in the land. ^v6
 
 7 Then the LORD appeared to [[abraham|Abram]] and said, “I will give this land to your offspring.” So Abram built an altar there to the LORD, who had appeared to him. ^v7
 

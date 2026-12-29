@@ -1,11 +1,11 @@
 ---
 aliases:
-  - Birth of Salah
+  - Birth of Shelah
 instance_of: event
 participant:
   - "[[shelah-son-of-arphaxad]]"
   - "[[arphaxad]]"
-time_period: "[[lifetime-of-salah]]"
+time_period: "[[lifetime-of-shelah]]"
 follows: "[[birth-of-arphaxad]]"
 verses:
   - "[[genesis-11#^v12|Genesis 11:12]]"

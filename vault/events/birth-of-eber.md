@@ -6,7 +6,7 @@ participant:
   - "[[eber-son-of-shelah]]"
   - "[[shelah-son-of-arphaxad]]"
 time_period: "[[lifetime-of-eber]]"
-follows: "[[birth-of-salah]]"
+follows: "[[birth-of-shelah]]"
 verses:
   - "[[genesis-11#^v14|Genesis 11:14]]"
 point_in_time: -2281

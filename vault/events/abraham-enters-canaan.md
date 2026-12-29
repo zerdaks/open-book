@@ -10,7 +10,7 @@ location:
   - "[[canaan-land]]"
   - "[[haran-city]]"
   - "[[shechem-city]]"
-  - "[[moreh-oak]]"
+  - "[[oak-of-moreh]]"
   - "[[ai-benjamin]]"
   - "[[bethel-benjamin]]"
   - "[[negev]]"
