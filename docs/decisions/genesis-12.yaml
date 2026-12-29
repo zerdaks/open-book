@@ -1,0 +1,95 @@
+places:
+  Egypt (land):
+    theographic_id: recfrXyxhuYOczKTm
+    tipnr_id: Egypt@Gen.12.10-Rev
+    wikidata: Q11768
+    openbible: af301ca
+    site: acd9137
+  # Not in this chapter, but named by its places' records.
+  Benjamin (land):
+    theographic_id: recMRitcM5QeA7Q4M
+    wikidata: Q65251207
+  West Manasseh:
+    theographic_id: recB4j4FGhLQPCbqw
+groups:
+  Canaanites:
+    tipnr_id: Canaan@Gen.10.18-Act
+    wikidata: Q1754790
+  Egyptians:
+    tipnr_id: Egypt@Gen.12.10-Rev
+    wikidata: Q56202338
+events:
+  Abrahamic Covenant:
+    theographic_id: rec2pnFsObyEoOfGQ
+    participant: ["[[abraham]]"]
+    follows: "[[birth-of-abraham]]"
+  Abraham goes to Egypt:
+    theographic_id: recbqTND1uSdqNjOx
+    wikidata: Q61125199
+    participant: ["[[abraham]]", "[[sarah]]", "[[pharaoh-time-of-abraham]]"]
+    location: ["[[egypt-land]]"]
+    time_period: "[[sojourn-in-canaan-and-egypt]]"
+    follows: "[[abraham-enters-canaan]]"
+links:
+  1:
+    - Abram: Abraham
+  4:
+    - Abram: Abraham
+    - Lot: Lot
+    - Abram: Abraham
+    - Haran: Haran (city)
+  5:
+    - Abram: Abraham
+    - Sarai: Sarah
+    - Lot: Lot
+    - Haran: Haran (city)
+    - Canaan: Canaan (land)
+    - Canaan: Canaan (land)
+  6:
+    - Abram: Abraham
+    - Oak of Moreh: Moreh (oak)
+    - Shechem: Shechem (city)
+    - Canaanites: Canaanites
+  7:
+    - Abram: Abraham
+  8:
+    - Abram: Abraham
+    - Bethel: Bethel (Benjamin)
+    - Bethel: Bethel (Benjamin)
+    - Ai: Ai (Benjamin)
+  9:
+    - Abram: Abraham
+    - Negev: Negev
+  10:
+    - Abram: Abraham
+    - Egypt: Egypt (land)
+  11:
+    - Egypt: Egypt (land)
+    - Sarai: Sarah
+  12:
+    - Egyptians: Egyptians
+  14:
+    - Abram: Abraham
+    - Egypt: Egypt (land)
+    - Egyptians: Egyptians
+  15:
+    - Pharaoh: Pharaoh (time of Abraham)
+    - Sarai: Sarah
+    - Pharaoh: Pharaoh (time of Abraham)
+  16:
+    - Abram: Abraham
+    - Abram: Abraham
+  17:
+    - Pharaoh: Pharaoh (time of Abraham)
+    - Abram: Abraham
+    - Sarai: Sarah
+  18:
+    - Pharaoh: Pharaoh (time of Abraham)
+    - Abram: Abraham
+  20:
+    - Pharaoh: Pharaoh (time of Abraham)
+    - Abram: Abraham
+skip:
+  a581f0c: [10] # Canaan: the verse says only "the land"
+  recfrXyxhuYOczKTm: [12] # Egypt: the verse names its people
+  recOdl9oB4UWmbiqP: [15] # the Pharaoh of the Exodus, not Abraham's
