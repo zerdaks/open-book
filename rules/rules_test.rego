@@ -127,6 +127,10 @@ cases := {
 		"decisions": [{"op": "replace", "path": "links/28", "value": [{"Haran": "Haran (son of Terah)"}, {"Terah": "Terah (son of Nahor)"}]}],
 		"problem": "genesis-11: verse 28: its text does not have these words in this order: Haran, Terah",
 	},
+	"verse_words: no such verse": {
+		"decisions": [{"op": "add", "path": "links/33", "value": [{"Lot": "Lot"}]}],
+		"problem": "links: genesis-11 has no verse 33",
+	},
 	"wikidata": {
 		"decisions": [{"op": "remove", "path": "places/Haran (city)/wikidata"}],
 		"problem": "Haran (city) needs a wikidata: OpenBible gives Q199547",
