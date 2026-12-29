@@ -8,7 +8,6 @@ type Border struct {
 	Verses       []Link   `yaml:"verses,omitempty"`
 	BorderOf     Link     `yaml:"border_of,omitempty"`
 	BorderPlaces []Link   `yaml:"border_places,omitempty"`
-	Style        int      `yaml:"style,omitempty"`
 	Sources      []string `yaml:"sources,omitempty"`
 }
 

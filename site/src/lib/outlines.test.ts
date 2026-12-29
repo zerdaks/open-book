@@ -8,7 +8,6 @@ import {
 
 const genesis: Outline = {
   label: "Genesis 10:19",
-  style: 1,
   coordinates: [
     [33.56, 35.37],
     [31.5, 34.46],
@@ -16,17 +15,17 @@ const genesis: Outline = {
   ],
 };
 
-test("gives each style its line, and repeats the table past its end", () => {
-  expect(lineStyle(1)).toEqual(lineStyles[0]);
-  expect(lineStyle(2)).toEqual(lineStyles[1]);
-  expect(lineStyle(lineStyles.length + 1)).toEqual(lineStyles[0]);
-  expect(lineStyle(2 * lineStyles.length)).toEqual(
+test("gives each position its line, and repeats the table past its end", () => {
+  expect(lineStyle(0)).toEqual(lineStyles[0]);
+  expect(lineStyle(1)).toEqual(lineStyles[1]);
+  expect(lineStyle(lineStyles.length)).toEqual(lineStyles[0]);
+  expect(lineStyle(2 * lineStyles.length - 1)).toEqual(
     lineStyles[lineStyles.length - 1],
   );
 });
 
-test("makes closed shapes in longitude and latitude, with their style's line", () => {
-  const second = { ...genesis, label: "Numbers 34:2", style: 2 };
+test("makes closed shapes in longitude and latitude, with their position's line", () => {
+  const second = { ...genesis, label: "Numbers 34:2" };
 
   expect(outlineFeatures([genesis, second]).features).toEqual([
     {
@@ -42,10 +41,10 @@ test("makes closed shapes in longitude and latitude, with their style's line", (
           ],
         ],
       },
-      properties: { label: "Genesis 10:19", style: 1, ...lineStyles[0] },
+      properties: { label: "Genesis 10:19", position: 0, ...lineStyles[0] },
     },
     expect.objectContaining({
-      properties: { label: "Numbers 34:2", style: 2, ...lineStyles[1] },
+      properties: { label: "Numbers 34:2", position: 1, ...lineStyles[1] },
     }),
   ]);
 });
