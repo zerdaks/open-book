@@ -1,7 +1,15 @@
 package checks_test
 
-# Each case changes Genesis 11's real decisions or the mappings, and the problem it must cause.
+# Each case changes Genesis 11's real decisions or the mappings, or adds borders, and the
+# problem it must cause.
 cases := {
+	"border_places": {
+		"borders": {"canaan-land-genesis-10-19": {
+			"border_of": "[[canaan-land]]",
+			"border_places": ["[[babylon]]", "[[haran-city]]", "[[ur-cty]]"],
+		}},
+		"problem": "canaan-land-genesis-10-19: [[ur-cty]] is not a place",
+	},
 	"ids_in_sources: wrong kind": {
 		"decisions": [{"op": "replace", "path": "people/Lot/theographic_id", "value": "recgQtoCtBjbsPwAw"}],
 		"problem": "Lot: theographic_id is not in the sources: recgQtoCtBjbsPwAw",
@@ -96,4 +104,5 @@ causes_problem(test) if {
 	mappings := json.patch(data.internal.write.mappings, object.get(test, "mappings", []))
 	test.problem in data.checks.problem with data.docs.decisions as {"genesis-11": decisions}
 		with data.internal.write.mappings as mappings
+		with data.vault.borders as object.get(test, "borders", {})
 }
