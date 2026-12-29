@@ -68,6 +68,24 @@ func TestLoad_Rules(t *testing.T) {
 	}
 }
 
+// God and the Holy Spirit have no notes.
+func TestLoad_NoNotes(t *testing.T) {
+	tests := map[string]struct{ data, want string }{
+		"God in Theographic":             {"people: {God: {theographic_id: reccZB8SVU5bEMcgo}}", "/people/God/theographic_id"},
+		"the Holy Spirit in Theographic": {"people: {Holy Spirit: {theographic_id: reco82mzy0XTzaOgv}}", "/people/Holy Spirit/theographic_id"},
+		"God in a list":                  {"people: {God: {theographic_id: [rec1, reccZB8SVU5bEMcgo]}}", "/people/God/theographic_id/1"},
+		"God in TIPNR":                   {"people: {God: {tipnr_id: LORD@Gen.1.1-Rev}}", "/people/God/tipnr_id"},
+	}
+
+	for name, test := range tests {
+		t.Run(name, func(t *testing.T) {
+			_, err := Load(readSchema(t), []byte(test.data))
+			require.ErrorIs(t, err, errDecisions)
+			require.ErrorContains(t, err, test.want)
+		})
+	}
+}
+
 func TestLoad_SiteLeftOut(t *testing.T) {
 	decision, err := Load(readSchema(t), []byte("places: {Ur: {theographic_id: rec1, openbible: a6cf75c, leave_out: [site]}}"))
 	require.NoError(t, err)
