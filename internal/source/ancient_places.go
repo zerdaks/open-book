@@ -2,9 +2,14 @@ package source
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
+	"math"
+	"strconv"
 	"strings"
 )
+
+var errLatLon = errors.New("not two numbers")
 
 // AncientPlace is a place the Bible names, with the sites it may have been at.
 type AncientPlace struct {
@@ -33,7 +38,45 @@ type Score struct {
 }
 
 type Location struct {
-	LonLat string `json:"lonlat" yaml:"lonlat,omitempty"` // "39.032778,36.864444", or empty if it has no point
+	LatLon LatLon `json:"lonlat" yaml:"lat_lon,omitempty,flow"` // nil if it has no point
+}
+
+// LatLon is a latitude and a longitude. The file has them the other way round, as text:
+// "39.032778,36.864444".
+type LatLon []float64
+
+// UnmarshalJSON reads the file's text.
+func (l *LatLon) UnmarshalJSON(value []byte) error {
+	var text string
+	if err := json.Unmarshal(value, &text); err != nil {
+		return fmt.Errorf("lonlat: %w", err)
+	}
+
+	lonText, latText, _ := strings.Cut(text, ",")
+
+	lon, err := parseDegrees(lonText)
+	if err != nil {
+		return fmt.Errorf("lonlat: %w: %q", err, text)
+	}
+
+	lat, err := parseDegrees(latText)
+	if err != nil {
+		return fmt.Errorf("lonlat: %w: %q", err, text)
+	}
+
+	*l = LatLon{lat, lon}
+
+	return nil
+}
+
+// parseDegrees refuses "NaN" and "Inf", which ParseFloat reads.
+func parseDegrees(text string) (float64, error) {
+	degrees, err := strconv.ParseFloat(text, 64)
+	if err != nil || math.IsNaN(degrees) || math.IsInf(degrees, 0) {
+		return 0, errLatLon
+	}
+
+	return degrees, nil
 }
 
 // LinkedID holds a place's IDs in other sources, which the file names by code.

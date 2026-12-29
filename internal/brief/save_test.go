@@ -44,7 +44,7 @@ func TestSave(t *testing.T) {
 		OpenBible: OpenBible{
 			AncientPlaces: map[string]source.AncientPlace{"a6cf75c": {
 				ID: "a6cf75c", Name: "Ur 1", Verses: []source.PlaceVerse{{OSIS: "left out"}},
-				Sites: []source.Site{{ID: "m240af5", Locations: []source.Location{{LonLat: "38.784444,37.147778"}}}},
+				Sites: []source.Site{{ID: "m240af5", Locations: []source.Location{{LatLon: source.LatLon{37.147778, 38.784444}}}}},
 			}},
 			ModernPlaces: map[string]source.ModernPlace{"m240af5": {ID: "m240af5", Name: "Urfa", LonLat: "38.784444,37.147778"}},
 		},
@@ -125,7 +125,7 @@ func TestSave(t *testing.T) {
             score:
               total: 0
             locations:
-              - lonlat: 38.784444,37.147778
+              - lat_lon: [37.147778, 38.784444]
     modern_places:
       m240af5:
         id: m240af5

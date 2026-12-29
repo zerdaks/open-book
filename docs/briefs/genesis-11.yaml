@@ -2926,22 +2926,22 @@ brief:
             score:
               total: 703
             locations:
-              - lonlat: 46.104444,30.962222
+              - lat_lon: [30.962222, 46.104444]
           - id: m240af5
             score:
               total: 53
             locations:
-              - lonlat: 38.784444,37.147778
+              - lat_lon: [37.147778, 38.784444]
           - id: a78592e
             score:
               total: 22
             locations:
-              - lonlat: 40.226000,40.254639
+              - lat_lon: [40.254639, 40.226]
           - id: m08a591
             score:
               total: 12
             locations:
-              - lonlat: 44.300381,39.702761
+              - lat_lon: [39.702761, 44.300381]
         linked_id:
           tipnr:
             id: Ur@Gen.11.28
@@ -2957,7 +2957,7 @@ brief:
             score:
               total: 922
             locations:
-              - lonlat: 39.032778,36.864444
+              - lat_lon: [36.864444, 39.032778]
         linked_id:
           tipnr:
             id: Haran@Gen.11.31
@@ -2973,7 +2973,7 @@ brief:
             score:
               total: 1000
             locations:
-              - lonlat: 46.104444,30.962222
+              - lat_lon: [30.962222, 46.104444]
         linked_id:
           tipnr:
             id: Chaldea@Gen.11.28
@@ -2989,7 +2989,7 @@ brief:
             score:
               total: 1000
             locations:
-              - lonlat: 44.422222,32.543333
+              - lat_lon: [32.543333, 44.422222]
         linked_id:
           tipnr:
             id: Babylon@Gen.10.10
@@ -3005,7 +3005,7 @@ brief:
             score:
               total: 1000
             locations:
-              - lonlat: 35.333333,32.766667
+              - lat_lon: [32.766667, 35.333333]
         linked_id:
           tipnr:
             id: Canaan@Gen.10.18
@@ -3021,7 +3021,7 @@ brief:
             score:
               total: 1000
             locations:
-              - lonlat: 44.422222,32.543333
+              - lat_lon: [32.543333, 44.422222]
         linked_id:
           tipnr:
             id: Babylon@Gen.10.10
@@ -3037,7 +3037,7 @@ brief:
             score:
               total: 1000
             locations:
-              - lonlat: 40.226000,40.254639
+              - lat_lon: [40.254639, 40.226]
       aa01373:
         id: aa01373
         name: Ur 2
@@ -3048,7 +3048,7 @@ brief:
             score:
               total: 1000
             locations:
-              - lonlat: 46.104444,30.962222
+              - lat_lon: [30.962222, 46.104444]
         linked_id:
           wikidata:
             id: Q5699
@@ -3062,7 +3062,7 @@ brief:
             score:
               total: 810
             locations:
-              - lonlat: 44.422222,32.543333
+              - lat_lon: [32.543333, 44.422222]
         linked_id:
           tipnr:
             id: Babylon@Gen.10.10
@@ -3076,7 +3076,7 @@ brief:
             score:
               total: 1000
             locations:
-              - lonlat: 44.422222,32.543333
+              - lat_lon: [32.543333, 44.422222]
         linked_id:
           tipnr:
             id: Shinar@Gen.10.10
