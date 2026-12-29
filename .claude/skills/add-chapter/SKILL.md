@@ -23,6 +23,9 @@ Take facts from the brief alone, not from your own knowledge. List a link in `un
 only if TIPNR marks it with `?`, or another source or the text contradicts it. Leave out
 one that is clearly wrong.
 
+Add an entry for every named person, place and event the sources link to, even if the
+chapter doesn't name it.
+
 Give everything its Wikidata ID, if it has one. If the sources lack something in the
 chapter, and no other entry covers it, add it with only that ID.
 
