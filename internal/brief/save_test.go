@@ -29,8 +29,8 @@ func TestSave(t *testing.T) {
 			{Number: "29"},
 		},
 		Theographic: Theographic{
-			People: map[string]source.TheographicPerson{"recHaran": {ID: "recHaran", Fields: source.TheographicPersonFields{Name: "Haran", BirthYear: "-2055", Verses: verses}}},
-			Places: map[string]source.TheographicPlace{"recUr": {ID: "recUr", Fields: source.TheographicPlaceFields{ESVName: "Ur", Verses: verses}}},
+			People: map[string]source.TheographicPerson{"recHaran": {ID: "recHaran", Fields: source.TheographicPersonFields{Name: "Haran", BirthYear: "-2055", Verses: verses, VerseCount: 1}}},
+			Places: map[string]source.TheographicPlace{"recUr": {ID: "recUr", Fields: source.TheographicPlaceFields{ESVName: "Ur", Verses: verses, VerseCount: 1}}},
 			Events: map[string]source.TheographicEvent{"recLifetime": {ID: "recLifetime", Fields: source.TheographicEventFields{Title: "Lifetime of Terah", Dates: source.TheographicEventDates{StartTime: -2126, EndTime: -1921}, Verses: []string{"[[genesis-11#^v26|Genesis 11:26]]"}}}},
 		},
 		TIPNR: map[string]TIPNREntry{"Haran@Gen.11.26-": {
@@ -85,11 +85,13 @@ func TestSave(t *testing.T) {
         fields:
           name: Haran
           birth_year: "-2055"
+          verse_count: 1
     places:
       recUr:
         id: recUr
         fields:
           esv_name: Ur
+          verse_count: 1
     groups: {}
     events:
       recLifetime:
