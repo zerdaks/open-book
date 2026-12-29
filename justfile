@@ -101,11 +101,6 @@ check:
 [group('vault')]
 [private]
 eval-rules query:
-    opa eval --format raw --fail-defined --data rules '{{query}}' \
-      $(for file in \
-        docs/briefs/*.yaml \
-        docs/decisions/*.yaml \
-        internal/write/mappings/*.yaml \
-        internal/model/*.yaml; do \
-          echo "--data $(echo ${file%.yaml} | tr / .):$file"; \
-      done)
+    mkdir -p tmp
+    go run ./cmd/ruledata > tmp/ruledata.yaml
+    opa eval --format raw --fail-defined --data rules --data tmp/ruledata.yaml '{{query}}'
