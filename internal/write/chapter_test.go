@@ -20,13 +20,26 @@ func TestNewChapter(t *testing.T) {
 	chapter, err := bible.ParseChapter("genesis-11")
 	require.NoError(t, err)
 
-	text := model.ChapterText{Verses: []model.Verse{{Number: "1", ID: "v1", Text: "Now ==the whole world== had one language"}}}
-	current := model.Chapter{Aliases: model.Aliases{"An old name"}, Text: text}
+	verses := []brief.Verse{
+		{Number: "1", Text: "Now the whole world had one language", Events: []string{"recBabel"}},
+		{Number: "2", Text: "they found a plain in the land of Shinar"},
+	}
+	links := map[int][]decision.Link{2: {{Words: "Shinar", Name: "Shinar"}}}
 
-	chapters, err := newChapter([]byte(`{"names": ["Genesis 11"]}`), map[string][]string{"aliases": {"names"}}, current, chapter)
+	chapters, err := newChapter(
+		[]byte(`{"names": ["Genesis 11"]}`),
+		map[string][]string{"aliases": {"names"}},
+		verses, nil, links, chapter,
+	)
 	require.NoError(t, err)
 	assert.Equal(t, map[string]model.Chapter{
-		"genesis-11": {Aliases: model.Aliases{"Genesis 11"}, Text: text},
+		"genesis-11": {Aliases: model.Aliases{"Genesis 11"}, Text: model.ChapterText{Verses: []model.Verse{
+			{Number: "1", ID: "v1", Text: "Now the whole world had one language"},
+			{
+				Number: "2", ID: "v2", Text: "they found a plain in the land of [[shinar|Shinar]]",
+				Links: []model.Link{{Note: "shinar", Text: "Shinar"}},
+			},
+		}}},
 	}, chapters)
 }
 
@@ -140,6 +153,26 @@ func TestAddLinks(t *testing.T) {
 			assert.Equal(t, test.want, text)
 		})
 	}
+}
+
+func TestNewCrossReferences(t *testing.T) {
+	references, err := newCrossReferences([]brief.Verse{
+		{Number: "1", RelatedVerses: []brief.RelatedVerse{
+			{Link: "[[acts-2#^v6|Acts 2:6]]", Score: 16},
+			{Link: "[[genesis-11#^v9|Genesis 11:9]]", Score: 0},
+		}},
+		{Number: "2"},
+		{Number: "3", RelatedVerses: []brief.RelatedVerse{{Link: "[[isaiah-41#^v6|Isaiah 41:6–7]]", Score: -3}}},
+	})
+	require.NoError(t, err)
+	assert.Equal(t, []model.CrossReference{
+		{Verse: "1", Link: model.Link{Note: "acts-2", Verse: "v6", Text: "Acts 2:6"}, Score: new(16)},
+		{Verse: "1", Link: model.Link{Note: "genesis-11", Verse: "v9", Text: "Genesis 11:9"}, Score: new(0)},
+		{Verse: "3", Link: model.Link{Note: "isaiah-41", Verse: "v6", Text: "Isaiah 41:6–7"}, Score: new(-3)},
+	}, references)
+
+	_, err = newCrossReferences([]brief.Verse{{Number: "1", RelatedVerses: []brief.RelatedVerse{{Link: "Acts 2:6"}}}})
+	require.EqualError(t, err, `verse 1: not a link: "Acts 2:6"`)
 }
 
 func TestChapterMapping(t *testing.T) {

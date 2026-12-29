@@ -2,13 +2,11 @@
 package notes
 
 import (
-	"errors"
 	"fmt"
 	"io/fs"
 	"path"
 	"strings"
 
-	"github.com/zerdaks/open-book/internal/bible"
 	"github.com/zerdaks/open-book/internal/model"
 )
 
@@ -73,32 +71,6 @@ func Check(schemas *model.Schemas, file string, data []byte) error {
 	}
 
 	return nil
-}
-
-// LoadChapter loads only the chapter's note, which is empty if there is none yet.
-func LoadChapter(vault fs.FS, chapter bible.Chapter) (model.Chapter, error) {
-	name := chapter.String()
-	dash := strings.LastIndex(name, "-") // "1-samuel-3" is in "bible/1-samuel"
-	file := "bible/" + name[:dash] + "/" + name + ".md"
-
-	data, err := fs.ReadFile(vault, file)
-	if errors.Is(err, fs.ErrNotExist) {
-		return model.Chapter{}, nil
-	} else if err != nil {
-		return model.Chapter{}, fmt.Errorf("reading note: %w", err)
-	}
-
-	schemas, err := model.LoadSchemas(model.SchemaFiles)
-	if err != nil {
-		return model.Chapter{}, fmt.Errorf("loading schemas: %w", err)
-	}
-
-	note, err := model.LoadNote[model.Chapter](schemas.Chapter, data)
-	if err != nil {
-		return model.Chapter{}, fmt.Errorf("%s: %w", file, err)
-	}
-
-	return *note, nil
 }
 
 func newNotes() *Notes {
