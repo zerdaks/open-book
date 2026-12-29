@@ -1,6 +1,6 @@
 ---
 aliases:
-  - Lifetime of Salah
+  - Lifetime of Shelah
 instance_of: period
 participant:
   - "[[shelah-son-of-arphaxad]]"

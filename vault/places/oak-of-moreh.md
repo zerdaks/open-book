@@ -1,6 +1,6 @@
 ---
 aliases:
-  - Moreh (oak)
+  - Oak of Moreh
   - Moreh
   - Shechem
 instance_of: place
