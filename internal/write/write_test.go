@@ -17,7 +17,9 @@ func TestNewNotes(t *testing.T) {
 	chapter, err := bible.ParseChapter("genesis-11")
 	require.NoError(t, err)
 
-	made, err := NewNotes(brief.Brief{}, &decisions.Decisions{}, mappings.Mappings{}, model.Chapter{}, chapter)
+	chapterBrief := brief.Brief{Verses: []brief.Verse{{Number: "1", Text: "Now the whole world had one language"}}}
+
+	made, err := NewNotes(chapterBrief, &decisions.Decisions{}, mappings.Mappings{}, nil, chapter)
 	require.NoError(t, err)
 
 	assert.Empty(t, made.People)
@@ -25,5 +27,7 @@ func TestNewNotes(t *testing.T) {
 	assert.Empty(t, made.Groups)
 	assert.Empty(t, made.Events)
 	assert.Empty(t, made.Periods)
-	assert.Equal(t, map[string]model.Chapter{"genesis-11": {}}, made.Chapters)
+	assert.Equal(t, map[string]model.Chapter{"genesis-11": {Text: model.ChapterText{Verses: []model.Verse{
+		{Number: "1", ID: "v1", Text: "Now the whole world had one language"},
+	}}}}, made.Chapters)
 }

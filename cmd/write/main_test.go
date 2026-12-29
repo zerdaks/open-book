@@ -15,9 +15,10 @@ import (
 	"github.com/zerdaks/open-book/internal/notes"
 )
 
-var mappingsFolder = os.DirFS("../../internal/write/mappings")
-
-const genesis12 = "---\naliases: [Genesis 12]\n---\n\n1 Then ==the LORD== said to Abram ^v1\n"
+var (
+	mappingsFolder = os.DirFS("../../internal/write/mappings")
+	noHighlights   = fstest.MapFS{"highlights.yaml": {}}
+)
 
 // madeUp returns the chapter's brief, for one verse that names Abram.
 func madeUp() fstest.MapFS {
@@ -28,6 +29,7 @@ brief:
     - number: "1"
       text: Then the LORD said to Abram
       names: {theographic: [recAbraham]}
+      related_verses: [{link: "[[acts-7#^v3|Acts 7:3]]", score: 14}]
   theographic:
     people: {recAbraham: {id: recAbraham, fields: {name: Abraham}}}
 `)}}
@@ -71,40 +73,44 @@ func TestRun(t *testing.T) {
 
 	dir := newVault(t, "a bad note") // it is deleted, not read
 	decisionsFolder := fstest.MapFS{"genesis-12.yaml": {}}
-	require.NoError(t, run(nil, &stdout, madeUp(), decisionsFolder, mappingsFolder, dir))
+	require.NoError(t, run(nil, &stdout, madeUp(), decisionsFolder, mappingsFolder, noHighlights, dir))
 	assert.Equal(t, dir+": notes: 1\n", stdout.String())
 	assert.Equal(t, map[string]string{
-		"bible/genesis/genesis-12.md": "---\naliases:\n  - Genesis 12\n---\n",
+		"bible/genesis/genesis-12.md": "---\naliases:\n  - Genesis 12\n---\n\n1 Then the LORD said to Abram ^v1\n" +
+			"\n## Cross-references\n\n- Verse 1: [[acts-7#^v3|Acts 7:3]] (14)\n",
 	}, contents(t, dir))
 }
 
 func TestRun_TwoChapters(t *testing.T) {
-	const genesis11 = "---\naliases: [Genesis 11]\n---\n\n28 in ==Ur== of the Chaldeans ^v28\n"
-
 	briefs := madeUp()
-	briefs["genesis-11.yaml"] = &fstest.MapFile{Data: []byte("brief: {chapter: Genesis 11}")}
+	briefs["genesis-11.yaml"] = &fstest.MapFile{Data: []byte(`
+brief:
+  chapter: Genesis 11
+  verses: [{number: "28", text: in Ur of the Chaldeans}]
+`)}
 
 	// Only Genesis 12 links to the Chaldeans, whose entry is in Genesis 11's file.
 	decisionsFolder := fstest.MapFS{
 		"genesis-11.yaml": {Data: []byte("groups: {Chaldeans: {theographic_id: recChaldeans}}")},
-		"genesis-12.yaml": {Data: []byte("links: {1: [Chaldeans: Chaldeans]}")},
+		"genesis-12.yaml": {Data: []byte("links: {1: [LORD: Chaldeans]}")},
 	}
 
+	highlightsFolder := fstest.MapFS{"highlights.yaml": {Data: []byte(`
+- {chapter: genesis-11, verses: [{verse: 28, highlights: [Ur]}]}
+- {chapter: genesis-12, verses: [{verse: 1, highlights: [the LORD]}]}
+`)}}
+
 	dir := t.TempDir()
-	genesis := filepath.Join(dir, "bible", "genesis")
-	require.NoError(t, os.MkdirAll(genesis, 0o750))
-	require.NoError(t, os.WriteFile(filepath.Join(genesis, "genesis-11.md"), []byte(genesis11), 0o600))
-	require.NoError(t, os.WriteFile(filepath.Join(genesis, "genesis-12.md"), []byte(genesis12), 0o600))
 
 	var stdout bytes.Buffer
 
-	require.NoError(t, run(nil, &stdout, briefs, decisionsFolder, mappingsFolder, dir))
+	require.NoError(t, run(nil, &stdout, briefs, decisionsFolder, mappingsFolder, highlightsFolder, dir))
 	assert.Equal(t, dir+": notes: 3\n", stdout.String())
 
 	files := contents(t, dir)
 	assert.Len(t, files, 3)
 	assert.Contains(t, files["bible/genesis/genesis-11.md"], "28 in ==Ur== of the Chaldeans ^v28\n")
-	assert.Contains(t, files["bible/genesis/genesis-12.md"], "1 Then ==the LORD== said to Abram ^v1\n")
+	assert.Contains(t, files["bible/genesis/genesis-12.md"], "1 Then ==the [[chaldeans|LORD]]== said to Abram ^v1\n")
 	assert.Contains(t, files["groups/chaldeans.md"], "- recChaldeans\n")
 }
 
@@ -115,7 +121,7 @@ func TestRun_RenamedEntry(t *testing.T) {
 		decisionsFolder := fstest.MapFS{"genesis-12.yaml": {
 			Data: []byte("groups: {" + name + ": {theographic_id: recChaldeans}}\nlinks: {1: [LORD: " + name + "]}"),
 		}}
-		require.NoError(t, run(nil, &bytes.Buffer{}, madeUp(), decisionsFolder, mappingsFolder, dir))
+		require.NoError(t, run(nil, &bytes.Buffer{}, madeUp(), decisionsFolder, mappingsFolder, noHighlights, dir))
 	}
 
 	files := contents(t, dir)
@@ -125,8 +131,8 @@ func TestRun_RenamedEntry(t *testing.T) {
 
 func TestRun_Problems(t *testing.T) {
 	tests := map[string]struct {
-		brief, decisions, current string
-		want                      string
+		brief, decisions, highlights string
+		want                         string
 	}{
 		"a bad brief": {
 			brief: "Abraham",
@@ -136,9 +142,17 @@ func TestRun_Problems(t *testing.T) {
 			decisions: "people: {Lot: {theographic_id: rec1, nickname: L}}",
 			want:      "docs/decisions: genesis-12.yaml",
 		},
-		"a bad current note": {
-			current: "Genesis 12\n",
-			want:    "vault: bible/genesis/genesis-12.md: no properties",
+		"bad highlights": {
+			highlights: "[{chapter: genesis-12}]",
+			want:       "docs: highlights.yaml: ",
+		},
+		"a highlight not found": {
+			highlights: "[{chapter: genesis-12, verses: [{verse: 1, highlights: [God said]}]}]",
+			want:       `genesis-12: chapter: verse 1: highlight not found: "God said"`,
+		},
+		"words not found": {
+			decisions: "links: {1: [Abraham: ~]}",
+			want:      `genesis-12: chapter: verse 1: words not found: "Abraham"`,
 		},
 		"a bad new note": {
 			brief: `
@@ -161,18 +175,12 @@ brief:
 				files["genesis-12.yaml"].Data = []byte(test.brief)
 			}
 
-			current := genesis12
-			if test.current != "" {
-				current = test.current
-			}
-
-			dir := t.TempDir()
-			require.NoError(t, os.MkdirAll(filepath.Join(dir, "bible", "genesis"), 0o750))
-			require.NoError(t, os.WriteFile(filepath.Join(dir, "bible", "genesis", "genesis-12.md"), []byte(current), 0o600))
+			decisionsFolder := fstest.MapFS{"genesis-12.yaml": {Data: []byte(test.decisions)}}
+			highlightsFolder := fstest.MapFS{"highlights.yaml": {Data: []byte(test.highlights)}}
 
 			var stdout bytes.Buffer
 
-			err := run(nil, &stdout, files, fstest.MapFS{"genesis-12.yaml": {Data: []byte(test.decisions)}}, mappingsFolder, dir)
+			err := run(nil, &stdout, files, decisionsFolder, mappingsFolder, highlightsFolder, t.TempDir())
 			require.ErrorContains(t, err, test.want)
 			assert.Empty(t, stdout.String())
 		})
@@ -182,19 +190,19 @@ brief:
 func TestRun_NoBrief(t *testing.T) {
 	dir := newVault(t, "Lot")
 
-	err := run(nil, nil, madeUp(), fstest.MapFS{"genesis-13.yaml": {}}, mappingsFolder, dir)
+	err := run(nil, nil, madeUp(), fstest.MapFS{"genesis-13.yaml": {}}, mappingsFolder, noHighlights, dir)
 	require.ErrorIs(t, err, fs.ErrNotExist)
 	require.ErrorContains(t, err, "docs/briefs: reading brief: open genesis-13.yaml: ")
 	assert.Empty(t, contents(t, dir), "nothing is written")
 }
 
 func TestRun_BadMappings(t *testing.T) {
-	err := run(nil, nil, madeUp(), fstest.MapFS{}, fstest.MapFS{}, t.TempDir())
+	err := run(nil, nil, madeUp(), fstest.MapFS{}, fstest.MapFS{}, noHighlights, t.TempDir())
 	require.ErrorContains(t, err, "internal/write/mappings: ")
 }
 
 func TestRun_Usage(t *testing.T) {
-	require.ErrorIs(t, run([]string{"genesis-11"}, nil, nil, nil, nil, ""), errUsage)
+	require.ErrorIs(t, run([]string{"genesis-11"}, nil, nil, nil, nil, nil, ""), errUsage)
 }
 
 func TestDeleteFiles(t *testing.T) {

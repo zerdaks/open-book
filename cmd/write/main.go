@@ -1,5 +1,6 @@
 // Command write deletes the notes in vault, except in bible and borders, then writes every
-// chapter's from docs/briefs and docs/decisions. It stops at the first problem.
+// chapter's from docs/briefs, docs/decisions and docs/highlights.yaml. It stops at the first
+// problem.
 //
 // Usage:
 //
@@ -20,6 +21,7 @@ import (
 	"github.com/zerdaks/open-book/internal/bible"
 	"github.com/zerdaks/open-book/internal/brief"
 	"github.com/zerdaks/open-book/internal/decisions"
+	"github.com/zerdaks/open-book/internal/highlights"
 	"github.com/zerdaks/open-book/internal/model"
 	"github.com/zerdaks/open-book/internal/notes"
 	"github.com/zerdaks/open-book/internal/write"
@@ -35,6 +37,7 @@ func main() {
 		os.DirFS("docs/briefs"),
 		os.DirFS("docs/decisions"),
 		os.DirFS("internal/write/mappings"),
+		os.DirFS("docs"),
 		"vault",
 	)
 	if err != nil {
@@ -43,7 +46,12 @@ func main() {
 	}
 }
 
-func run(args []string, stdout io.Writer, briefsFolder, decisionsFolder, mappingsFolder fs.FS, dir string) error {
+func run(
+	args []string,
+	stdout io.Writer,
+	briefsFolder, decisionsFolder, mappingsFolder, highlightsFolder fs.FS,
+	dir string,
+) error {
 	if len(args) > 0 {
 		return errUsage
 	}
@@ -56,6 +64,11 @@ func run(args []string, stdout io.Writer, briefsFolder, decisionsFolder, mapping
 	allMappings, err := mappings.Load(mappingsFolder)
 	if err != nil {
 		return fmt.Errorf("internal/write/mappings: %w", err)
+	}
+
+	allHighlights, err := highlights.Load(highlightsFolder)
+	if err != nil {
+		return fmt.Errorf("docs: %w", err)
 	}
 
 	schemas, err := model.LoadSchemas(model.SchemaFiles)
@@ -85,13 +98,8 @@ func run(args []string, stdout io.Writer, briefsFolder, decisionsFolder, mapping
 			return fmt.Errorf("docs/briefs: %w", err)
 		}
 
-		chapterNote, err := notes.LoadChapter(os.DirFS(dir), chapter)
-		if err != nil {
-			return fmt.Errorf("vault: %w", err)
-		}
-
 		chapterNotes, err := write.NewNotes(
-			chapterBrief, allDecisions, allMappings, chapterNote, chapter,
+			chapterBrief, allDecisions, allMappings, allHighlights, chapter,
 		)
 		if err != nil {
 			return fmt.Errorf("%s: %w", chapter, err)

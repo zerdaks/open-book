@@ -15,9 +15,15 @@ import (
 	"github.com/zerdaks/open-book/internal/model"
 )
 
-// newChapter returns the chapter's own note by file name, such as "genesis-11". It keeps the
-// current note's text.
-func newChapter(document []byte, chapterMapping map[string][]string, current model.Chapter, chapter bible.Chapter) (map[string]model.Chapter, error) {
+// newChapter returns the chapter's own note by file name, such as "genesis-11".
+func newChapter(
+	document []byte,
+	chapterMapping map[string][]string,
+	verses []brief.Verse,
+	highlighted []highlights.Verse,
+	links map[int][]decision.Link,
+	chapter bible.Chapter,
+) (map[string]model.Chapter, error) {
 	fields, err := mapFields(document, nil, chapterMapping)
 	if err != nil {
 		return nil, err
@@ -25,11 +31,17 @@ func newChapter(document []byte, chapterMapping map[string][]string, current mod
 
 	// The note has only YAML names, and JSON is YAML too.
 	var note model.Chapter
-	if err := yaml.Unmarshal(fields, &note); err != nil {
+	if err = yaml.Unmarshal(fields, &note); err != nil {
 		return nil, fmt.Errorf("front matter: %w", err)
 	}
 
-	note.Text = current.Text
+	if note.Text.Verses, err = newVerses(verses, highlighted, links); err != nil {
+		return nil, err
+	}
+
+	if note.Text.CrossReferences, err = newCrossReferences(verses); err != nil {
+		return nil, err
+	}
 
 	return map[string]model.Chapter{chapter.String(): note}, nil
 }
@@ -107,4 +119,22 @@ func addLinks(text string, links []decision.Link) (string, []model.Link, error) 
 	}
 
 	return done.String() + rest, linked, nil
+}
+
+// newCrossReferences returns every verse's related verses, in the brief's order.
+func newCrossReferences(inBrief []brief.Verse) ([]model.CrossReference, error) {
+	var references []model.CrossReference
+
+	for _, verse := range inBrief {
+		for _, related := range verse.RelatedVerses {
+			reference := model.CrossReference{Verse: verse.Number, Score: new(related.Score)}
+			if err := reference.Link.UnmarshalText([]byte(related.Link)); err != nil {
+				return nil, fmt.Errorf("verse %s: %w", verse.Number, err)
+			}
+
+			references = append(references, reference)
+		}
+	}
+
+	return references, nil
 }
