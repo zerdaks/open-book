@@ -1,5 +1,6 @@
-// Command site loads the notes in vault, then writes the data of the site's pages
-// and maps. If the notes have a problem, it keeps the old files.
+// Command site loads the notes in vault, then writes the data of the site's pages into
+// site/src/data and of its maps into site/public/places.json. If the notes have a problem,
+// it keeps the old files.
 //
 // Usage:
 //
