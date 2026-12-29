@@ -86,7 +86,7 @@ import chapter:
 
 # Write every chapter's notes from docs/briefs, docs/decisions and docs/highlights.yaml
 [group('vault')]
-write: check
+write:
     echo "{{RED}}{{BOLD}}Writing the notes...{{RESET}}"
     go run ./cmd/write
 
