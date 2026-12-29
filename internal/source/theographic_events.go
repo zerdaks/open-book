@@ -13,8 +13,6 @@ var errDuration = errors.New("not a duration")
 // durationPart matches "7Y" and "6M" in "7Y6M".
 var durationPart = regexp.MustCompile(`(\d+(?:\.\d+)?)([YMWD])`)
 
-var partsInAYear = map[string]float64{"Y": 1, "M": 12, "W": 52, "D": 365}
-
 // TheographicEvent is one event. Its lists hold other entries' IDs.
 type TheographicEvent struct {
 	ID     string                 `json:"id"     yaml:"id"` // "recSFDBpbT8HGEtyd"
@@ -44,7 +42,7 @@ type TheographicEventDates struct {
 
 // Dates works out the dates from StartDate and Duration.
 func (e TheographicEvent) Dates() (TheographicEventDates, error) {
-	years, err := wholeYears(e.Fields.Duration)
+	months, days, err := monthsAndDays(e.Fields.Duration)
 	if err != nil {
 		return TheographicEventDates{}, err
 	}
@@ -53,36 +51,47 @@ func (e TheographicEvent) Dates() (TheographicEventDates, error) {
 		return TheographicEventDates{}, nil
 	}
 
-	start, err := e.Fields.StartDate.theographicYear()
+	start, err := e.Fields.StartDate.date()
 	if err != nil {
 		return TheographicEventDates{}, err
 	}
 
-	if years == 0 {
-		return TheographicEventDates{PointInTime: withoutYearZero(start)}, nil
+	end := start.AddDate(0, months, days)
+	if end.Year() == start.Year() {
+		return TheographicEventDates{PointInTime: withoutYearZero(start.Year())}, nil
 	}
 
-	return TheographicEventDates{StartTime: withoutYearZero(start), EndTime: withoutYearZero(start + years)}, nil
+	return TheographicEventDates{StartTime: withoutYearZero(start.Year()), EndTime: withoutYearZero(end.Year())}, nil
 }
 
-// wholeYears returns 7 for "7Y6M", 1 for "18M", and 0 for "40D" or no duration.
-func wholeYears(duration string) (int, error) {
+// monthsAndDays returns 90 months for "7Y6M", 30 months for "2.5Y", and 14 days for "2W". It
+// drops part of a month or a day.
+func monthsAndDays(duration string) (int, int, error) {
 	if durationPart.ReplaceAllString(duration, "") != "" {
-		return 0, fmt.Errorf("%w: %q", errDuration, duration)
+		return 0, 0, fmt.Errorf("%w: %q", errDuration, duration)
 	}
 
-	years := 0.0
+	months, days := 0.0, 0.0
 
 	for _, part := range durationPart.FindAllStringSubmatch(duration, -1) {
 		amount, err := strconv.ParseFloat(part[1], 64)
 		if err != nil {
-			return 0, fmt.Errorf("%w: %w", errDuration, err)
+			return 0, 0, fmt.Errorf("%w: %w", errDuration, err)
 		}
 
-		years += amount / partsInAYear[part[2]]
+		switch part[2] {
+		case "Y":
+			months += amount * 12
+		case "M":
+			months += amount
+		case "W":
+			days += amount * 7
+		case "D":
+			days += amount
+		}
 	}
 
-	return int(years), nil
+	return int(months), int(days), nil
 }
 
 // ReadTheographicEvents reads theographic-events.json: a list of events.

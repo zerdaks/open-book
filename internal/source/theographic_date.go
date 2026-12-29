@@ -16,27 +16,28 @@ func (d TheographicDate) Year() (int, error) {
 		return 0, nil
 	}
 
-	year, err := d.theographicYear()
+	date, err := d.date()
 	if err != nil {
 		return 0, err
 	}
 
-	return withoutYearZero(year), nil
+	return withoutYearZero(date.Year()), nil
 }
 
-// theographicYear returns the date's year as Theographic counts it, with a year 0.
-func (d TheographicDate) theographicYear() (int, error) {
+// date returns the date as Theographic counts it, with a year 0. A year on its own is its
+// 1 January.
+func (d TheographicDate) date() (time.Time, error) {
 	year, err := strconv.Atoi(string(d))
 	if err == nil {
-		return year, nil
+		return time.Date(year, time.January, 1, 0, 0, 0, 0, time.UTC), nil
 	}
 
 	date, err := time.Parse(time.DateOnly, string(d))
 	if err != nil {
-		return 0, fmt.Errorf("not a date: %w", err)
+		return time.Time{}, fmt.Errorf("not a date: %w", err)
 	}
 
-	return date.Year(), nil
+	return date, nil
 }
 
 func withoutYearZero(year int) int {
