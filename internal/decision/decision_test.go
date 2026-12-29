@@ -53,8 +53,8 @@ func TestLoad_Rules(t *testing.T) {
 		"a place repeated":       {"places: {Ur: {theographic_id: rec1, said_to_be_the_same_as: [\"[[babel]]\", \"[[babel]]\"]}}", "/places/Ur/said_to_be_the_same_as"},
 		"an openbible, no site":  {"places: {Ur: {theographic_id: rec1, openbible: a6cf75c}}", "'site'"},
 		"a site, no openbible":   {"places: {Ur: {theographic_id: rec1, site: aa01373}}", "'openbible'"},
-		"a passage repeated":     {"events: {Flood: {wikipedia: Flood, wikidata: Q1, verses: [\"[[genesis-6#^v1]]\", \"[[genesis-6#^v1]]\"]}}", "/events/Flood/verses"},
-		"verses not as links":    {"events: {Flood: {wikipedia: Flood, wikidata: Q1, verses: [Gen.6.1]}}", "/events/Flood/verses/0"},
+		"a passage repeated":     {"events: {Flood: {wikidata: Q1, verses: [\"[[genesis-6#^v1]]\", \"[[genesis-6#^v1]]\"]}}", "/events/Flood/verses"},
+		"verses not as links":    {"events: {Flood: {wikidata: Q1, verses: [Gen.6.1]}}", "/events/Flood/verses/0"},
 		"a skipped verse twice":  {"skip: {rec1: [2, 2]}", "/skip/rec1"},
 	}
 
@@ -83,6 +83,42 @@ func TestLoad_NoNotes(t *testing.T) {
 			require.ErrorContains(t, err, test.want)
 		})
 	}
+}
+
+// an entry needs an ID, and an event without a theographic_id needs verses too.
+func TestLoad_NeedsID(t *testing.T) {
+	tests := map[string]struct{ data, want string }{
+		"a person":                      {"people: {Lot: {father: \"[[haran]]\"}}", "/people/Lot"},
+		"a place":                       {"places: {Ur: {located_in: \"[[chaldea]]\"}}", "/places/Ur"},
+		"a group":                       {"groups: {Levites: {part_of: \"[[nation-of-israel]]\"}}", "/groups/Levites"},
+		"an event":                      {"events: {Flood: {verses: [\"[[genesis-6#^v1]]\"]}}", "'wikidata'"},
+		"an event, no verses":           {"events: {Flood: {wikidata: Q1}}", "'verses'"},
+		"an event's verses, not needed": {"events: {Flood: {theographic_id: rec1, wikidata: Q1, verses: [\"[[genesis-6#^v1]]\"]}}", "/events/Flood/theographic_id"},
+	}
+
+	for name, test := range tests {
+		t.Run(name, func(t *testing.T) {
+			_, err := Load(readSchema(t), []byte(test.data))
+			require.ErrorIs(t, err, errDecisions)
+			require.ErrorContains(t, err, test.want)
+		})
+	}
+}
+
+func TestLoad_OnlyWikidata(t *testing.T) {
+	decision, err := Load(readSchema(t), []byte(`
+people: {Lot: {wikidata: Q1}}
+places: {Ur: {wikidata: Q2}}
+groups: {Levites: {wikidata: Q3}}
+events: {Flood: {wikidata: Q4, verses: ["[[genesis-6#^v1]]"]}}
+`))
+	require.NoError(t, err)
+	assert.Equal(t, &Decision{
+		People: map[string]Person{"Lot": {Wikidata: "Q1"}},
+		Places: map[string]Place{"Ur": {Wikidata: "Q2"}},
+		Groups: map[string]Group{"Levites": {Wikidata: "Q3"}},
+		Events: map[string]Event{"Flood": {Wikidata: "Q4", Verses: []string{"[[genesis-6#^v1]]"}}},
+	}, decision)
 }
 
 func TestLoad_SiteLeftOut(t *testing.T) {

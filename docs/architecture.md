@@ -7,7 +7,7 @@ flowchart TD
     O(Online sources) ==>|just fetch| A(Sources<br/>tmp/sources)
     A ==>|just import| B(One brief per chapter<br/>docs/briefs)
     B ==>|"agent: /add-chapter"| C(Decisions<br/>docs/decisions)
-    W(Wikipedia and<br/>Wikidata) ==>|"agent: /add-chapter"| C
+    W(Wikidata) ==>|"agent: /add-chapter"| C
     C ==>|just write| D(Notes<br/>vault)
     B ==>|just write| D
     D ==>|"agent: /add-borders"| D

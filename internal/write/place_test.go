@@ -79,6 +79,30 @@ func TestNewPlaces(t *testing.T) {
 	}}, places)
 }
 
+func TestNewPlaces_OnlyInWikidata(t *testing.T) {
+	chapter, err := bible.ParseChapter("genesis-11")
+	require.NoError(t, err)
+
+	allMappings, err := mappings.Load(os.DirFS("mappings"))
+	require.NoError(t, err)
+
+	allDecisions := &decisions.Decisions{
+		Places: map[string]decision.Place{"Ur": {Wikidata: "Q1"}},
+		Links:  map[string]map[int][]decision.Link{"genesis-11": {27: {{Words: "Ur", Name: "Ur"}}}},
+	}
+
+	document, err := newDocument(brief.Brief{}, allDecisions)
+	require.NoError(t, err)
+
+	places, err := newPlaces(document, allMappings.Place, allDecisions, chapter)
+	require.NoError(t, err)
+	assert.Equal(t, map[string]model.Place{"ur": {
+		Aliases:  model.Aliases{"Ur"},
+		Sources:  []string{"Wikidata"},
+		Wikidata: "Q1",
+	}}, places)
+}
+
 func TestNewPlaces_DoesNotFit(t *testing.T) {
 	chapter, err := bible.ParseChapter("genesis-11")
 	require.NoError(t, err)

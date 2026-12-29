@@ -137,6 +137,30 @@ links:
 	assert.Equal(t, model.Link{Note: "nation-of-israel"}, groups["tribe-of-issachar"].PartOf)
 }
 
+func TestNewGroups_OnlyInWikidata(t *testing.T) {
+	chapter, err := bible.ParseChapter("genesis-11")
+	require.NoError(t, err)
+
+	allMappings, err := mappings.Load(os.DirFS("mappings"))
+	require.NoError(t, err)
+
+	allDecisions := &decisions.Decisions{
+		Groups: map[string]decision.Group{"Levites": {Wikidata: "Q1"}},
+		Links:  map[string]map[int][]decision.Link{"genesis-11": {27: {{Words: "Levites", Name: "Levites"}}}},
+	}
+
+	document, err := newDocument(brief.Brief{}, allDecisions)
+	require.NoError(t, err)
+
+	groups, err := newGroups(document, allMappings.Group, allDecisions, chapter)
+	require.NoError(t, err)
+	assert.Equal(t, map[string]model.Group{"levites": {
+		Aliases:  model.Aliases{"Levites"},
+		Sources:  []string{"Wikidata"},
+		Wikidata: "Q1",
+	}}, groups)
+}
+
 func TestNewGroups_DoesNotFit(t *testing.T) {
 	chapter, err := bible.ParseChapter("genesis-11")
 	require.NoError(t, err)

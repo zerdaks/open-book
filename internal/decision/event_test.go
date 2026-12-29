@@ -22,14 +22,12 @@ func TestEvent(t *testing.T) {
 			LeaveOut:      []string{"follows"},
 		},
 		"Covenant of the pieces": {
-			Wikipedia: "Covenant of the pieces",
-			Verses:    []string{"[[genesis-15#^v7|Genesis 15:7–21]]"},
-			Wikidata:  "Q2914214",
+			Verses:   []string{"[[genesis-15#^v7|Genesis 15:7–21]]"},
+			Wikidata: "Q2914214",
 		},
 		"Giving of the law": {
-			Wikipedia: "Giving of the law",
-			Verses:    []string{"[[exodus-19#^v1|Exodus 19:1–25]]", "[[deuteronomy-5#^v1|Deuteronomy 5:1]]"},
-			Wikidata:  "Q1",
+			Verses:   []string{"[[exodus-19#^v1|Exodus 19:1–25]]", "[[deuteronomy-5#^v1|Deuteronomy 5:1]]"},
+			Wikidata: "Q1",
 		},
 	}, loadTestdata(t, "event.yaml").Events)
 }

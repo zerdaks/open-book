@@ -8,7 +8,6 @@ import (
 
 type Event struct {
 	TheographicID OneOrMore `json:"theographic_id,omitzero" yaml:"theographic_id"`
-	Wikipedia     string    `json:"wikipedia,omitzero"      yaml:"wikipedia"`
 	Verses        []string  `json:"verses,omitzero"         yaml:"verses"` // "[[genesis-15#^v7|Genesis 15:7–21]]"
 	Wikidata      string    `json:"wikidata,omitzero"       yaml:"wikidata"`
 	PartOf        string    `json:"part_of,omitzero"        yaml:"part_of"`     // "[[exodus-from-egypt]]"
