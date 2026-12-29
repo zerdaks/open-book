@@ -160,6 +160,7 @@ people:
   Pharaoh (time of Abraham): # a participant of the Sojourn in Canaan and Egypt
     theographic_id: recd1WK44ltaGtsK0
     tipnr_id: Pharaoh@Gen.12.15-
+    wikidata: Q47036567
   Reumah:
     theographic_id: rec4O1x2QpHHS4lBI
     tipnr_id: Reumah@Gen.22.24
@@ -199,20 +200,36 @@ places:
   # Not in this chapter, but places of Abraham's entry into Canaan.
   Ai (Benjamin):
     theographic_id: recedRWoiFNdeGFm4
+    tipnr_id: Ai@Gen.12.8-Isa
+    wikidata: Q403166
     openbible: a7e13e1
     site: m902bcf
   Bethel (Benjamin):
     theographic_id: recJK76HLZSOzxTWW
+    tipnr_id: Bethel@Gen.12.8-Zec
+    wikidata: Q3876767
     openbible: a64f355
     site: me58522
+    located_in: "[[benjamin-land]]"
   Moreh (oak):
     theographic_id: recyFR0y4HsEM2kds
+    tipnr_id: Moreh@Gen.12.6-Deu
+    wikidata: Q12403903
     openbible: a38ad9f
     site: adf74d4
   Negev:
     theographic_id: recsX4et9ux7g07Zg
+    tipnr_id: Negeb@Gen.12.9-Zec
+    wikidata: Q162843
+    openbible: a1cb244
+    site: ad2f6c2
   Shechem (city):
     theographic_id: recUySlrBva4ffoVs
+    tipnr_id: Shechem@Gen.12.6-Act
+    wikidata: Q7951237
+    openbible: adf74d4
+    site: m657590
+    located_in: "[[west-manasseh]]"
 groups:
   Chaldeans:
     tipnr_id: Chaldea@Gen.11.28-Act
@@ -317,6 +334,7 @@ events:
     follows: "[[birth-of-terah]]"
   Abraham enters Canaan:
     theographic_id: rechJv1ksZ00ye38i
+    wikidata: Q65251090
     participant: ["[[abraham]]", "[[lot]]", "[[sarah]]"]
     location: ["[[canaan-land]]", "[[haran-city]]", "[[shechem-city]]", "[[moreh-oak]]", "[[ai-benjamin]]", "[[bethel-benjamin]]", "[[negev]]"]
     time_period: "[[sojourn-in-canaan-and-egypt]]"

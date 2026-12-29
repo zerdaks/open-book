@@ -1,0 +1,2165 @@
+brief:
+  chapter: Genesis 12
+  verses:
+    - number: "1"
+      text: Then the LORD said to Abram, “Leave your country, your kindred, and your father’s household, and go to the land I will show you.
+      names:
+        tipnr:
+          - id: Abraham@Gen.11.26-1Pe
+            names:
+              - name: Abram
+        theographic:
+          - reccdFYIq50NyxNej
+          - reccZB8SVU5bEMcgo
+      events:
+        - rechJv1ksZ00ye38i
+        - rec2pnFsObyEoOfGQ
+      related_verses:
+        - link: '[[hebrews-11#^v8|Hebrews 11:8]]'
+          score: 65
+        - link: '[[nehemiah-9#^v7|Nehemiah 9:7]]'
+          score: 34
+        - link: '[[acts-7#^v2|Acts 7:2–6]]'
+          score: 33
+        - link: '[[isaiah-51#^v2|Isaiah 51:2]]'
+          score: 25
+        - link: '[[joshua-24#^v2|Joshua 24:2–3]]'
+          score: 19
+        - link: '[[genesis-11#^v31|Genesis 11:31–32]]'
+          score: 15
+        - link: '[[luke-14#^v26|Luke 14:26–33]]'
+          score: 15
+        - link: '[[genesis-15#^v7|Genesis 15:7]]'
+          score: 14
+        - link: '[[ezekiel-33#^v24|Ezekiel 33:24]]'
+          score: 13
+        - link: '[[2-corinthians-6#^v17|2 Corinthians 6:17]]'
+          score: 12
+        - link: '[[psalm-45#^v10|Psalm 45:10–11]]'
+          score: 8
+        - link: '[[isaiah-41#^v9|Isaiah 41:9]]'
+          score: 6
+        - link: '[[revelation-18#^v4|Revelation 18:4]]'
+          score: 3
+    - number: "2"
+      text: I will make you into a great nation, and I will bless you; I will make your name great, so that you will be a blessing.
+      events:
+        - rechJv1ksZ00ye38i
+        - rec2pnFsObyEoOfGQ
+      related_verses:
+        - link: '[[2-samuel-7#^v9|2 Samuel 7:9]]'
+          score: 39
+        - link: '[[galatians-3#^v14|Galatians 3:14]]'
+          score: 34
+        - link: '[[genesis-18#^v18|Genesis 18:18]]'
+          score: 33
+        - link: '[[genesis-17#^v4|Genesis 17:4–6]]'
+          score: 29
+        - link: '[[genesis-28#^v3|Genesis 28:3–4]]'
+          score: 25
+        - link: '[[genesis-35#^v11|Genesis 35:11]]'
+          score: 24
+        - link: '[[genesis-26#^v4|Genesis 26:4]]'
+          score: 21
+        - link: '[[genesis-46#^v3|Genesis 46:3]]'
+          score: 21
+        - link: '[[genesis-24#^v35|Genesis 24:35]]'
+          score: 19
+        - link: '[[genesis-13#^v16|Genesis 13:16]]'
+          score: 17
+        - link: '[[genesis-15#^v5|Genesis 15:5]]'
+          score: 17
+        - link: '[[exodus-1#^v7|Exodus 1:7]]'
+          score: 16
+        - link: '[[genesis-22#^v17|Genesis 22:17–18]]'
+          score: 15
+        - link: '[[genesis-27#^v29|Genesis 27:29]]'
+          score: 14
+        - link: '[[galatians-3#^v7|Galatians 3:7]]'
+          score: 14
+        - link: '[[deuteronomy-26#^v5|Deuteronomy 26:5]]'
+          score: 13
+        - link: '[[exodus-32#^v10|Exodus 32:10]]'
+          score: 12
+        - link: '[[genesis-19#^v29|Genesis 19:29]]'
+          score: 11
+        - link: '[[genesis-28#^v14|Genesis 28:14]]'
+          score: 11
+        - link: '[[numbers-14#^v12|Numbers 14:12]]'
+          score: 9
+        - link: '[[romans-4#^v11|Romans 4:11]]'
+          score: 9
+        - link: '[[numbers-24#^v9|Numbers 24:9–10]]'
+          score: 8
+        - link: '[[1-kings-3#^v8|1 Kings 3:8–9]]'
+          score: 8
+        - link: '[[1-kings-1#^v47|1 Kings 1:47]]'
+          score: 7
+        - link: '[[micah-7#^v20|Micah 7:20]]'
+          score: 7
+        - link: '[[genesis-14#^v14|Genesis 14:14–16]]'
+          score: 6
+    - number: "3"
+      text: I will bless those who bless you and curse those who curse you; and all the families of the earth will be blessed through you.”
+      events:
+        - rechJv1ksZ00ye38i
+        - rec2pnFsObyEoOfGQ
+      related_verses:
+        - link: '[[galatians-3#^v8|Galatians 3:8]]'
+          score: 52
+        - link: '[[genesis-22#^v18|Genesis 22:18]]'
+          score: 41
+        - link: '[[genesis-27#^v29|Genesis 27:29]]'
+          score: 38
+        - link: '[[acts-3#^v25|Acts 3:25–26]]'
+          score: 38
+        - link: '[[genesis-26#^v4|Genesis 26:4]]'
+          score: 33
+        - link: '[[numbers-24#^v9|Numbers 24:9]]'
+          score: 33
+        - link: '[[genesis-28#^v14|Genesis 28:14]]'
+          score: 27
+        - link: '[[genesis-18#^v18|Genesis 18:18]]'
+          score: 23
+        - link: '[[galatians-3#^v16|Galatians 3:16]]'
+          score: 20
+        - link: '[[exodus-23#^v22|Exodus 23:22]]'
+          score: 17
+        - link: '[[romans-4#^v11|Romans 4:11]]'
+          score: 17
+        - link: '[[galatians-3#^v28|Galatians 3:28]]'
+          score: 15
+        - link: '[[psalm-72#^v17|Psalm 72:17]]'
+          score: 13
+        - link: '[[revelation-7#^v9|Revelation 7:9]]'
+          score: 12
+        - link: '[[colossians-3#^v11|Colossians 3:11]]'
+          score: 10
+        - link: '[[genesis-30#^v27|Genesis 30:27]]'
+          score: 9
+        - link: '[[genesis-39#^v5|Genesis 39:5]]'
+          score: 8
+        - link: '[[matthew-25#^v45|Matthew 25:45]]'
+          score: 8
+        - link: '[[ephesians-1#^v3|Ephesians 1:3]]'
+          score: 8
+        - link: '[[matthew-25#^v40|Matthew 25:40]]'
+          score: 7
+        - link: '[[genesis-30#^v30|Genesis 30:30]]'
+          score: 6
+        - link: '[[1-corinthians-1#^v30|1 Corinthians 1:30]]'
+          score: 5
+    - number: "4"
+      text: So Abram departed, as the LORD had directed him, and Lot went with him. Abram was seventy-five years old when he left Haran.
+      names:
+        tipnr:
+          - id: Abraham@Gen.11.26-1Pe
+            names:
+              - name: Abram
+            occurrence: a
+          - id: Abraham@Gen.11.26-1Pe
+            names:
+              - name: Abram
+            occurrence: b
+          - id: Haran@Gen.11.31-Act
+            names:
+              - name: Haran
+                translations: ESV,KJV
+              - name: Harran
+                translations: NIV
+          - id: Lot@Gen.11.27-2Pe
+            names:
+              - name: Lot
+        theographic:
+          - reccdFYIq50NyxNej
+          - recH5aFqTzpwfDSRi
+          - reccZB8SVU5bEMcgo
+      places:
+        theographic:
+          - recyuzIRhPm1IFEu0
+        openbible:
+          - a6d9af3
+      events:
+        - rechJv1ksZ00ye38i
+      related_verses:
+        - link: '[[hebrews-11#^v8|Hebrews 11:8]]'
+          score: 16
+        - link: '[[genesis-11#^v31|Genesis 11:31]]'
+          score: 5
+        - link: '[[genesis-11#^v27|Genesis 11:27]]'
+          score: 4
+    - number: "5"
+      text: And Abram took his wife Sarai, his nephew Lot, and all the possessions and people they had acquired in Haran, and set out for the land of Canaan. When they came to the land of Canaan,
+      names:
+        tipnr:
+          - id: Abraham@Gen.11.26-1Pe
+            names:
+              - name: Abram
+          - id: Canaan@Gen.10.18-Act
+            names:
+              - name: Canaan
+                translations: ESV,NIV,KJV
+              - name: Canaanite
+                translations: ESV,NIV
+            occurrence: a
+          - id: Canaan@Gen.10.18-Act
+            names:
+              - name: Canaan
+                translations: ESV,NIV,KJV
+              - name: Canaanite
+                translations: ESV,NIV
+            occurrence: b
+          - id: Haran@Gen.11.31-Act
+            names:
+              - name: Haran
+                translations: ESV,KJV
+              - name: Harran
+                translations: NIV
+          - id: Lot@Gen.11.27-2Pe
+            names:
+              - name: Lot
+          - id: Sarah@Gen.11.29-1Pe
+            names:
+              - name: Sarai
+        theographic:
+          - reccdFYIq50NyxNej
+          - rechda7WMDuW1jBTq
+          - recH5aFqTzpwfDSRi
+      places:
+        theographic:
+          - recyuzIRhPm1IFEu0
+          - recRxBBePxyyV6TFO
+        openbible:
+          - a581f0c
+          - a6d9af3
+      events:
+        - rechJv1ksZ00ye38i
+      related_verses:
+        - link: '[[genesis-14#^v14|Genesis 14:14]]'
+          score: 6
+        - link: '[[genesis-11#^v31|Genesis 11:31]]'
+          score: 4
+        - link: '[[acts-7#^v4|Acts 7:4]]'
+          score: 3
+        - link: '[[hebrews-11#^v8|Hebrews 11:8–9]]'
+          score: 3
+        - link: '[[genesis-10#^v19|Genesis 10:19]]'
+          score: 2
+        - link: '[[genesis-14#^v21|Genesis 14:21]]'
+          score: 2
+        - link: '[[genesis-46#^v5|Genesis 46:5–26]]'
+          score: 2
+    - number: "6"
+      text: Abram traveled through the land as far as the site of the Oak of Moreh at Shechem. And at that time the Canaanites were in the land.
+      names:
+        tipnr:
+          - id: Abraham@Gen.11.26-1Pe
+            names:
+              - name: Abram
+          - id: Canaan@Gen.10.18-Act
+            names:
+              - name: Canaanite
+                translations: ESV,NIV,KJV
+              - name: Canaan
+                translations: NIV,KJV
+              - name: Canaanitess
+                translations: KJV
+          - id: Moreh@Gen.12.6-Deu
+            names:
+              - name: Moreh
+          - id: Shechem@Gen.12.6-Act
+            names:
+              - name: Shechem
+                translations: ESV,NIV,KJV
+              - name: Sichem
+                translations: KJV
+              - name: consent
+                translations: KJV
+        theographic:
+          - reccdFYIq50NyxNej
+      places:
+        theographic:
+          - recUySlrBva4ffoVs
+          - recyFR0y4HsEM2kds
+        openbible:
+          - a38ad9f
+          - adf74d4
+      events:
+        - rechJv1ksZ00ye38i
+      related_verses:
+        - link: '[[deuteronomy-11#^v30|Deuteronomy 11:30]]'
+          score: 6
+        - link: '[[hebrews-11#^v9|Hebrews 11:9]]'
+          score: 6
+        - link: '[[genesis-13#^v7|Genesis 13:7]]'
+          score: 4
+        - link: '[[genesis-35#^v4|Genesis 35:4]]'
+          score: 4
+        - link: '[[genesis-10#^v18|Genesis 10:18–19]]'
+          score: 3
+        - link: '[[genesis-15#^v18|Genesis 15:18–21]]'
+          score: 3
+        - link: '[[judges-7#^v1|Judges 7:1]]'
+          score: 3
+        - link: '[[genesis-10#^v15|Genesis 10:15]]'
+          score: 2
+        - link: '[[genesis-33#^v18|Genesis 33:18]]'
+          score: 2
+        - link: '[[genesis-34#^v2|Genesis 34:2]]'
+          score: 2
+        - link: '[[joshua-20#^v7|Joshua 20:7]]'
+          score: 2
+        - link: '[[joshua-24#^v32|Joshua 24:32]]'
+          score: 2
+        - link: '[[judges-9#^v1|Judges 9:1]]'
+          score: 2
+        - link: '[[1-kings-12#^v1|1 Kings 12:1]]'
+          score: 2
+        - link: '[[john-4#^v5|John 4:5]]'
+          score: 2
+        - link: '[[acts-7#^v16|Acts 7:16]]'
+          score: 2
+    - number: "7"
+      text: Then the LORD appeared to Abram and said, “I will give this land to your offspring.” So Abram built an altar there to the LORD, who had appeared to him.
+      names:
+        tipnr:
+          - id: Abraham@Gen.11.26-1Pe
+            names:
+              - name: Abram
+        theographic:
+          - reccdFYIq50NyxNej
+          - reccZB8SVU5bEMcgo
+      events:
+        - rechJv1ksZ00ye38i
+      related_verses:
+        - link: '[[genesis-17#^v8|Genesis 17:8]]'
+          score: 12
+        - link: '[[genesis-13#^v15|Genesis 13:15]]'
+          score: 10
+        - link: '[[genesis-17#^v1|Genesis 17:1]]'
+          score: 10
+        - link: '[[genesis-18#^v1|Genesis 18:1]]'
+          score: 9
+        - link: '[[galatians-3#^v16|Galatians 3:16]]'
+          score: 9
+        - link: '[[genesis-13#^v4|Genesis 13:4]]'
+          score: 8
+        - link: '[[psalm-105#^v9|Psalm 105:9–12]]'
+          score: 8
+        - link: '[[genesis-13#^v18|Genesis 13:18]]'
+          score: 6
+        - link: '[[genesis-26#^v25|Genesis 26:25]]'
+          score: 5
+        - link: '[[genesis-32#^v30|Genesis 32:30]]'
+          score: 5
+        - link: '[[exodus-33#^v1|Exodus 33:1]]'
+          score: 5
+        - link: '[[genesis-12#^v8|Genesis 12:8]]'
+          score: 4
+        - link: '[[numbers-32#^v11|Numbers 32:11]]'
+          score: 4
+        - link: '[[genesis-15#^v18|Genesis 15:18]]'
+          score: 3
+        - link: '[[genesis-17#^v3|Genesis 17:3]]'
+          score: 3
+        - link: '[[genesis-22#^v9|Genesis 22:9]]'
+          score: 3
+        - link: '[[romans-9#^v8|Romans 9:8]]'
+          score: 3
+        - link: '[[hebrews-11#^v13|Hebrews 11:13]]'
+          score: 3
+        - link: '[[genesis-8#^v20|Genesis 8:20]]'
+          score: 2
+        - link: '[[genesis-26#^v3|Genesis 26:3]]'
+          score: 2
+        - link: '[[genesis-28#^v13|Genesis 28:13]]'
+          score: 2
+        - link: '[[genesis-33#^v20|Genesis 33:20]]'
+          score: 2
+        - link: '[[exodus-6#^v3|Exodus 6:3]]'
+          score: 2
+        - link: '[[deuteronomy-1#^v8|Deuteronomy 1:8]]'
+          score: 2
+        - link: '[[deuteronomy-6#^v10|Deuteronomy 6:10]]'
+          score: 2
+        - link: '[[deuteronomy-30#^v20|Deuteronomy 30:20]]'
+          score: 2
+        - link: '[[galatians-4#^v28|Galatians 4:28]]'
+          score: 2
+    - number: "8"
+      text: From there Abram moved on to the hill country east of Bethel and pitched his tent, with Bethel to the west and Ai to the east. There he built an altar to the LORD, and he called on the name of the LORD.
+      names:
+        tipnr:
+          - id: Ai@Gen.12.8-Isa
+            names:
+              - name: Ai
+          - id: Bethel@Gen.12.8-Zec
+            names:
+              - name: Bethel
+                translations: ESV,NIV
+              - name: Beth-el
+                translations: KJV
+              - name: House of God
+                translations: KJV
+            occurrence: a
+          - id: Bethel@Gen.12.8-Zec
+            names:
+              - name: Bethel
+                translations: ESV,NIV
+              - name: Beth-el
+                translations: KJV
+              - name: House of God
+                translations: KJV
+            occurrence: b
+        theographic:
+          - reccZB8SVU5bEMcgo
+      places:
+        theographic:
+          - recJK76HLZSOzxTWW
+          - recedRWoiFNdeGFm4
+        openbible:
+          - a64f355
+          - a7e13e1
+      events:
+        - rechJv1ksZ00ye38i
+      related_verses:
+        - link: '[[genesis-4#^v26|Genesis 4:26]]'
+          score: 5
+        - link: '[[nehemiah-11#^v31|Nehemiah 11:31]]'
+          score: 5
+        - link: '[[genesis-21#^v33|Genesis 21:33]]'
+          score: 4
+        - link: '[[genesis-13#^v4|Genesis 13:4]]'
+          score: 3
+        - link: '[[genesis-28#^v19|Genesis 28:19]]'
+          score: 3
+        - link: '[[1-corinthians-1#^v2|1 Corinthians 1:2]]'
+          score: 3
+        - link: '[[genesis-35#^v3|Genesis 35:3]]'
+          score: 2
+        - link: '[[genesis-35#^v15|Genesis 35:15–16]]'
+          score: 2
+        - link: '[[joshua-7#^v2|Joshua 7:2]]'
+          score: 2
+        - link: '[[joshua-8#^v3|Joshua 8:3]]'
+          score: 2
+        - link: '[[joshua-8#^v17|Joshua 8:17]]'
+          score: 2
+        - link: '[[joshua-18#^v22|Joshua 18:22]]'
+          score: 2
+        - link: '[[psalm-116#^v4|Psalm 116:4]]'
+          score: 2
+        - link: '[[isaiah-10#^v28|Isaiah 10:28]]'
+          score: 2
+        - link: '[[joel-2#^v32|Joel 2:32]]'
+          score: 2
+        - link: '[[acts-2#^v21|Acts 2:21]]'
+          score: 2
+        - link: '[[romans-10#^v12|Romans 10:12–14]]'
+          score: 2
+    - number: "9"
+      text: And Abram journeyed on toward the Negev.
+      names:
+        tipnr:
+          - id: Abraham@Gen.11.26-1Pe
+            names:
+              - name: Abram
+          - id: Negeb@Gen.12.9-Zec
+            names:
+              - name: Negeb
+                translations: ESV
+              - name: south
+                translations: ESV
+              - name: Negev
+                translations: NIV
+              - name: south
+                translations: KJV
+        theographic:
+          - reccdFYIq50NyxNej
+      places:
+        theographic:
+          - recsX4et9ux7g07Zg
+        openbible:
+          - a1cb244
+      events:
+        - rechJv1ksZ00ye38i
+      related_verses:
+        - link: '[[genesis-13#^v3|Genesis 13:3]]'
+          score: 4
+        - link: '[[genesis-13#^v1|Genesis 13:1]]'
+          score: 3
+        - link: '[[genesis-24#^v62|Genesis 24:62]]'
+          score: 3
+        - link: '[[psalm-105#^v13|Psalm 105:13]]'
+          score: 2
+        - link: '[[hebrews-11#^v13|Hebrews 11:13–14]]'
+          score: 2
+    - number: "10"
+      text: Now there was a famine in the land. So Abram went down to Egypt to live there for a while because the famine was severe.
+      names:
+        tipnr:
+          - id: Abraham@Gen.11.26-1Pe
+            names:
+              - name: Abram
+          - id: Egypt@Gen.12.10-Rev
+            names:
+              - name: Egypt
+              - name: Egyptian
+        theographic:
+          - reccdFYIq50NyxNej
+      places:
+        theographic:
+          - recfrXyxhuYOczKTm
+        openbible:
+          - a581f0c
+          - af301ca
+      events:
+        - recbqTND1uSdqNjOx
+      related_verses:
+        - link: '[[genesis-43#^v1|Genesis 43:1]]'
+          score: 5
+        - link: '[[genesis-26#^v1|Genesis 26:1–3]]'
+          score: 3
+        - link: '[[genesis-42#^v5|Genesis 42:5]]'
+          score: 2
+        - link: '[[genesis-46#^v3|Genesis 46:3–4]]'
+          score: 2
+        - link: '[[genesis-47#^v13|Genesis 47:13]]'
+          score: 2
+        - link: '[[ruth-1#^v1|Ruth 1:1]]'
+          score: 2
+        - link: '[[2-samuel-21#^v1|2 Samuel 21:1]]'
+          score: 2
+        - link: '[[1-kings-17#^v1|1 Kings 17:1–18]]'
+          score: 2
+        - link: '[[2-kings-4#^v38|2 Kings 4:38]]'
+          score: 2
+        - link: '[[2-kings-6#^v25|2 Kings 6:25]]'
+          score: 2
+        - link: '[[2-kings-7#^v1|2 Kings 7:1–8]]'
+          score: 2
+        - link: '[[2-kings-8#^v1|2 Kings 8:1–2]]'
+          score: 2
+        - link: '[[psalm-34#^v19|Psalm 34:19]]'
+          score: 2
+        - link: '[[psalm-105#^v13|Psalm 105:13]]'
+          score: 2
+        - link: '[[psalm-107#^v34|Psalm 107:34]]'
+          score: 2
+        - link: '[[jeremiah-14#^v1|Jeremiah 14:1]]'
+          score: 2
+        - link: '[[john-16#^v33|John 16:33]]'
+          score: 2
+        - link: '[[acts-7#^v11|Acts 7:11]]'
+          score: 2
+        - link: '[[acts-14#^v22|Acts 14:22]]'
+          score: 1
+    - number: "11"
+      text: As he was about to enter Egypt, he said to his wife Sarai, “Look, I know that you are a beautiful woman,
+      names:
+        tipnr:
+          - id: Egypt@Gen.12.10-Rev
+            names:
+              - name: Egypt
+              - name: Egyptian
+          - id: Sarah@Gen.11.29-1Pe
+            names:
+              - name: Sarai
+        theographic:
+          - rechda7WMDuW1jBTq
+      places:
+        theographic:
+          - recfrXyxhuYOczKTm
+        openbible:
+          - af301ca
+      events:
+        - recbqTND1uSdqNjOx
+      related_verses:
+        - link: '[[genesis-26#^v7|Genesis 26:7]]'
+          score: 4
+        - link: '[[genesis-12#^v14|Genesis 12:14]]'
+          score: 3
+        - link: '[[genesis-29#^v17|Genesis 29:17]]'
+          score: 3
+        - link: '[[proverbs-21#^v30|Proverbs 21:30]]'
+          score: 3
+        - link: '[[genesis-39#^v6|Genesis 39:6–7]]'
+          score: 2
+        - link: '[[2-samuel-11#^v2|2 Samuel 11:2]]'
+          score: 2
+        - link: '[[song-of-solomon-1#^v14|Song of Solomon 1:14]]'
+          score: 2
+    - number: "12"
+      text: and when the Egyptians see you, they will say, ‘This is his wife.’ Then they will kill me but will let you live.
+      names:
+        tipnr:
+          - id: Egypt@Gen.12.10-Rev
+            names:
+              - name: Egyptian
+              - name: Egypt
+      places:
+        theographic:
+          - recfrXyxhuYOczKTm
+      events:
+        - recbqTND1uSdqNjOx
+      related_verses:
+        - link: '[[genesis-20#^v11|Genesis 20:11]]'
+          score: 7
+        - link: '[[genesis-26#^v7|Genesis 26:7]]'
+          score: 6
+        - link: '[[proverbs-29#^v25|Proverbs 29:25]]'
+          score: 4
+        - link: '[[matthew-10#^v28|Matthew 10:28]]'
+          score: 4
+        - link: '[[1-john-1#^v8|1 John 1:8–10]]'
+          score: 4
+        - link: '[[1-samuel-27#^v1|1 Samuel 27:1]]'
+          score: 1
+    - number: "13"
+      text: Please say you are my sister, so that I will be treated well for your sake, and on account of you my life will be spared.”
+      events:
+        - recbqTND1uSdqNjOx
+      related_verses:
+        - link: '[[genesis-26#^v7|Genesis 26:7]]'
+          score: 7
+        - link: '[[genesis-20#^v2|Genesis 20:2]]'
+          score: 6
+        - link: '[[genesis-20#^v12|Genesis 20:12–13]]'
+          score: 6
+        - link: '[[genesis-20#^v5|Genesis 20:5]]'
+          score: 4
+        - link: '[[isaiah-57#^v11|Isaiah 57:11]]'
+          score: 2
+        - link: '[[jeremiah-17#^v5|Jeremiah 17:5–8]]'
+          score: 2
+        - link: '[[ezekiel-18#^v4|Ezekiel 18:4]]'
+          score: 2
+        - link: '[[genesis-11#^v29|Genesis 11:29]]'
+          score: 1
+        - link: '[[psalm-146#^v3|Psalm 146:3–5]]'
+          score: 1
+        - link: '[[john-8#^v44|John 8:44]]'
+          score: 1
+        - link: '[[matthew-26#^v69|Matthew 26:69–75]]'
+          score: 0
+        - link: '[[romans-3#^v6|Romans 3:6–8]]'
+          score: 0
+        - link: '[[romans-6#^v23|Romans 6:23]]'
+          score: 0
+        - link: '[[galatians-2#^v12|Galatians 2:12–13]]'
+          score: 0
+        - link: '[[colossians-3#^v6|Colossians 3:6]]'
+          score: 0
+    - number: "14"
+      text: So when Abram entered Egypt, the Egyptians saw that the woman was very beautiful.
+      names:
+        tipnr:
+          - id: Abraham@Gen.11.26-1Pe
+            names:
+              - name: Abram
+          - id: Egypt@Gen.12.10-Rev
+            names:
+              - name: Egypt
+              - name: Egyptian
+          - id: Egypt@Gen.12.10-Rev
+            names:
+              - name: Egyptian
+              - name: Egypt
+        theographic:
+          - reccdFYIq50NyxNej
+      places:
+        theographic:
+          - recfrXyxhuYOczKTm
+        openbible:
+          - af301ca
+      events:
+        - recbqTND1uSdqNjOx
+      related_verses:
+        - link: '[[genesis-3#^v6|Genesis 3:6]]'
+          score: 2
+        - link: '[[genesis-6#^v2|Genesis 6:2]]'
+          score: 2
+        - link: '[[genesis-39#^v7|Genesis 39:7]]'
+          score: 2
+        - link: '[[matthew-5#^v28|Matthew 5:28]]'
+          score: 2
+    - number: "15"
+      text: When Pharaoh’s officials saw Sarai, they commended her to him, and she was taken into the palace of Pharaoh.
+      names:
+        tipnr:
+          - id: Pharaoh@Gen.12.15-
+            names:
+              - name: Pharaoh
+            occurrence: a
+          - id: Pharaoh@Gen.12.15-
+            names:
+              - name: Pharaoh
+            occurrence: b
+          - id: Pharaoh@Gen.12.15-
+            names:
+              - name: Pharaoh
+            occurrence: c
+        theographic:
+          - recd1WK44ltaGtsK0
+          - recOdl9oB4UWmbiqP
+      events:
+        - recbqTND1uSdqNjOx
+      related_verses:
+        - link: '[[genesis-20#^v2|Genesis 20:2]]'
+          score: 3
+        - link: '[[genesis-40#^v2|Genesis 40:2]]'
+          score: 2
+        - link: '[[genesis-41#^v1|Genesis 41:1]]'
+          score: 2
+        - link: '[[exodus-2#^v5|Exodus 2:5]]'
+          score: 2
+        - link: '[[exodus-2#^v15|Exodus 2:15]]'
+          score: 2
+        - link: '[[1-kings-3#^v1|1 Kings 3:1]]'
+          score: 2
+        - link: '[[2-kings-18#^v21|2 Kings 18:21]]'
+          score: 2
+        - link: '[[esther-2#^v2|Esther 2:2–16]]'
+          score: 2
+        - link: '[[psalm-105#^v4|Psalm 105:4]]'
+          score: 2
+        - link: '[[proverbs-6#^v29|Proverbs 6:29]]'
+          score: 2
+        - link: '[[proverbs-29#^v12|Proverbs 29:12]]'
+          score: 2
+        - link: '[[jeremiah-46#^v17|Jeremiah 46:17]]'
+          score: 2
+        - link: '[[hosea-7#^v4|Hosea 7:4–5]]'
+          score: 2
+        - link: '[[hebrews-13#^v4|Hebrews 13:4]]'
+          score: 2
+        - link: '[[jeremiah-25#^v19|Jeremiah 25:19]]'
+          score: 1
+        - link: '[[ezekiel-32#^v2|Ezekiel 32:2]]'
+          score: 1
+    - number: "16"
+      text: He treated Abram well on her account, and Abram acquired sheep and cattle, male and female donkeys, menservants and maidservants, and camels.
+      names:
+        tipnr:
+          - id: Abraham@Gen.11.26-1Pe
+            names:
+              - name: Abram
+        theographic:
+          - reccdFYIq50NyxNej
+      events:
+        - recbqTND1uSdqNjOx
+      related_verses:
+        - link: '[[genesis-20#^v14|Genesis 20:14]]'
+          score: 6
+        - link: '[[genesis-13#^v2|Genesis 13:2]]'
+          score: 3
+        - link: '[[genesis-24#^v35|Genesis 24:35]]'
+          score: 2
+        - link: '[[genesis-26#^v14|Genesis 26:14]]'
+          score: 2
+        - link: '[[genesis-32#^v5|Genesis 32:5]]'
+          score: 2
+        - link: '[[genesis-32#^v13|Genesis 32:13–15]]'
+          score: 2
+        - link: '[[job-1#^v3|Job 1:3]]'
+          score: 2
+        - link: '[[job-42#^v12|Job 42:12]]'
+          score: 2
+        - link: '[[psalm-144#^v13|Psalm 144:13–14]]'
+          score: 2
+    - number: "17"
+      text: The LORD, however, afflicted Pharaoh and his household with severe plagues because of Abram’s wife Sarai.
+      names:
+        tipnr:
+          - id: Abraham@Gen.11.26-1Pe
+            names:
+              - name: Abram
+          - id: Pharaoh@Gen.12.15-
+            names:
+              - name: Pharaoh
+          - id: Sarah@Gen.11.29-1Pe
+            names:
+              - name: Sarai
+        theographic:
+          - recd1WK44ltaGtsK0
+          - rechda7WMDuW1jBTq
+          - reccdFYIq50NyxNej
+          - reccZB8SVU5bEMcgo
+      events:
+        - recbqTND1uSdqNjOx
+      related_verses:
+        - link: '[[1-chronicles-16#^v21|1 Chronicles 16:21]]'
+          score: 7
+        - link: '[[genesis-20#^v18|Genesis 20:18]]'
+          score: 6
+        - link: '[[psalm-105#^v14|Psalm 105:14–15]]'
+          score: 3
+        - link: '[[1-chronicles-21#^v22|1 Chronicles 21:22]]'
+          score: 2
+        - link: '[[job-34#^v19|Job 34:19]]'
+          score: 1
+        - link: '[[hebrews-13#^v4|Hebrews 13:4]]'
+          score: 1
+    - number: "18"
+      text: So Pharaoh summoned Abram and asked, “What have you done to me? Why didn’t you tell me she was your wife?
+      names:
+        tipnr:
+          - id: Abraham@Gen.11.26-1Pe
+            names:
+              - name: Abram
+          - id: Pharaoh@Gen.12.15-
+            names:
+              - name: Pharaoh
+        theographic:
+          - recd1WK44ltaGtsK0
+          - reccdFYIq50NyxNej
+      events:
+        - recbqTND1uSdqNjOx
+      related_verses:
+        - link: '[[genesis-20#^v9|Genesis 20:9–10]]'
+          score: 5
+        - link: '[[genesis-26#^v9|Genesis 26:9–11]]'
+          score: 4
+        - link: '[[1-samuel-14#^v43|1 Samuel 14:43]]'
+          score: 3
+        - link: '[[proverbs-21#^v1|Proverbs 21:1]]'
+          score: 3
+        - link: '[[genesis-3#^v13|Genesis 3:13]]'
+          score: 2
+        - link: '[[genesis-4#^v10|Genesis 4:10]]'
+          score: 2
+        - link: '[[genesis-31#^v26|Genesis 31:26]]'
+          score: 2
+        - link: '[[genesis-44#^v15|Genesis 44:15]]'
+          score: 2
+        - link: '[[exodus-32#^v21|Exodus 32:21]]'
+          score: 2
+        - link: '[[joshua-7#^v19|Joshua 7:19]]'
+          score: 2
+    - number: "19"
+      text: Why did you say, ‘She is my sister,’ so that I took her as my wife? Now then, here is your wife. Take her and go!”
+      events:
+        - recbqTND1uSdqNjOx
+    - number: "20"
+      text: Then Pharaoh gave his men orders concerning Abram, and they sent him away with his wife and all his possessions.
+      names:
+        tipnr:
+          - id: Pharaoh@Gen.12.15-
+            names:
+              - name: Pharaoh
+        theographic:
+          - recd1WK44ltaGtsK0
+      events:
+        - recbqTND1uSdqNjOx
+      related_verses:
+        - link: '[[psalm-105#^v14|Psalm 105:14–15]]'
+          score: 3
+        - link: '[[proverbs-21#^v1|Proverbs 21:1]]'
+          score: 3
+        - link: '[[exodus-18#^v27|Exodus 18:27]]'
+          score: 2
+        - link: '[[1-samuel-29#^v6|1 Samuel 29:6–11]]'
+          score: 2
+  theographic:
+    people:
+      recH5aFqTzpwfDSRi:
+        id: recH5aFqTzpwfDSRi
+        fields:
+          name: Lot
+          display_title: Lot
+          gender: Male
+          father:
+            - recAZ1svRqs8DDACR
+          siblings:
+            - recTm23wkG8napV5L
+            - recu1NkHTdTZhdbo7
+          verse_count: 34
+      recOdl9oB4UWmbiqP:
+        id: recOdl9oB4UWmbiqP
+        fields:
+          name: Pharaoh
+          display_title: Pharaoh (of the Exodus)
+          gender: Male
+          verse_count: 135
+      reccZB8SVU5bEMcgo:
+        id: reccZB8SVU5bEMcgo
+        fields:
+          name: God
+          display_title: God
+          also_called:
+            - LORD
+            - Lord
+            - Father
+            - hosts
+            - Almighty
+            - Holy
+            - GOD
+            - Saviour
+            - last
+            - JEHOVAH
+            - Judge
+            - father
+            - lawgiver
+            - Fathers
+            - dayspring
+            - host
+            - Ancient
+          gender: Male
+          member_of:
+            - rechHR2dYztVvgNWa
+          verse_count: 8587
+      reccdFYIq50NyxNej:
+        id: reccdFYIq50NyxNej
+        fields:
+          name: Abraham
+          display_title: Abraham
+          also_called:
+            - Abram
+          gender: Male
+          birth_year: "-1995"
+          death_year: "-1820"
+          date_of_birth: -1996
+          date_of_death: -1821
+          birth_place:
+            - recgQtoCtBjbsPwAw
+          father:
+            - recXBYSWubfkpqNQm
+          partners:
+            - recL1zd3NT68owBAG
+            - recr0xWgepJBPsiGH
+            - rechda7WMDuW1jBTq
+          siblings:
+            - recAZ1svRqs8DDACR
+            - reco9eltuMG5wxarS
+          member_of:
+            - rechHR2dYztVvgNWa
+          verse_count: 277
+      recd1WK44ltaGtsK0:
+        id: recd1WK44ltaGtsK0
+        fields:
+          name: Pharaoh
+          display_title: Pharaoh (during Abraham's Journey)
+          gender: Male
+          verse_count: 4
+      rechda7WMDuW1jBTq:
+        id: rechda7WMDuW1jBTq
+        fields:
+          name: Sarah
+          display_title: Sarah
+          also_called:
+            - Sarai
+          gender: Female
+          birth_year: "-1986"
+          death_year: "-1859"
+          date_of_birth: -1987
+          date_of_death: -1860
+          father:
+            - recXBYSWubfkpqNQm
+          partners:
+            - reccdFYIq50NyxNej
+          siblings:
+            - recAZ1svRqs8DDACR
+            - reco9eltuMG5wxarS
+          verse_count: 48
+    places:
+      recJK76HLZSOzxTWW:
+        id: recJK76HLZSOzxTWW
+        fields:
+          display_title: Bethel (of Palestine)
+          esv_name: Bethel
+          kjv_name: Bethel
+          other_names:
+            - reci4G5xtsAv4FRwr
+            - recgAmwf1FZDe8DST
+            - recW1hr037qxVsNBt
+            - rect9L2mkHh1K2Bka
+            - rec7ux6O0fwgSs7Cw
+          latitude: "31.928333"
+          longitude: "35.238333"
+          part_of:
+            - recMRitcM5QeA7Q4M
+          openbible_uri: https://www.openbible.info/geo/ancient/a64f355
+          verse_count: 73
+      recRxBBePxyyV6TFO:
+        id: recRxBBePxyyV6TFO
+        fields:
+          display_title: Canaan
+          esv_name: Canaan
+          kjv_name: Canaan
+          aliases:
+            - Promised Land
+          feature_type: Region
+          latitude: "31.69352950368834"
+          longitude: "34.84388288576839"
+          openbible_uri: https://www.openbible.info/geo/ancient/a581f0c
+          verse_count: 76
+      recUySlrBva4ffoVs:
+        id: recUySlrBva4ffoVs
+        fields:
+          display_title: Shechem
+          esv_name: Shechem
+          kjv_name: Shechem
+          aliases:
+            - Moreh
+          other_names:
+            - recrQGkK6uDl8hxAn
+          feature_type: City
+          latitude: "32.213528"
+          longitude: "35.282111"
+          part_of:
+            - recB4j4FGhLQPCbqw
+          openbible_uri: https://www.openbible.info/geo/ancient/adf74d4
+          verse_count: 43
+      recedRWoiFNdeGFm4:
+        id: recedRWoiFNdeGFm4
+        fields:
+          display_title: Ai
+          esv_name: Ai
+          kjv_name: Ai
+          other_names:
+            - recwBcaQrg8xhl7a7
+            - recTnu7k5LCNvA37v
+          feature_type: City
+          latitude: "31.916676"
+          longitude: "35.261577"
+          openbible_uri: https://www.openbible.info/geo/ancient/a7e13e1
+          verse_count: 33
+      recfrXyxhuYOczKTm:
+        id: recfrXyxhuYOczKTm
+        fields:
+          display_title: Egypt
+          esv_name: Egypt
+          kjv_name: Egypt
+          other_names:
+            - recFinINtrGjUmVDi
+            - rec1TOi8sIOGfx3kH
+          feature_type: Region
+          latitude: "30.108086"
+          longitude: "31.338220"
+          openbible_uri: https://www.openbible.info/geo/ancient/af301ca
+          verse_count: 567
+      recsX4et9ux7g07Zg:
+        id: recsX4et9ux7g07Zg
+        fields:
+          display_title: Negeb
+          esv_name: Negeb
+          kjv_name: Negeb
+          other_names:
+            - recItoooL8TKSOT5p
+          feature_type: Region
+          latitude: "31.213287"
+          longitude: "34.956029"
+          openbible_uri: https://www.openbible.info/geo/ancient/a1cb244
+          verse_count: 39
+      recyFR0y4HsEM2kds:
+        id: recyFR0y4HsEM2kds
+        fields:
+          display_title: Moreh (Shechem)
+          esv_name: Moreh
+          kjv_name: Moreh
+          aliases:
+            - Shechem
+          latitude: "32.21369123124062"
+          longitude: "35.2817986718367"
+          openbible_uri: https://www.openbible.info/geo/ancient/a38ad9f
+          verse_count: 2
+      recyuzIRhPm1IFEu0:
+        id: recyuzIRhPm1IFEu0
+        fields:
+          display_title: Haran
+          esv_name: Haran
+          kjv_name: Haran
+          feature_type: City
+          latitude: "36.863594"
+          longitude: "39.03075"
+          openbible_uri: https://www.openbible.info/geo/ancient/a6d9af3
+          verse_count: 10
+    groups:
+      rechHR2dYztVvgNWa:
+        id: rechHR2dYztVvgNWa
+        fields:
+          name: Genealogy of Jesus
+          members:
+            - reck2X1F3OBtxfauF
+            - recEg9i0J2MgmkZr8
+            - reclzT8HJe4ZJB9uN
+            - reccdFYIq50NyxNej
+            - recEdhjnlbofKC5rc
+            - rec70vtYGQf1asZoN
+            - rec75D3Ir3BzzypQN
+            - recyYgUiSETdWFgEP
+            - recNbjeA6w6hZvXWa
+            - rec91wntVnuliHv7E
+            - recQoq4AXnZxZhOFh
+            - rec83PZfB7PGjHMh0
+            - receruzYNFLuIW0Kn
+            - rec7PbHkpE6zoFtYB
+            - recA9vgrqa7VKXAU6
+            - rectyCDQXPV0r8tal
+            - recdbRKAKFLW0gNC0
+            - recDncefA67SnXVsu
+            - recaraSBvlHIwaaOB
+            - recjyWBYEzNaB2uZC
+            - recPOsJsYchjChPbS
+            - recKLKmdOHYlmwggw
+            - rec48avi3AS18d5V6
+            - recD5yp1lrQTH1DZp
+            - recyuyvniLPCMOZyl
+            - recxe1obdXUDGPcZT
+            - recRe0bi1uiWYdcYY
+            - rec1ZMFtfbEvoGC73
+            - recRO35quNb37mHVy
+            - reci84bAiBZdK8AMY
+            - recXuNF2yQWVO3DRE
+            - recIBopLF5RvOdeGH
+            - recKpOnq0kybIXqL4
+            - recdyKSVQKEwrNPHM
+            - recDP070Jjn9UpFQz
+            - recHYuXhC5e9LWWIY
+            - recpTGfTZ4ipuuSuK
+            - recj26MAojx8FuOsa
+            - reco5AjdpK6pP1m0n
+            - recyQtaHyJNKHLUkO
+            - recHeMSbcjy38laMS
+            - recNp3ESHXpHt2cUh
+            - recXhV7rg0zIf4OIB
+            - reccZB8SVU5bEMcgo
+            - recjUidl1Prwi5w5B
+            - recCXcEcDhygNzJY8
+            - recgjY9uUSXywgPBc
+            - recNlVijtEIdQhAIm
+            - recAgyv9RNNafnPAg
+            - recqIoG1fkaNWJ1y0
+            - recsU2ZSdzBvDqzgI
+            - reco9bEDv9NKzhzvv
+            - recI7wWTEzcdGh3U9
+            - rechDI5vmWFtiVmYq
+            - recBD7sQUzjJYTdn3
+            - recuQ1FSZvCUCpQNS
+            - reculjWbbURE9iY8o
+            - recO6jj8WG1gFfhIR
+            - recRVq3v1aG0UAtsg
+            - recsyU2HqpyE9PeTo
+            - recyNusCmwtrDBSab
+            - recKNb3HobCNmQcfO
+            - rec9lplwEhGgkXdOn
+            - recgkFqZovgbr3pAi
+            - recJRZ55dvZRRb0mg
+            - recv3FzGZHiDlcZCj
+            - recA6SoUZemkcNXbN
+            - rec3qojm35Re7WKoh
+            - recpHoZBJxJLA065O
+            - recacSsuz24r4pOE3
+            - recz2xTRGz9XZD6dT
+            - recFtmuJvooDZ8tuS
+            - recE3aXpbLg5d8uwM
+            - recL4CaxHa8D0yYrQ
+            - recNOn1RcB3sCzCnh
+            - recRMsfahAI4RmTZe
+            - rechrwDPVS9aloOF6
+            - reczNfeuiML2gPGKV
+            - rec0rm6yYA4YUQrkh
+            - recmpe4tTxcQ9YpS5
+            - recKQACHUdXoFeBxh
+            - recmJQ1IP1YFUwTL6
+            - recA4tXUHqbDfzT8o
+            - recmGUzaFR2xi2Fjr
+            - recqqJrXdOtHg3afH
+            - recGo4Uek8ZB1jrJQ
+            - rec5LjGfCEP8klGHt
+            - recnheSkryxih4g9J
+            - rectcHsB9mjcqILqc
+            - recEyr5Zh1AmRei8o
+            - recGze7DX2rj7P6oN
+            - recBa0KTBf77IdY8c
+            - recIiCIhUqOjJTxUc
+            - recYmEy77l4REuqtF
+            - recFm6cdNCYMKcJGO
+            - recwtMY51eRtrcxh4
+            - recSvNy4JLZ5IGlYI
+            - rec58dR1ptm9m9LI1
+            - recfiTEIha0iiq7to
+            - recLggPghs0fnCfHB
+            - recIAAd2MVLAfQtAW
+            - recxSRUm1Y6pXoZmu
+            - recyVuQvM4Ue7gOd4
+            - recUDLYiodtPKHuXc
+            - recn2SX3r73jFJWhF
+            - recWLO40DcFORhMni
+            - rec3rRfDMJzuNPKNk
+            - recvcyxQJZhgpZHOW
+            - recVMHzYdllgvTo09
+            - rectDn5oa2vLcaeVF
+            - reck40BPIsL4eOuMr
+            - recVXO78PqCxhqQSg
+            - recaI10eYw8BBEqFc
+            - recIkDyjqErbTqdt0
+            - recMUZkUfOwBiZ3jk
+            - recAqIp5Uz2jF3BQD
+            - recH7JpZUIqyGxHkt
+            - recqQthL4TAHb0KeC
+            - recmCYRmiSdCy63Fc
+            - recE7x8A4WaYj4vRe
+            - recUgHX8TjNBQ3aXd
+            - recyodFnJCZMINzE6
+            - recMoCCDPVw5IzYq8
+            - recraQqUWBJDGdOcL
+            - recWqKsXPDazPbzss
+            - rec4SiJn3qzcVJbCm
+            - rec5I7GZ9sLwh0hI2
+            - recdvASnxGfjfmvDM
+            - recOCbR2kuXoxyvkq
+            - recovdiRcToKP19Bh
+            - recAcOKOsOZsosxsN
+            - rec0BAacWSGBXZ0zI
+            - recYllqCuNPptctrq
+            - recWebxxpYTeBY93z
+            - recXBYSWubfkpqNQm
+            - recBDmjsbwLbasfN3
+            - recZOriotFt9GIf6b
+            - recU9fgzUOc5OZ8xr
+            - rec1QLIVZP3KojpbY
+            - recnSrVm18Xp6I2qk
+            - rec0lXwCB3xvWjTVN
+            - recfjweXQEdOHLzsN
+            - rec9kWwxTer8CCKPM
+    events:
+      rec2pnFsObyEoOfGQ:
+        id: rec2pnFsObyEoOfGQ
+        fields:
+          title: Abrahamic Covenant
+          start_date: "-1920"
+          duration: 1D
+          point_in_time: -1921
+          participants:
+            - reccdFYIq50NyxNej
+            - reccZB8SVU5bEMcgo
+          predecessor:
+            - recXveJRjCtPNMLqs
+          verses:
+            - '[[genesis-12#^v1|Genesis 12:1–3]]'
+      recbqTND1uSdqNjOx:
+        id: recbqTND1uSdqNjOx
+        fields:
+          title: Abraham goes to Egypt
+          start_date: "-1920"
+          duration: 1D
+          point_in_time: -1921
+          participants:
+            - reccdFYIq50NyxNej
+            - rechda7WMDuW1jBTq
+            - recd1WK44ltaGtsK0
+          locations:
+            - recfrXyxhuYOczKTm
+          part_of:
+            - recc78JIsfuTy7cNu
+          predecessor:
+            - rechJv1ksZ00ye38i
+          verses:
+            - '[[genesis-12#^v10|Genesis 12:10–20]]'
+      recc78JIsfuTy7cNu:
+        id: recc78JIsfuTy7cNu
+        fields:
+          title: Sojourn in Canaan and Egypt
+          start_date: "-1920"
+          duration: 430Y
+          start_time: -1921
+          end_time: -1491
+          participants:
+            - reccdFYIq50NyxNej
+            - rechda7WMDuW1jBTq
+            - recH5aFqTzpwfDSRi
+            - recd1WK44ltaGtsK0
+          locations:
+            - recfrXyxhuYOczKTm
+          predecessor:
+            - rechJv1ksZ00ye38i
+          verses:
+            - '[[exodus-12#^v40|Exodus 12:40]]'
+            - '[[galatians-3#^v17|Galatians 3:17]]'
+      rechJv1ksZ00ye38i:
+        id: rechJv1ksZ00ye38i
+        fields:
+          title: Abraham enters Canaan
+          start_date: "-1920"
+          duration: 1D
+          point_in_time: -1921
+          participants:
+            - reccdFYIq50NyxNej
+            - recH5aFqTzpwfDSRi
+            - rechda7WMDuW1jBTq
+          locations:
+            - recRxBBePxyyV6TFO
+            - recyuzIRhPm1IFEu0
+            - recUySlrBva4ffoVs
+            - recyFR0y4HsEM2kds
+            - recedRWoiFNdeGFm4
+            - recJK76HLZSOzxTWW
+            - recsX4et9ux7g07Zg
+          part_of:
+            - recc78JIsfuTy7cNu
+          predecessor:
+            - recXveJRjCtPNMLqs
+          verses:
+            - '[[genesis-11#^v31|Genesis 11:31–32]]'
+            - '[[genesis-12#^v1|Genesis 12:1–9]]'
+  tipnr:
+    Abraham@Gen.11.26-1Pe:
+      id: Abraham@Gen.11.26-1Pe
+      kind: PERSON(s)
+      description: Man living at the time of the Patriarchs
+      summary: A man living at the time of the Patriarchs, first mentioned at <ref="Gen.11.26">Gen.11.26</ref>) <br>referred to as <strong="H0085">Abraham</strong> (אַבְרָהָם), or <strong="H0087">Abram</strong> (אַבְרָם), or <strong="G0011">Abraham</strong> (Ἀβραάμ); <br> son of <strong="H8646G">Terah</strong>; <br>a brother of <strong="H5152H">Nahor</strong>, <strong="H2039G">Haran</strong> and <strong="H8283">Sarah</strong>; <br>husband of <strong="H8283">Sarah</strong>, and had concubines <strong="H1904">Hagar</strong> and <strong="H6989">Keturah</strong>; <br> father of <strong="H3458G">Ishmael</strong>, <strong="H3327">Isaac</strong>, <strong="H2175">Zimran</strong>, <strong="H3370">Jokshan</strong>, <strong="H4091">Medan</strong>, <strong="H4080G">Midian</strong>, <strong="H3435">Ishbak</strong> and <strong="H7744">Shuah</strong>.
+      briefest: Son of Terah
+      tribe: Early Patriarch
+      fathers:
+        - id: Terah@Gen.11.24-Luk
+      siblings:
+        - id: Nahor@Gen.11.26-
+        - id: Haran@Gen.11.26-
+        - id: Sarah@Gen.11.29-1Pe
+      partners:
+        - id: Sarah@Gen.11.29-1Pe
+        - id: Hagar@Gen.16.1-Gal
+        - id: Keturah@Gen.25.1-1Ch
+      offspring:
+        - id: Ishmael@Gen.16.11-Psa
+        - id: Isaac@Gen.17.19-Jas
+        - id: Zimran@Gen.25.2-1Ch
+        - id: Jokshan@Gen.25.2-1Ch
+        - id: Medan@Gen.25.2-1Ch
+        - id: Midian@Gen.25.2-1Ch
+        - id: Ishbak@Gen.25.2-1Ch
+        - id: Shuah@Gen.25.2-1Ch
+      forms:
+        - significance: Named
+          names:
+            - name: Abraham
+        - significance: Named
+          names:
+            - name: Abram
+        - significance: Greek
+          names:
+            - name: Abraham
+    Ai@Gen.12.8-Isa:
+      id: Ai@Gen.12.8-Isa
+      kind: PLACE
+      openbible_name: Ai_1
+      summary: A location first mentioned at <ref="Gen.12.8">Gen.12.8</ref>) <br>referred to as Ai or "city" or Aiath or <strong="H5857G">Aija</strong> (עַי).
+      forms:
+        - significance: Named
+          names:
+            - name: Ai
+        - significance: (same form with Variant)
+          names:
+            - name: Ai
+              translations: NIV,KJV,LQ
+            - name: city
+              translations: ESV,LK
+        - significance: Spelled
+          names:
+            - name: Aiath
+        - significance: Spelled
+          names:
+            - name: Aija
+      shares_name_with:
+        - id: Ai@Jer.49.3
+          description: Ai_2= near Heshbon (Heshbon@Num.21.25-Jer=H2809)
+    Bethel@Gen.12.8-Zec:
+      id: Bethel@Gen.12.8-Zec
+      kind: PLACE
+      openbible_name: Bethel_1
+      summary: A location first mentioned at <ref="Gen.12.8">Gen.12.8</ref>) <br>referred to as <strong="H1008G">Bethel</strong>   (בֵּֽיתְ־אֵל), or <strong="H1017">Bethel</strong>   (בֵּית הָאֱלִי), or <strong="H0206H">Aven</strong>   (אָ֫וֶן), or <strong="H1066">Bochim</strong> (בֹּכִים), or <strong="H3870H">Luz</strong> (לוּז), or <strong="H0416">El-bethel</strong>   (אֵל בֵּית־אֵל).
+      forms:
+        - significance: Named
+          names:
+            - name: Bethel
+              translations: ESV,NIV
+            - name: Beth-el
+              translations: KJV
+            - name: House of God
+              translations: KJV
+        - significance: (same form with alt. meaning)
+          names:
+            - name: Bethel
+              translations: ESV,NIV
+            - name: House of God
+              translations: KJV
+        - significance: Named
+          names:
+            - name: Bethel
+              translations: ESV,NIV
+            - name: Beth-el
+              translations: KJV
+        - significance: Named
+          names:
+            - name: Aven
+              translations: ESV,KJV
+            - name: wickedness
+              translations: NIV
+        - significance: Named
+          names:
+            - name: Bochim
+              translations: ESV,KJV
+            - name: Bokim
+              translations: NIV
+        - significance: Named
+          names:
+            - name: Luz
+        - significance: Named
+          names:
+            - name: El-bethel
+              translations: ESV
+            - name: El Bethel
+              translations: NIV
+            - name: El-beth-el
+              translations: KJV
+      shares_name_with:
+        - id: Bethel@Jos.19.4-1Ch
+          description: Bethel_2= same as Bethul (Bethul@Jos.19.4=H1329) or Bethuel Bethuel@1Ch.4.30=H1328B)
+    Canaan@Gen.10.18-Act:
+      id: Canaan@Gen.10.18-Act
+      kind: PLACE
+      openbible_name: Canaan
+      summary: A location first mentioned at <ref="Gen.10.18">Gen.10.18</ref>) <br>referred to as <strong="H3667A">Canaan or Canaanite</strong> (כְּנַ֫עַן), or <strong="H3669A">Canaanite</strong> (כְּנַעֲנִי), or <strong="H3667B">"trading"</strong>   (כְּנַ֫עַן), or Canaan  or <strong="G5477">Canaan</strong>   (Χαναάν), or <strong="G5478">Canaanite</strong> (Χανααναῖος).
+      forms:
+        - significance: Named
+          names:
+            - name: Canaan
+              translations: ESV,NIV,KJV
+            - name: Canaanite
+              translations: ESV,NIV
+        - significance: Named
+          names:
+            - name: Canaan
+              translations: ESV
+            - name: Phoenicia
+              translations: NIV
+            - name: merchant
+              translations: KJV
+        - significance: Group
+          names:
+            - name: Canaanite
+              translations: ESV,NIV,KJV
+            - name: Canaan
+              translations: NIV,KJV
+            - name: Canaanitess
+              translations: KJV
+        - significance: Group
+          names:
+            - name: Canaan
+              translations: KJV
+            - name: trading
+              translations: ESV
+            - name: merchant
+              translations: NIV
+        - significance: Greek
+          names:
+            - name: Canaan
+              translations: ESV,NIV
+            - name: Chanaan
+              translations: KJV
+        - significance: Group
+          names:
+            - name: Canaanite
+              translations: ESV,NIV
+            - name: Canaan
+              translations: KJV
+      shares_name_with:
+        - id: Canaan@Gen.9.18-1Ch
+          description: Man living at the time of the Patriarchs
+    Egypt@Gen.12.10-Rev:
+      id: Egypt@Gen.12.10-Rev
+      kind: PLACE
+      openbible_name: Egypt
+      summary: A location first mentioned at <ref="Gen.12.10">Gen.12.10</ref>) <br>referred to as <strong="H4714G">Egypt or Egyptian</strong> (מִצְרַ֫יִם), or <strong="H4693">Egypt</strong> (מָצוֹר), or <strong="H4805G">Egypt</strong> (מְרִי), or <strong="H7293">Rahab</strong> (רַ֫הַב), or <strong="H4713">Egyptian or Egypt or Egyptian women</strong>   (מִצְרִי), or <strong="H2526H">Ham</strong> (חָם), or <strong="G0125">Egypt</strong> (Αἴγυπτος), or <strong="G0124">Egyptian</strong> (Αἰγύπτιος).
+      forms:
+        - significance: Named
+          names:
+            - name: Egypt
+            - name: Egyptian
+        - significance: Spelled
+          names:
+            - name: Egypt
+              translations: ESV,NIV
+            - name: fortress
+              translations: KJV
+            - name: besieged
+              translations: KJV
+            - name: defence
+              translations: KJV
+        - significance: Spelled
+          names:
+            - name: Egypt
+              translations: ESV
+            - name: rebellion
+              translations: NIV,KJV
+        - significance: Named
+          names:
+            - name: Rahab
+              translations: ESV,NIV,KJV
+            - name: Egyptians
+              translations: KJV
+        - significance: Group
+          names:
+            - name: Egyptian
+            - name: Egypt
+        - significance: Named
+          names:
+            - name: Ham
+        - significance: Greek
+          names:
+            - name: Egypt
+        - significance: Group
+          names:
+            - name: Egyptian
+      shares_name_with:
+        - id: Egypt@Gen.10.6-1Ch
+          description: Man living at the time of the Patriarchs
+    Haran@Gen.11.31-Act:
+      id: Haran@Gen.11.31-Act
+      kind: PLACE
+      openbible_name: Haran
+      summary: A location first mentioned at <ref="Gen.11.31">Gen.11.31</ref>) <br>referred to as <strong="H2771A">Haran</strong> (חָרָן), or <strong="G5488">Haran</strong>   (Χαρράν).
+      forms:
+        - significance: Named
+          names:
+            - name: Haran
+              translations: ESV,KJV
+            - name: Harran
+              translations: NIV
+        - significance: Greek
+          names:
+            - name: Haran
+              translations: ESV
+            - name: Harran
+              translations: NIV
+            - name: Charran
+              translations: KJV
+      shares_name_with:
+        - id: Haran@1Ch.2.46
+          description: Man living at the time of Egypt and Wilderness
+        - id: Haran@1Ch.23.9
+          description: Levite living at the time of Divided Monarchy
+        - id: Haran@Gen.11.26-
+          description: Man living at the time of the Patriarchs
+    Lot@Gen.11.27-2Pe:
+      id: Lot@Gen.11.27-2Pe
+      kind: PERSON(s)
+      description: Man living at the time of the Patriarchs
+      summary: A man living at the time of the Patriarchs, first mentioned at <ref="Gen.11.27">Gen.11.27</ref>) <br>referred to as <strong="H3876G">Lot</strong> (לוֹט), or <strong="G3091">Lot</strong> (Λώτ); <br> son of <strong="H2039G">Haran</strong>; <br>a brother of <strong="H4435G">Milcah</strong> and <strong="H3252">Iscah</strong>; <br> father of <strong="H3876H">daughter1 of Lot</strong>, <strong="H3876I">daughter2 of Lot</strong>, <strong="H4124H">Moab</strong>, <strong="H1151">Ben-ammi</strong>.
+      briefest: Son of Haran
+      tribe: Early Patriarch
+      fathers:
+        - id: Haran@Gen.11.26-
+      siblings:
+        - id: Milcah@Gen.11.29-
+        - id: Iscah@Gen.11.29
+      partners:
+        - id: a_wife_of_Lot@Gen.19.15-
+        - id: daughter1_of_Lot@Gen.19.37
+        - id: daughter2_of_Lot@Gen.19.38
+      offspring:
+        - id: daughter1_of_Lot@Gen.19.37
+        - id: daughter2_of_Lot@Gen.19.38
+        - id: Moab@Gen.19.37a
+        - id: Ben-ammi@Gen.19.38
+      forms:
+        - significance: Named
+          names:
+            - name: Lot
+        - significance: Greek
+          names:
+            - name: Lot
+    Moreh@Gen.12.6-Deu:
+      id: Moreh@Gen.12.6-Deu
+      kind: PLACE
+      openbible_name: Moreh_1= near Shechem (Shechem@Gen.12.6-Act=H7927G)
+      summary: A location near <strong="H7927G">Shechem</strong> first mentioned at <ref="Gen.12.6">Gen.12.6</ref>) <br>only referred to as <strong="H4176G">Moreh</strong> (מוֹרֶה).
+      forms:
+        - significance: Named
+          names:
+            - name: Moreh
+      shares_name_with:
+        - id: Moreh@Jdg.7.1
+          description: Moreh_2
+    Negeb@Gen.12.9-Zec:
+      id: Negeb@Gen.12.9-Zec
+      kind: PLACE
+      openbible_name: Negeb
+      summary: A location first mentioned at <ref="Gen.12.9">Gen.12.9</ref>) <br>referred to as Negeb or Negeb or <strong="H5045G">"south"</strong>   (נֶ֫גֶב).
+      forms:
+        - significance: Named
+          names:
+            - name: Negeb
+              translations: ESV
+            - name: south
+              translations: ESV
+            - name: Negev
+              translations: NIV
+            - name: south
+              translations: KJV
+    Pharaoh@Gen.12.15-:
+      id: Pharaoh@Gen.12.15-
+      kind: PERSON(s)
+      description: Pharaoh living at the time of the Patriarchs
+      summary: A Pharaoh of Egypt living at the time of the Patriarchs, first mentioned at <ref="Gen.12.15">Gen.12.15</ref>) <br>only referred to as <strong="H6547G">Pharaoh</strong> (פַּרְעֹה).
+      briefest: A Pharaoh
+      tribe: Egypt
+      forms:
+        - significance: Named
+          names:
+            - name: Pharaoh
+      shares_name_with:
+        - id: Pharaoh@1Ch.4.18
+          description: Pharaoh living at the time of Divided Monarchy
+        - id: Pharaoh@1Ki.3.1-Sng
+          description: Pharaoh living at the time of United Monarchy
+        - id: Pharaoh@2Ki.18.21-Isa
+          description: Pharaoh living at the time of Divided Monarchy
+        - id: Pharaoh@Exo.1.11-Heb
+          description: Pharaoh living at the time of Egypt and Wilderness
+        - id: Pharaoh@Exo.3.10-Rom
+          description: Pharaoh living at the time of Egypt and Wilderness
+        - id: Pharaoh@Gen.37.36-Act
+          description: Pharaoh living at the time of the Patriarchs
+        - id: Pharaoh@Jer.25.19
+          description: Pharaoh living at the time of Divided Monarchy
+    Sarah@Gen.11.29-1Pe:
+      id: Sarah@Gen.11.29-1Pe
+      kind: PERSON(s)
+      description: Woman living at the time of the Patriarchs
+      summary: A woman living at the time of the Patriarchs, first mentioned at <ref="Gen.11.29">Gen.11.29</ref>) <br>referred to as <strong="H8283">Sarah</strong> (שָׂרָה), or <strong="H8297">Sarai</strong> (שָׂרַי), or <strong="G4564">Sarah</strong>   (Σάρρα); <br> daughter of <strong="H8646G">Terah</strong>; <br>a sister of <strong="H0085">Abraham</strong>, <strong="H5152H">Nahor</strong> and <strong="H2039G">Haran</strong>; <br>wife of <strong="H0085">Abraham</strong>; <br> mother of <strong="H3327">Isaac</strong>.
+      briefest: Sister of Abraham
+      tribe: Early Patriarch
+      fathers:
+        - id: Terah@Gen.11.24-Luk
+      siblings:
+        - id: Abraham@Gen.11.26-1Pe
+        - id: Nahor@Gen.11.26-
+        - id: Haran@Gen.11.26-
+      partners:
+        - id: Abraham@Gen.11.26-1Pe
+      offspring:
+        - id: Isaac@Gen.17.19-Jas
+      forms:
+        - significance: Named
+          names:
+            - name: Sarah
+        - significance: Named
+          names:
+            - name: Sarai
+        - significance: Greek
+          names:
+            - name: Sarah
+              translations: ESV,NIV
+            - name: Sara
+              translations: KJV
+    Shechem@Gen.12.6-Act:
+      id: Shechem@Gen.12.6-Act
+      kind: PLACE+PERSON
+      openbible_name: Shechem
+      summary: A location first mentioned at <ref="Gen.12.6">Gen.12.6</ref>) <br>referred to as <strong="H7927G">Shechem</strong> (שְׁכֶם), or <strong="G4966">Shechem</strong> (Συχέμ); <br>founded by <strong="H2544">Hamor</strong>.
+      fathers:
+        - id: Hamor@Gen.33.19-Act
+      forms:
+        - significance: Named
+          names:
+            - name: Shechem
+              translations: ESV,NIV,KJV
+            - name: Sichem
+              translations: KJV
+            - name: consent
+              translations: KJV
+        - significance: Greek
+          names:
+            - name: Shechem
+              translations: ESV,NIV
+            - name: Sychem
+              translations: KJV
+      shares_name_with:
+        - id: Shechem@1Ch.7.19
+          description: Man living at the time of Egypt and Wilderness
+        - id: Shechem@Gen.33.19-
+          description: Man living at the time of the Patriarchs
+        - id: Shechem@Num.26.31-Jos
+          description: Man living at the time of Egypt and Wilderness
+  openbible:
+    ancient_places:
+      a0dc90b:
+        id: a0dc90b
+        name: Diviners’ Oak
+        types:
+          - tree
+        sites:
+          - id: adf74d4
+            score:
+              total: 1000
+            locations:
+              - lat_lon: [32.213611, 35.281944]
+        linked_id:
+          tipnr:
+            id: Diviners'_Oak@Jdg.9.37
+      a1cb244:
+        id: a1cb244
+        name: Negeb
+        types:
+          - region
+        sites:
+          - id: ad2f6c2
+            score:
+              total: 1000
+            locations:
+              - lat_lon: [31.244722, 34.840833]
+        linked_id:
+          tipnr:
+            id: Negeb@Gen.12.9
+          wikidata:
+            id: Q162843
+      a6d9af3:
+        id: a6d9af3
+        name: Haran
+        types:
+          - settlement
+        sites:
+          - id: mc9a69d
+            score:
+              total: 922
+            locations:
+              - lat_lon: [36.864444, 39.032778]
+        linked_id:
+          tipnr:
+            id: Haran@Gen.11.31
+          wikidata:
+            id: Q199547
+      a7e13e1:
+        id: a7e13e1
+        name: Ai 1
+        types:
+          - settlement
+        sites:
+          - id: m902bcf
+            score:
+              total: 522
+            locations:
+              - lat_lon: [31.916944, 35.261111]
+          - id: maeb1dc
+            score:
+              total: 75
+            locations:
+              - lat_lon: [31.91476, 35.2496]
+          - id: m3b3ebc
+            score:
+              total: 28
+            locations:
+              - lat_lon: [31.897515, 35.228619]
+          - id: ma056cd
+            score:
+              total: 9
+            locations:
+              - lat_lon: [31.905169, 35.270379]
+          - id: ma3d35b
+            score:
+              total: 9
+            locations:
+              - lat_lon: [31.9125, 35.2464]
+        linked_id:
+          tipnr:
+            id: Ai@Gen.12.8
+          wikidata:
+            id: Q403166
+      a38ad9f:
+        id: a38ad9f
+        name: Moreh 1
+        types:
+          - tree
+        sites:
+          - id: adf74d4
+            score:
+              total: 953
+            locations:
+              - lat_lon: [32.213611, 35.281944]
+          - id: adf74d4
+            score:
+              total: 36
+            locations:
+              - lat_lon: [32.213611, 35.281944]
+          - id: a0dc90b
+            score:
+              total: -47
+            locations:
+              - lat_lon: [32.213611, 35.281944]
+        linked_id:
+          tipnr:
+            id: Moreh@Gen.12.6
+      a64f355:
+        id: a64f355
+        name: Bethel 1
+        types:
+          - settlement
+        sites:
+          - id: me58522
+            score:
+              total: 716
+            locations:
+              - lat_lon: [31.922778, 35.241389]
+          - id: mebe332
+            score:
+              total: 99
+            locations:
+              - lat_lon: [31.905142, 35.214958]
+          - id: m26f59b
+            score:
+              total: 5
+            locations:
+              - lat_lon: [31.921866, 35.245478]
+        linked_id:
+          tipnr:
+            ids:
+              - Bethel@Gen.12.8
+              - Bethel@Jos.12.16
+          wikidata:
+            id: Q3876767
+      a581f0c:
+        id: a581f0c
+        name: Canaan
+        types:
+          - region
+        sites:
+          - id: m39393a
+            score:
+              total: 1000
+            locations:
+              - lat_lon: [32.766667, 35.333333]
+        linked_id:
+          tipnr:
+            id: Canaan@Gen.10.18
+          wikidata:
+            id: Q163329
+      acd9137:
+        id: acd9137
+        name: Heliopolis
+        types:
+          - settlement
+        sites:
+          - id: mb69a90
+            score:
+              total: 1000
+            locations:
+              - lat_lon: [30.129444, 31.3075]
+        linked_id:
+          tipnr:
+            id: On@Gen.41.45
+          wikidata:
+            id: Q191687
+      ad2f6c2:
+        id: ad2f6c2
+        name: Beersheba 1
+        types:
+          - settlement
+        sites:
+          - id: m392188
+            score:
+              total: 823
+            locations:
+              - lat_lon: [31.244722, 34.840833]
+          - id: m14a95e
+            score:
+              total: 16
+            locations:
+              - lat_lon: [31.237225, 34.793078]
+        linked_id:
+          tipnr:
+            id: Beersheba@Gen.21.14
+          wikidata:
+            id: Q534596
+      adf74d4:
+        id: adf74d4
+        name: Shechem
+        types:
+          - settlement
+        sites:
+          - id: m657590
+            score:
+              total: 1000
+            locations:
+              - lat_lon: [32.213611, 35.281944]
+        linked_id:
+          tipnr:
+            id: Shechem@Gen.12.6
+          wikidata:
+            id: Q7951237
+      af301ca:
+        id: af301ca
+        name: Egypt
+        types:
+          - region
+        sites:
+          - id: acd9137
+            score:
+              total: 1000
+            locations:
+              - lat_lon: [30.129444, 31.3075]
+        linked_id:
+          tipnr:
+            id: Egypt@Gen.12.10
+          wikidata:
+            id: Q11768
+    modern_places:
+      m3b3ebc:
+        id: m3b3ebc
+        name: Khirbet Nisieh
+        lonlat: 35.228619,31.897515
+        coordinates_source:
+          type: iaa
+          id: "9372"
+      m26f59b:
+        id: m26f59b
+        name: Burj Beitin
+        lonlat: 35.245478,31.921866
+        coordinates_source:
+          type: osm
+      m902bcf:
+        id: m902bcf
+        name: Et Tell
+        lonlat: 35.261111,31.916944
+        coordinates_source:
+          type: wikidata
+          id: Q403166
+      m39393a:
+        id: m39393a
+        name: Canaan
+        lonlat: 35.333333,32.766667
+        coordinates_source:
+          type: wikidata
+          id: Q163329
+      m657590:
+        id: m657590
+        name: Tell Balatah
+        lonlat: 35.281944,32.213611
+        coordinates_source:
+          type: wikidata
+          id: Q7951237
+      ma3d35b:
+        id: ma3d35b
+        name: Khirbet Ibn Baraq
+        lonlat: 35.246400,31.912500
+        coordinates_source:
+          type: daahl
+          id: "353103287"
+      ma056cd:
+        id: ma056cd
+        name: Khirbet Haiyan
+        lonlat: 35.270379,31.905169
+        coordinates_source:
+          type: iaa
+          id: "9417"
+      maeb1dc:
+        id: maeb1dc
+        name: Khirbet el Maqatir
+        lonlat: 35.249600,31.914760
+        coordinates_source:
+          type: daahl
+          id: "353106715"
+      mc9a69d:
+        id: mc9a69d
+        name: Harran
+        lonlat: 39.032778,36.864444
+        coordinates_source:
+          type: wikidata
+          id: Q199547
+      me58522:
+        id: me58522
+        name: Beitin
+        lonlat: 35.241389,31.922778
+        coordinates_source:
+          type: wikidata
+          id: Q3876767
+      mebe332:
+        id: mebe332
+        name: Al Bira
+        lonlat: 35.214958,31.905142
+        coordinates_source:
+          type: wikidata
+          id: Q311326
+  names:
+    rec0BAacWSGBXZ0zI: Solomon
+    rec0lXwCB3xvWjTVN: Zerubbabel
+    rec0rm6yYA4YUQrkh: Judah (patriarch)
+    rec1QLIVZP3KojpbY: Zebudah
+    rec1TOi8sIOGfx3kH: Egypt's
+    rec1ZMFtfbEvoGC73: David
+    rec2pnFsObyEoOfGQ: Abrahamic Covenant
+    rec3qojm35Re7WKoh: Jonan
+    rec3rRfDMJzuNPKNk: Nehushta
+    rec4SiJn3qzcVJbCm: Semei
+    rec5I7GZ9sLwh0hI2: Serug
+    rec5LjGfCEP8klGHt: Manasseh (son of Hezekiah)
+    rec7PbHkpE6zoFtYB: Ammihud
+    rec7ux6O0fwgSs7Cw: Luz
+    rec9kWwxTer8CCKPM: Zorobabel
+    rec9lplwEhGgkXdOn: Jesse
+    rec48avi3AS18d5V6: Bathsheba
+    rec58dR1ptm9m9LI1: Menan
+    rec70vtYGQf1asZoN: Achim
+    rec75D3Ir3BzzypQN: Adaiah
+    rec83PZfB7PGjHMh0: Ahaziah
+    rec91wntVnuliHv7E: Ahab
+    recA4tXUHqbDfzT8o: Maacah
+    recA6SoUZemkcNXbN: Joash
+    recA9vgrqa7VKXAU6: Amminadab
+    recAZ1svRqs8DDACR: Haran (brother of Abraham)
+    recAcOKOsOZsosxsN: Simeon
+    recAgyv9RNNafnPAg: Hezron
+    recAqIp5Uz2jF3BQD: Rachab
+    recB4j4FGhLQPCbqw: West Manasseh
+    recBD7sQUzjJYTdn3: Jecoliah
+    recBDmjsbwLbasfN3: Uriel
+    recBa0KTBf77IdY8c: Matthan
+    recCXcEcDhygNzJY8: Heli
+    recD5yp1lrQTH1DZp: Boaz
+    recDP070Jjn9UpFQz: Eliud
+    recDncefA67SnXVsu: Arphaxad
+    recE3aXpbLg5d8uwM: Joseph (son of Judah)
+    recE7x8A4WaYj4vRe: Rhesa
+    recEdhjnlbofKC5rc: Absalom
+    recEg9i0J2MgmkZr8: Abijah
+    recEyr5Zh1AmRei8o: Mattathias
+    recFinINtrGjUmVDi: Rahab
+    recFm6cdNCYMKcJGO: Melchi
+    recFtmuJvooDZ8tuS: Joseph
+    recGo4Uek8ZB1jrJQ: Mahalaleel (line of Seth)
+    recGze7DX2rj7P6oN: Mattathias
+    recH5aFqTzpwfDSRi: Lot
+    recH7JpZUIqyGxHkt: Ram
+    recHYuXhC5e9LWWIY: Elmodam
+    recHeMSbcjy38laMS: Esli
+    recI7wWTEzcdGh3U9: Janna
+    recIAAd2MVLAfQtAW: Naamah
+    recIBopLF5RvOdeGH: Eliakim
+    recIiCIhUqOjJTxUc: Matthat
+    recIkDyjqErbTqdt0: Peleg
+    recItoooL8TKSOT5p: South
+    recJK76HLZSOzxTWW: Bethel (of Palestine)
+    recJRZ55dvZRRb0mg: Jezebel
+    recKLKmdOHYlmwggw: Azubah
+    recKNb3HobCNmQcfO: Jerushah
+    recKQACHUdXoFeBxh: Levi
+    recKpOnq0kybIXqL4: Eliam
+    recL1zd3NT68owBAG: Hagar
+    recL4CaxHa8D0yYrQ: Joseph
+    recLggPghs0fnCfHB: Methuselah
+    recMRitcM5QeA7Q4M: Benjamin (Territory)
+    recMUZkUfOwBiZ3jk: Pharez
+    recMoCCDPVw5IzYq8: Salah
+    recNOn1RcB3sCzCnh: Josiah
+    recNbjeA6w6hZvXWa: Addi
+    recNlVijtEIdQhAIm: Hezekiah
+    recNp3ESHXpHt2cUh: Ethbaal
+    recO6jj8WG1gFfhIR: Jehoiachin
+    recOCbR2kuXoxyvkq: Shem
+    recOdl9oB4UWmbiqP: Pharaoh (of the Exodus)
+    recPOsJsYchjChPbS: Azor
+    recQoq4AXnZxZhOFh: Ahaz
+    recRMsfahAI4RmTZe: Jotham
+    recRO35quNb37mHVy: Eber (Heber)
+    recRVq3v1aG0UAtsg: Jehoiakim
+    recRe0bi1uiWYdcYY: Cosam
+    recRxBBePxyyV6TFO: Canaan
+    recSvNy4JLZ5IGlYI: Melea
+    recTm23wkG8napV5L: Iscah
+    recTnu7k5LCNvA37v: Aija
+    recU9fgzUOc5OZ8xr: Zadok
+    recUDLYiodtPKHuXc: Nahshon
+    recUgHX8TjNBQ3aXd: Ruth
+    recUySlrBva4ffoVs: Shechem
+    recVMHzYdllgvTo09: Noah
+    recVXO78PqCxhqQSg: Pedaiah
+    recW1hr037qxVsNBt: Bochim
+    recWLO40DcFORhMni: Naum
+    recWebxxpYTeBY93z: Tamar
+    recWqKsXPDazPbzss: Salmon
+    recXBYSWubfkpqNQm: Terah
+    recXhV7rg0zIf4OIB: Eve
+    recXuNF2yQWVO3DRE: Eliakim
+    recXveJRjCtPNMLqs: Birth of Abraham
+    recYllqCuNPptctrq: Talmai
+    recYmEy77l4REuqtF: Matthat
+    recZOriotFt9GIf6b: Uzziah
+    recaI10eYw8BBEqFc: Pedaiah
+    recacSsuz24r4pOE3: Jose
+    recaraSBvlHIwaaOB: Asa
+    recbqTND1uSdqNjOx: Abraham goes to Egypt
+    recc78JIsfuTy7cNu: Sojourn in Canaan and Egypt
+    reccZB8SVU5bEMcgo: God
+    reccdFYIq50NyxNej: Abraham
+    recd1WK44ltaGtsK0: Pharaoh (during Abraham's Journey)
+    recdbRKAKFLW0gNC0: Amos
+    recdvASnxGfjfmvDM: Seth
+    recdyKSVQKEwrNPHM: Eliezer
+    recedRWoiFNdeGFm4: Ai
+    receruzYNFLuIW0Kn: Amaziah
+    recfiTEIha0iiq7to: Meshullemeth
+    recfjweXQEdOHLzsN: Zibiah
+    recfrXyxhuYOczKTm: Egypt
+    recgAmwf1FZDe8DST: Beth-aven
+    recgQtoCtBjbsPwAw: Ur of the Chaldees
+    recgjY9uUSXywgPBc: Hephzi-bah
+    recgkFqZovgbr3pAi: Jesus Christ
+    rechDI5vmWFtiVmYq: Jared
+    rechHR2dYztVvgNWa: Genealogy of Jesus
+    rechJv1ksZ00ye38i: Abraham enters Canaan
+    rechda7WMDuW1jBTq: Sarah
+    rechrwDPVS9aloOF6: Juda
+    reci4G5xtsAv4FRwr: Aven
+    reci84bAiBZdK8AMY: Eleazar
+    recj26MAojx8FuOsa: Enoch (father of Methuselah)
+    recjUidl1Prwi5w5B: Haruz
+    recjyWBYEzNaB2uZC: Athaliah
+    reck2X1F3OBtxfauF: Abijah
+    reck40BPIsL4eOuMr: Omri
+    reclzT8HJe4ZJB9uN: Abiud
+    recmCYRmiSdCy63Fc: Reu
+    recmGUzaFR2xi2Fjr: Maachah
+    recmJQ1IP1YFUwTL6: Levi
+    recmpe4tTxcQ9YpS5: Lamech (father of Noah)
+    recn2SX3r73jFJWhF: Nathan
+    recnSrVm18Xp6I2qk: Zechariah
+    recnheSkryxih4g9J: Mary (Mother of Jesus)
+    reco5AjdpK6pP1m0n: Enos
+    reco9bEDv9NKzhzvv: Jacob
+    reco9eltuMG5wxarS: Nahor (brother of Abraham)
+    recovdiRcToKP19Bh: Shilhi
+    recpHoZBJxJLA065O: Jorim
+    recpTGfTZ4ipuuSuK: Elnathan
+    recqIoG1fkaNWJ1y0: Isaac
+    recqQthL4TAHb0KeC: Rehoboam
+    recqqJrXdOtHg3afH: Maath
+    recr0xWgepJBPsiGH: Keturah
+    recrQGkK6uDl8hxAn: Shechem (tower)
+    recraQqUWBJDGdOcL: Salathiel
+    recsU2ZSdzBvDqzgI: Jacob (Israel)
+    recsX4et9ux7g07Zg: Negeb
+    recsyU2HqpyE9PeTo: Jehoram
+    rect9L2mkHh1K2Bka: El-bethel
+    rectDn5oa2vLcaeVF: Obed
+    rectcHsB9mjcqILqc: Mattatha
+    rectyCDQXPV0r8tal: Amon
+    recu1NkHTdTZhdbo7: Milcah (wife of Nahor)
+    recuQ1FSZvCUCpQNS: Jedidah
+    reculjWbbURE9iY8o: Jehoaddan
+    recv3FzGZHiDlcZCj: Joanna
+    recvcyxQJZhgpZHOW: Neri
+    recwBcaQrg8xhl7a7: Aiath
+    recwtMY51eRtrcxh4: Melchi
+    recxSRUm1Y6pXoZmu: Nagge
+    recxe1obdXUDGPcZT: Cainan (son of Arphaxad)
+    recyFR0y4HsEM2kds: Moreh (Shechem)
+    recyNusCmwtrDBSab: Jehoshaphat
+    recyQtaHyJNKHLUkO: Er
+    recyVuQvM4Ue7gOd4: Nahor (father of Terah)
+    recyYgUiSETdWFgEP: Adam
+    recyodFnJCZMINzE6: Sadoc
+    recyuyvniLPCMOZyl: Cainan (antediluvian patriarch)
+    recyuzIRhPm1IFEu0: Haran
+    recz2xTRGz9XZD6dT: Joseph (Mary's Husband)
+    reczNfeuiML2gPGKV: Juda

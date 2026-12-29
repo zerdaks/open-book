@@ -23,6 +23,8 @@ point_in_time: -1921
 chronology: traditional
 sources:
   - Theographic Bible Metadata
+  - Wikidata
+wikidata: Q65251090
 theographic_id:
   - rechJv1ksZ00ye38i
 ---
