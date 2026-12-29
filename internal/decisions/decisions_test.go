@@ -65,6 +65,10 @@ func TestLoad_Refuses(t *testing.T) {
 			map[string]string{"genesis-11.yaml": "people: {Lot: {nickname: L}}"},
 			[]string{"genesis-11.yaml", "nickname"},
 		},
+		"a file that is not a chapter's": {
+			map[string]string{"genesis-99.yaml": ""},
+			[]string{`genesis-99.yaml: not a chapter: "genesis-99"`},
+		},
 	}
 
 	for name, test := range tests {

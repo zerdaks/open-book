@@ -70,12 +70,43 @@ func TestRun(t *testing.T) {
 	var stdout bytes.Buffer
 
 	dir := newVault(t, "a bad note") // the vault's other notes are not read
-	require.NoError(t, run([]string{"genesis-12"}, &stdout, madeUp(), fstest.MapFS{}, mappings, dir))
+	decisionsFolder := fstest.MapFS{"genesis-12.yaml": {}}
+	require.NoError(t, run(nil, &stdout, madeUp(), decisionsFolder, mappings, dir))
 	assert.Equal(t, dir+": notes: 1\n", stdout.String())
 	assert.Equal(t, map[string]string{
 		"bible/genesis/genesis-12.md": "---\naliases:\n  - Genesis 12\n---\n",
 		"people/lot.md":               "a bad note",
 	}, contents(t, dir))
+}
+
+func TestRun_TwoChapters(t *testing.T) {
+	const genesis11 = "---\naliases: [Genesis 11]\n---\n\n28 in ==Ur== of the Chaldeans ^v28\n"
+
+	briefs := madeUp()
+	briefs["genesis-11.yaml"] = &fstest.MapFile{Data: []byte("brief: {chapter: Genesis 11}")}
+
+	// Only Genesis 12 links to the Chaldeans, whose entry is in Genesis 11's file.
+	decisionsFolder := fstest.MapFS{
+		"genesis-11.yaml": {Data: []byte("groups: {Chaldeans: {theographic_id: recChaldeans}}")},
+		"genesis-12.yaml": {Data: []byte("links: {1: [Chaldeans: Chaldeans]}")},
+	}
+
+	dir := t.TempDir()
+	genesis := filepath.Join(dir, "bible", "genesis")
+	require.NoError(t, os.MkdirAll(genesis, 0o750))
+	require.NoError(t, os.WriteFile(filepath.Join(genesis, "genesis-11.md"), []byte(genesis11), 0o600))
+	require.NoError(t, os.WriteFile(filepath.Join(genesis, "genesis-12.md"), []byte(genesis12), 0o600))
+
+	var stdout bytes.Buffer
+
+	require.NoError(t, run(nil, &stdout, briefs, decisionsFolder, mappings, dir))
+	assert.Equal(t, dir+": notes: 3\n", stdout.String())
+
+	files := contents(t, dir)
+	assert.Len(t, files, 3)
+	assert.Contains(t, files["bible/genesis/genesis-11.md"], "28 in ==Ur== of the Chaldeans ^v28\n")
+	assert.Contains(t, files["bible/genesis/genesis-12.md"], "1 Then ==the LORD== said to Abram ^v1\n")
+	assert.Contains(t, files["groups/chaldeans.md"], "- recChaldeans\n")
 }
 
 func TestRun_Problems(t *testing.T) {
@@ -127,7 +158,7 @@ brief:
 
 			var stdout bytes.Buffer
 
-			err := run([]string{"genesis-12"}, &stdout, files, fstest.MapFS{"genesis-12.yaml": {Data: []byte(test.decisions)}}, mappings, dir)
+			err := run(nil, &stdout, files, fstest.MapFS{"genesis-12.yaml": {Data: []byte(test.decisions)}}, mappings, dir)
 			require.ErrorContains(t, err, test.want)
 			assert.Empty(t, stdout.String())
 			assert.Equal(t, map[string]string{"bible/genesis/genesis-12.md": current}, contents(t, dir), "nothing is written")
@@ -138,26 +169,19 @@ brief:
 func TestRun_NoBrief(t *testing.T) {
 	dir := newVault(t, "Lot")
 
-	err := run([]string{"genesis-13"}, nil, madeUp(), fstest.MapFS{}, mappings, dir)
+	err := run(nil, nil, madeUp(), fstest.MapFS{"genesis-13.yaml": {}}, mappings, dir)
 	require.ErrorIs(t, err, fs.ErrNotExist)
 	require.ErrorContains(t, err, "docs/briefs: reading brief: open genesis-13.yaml: ")
 	assert.Equal(t, map[string]string{"people/lot.md": "Lot"}, contents(t, dir), "nothing is written")
 }
 
 func TestRun_BadMappings(t *testing.T) {
-	err := run([]string{"genesis-12"}, nil, madeUp(), fstest.MapFS{}, fstest.MapFS{}, t.TempDir())
+	err := run(nil, nil, madeUp(), fstest.MapFS{}, fstest.MapFS{}, t.TempDir())
 	require.ErrorContains(t, err, "internal/write/mappings: ")
 }
 
-func TestRun_NotAChapter(t *testing.T) {
-	for _, chapter := range []string{"genesis", "genesis-99", "Genesis 12"} {
-		require.ErrorContains(t, run([]string{chapter}, nil, nil, nil, nil, ""), "not a chapter", chapter)
-	}
-}
-
 func TestRun_Usage(t *testing.T) {
-	require.ErrorIs(t, run(nil, nil, nil, nil, nil, ""), errUsage)
-	require.ErrorIs(t, run([]string{"genesis-11", "genesis-12"}, nil, nil, nil, nil, ""), errUsage)
+	require.ErrorIs(t, run([]string{"genesis-11"}, nil, nil, nil, nil, ""), errUsage)
 }
 
 func TestSaveFiles(t *testing.T) {
