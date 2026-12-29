@@ -93,8 +93,9 @@ func ancientPlaceIDs(all *sources.Sources) map[string][]string {
 	return ids
 }
 
-// newTheographic adds the groups that the people are members of, and the events that the
-// events are part of.
+// newTheographic adds the places that have a named place in their other names, such as Babylon
+// for Babel, the groups that the people are members of, and the events that the events are
+// part of.
 func newTheographic(all *sources.Sources, verses []Verse) Theographic {
 	people, places := map[string]source.TheographicPerson{}, map[string]source.TheographicPlace{}
 	groups, events := map[string]source.TheographicGroup{}, map[string]source.TheographicEvent{}
@@ -114,6 +115,16 @@ func newTheographic(all *sources.Sources, verses []Verse) Theographic {
 
 		for _, id := range verse.Events {
 			addEvent(events, all, id)
+		}
+	}
+
+	named := maps.Clone(places)
+
+	for id, place := range all.TheographicPlaces {
+		for _, other := range place.Fields.OtherNames {
+			if _, ok := named[other]; ok {
+				places[id] = place
+			}
 		}
 	}
 

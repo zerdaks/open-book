@@ -147,6 +147,23 @@ func TestNew(t *testing.T) {
 	}, New(all, exodus7))
 }
 
+func TestNewTheographic_OtherNames(t *testing.T) {
+	babel := source.TheographicPlace{ID: "recBabel"}
+	babylon := source.TheographicPlace{ID: "recBabylon", Fields: source.TheographicPlaceFields{OtherNames: []string{"recPekod", "recBabel"}}}
+
+	all := &sources.Sources{TheographicPlaces: map[string]source.TheographicPlace{
+		"recBabel":   babel,
+		"recBabylon": babylon,
+		"recPekod":   {ID: "recPekod"},
+		"recChaldea": {ID: "recChaldea", Fields: source.TheographicPlaceFields{OtherNames: []string{"recBabylon"}}}, // the chapter doesn't name Babylon
+		"recEgypt":   {ID: "recEgypt", Fields: source.TheographicPlaceFields{OtherNames: []string{"recMizraim"}}},
+	}}
+
+	theographic := newTheographic(all, []Verse{{Places: Places{Theographic: []string{"recBabel"}}}})
+
+	assert.Equal(t, map[string]source.TheographicPlace{"recBabel": babel, "recBabylon": babylon}, theographic.Places)
+}
+
 func TestVerseLinks(t *testing.T) {
 	genesis11, err := bible.ParseChapter("genesis-11")
 	require.NoError(t, err)
