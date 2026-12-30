@@ -162,6 +162,10 @@ cases := {
 		"decisions": [{"op": "add", "path": "links/33", "value": [{"Lot": "Lot"}]}],
 		"problem": "links: genesis-11 has no verse 33",
 	},
+	"wikidata": {
+		"decisions": [{"op": "replace", "path": "places/Haran (city)/wikidata", "value": null}],
+		"problem": "Haran (city) needs a wikidata: OpenBible gives Q199547",
+	},
 	"mapping_fields": {
 		"mappings": [{"op": "add", "path": "event/loction", "value": []}],
 		"problem": "event mapping: no such field: loction",

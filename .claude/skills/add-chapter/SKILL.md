@@ -28,9 +28,9 @@ clearly wrong, drop it and list its field in `leave_out`.
 Add an entry for every named person, place and event the sources link to, even if the
 chapter doesn't name it.
 
-Give everything its Wikidata ID, if it has one. If the chapter names or describes
-something the sources lack, and no other entry covers it, add it with only that ID. A
-passing mention, such as the flood in Genesis 11:10, doesn't count.
+Give everything its Wikidata ID, or `~` if Wikidata has none. If the chapter names or
+describes something the sources lack, and no other entry covers it, add it with only that
+ID. A passing mention, such as the flood in Genesis 11:10, doesn't count.
 
 Use the site OpenBible scores highest.
 
