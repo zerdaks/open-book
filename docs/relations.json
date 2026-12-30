@@ -41,6 +41,25 @@
         "[[abrahamic-covenant]]",
         "[[abraham-goes-to-egypt]]"
       ],
+      "mentions": [
+        "[[genesis-11#^v26]]",
+        "[[genesis-11#^v27]]",
+        "[[genesis-11#^v29]]",
+        "[[genesis-11#^v31]]",
+        "[[genesis-12#^v1]]",
+        "[[genesis-12#^v4]]",
+        "[[genesis-12#^v5]]",
+        "[[genesis-12#^v6]]",
+        "[[genesis-12#^v7]]",
+        "[[genesis-12#^v8]]",
+        "[[genesis-12#^v9]]",
+        "[[genesis-12#^v10]]",
+        "[[genesis-12#^v14]]",
+        "[[genesis-12#^v16]]",
+        "[[genesis-12#^v17]]",
+        "[[genesis-12#^v18]]",
+        "[[genesis-12#^v20]]"
+      ],
       "periods": [
         "[[lifetime-of-abraham]]",
         "[[sojourn-in-canaan-and-egypt]]"
@@ -59,6 +78,9 @@
     "ai-benjamin": {
       "events": [
         "[[abraham-enters-canaan]]"
+      ],
+      "mentions": [
+        "[[genesis-12#^v8]]"
       ]
     },
     "arphaxad": {
@@ -70,6 +92,12 @@
         "[[birth-of-arphaxad]]",
         "[[birth-of-shelah]]",
         "[[death-of-arphaxad]]"
+      ],
+      "mentions": [
+        "[[genesis-11#^v10]]",
+        "[[genesis-11#^v11]]",
+        "[[genesis-11#^v12]]",
+        "[[genesis-11#^v13]]"
       ],
       "periods": [
         "[[lifetime-of-arphaxad]]"
@@ -84,6 +112,9 @@
     "babylon": {
       "events": [
         "[[tower-of-babel]]"
+      ],
+      "mentions": [
+        "[[genesis-11#^v9]]"
       ]
     },
     "benjamin-land": {
@@ -94,6 +125,9 @@
     "bethel-benjamin": {
       "events": [
         "[[abraham-enters-canaan]]"
+      ],
+      "mentions": [
+        "[[genesis-12#^v8]]"
       ]
     },
     "birth-of-abraham": {
@@ -164,6 +198,21 @@
     "canaan-land": {
       "events": [
         "[[abraham-enters-canaan]]"
+      ],
+      "mentions": [
+        "[[genesis-11#^v31]]",
+        "[[genesis-12#^v5]]"
+      ]
+    },
+    "canaanites": {
+      "mentions": [
+        "[[genesis-12#^v6]]"
+      ]
+    },
+    "chaldeans": {
+      "mentions": [
+        "[[genesis-11#^v28]]",
+        "[[genesis-11#^v31]]"
       ]
     },
     "eber-son-of-shelah": {
@@ -179,6 +228,12 @@
         "[[birth-of-peleg]]",
         "[[death-of-eber]]"
       ],
+      "mentions": [
+        "[[genesis-11#^v14]]",
+        "[[genesis-11#^v15]]",
+        "[[genesis-11#^v16]]",
+        "[[genesis-11#^v17]]"
+      ],
       "periods": [
         "[[lifetime-of-eber]]"
       ]
@@ -186,6 +241,17 @@
     "egypt-land": {
       "events": [
         "[[abraham-goes-to-egypt]]"
+      ],
+      "mentions": [
+        "[[genesis-12#^v10]]",
+        "[[genesis-12#^v11]]",
+        "[[genesis-12#^v14]]"
+      ]
+    },
+    "egyptians": {
+      "mentions": [
+        "[[genesis-12#^v12]]",
+        "[[genesis-12#^v14]]"
       ]
     },
     "haran-city": {
@@ -195,6 +261,12 @@
       "events": [
         "[[abraham-enters-canaan]]",
         "[[death-of-terah]]"
+      ],
+      "mentions": [
+        "[[genesis-11#^v31]]",
+        "[[genesis-11#^v32]]",
+        "[[genesis-12#^v4]]",
+        "[[genesis-12#^v5]]"
       ]
     },
     "haran-son-of-terah": {
@@ -213,6 +285,13 @@
         "[[lot]]",
         "[[milcah-daughter-of-haran]]"
       ],
+      "mentions": [
+        "[[genesis-11#^v26]]",
+        "[[genesis-11#^v27]]",
+        "[[genesis-11#^v28]]",
+        "[[genesis-11#^v29]]",
+        "[[genesis-11#^v31]]"
+      ],
       "siblings": [
         "[[abraham]]",
         "[[sarah]]",
@@ -230,6 +309,9 @@
         "[[nahor-son-of-serug]]",
         "[[terah-son-of-nahor]]",
         "[[haran-son-of-terah]]"
+      ],
+      "mentions": [
+        "[[genesis-11#^v29]]"
       ],
       "siblings": [
         "[[lot]]",
@@ -309,6 +391,12 @@
       "events": [
         "[[abraham-enters-canaan]]"
       ],
+      "mentions": [
+        "[[genesis-11#^v27]]",
+        "[[genesis-11#^v31]]",
+        "[[genesis-12#^v4]]",
+        "[[genesis-12#^v5]]"
+      ],
       "periods": [
         "[[sojourn-in-canaan-and-egypt]]"
       ],
@@ -328,6 +416,9 @@
         "[[nahor-son-of-serug]]",
         "[[terah-son-of-nahor]]",
         "[[haran-son-of-terah]]"
+      ],
+      "mentions": [
+        "[[genesis-11#^v29]]"
       ],
       "siblings": [
         "[[iscah]]",
@@ -356,6 +447,12 @@
         "[[birth-of-terah]]",
         "[[death-of-nahor]]"
       ],
+      "mentions": [
+        "[[genesis-11#^v22]]",
+        "[[genesis-11#^v23]]",
+        "[[genesis-11#^v24]]",
+        "[[genesis-11#^v25]]"
+      ],
       "periods": [
         "[[lifetime-of-nahor]]"
       ]
@@ -371,6 +468,11 @@
         "[[nahor-son-of-serug]]",
         "[[terah-son-of-nahor]]"
       ],
+      "mentions": [
+        "[[genesis-11#^v26]]",
+        "[[genesis-11#^v27]]",
+        "[[genesis-11#^v29]]"
+      ],
       "siblings": [
         "[[abraham]]",
         "[[sarah]]",
@@ -380,6 +482,9 @@
     "negev": {
       "events": [
         "[[abraham-enters-canaan]]"
+      ],
+      "mentions": [
+        "[[genesis-12#^v9]]"
       ]
     },
     "noah-son-of-lamech": {
@@ -390,6 +495,9 @@
     "oak-of-moreh": {
       "events": [
         "[[abraham-enters-canaan]]"
+      ],
+      "mentions": [
+        "[[genesis-12#^v6]]"
       ]
     },
     "peleg": {
@@ -406,6 +514,12 @@
         "[[birth-of-reu]]",
         "[[death-of-peleg]]"
       ],
+      "mentions": [
+        "[[genesis-11#^v16]]",
+        "[[genesis-11#^v17]]",
+        "[[genesis-11#^v18]]",
+        "[[genesis-11#^v19]]"
+      ],
       "periods": [
         "[[lifetime-of-peleg]]"
       ],
@@ -416,6 +530,12 @@
     "pharaoh-time-of-abraham": {
       "events": [
         "[[abraham-goes-to-egypt]]"
+      ],
+      "mentions": [
+        "[[genesis-12#^v15]]",
+        "[[genesis-12#^v17]]",
+        "[[genesis-12#^v18]]",
+        "[[genesis-12#^v20]]"
       ],
       "periods": [
         "[[sojourn-in-canaan-and-egypt]]"
@@ -436,6 +556,12 @@
         "[[birth-of-serug]]",
         "[[death-of-reu]]"
       ],
+      "mentions": [
+        "[[genesis-11#^v18]]",
+        "[[genesis-11#^v19]]",
+        "[[genesis-11#^v20]]",
+        "[[genesis-11#^v21]]"
+      ],
       "periods": [
         "[[lifetime-of-reu]]"
       ]
@@ -454,6 +580,15 @@
       "events": [
         "[[abraham-enters-canaan]]",
         "[[abraham-goes-to-egypt]]"
+      ],
+      "mentions": [
+        "[[genesis-11#^v29]]",
+        "[[genesis-11#^v30]]",
+        "[[genesis-11#^v31]]",
+        "[[genesis-12#^v5]]",
+        "[[genesis-12#^v11]]",
+        "[[genesis-12#^v15]]",
+        "[[genesis-12#^v17]]"
       ],
       "periods": [
         "[[sojourn-in-canaan-and-egypt]]"
@@ -480,6 +615,12 @@
         "[[birth-of-nahor]]",
         "[[death-of-serug]]"
       ],
+      "mentions": [
+        "[[genesis-11#^v20]]",
+        "[[genesis-11#^v21]]",
+        "[[genesis-11#^v22]]",
+        "[[genesis-11#^v23]]"
+      ],
       "periods": [
         "[[lifetime-of-serug]]"
       ]
@@ -487,6 +628,9 @@
     "shechem-city": {
       "events": [
         "[[abraham-enters-canaan]]"
+      ],
+      "mentions": [
+        "[[genesis-12#^v6]]"
       ]
     },
     "shelah-son-of-arphaxad": {
@@ -500,6 +644,12 @@
         "[[birth-of-shelah]]",
         "[[birth-of-eber]]",
         "[[death-of-shelah]]"
+      ],
+      "mentions": [
+        "[[genesis-11#^v12]]",
+        "[[genesis-11#^v13]]",
+        "[[genesis-11#^v14]]",
+        "[[genesis-11#^v15]]"
       ],
       "periods": [
         "[[lifetime-of-shelah]]"
@@ -516,12 +666,21 @@
         "[[birth-of-arphaxad]]",
         "[[death-of-shem]]"
       ],
+      "mentions": [
+        "[[genesis-11#^v10]]",
+        "[[genesis-11#^v11]]"
+      ],
       "periods": [
         "[[lifetime-of-shem]]"
       ],
       "siblings": [
         "[[ham-son-of-noah]]",
         "[[japheth]]"
+      ]
+    },
+    "shinar": {
+      "mentions": [
+        "[[genesis-11#^v2]]"
       ]
     },
     "sojourn-in-canaan-and-egypt": {
@@ -551,6 +710,15 @@
         "[[birth-of-abraham]]",
         "[[death-of-terah]]"
       ],
+      "mentions": [
+        "[[genesis-11#^v24]]",
+        "[[genesis-11#^v25]]",
+        "[[genesis-11#^v26]]",
+        "[[genesis-11#^v27]]",
+        "[[genesis-11#^v28]]",
+        "[[genesis-11#^v31]]",
+        "[[genesis-11#^v32]]"
+      ],
       "periods": [
         "[[lifetime-of-terah]]"
       ]
@@ -566,6 +734,10 @@
       ],
       "events": [
         "[[birth-of-abraham]]"
+      ],
+      "mentions": [
+        "[[genesis-11#^v28]]",
+        "[[genesis-11#^v31]]"
       ]
     },
     "west-manasseh": {

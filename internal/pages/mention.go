@@ -1,6 +1,8 @@
 package pages
 
 import (
+	"fmt"
+
 	"github.com/zerdaks/open-book/internal/model"
 	"github.com/zerdaks/open-book/internal/notes"
 )
@@ -19,20 +21,31 @@ type MentionPart struct {
 
 // newMentions takes the name of the page's file, such as "abraham".
 func newMentions(all *notes.Notes, file string) []Mention {
-	found := all.Mentions(file)
+	found := all.Relations.Notes[file].Mentions
 	mentions := make([]Mention, 0, len(found)) // not nil
 
-	for _, mention := range found {
-		parts := model.Verse{Text: mention.Verse.Plain()}.Parts() // a mention shows no highlights
-		text := make([]MentionPart, 0, len(parts))
+	for _, link := range found {
+		chapter := all.Chapters[link.Note]
 
-		for _, part := range parts {
-			named := part.Link != nil && part.Link.Note == file
-			text = append(text, MentionPart{Text: part.Text, Named: named})
+		for _, verse := range chapter.Text.Verses {
+			if verse.ID == link.Verse {
+				link.Text = fmt.Sprintf("%s:%s", chapter.Aliases.Name(), verse.Number)
+				mentions = append(mentions, Mention{linkToVerse(all, link), mentionText(verse, file)})
+			}
 		}
-
-		mentions = append(mentions, Mention{linkToVerse(all, mention.Link), text})
 	}
 
 	return mentions
+}
+
+func mentionText(verse model.Verse, file string) []MentionPart {
+	parts := model.Verse{Text: verse.Plain()}.Parts() // a mention shows no highlights
+	text := make([]MentionPart, 0, len(parts))
+
+	for _, part := range parts {
+		named := part.Link != nil && part.Link.Note == file
+		text = append(text, MentionPart{Text: part.Text, Named: named})
+	}
+
+	return text
 }
