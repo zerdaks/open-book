@@ -15,7 +15,7 @@ func TestNewGroup(t *testing.T) {
 		Groups: map[string]model.Group{
 			"hebrews": {
 				Aliases: model.Aliases{"Hebrews", "Hebrew"},
-				PartOf:  model.Link{Note: "semites"},
+				PartOf:  model.Link{Note: "semites", Text: "Semites"},
 				Sources: []string{"TIPNR"},
 			},
 			"levites":   {Aliases: model.Aliases{"Levites"}, PartOf: model.Link{Note: "hebrews"}, Sources: []string{"TIPNR"}},
@@ -35,7 +35,6 @@ func TestNewGroup(t *testing.T) {
 				{Number: "13", ID: "v13", Text: "Abram the [[hebrews|Hebrew]]"},
 			}}},
 		},
-		Names: map[string]string{"semites": "Semites"},
 		Relations: relations.Relations{Notes: map[string]relations.Note{"hebrews": {
 			Members:   []model.Link{{Note: "abraham"}},
 			Subgroups: []model.Link{{Note: "levites"}},

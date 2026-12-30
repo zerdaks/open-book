@@ -1,8 +1,6 @@
 package pages
 
 import (
-	"slices"
-
 	"github.com/zerdaks/open-book/internal/model"
 	"github.com/zerdaks/open-book/internal/notes"
 )
@@ -64,15 +62,13 @@ func datedEvents(all *notes.Notes, events []model.Link) []DatedEntry {
 // around returns the three links before the file's own, and the three after. There are none
 // if the file isn't in the order, as when docs/relations.json is missing.
 func around(order []model.Link, file string) ([]model.Link, []model.Link) {
-	at := slices.Index(order, model.Link{Note: file})
-	if at == -1 {
-		return nil, nil
+	for at, link := range order {
+		if link.Note == file {
+			return lastThree(order[:at]), firstThree(order[at+1:])
+		}
 	}
 
-	before := order[:at]
-	after := order[at+1:]
-
-	return lastThree(before), firstThree(after)
+	return nil, nil
 }
 
 // firstThree returns them all if there are fewer.

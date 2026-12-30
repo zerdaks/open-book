@@ -4,7 +4,6 @@ import (
 	"io/fs"
 	"os"
 	"testing"
-	"testing/fstest"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -24,26 +23,6 @@ func TestNotes_Person(t *testing.T) {
 
 	_, ok = notes.Person(model.Link{Note: "nobody"})
 	assert.False(t, ok)
-}
-
-func TestLoad_Names(t *testing.T) {
-	const end = "sources: [Wikidata]\nwikidata: Q1\n---\n"
-
-	loaded, err := Load(fstest.MapFS{
-		"people/shem.md":          {Data: []byte("---\naliases: [Shem]\ninstance_of: person\nfather: \"[[noah-son-of-lamech|Noah (son of Lamech)]]\"\n" + end)},
-		"places/bethel.md":        {Data: []byte("---\naliases: [Bethel]\ninstance_of: place\nlocated_in: \"[[benjamin-land|Benjamin (land)]]\"\n" + end)},
-		"groups/levites.md":       {Data: []byte("---\naliases: [Levites]\ninstance_of: group\npart_of: \"[[hebrews|Hebrews]]\"\n" + end)},
-		"events/birth-of-shem.md": {Data: []byte("---\naliases: [Birth of Shem]\ninstance_of: event\nparticipant: [\"[[shem|Shem]]\"]\nverses: [\"[[genesis-5#^v32|Genesis 5:32]]\"]\n" + end)},
-		"periods/exile.md":        {Data: []byte("---\naliases: [Exile]\ninstance_of: period\nfollows: \"[[kingdom|Kingdom]]\"\n" + end)},
-	})
-	require.NoError(t, err)
-	assert.Equal(t, map[string]string{
-		"noah-son-of-lamech": "Noah (son of Lamech)",
-		"benjamin-land":      "Benjamin (land)",
-		"hebrews":            "Hebrews",
-		"shem":               "Shem",
-		"kingdom":            "Kingdom",
-	}, loaded.Names)
 }
 
 func TestLoad_RefusesAMissingFolder(t *testing.T) {

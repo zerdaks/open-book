@@ -21,10 +21,10 @@ func TestNewEvent(t *testing.T) {
 				Aliases:     model.Aliases{"Abraham enters Canaan", "Call of Abraham"},
 				PointInTime: -1921,
 				Chronology:  "traditional",
-				Participant: []model.Link{{Note: "abraham"}, {Note: "hebrews"}, {Note: "pharaoh"}},
-				Location:    []model.Link{{Note: "canaan-land"}, {Note: "negev"}},
+				Participant: []model.Link{{Note: "abraham"}, {Note: "hebrews"}, {Note: "pharaoh", Text: "Pharaoh"}},
+				Location:    []model.Link{{Note: "canaan-land"}, {Note: "negev", Text: "Negev"}},
 				TimePeriod:  model.Link{Note: "sojourn"},
-				PartOf:      model.Link{Note: "life-of-abraham"},
+				PartOf:      model.Link{Note: "life-of-abraham", Text: "Life of Abraham"},
 				Follows:     model.Link{Note: "birth-of-abraham"},
 				Verses:      verses,
 				Sources:     []string{"TIPNR"},
@@ -44,7 +44,6 @@ func TestNewEvent(t *testing.T) {
 		Groups:   map[string]model.Group{"hebrews": {Aliases: model.Aliases{"Hebrews"}}},
 		Places:   map[string]model.Place{"canaan-land": {Aliases: model.Aliases{"Canaan (land)"}}},
 		Chapters: map[string]model.Chapter{"genesis-11": {}},
-		Names:    map[string]string{"pharaoh": "Pharaoh", "negev": "Negev", "life-of-abraham": "Life of Abraham"},
 		Relations: relations.Relations{
 			Notes: map[string]relations.Note{"abraham-enters-canaan": {
 				Parts:      []model.Link{{Note: "altar-at-shechem"}},
