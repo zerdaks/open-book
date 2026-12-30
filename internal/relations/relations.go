@@ -18,6 +18,7 @@ type Note struct {
 	BornHere   []model.Link `json:"born_here"`
 	DiedHere   []model.Link `json:"died_here"`
 	Places     []model.Link `json:"places"`
+	Borders    []model.Link `json:"borders"`
 	Members    []model.Link `json:"members"`
 	Subgroups  []model.Link `json:"subgroups"`
 	Events     []model.Link `json:"events"`

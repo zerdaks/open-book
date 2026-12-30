@@ -93,6 +93,21 @@ test_places if {
 	}
 }
 
+# Border c is placed by its earliest verse, and a comes before e by file name.
+test_borders if {
+	relations.notes == {
+		"canaan": {"borders": ["[[d]]", "[[c]]", "[[b]]", "[[a]]", "[[e]]"]},
+		"judah": {"borders": ["[[f]]"]},
+	} with data.vault.borders as {
+		"a": {"border_of": "[[canaan]]", "verses": ["[[numbers-34#^v2|Numbers 34:2]]"]},
+		"b": {"border_of": "[[canaan]]", "verses": ["[[genesis-10#^v19|Genesis 10:19]]"]},
+		"c": {"border_of": "[[canaan]]", "verses": ["[[joshua-1#^v4|Joshua 1:4]]", "[[genesis-10#^v5|Genesis 10:5]]"]},
+		"d": {"border_of": "[[canaan]]", "verses": ["[[genesis-9#^v20|Genesis 9:20]]"]},
+		"e": {"border_of": "[[canaan]]", "verses": ["[[numbers-34#^v2|Numbers 34:2]]"]},
+		"f": {"border_of": "[[judah]]", "verses": ["[[genesis-1#^v1|Genesis 1:1]]"]},
+	}
+}
+
 # Gershon is a member of the Levites, not of the Hebrews too.
 test_members if {
 	relations.notes == {

@@ -9,6 +9,7 @@ import (
 
 	"github.com/zerdaks/open-book/internal/model"
 	"github.com/zerdaks/open-book/internal/notes"
+	"github.com/zerdaks/open-book/internal/relations"
 )
 
 func TestPlaces(t *testing.T) {
@@ -35,6 +36,7 @@ func TestPlaces(t *testing.T) {
 			"b": border(model.Link{Note: "genesis-10", Verse: "v19", Text: "Genesis 10:19"}, "sidon", "gaza", "lasha"),
 			"c": border(model.Link{Note: "joshua-1", Verse: "v4", Text: "Joshua 1:4"}, "sidon", "zedad", "gaza"),
 		},
+		Relations: relations.Relations{"canaan": {Borders: []model.Link{{Note: "b"}, {Note: "a"}, {Note: "c"}}}},
 	}
 
 	places := Places(all)
