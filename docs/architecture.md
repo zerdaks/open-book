@@ -11,6 +11,8 @@ flowchart TD
     C ==>|just write| D(Notes<br/>vault)
     B ==>|just write| D
     D ==>|"agent: /add-borders"| D
+    D ==>|just relations| F(Relations<br/>docs/relations.json)
+    F ==>|just build| E
     D ==>|just build| E(Site<br/>site/dist)
 
     I(Inconsistencies) -->|just import| B
@@ -19,7 +21,7 @@ flowchart TD
 
     classDef artifact fill:#f5efe0,stroke:#b59f6b,color:#4a3f1f
     classDef input fill:#dbeafe,stroke:#3b82f6,color:#1e3a8a
-    class O,W,A,B,C,D,E artifact
+    class O,W,A,B,C,D,E,F artifact
     class I,M,H input
 ```
 
@@ -34,6 +36,7 @@ against it, and `just write` makes the notes from it, so all three work from the
 | JSON Schema             | `internal/decision`, `internal/highlights`, `internal/model` | checks the form of decisions, highlights and notes     |
 | go-playground/validator | `validate` tags in `internal/highlights`, `internal/model`   | checks that the fields in a note or highlights agree   |
 | OPA rules               | `rules`                                                      | checks that files agree with each other                |
+| OPA relations           | `relations`                                                  | works out what the notes don't say themselves          |
 | Field mappings          | `internal/write/mappings`                                    | says where a note's values come from                   |
 
 ## Derived fields
@@ -65,19 +68,20 @@ flowchart TD
     class S,R tool
 ```
 
-| File                                                        | Written by     | Validated by                                    |
-| ----------------------------------------------------------- | -------------- | ----------------------------------------------- |
-| `docs/briefs/*.yaml`                                        | `just import`  | Go struct                                       |
-| `docs/decisions/*.yaml`                                     | `/add-chapter` | JSON Schema, Go struct, OPA rules               |
-| `docs/highlights.yaml`                                      | by hand        | JSON Schema, Go struct, go-playground/validator |
-| `docs/chapters.md`                                          | `/add-chapter` | -                                               |
-| `docs/borders.md`                                           | `/add-borders` | -                                               |
-| `vault/borders/*.md`                                        | `/add-borders` | JSON Schema, Go struct, OPA rules               |
-| `vault/{bible,people,places,groups,events,periods}/**/*.md` | `just write`   | JSON Schema, Go struct, go-playground/validator |
-| `internal/write/mappings/*.yaml`                            | by hand        | Go map, OPA rules                               |
-| `internal/source/inconsistencies.yaml`                      | by hand        | Go struct                                       |
-| `site/src/data/**/*.json`                                   | `just build`   | Go struct                                       |
-| `site/public/places.json`                                   | `just build`   | Go struct                                       |
+| File                                                        | Written by       | Validated by                                    |
+| ----------------------------------------------------------- | ---------------- | ----------------------------------------------- |
+| `docs/briefs/*.yaml`                                        | `just import`    | Go struct                                       |
+| `docs/decisions/*.yaml`                                     | `/add-chapter`   | JSON Schema, Go struct, OPA rules               |
+| `docs/highlights.yaml`                                      | by hand          | JSON Schema, Go struct, go-playground/validator |
+| `docs/chapters.md`                                          | `/add-chapter`   | -                                               |
+| `docs/borders.md`                                           | `/add-borders`   | -                                               |
+| `vault/borders/*.md`                                        | `/add-borders`   | JSON Schema, Go struct, OPA rules               |
+| `vault/{bible,people,places,groups,events,periods}/**/*.md` | `just write`     | JSON Schema, Go struct, go-playground/validator |
+| `docs/relations.json`                                       | `just relations` | Go struct                                       |
+| `internal/write/mappings/*.yaml`                            | by hand          | Go map, OPA rules                               |
+| `internal/source/inconsistencies.yaml`                      | by hand          | Go struct                                       |
+| `site/src/data/**/*.json`                                   | `just build`     | Go struct                                       |
+| `site/public/places.json`                                   | `just build`     | Go struct                                       |
 
 - Single-file validation checks what a file must always have, such as an ID, and that its
   fields agree, such as a birth before a death.
