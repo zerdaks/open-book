@@ -32,8 +32,8 @@ import (
 
 const (
 	wikidataAPI = "https://www.wikidata.org/w/api.php"
-	userAgent   = "open-book" // Wikimedia asks every client to name itself
-	batchSize   = 50          // the most that wbgetentities takes
+	userAgent   = "open-book (https://github.com/zerdaks/open-book)" // Wikimedia asks for a name and a contact
+	batchSize   = 50                                                 // the most that wbgetentities takes
 )
 
 var errUsage = errors.New("usage: wikidata <chapter>")

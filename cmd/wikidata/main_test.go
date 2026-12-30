@@ -72,7 +72,7 @@ Ur (city): Q3, no label, no description
 `, stdout.String())
 
 	require.Len(t, fake.requests, 1)
-	assert.Equal(t, "open-book", fake.requests[0].UserAgent())
+	assert.Equal(t, "open-book (https://github.com/zerdaks/open-book)", fake.requests[0].UserAgent())
 	assert.Equal(t, "wbgetentities", fake.requests[0].FormValue("action"))
 	assert.Equal(t, "Q1|Q4|Q6|Q2|Q5|Q3", fake.requests[0].FormValue("ids"))
 }
