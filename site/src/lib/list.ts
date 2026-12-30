@@ -3,7 +3,12 @@
 
 // People, places or groups.
 export interface List {
-  entries: { name: string; href: string; verses?: number }[];
+  entries: {
+    name: string;
+    other_names?: string[];
+    href: string;
+    verses?: number;
+  }[];
 }
 
 // Events or periods.

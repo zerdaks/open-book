@@ -23,6 +23,15 @@ describe("filter", () => {
     expect(filter(people, 0, "NAH").rows).toEqual([false, true, false, true]);
   });
 
+  it("shows the rows with another name that contains the text", () => {
+    const rows: Row[] = [
+      { name: "Abraham", otherNames: ["Abram"] },
+      { name: "Sarah", otherNames: ["Sarai", "Sara"] },
+    ];
+
+    expect(filter(rows, 0, "abram").rows).toEqual([true, false]);
+  });
+
   it("ignores accents on either side", () => {
     expect(filter([{ name: "Noé" }, { name: "Noah" }], 0, "noe").rows).toEqual([
       true,

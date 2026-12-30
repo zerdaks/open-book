@@ -1,7 +1,8 @@
-// A row of a list of entries: its name, the row it is part of, if any, and the
-// heading it comes under, if any.
+// A row of a list of entries: its name, its other names, if any, the row it is
+// part of, if any, and the heading it comes under, if any.
 export interface Row {
   name: string;
+  otherNames?: string[];
   parent?: number;
   section?: number;
 }
@@ -19,12 +20,14 @@ export function fold(text: string): string {
 }
 
 // Returns what shows when a list of rows under a number of headings is
-// filtered by what the reader typed: the rows whose name contains it, and the
-// rows they are part of, so that a part keeps its place; and the headings with
-// a row left. Nothing typed shows everything.
+// filtered by what the reader typed: the rows with a name that contains it,
+// and the rows they are part of, so that a part keeps its place; and the
+// headings with a row left. Nothing typed shows everything.
 export function filter(rows: Row[], sections: number, typed: string): Shown {
   const query = fold(typed.trim());
-  const shown = rows.map((row) => fold(row.name).includes(query));
+  const shown = rows.map(({ name, otherNames = [] }) =>
+    [name, ...otherNames].some((each) => fold(each).includes(query)),
+  );
 
   rows.forEach((row, i) => {
     if (!shown[i]) return;

@@ -38,6 +38,7 @@ if (form && list && input && list.querySelector("li")) {
       const top = item.closest("article.list > ul");
       return {
         name: nameOf(item),
+        otherNames: item.dataset.otherNames?.split("|"),
         parent: larger ? items.indexOf(larger) : undefined,
         section: top ? headingOf(top, headings) : undefined,
       };

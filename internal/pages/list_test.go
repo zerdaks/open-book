@@ -18,35 +18,35 @@ func TestNewPeople(t *testing.T) {
 	}
 
 	assert.Equal(t, List{[]Entry{
-		{"Abraham", "/people/abraham/", 277},
-		{"nahor", "/people/nahor-1/", 10}, // the same name, so by link
-		{"Nahor", "/people/nahor-2/", 10},
-		{"Terah", "/people/terah/", 10},
-		{"Adah", "/people/adah/", 0}, // no count
+		{"Abraham", []string{"Abram"}, "/people/abraham/", 277},
+		{"nahor", []string{}, "/people/nahor-1/", 10}, // the same name, so by link
+		{"Nahor", []string{}, "/people/nahor-2/", 10},
+		{"Terah", []string{}, "/people/terah/", 10},
+		{"Adah", []string{}, "/people/adah/", 0}, // no count
 	}}, NewPeople(people))
 }
 
 func TestNewPlaces(t *testing.T) {
 	places := map[string]model.Place{
 		"canaan-land": {Aliases: model.Aliases{"Canaan (land)"}, VerseCount: 76},
-		"babylon":     {Aliases: model.Aliases{"Babylon"}, VerseCount: 257},
+		"babylon":     {Aliases: model.Aliases{"Babylon", "Babel"}, VerseCount: 257},
 	}
 
 	assert.Equal(t, List{[]Entry{
-		{"Babylon", "/places/babylon/", 257},
-		{"Canaan (land)", "/places/canaan-land/", 76},
+		{"Babylon", []string{"Babel"}, "/places/babylon/", 257},
+		{"Canaan (land)", []string{}, "/places/canaan-land/", 76},
 	}}, NewPlaces(places))
 }
 
 func TestNewGroups(t *testing.T) {
 	groups := map[string]model.Group{
 		"hebrews":   {Aliases: model.Aliases{"Hebrews"}},
-		"chaldeans": {Aliases: model.Aliases{"Chaldeans"}},
+		"chaldeans": {Aliases: model.Aliases{"Chaldeans", "Chaldean"}},
 	}
 
 	assert.Equal(t, List{[]Entry{
-		{Name: "Chaldeans", Href: "/groups/chaldeans/"},
-		{Name: "Hebrews", Href: "/groups/hebrews/"},
+		{"Chaldeans", []string{"Chaldean"}, "/groups/chaldeans/", 0},
+		{"Hebrews", []string{}, "/groups/hebrews/", 0},
 	}}, NewGroups(groups))
 }
 

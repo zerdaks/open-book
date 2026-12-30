@@ -60,8 +60,8 @@ const empty = entries.length + centuries.length === 0;
   )}
   {entries.length > 0 && (
     <ul>
-      {entries.map(({ name, href, verses }) => (
-        <li>
+      {entries.map(({ name, other_names, href, verses }) => (
+        <li data-other-names={other_names?.join("|")}>
           <a href={href}>{curly(name)}</a> {verses && <em>{verses}</em>}
         </li>
       ))}
