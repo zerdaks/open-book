@@ -24,12 +24,18 @@ type RelatedVerse struct {
 func newMargin(all *notes.Notes, file string, verse model.Verse) Margin {
 	var margin Margin
 
-	for _, period := range all.PeriodsBeside(file, verse.ID) {
+	beside := all.Relations.Verses[file][verse.ID]
+
+	for _, period := range beside.Periods {
 		margin.Periods = append(margin.Periods, linkToPeriod(all, period))
 	}
 
-	for _, passage := range all.EventsBeside(file, verse.ID) {
-		margin.Events = append(margin.Events, linkToPassage(all, passage))
+	for _, event := range beside.Events {
+		for _, verses := range all.Events[event.Note].Verses {
+			if verses.Note == file && verses.Verse == verse.ID {
+				margin.Events = append(margin.Events, linkToPassage(all, event, verses))
+			}
+		}
 	}
 
 	for _, related := range all.Chapters[file].Text.RelatedTo(verse) {
@@ -40,10 +46,10 @@ func newMargin(all *notes.Notes, file string, verse model.Verse) Margin {
 }
 
 // linkToPassage links to the event, and names the verses if it covers several.
-func linkToPassage(all *notes.Notes, passage notes.Passage) Link {
-	link := linkToEvent(all, passage.Event)
+func linkToPassage(all *notes.Notes, event, verses model.Link) Link {
+	link := linkToEvent(all, event)
 
-	if first, last := passage.Verses.Verses(); last > first {
+	if first, last := verses.Verses(); last > first {
 		link.Name += fmt.Sprintf(" (%d–%d)", first, last)
 	}
 

@@ -17,7 +17,9 @@ func TestLoad(t *testing.T) {
 		"canaan-land": {"places": ["[[hebron]]"], "borders": ["[[canaan-genesis-10]]"]},
 		"hebrews": {"members": ["[[isaac]]"], "subgroups": ["[[levites]]"]},
 		"exodus": {"parts": ["[[plagues]]"], "followed_by": ["[[conquest]]"]}
-	}, "events": ["[[birth-of-abraham]]", "[[exodus]]"], "periods": ["[[lifetime-of-abraham]]"]}`))
+	}, "events": ["[[birth-of-abraham]]", "[[exodus]]"], "periods": ["[[lifetime-of-abraham]]"], "verses": {
+		"genesis-11": {"v26": {"events": ["[[birth-of-abraham]]"], "periods": ["[[lifetime-of-abraham]]"]}}
+	}}`))
 	require.NoError(t, err)
 	assert.Equal(t, Relations{Notes: map[string]Note{
 		"terah": {
@@ -33,7 +35,9 @@ func TestLoad(t *testing.T) {
 		"canaan-land": {Places: []model.Link{{Note: "hebron"}}, Borders: []model.Link{{Note: "canaan-genesis-10"}}},
 		"hebrews":     {Members: []model.Link{{Note: "isaac"}}, Subgroups: []model.Link{{Note: "levites"}}},
 		"exodus":      {Parts: []model.Link{{Note: "plagues"}}, FollowedBy: []model.Link{{Note: "conquest"}}},
-	}, Events: []model.Link{{Note: "birth-of-abraham"}, {Note: "exodus"}}, Periods: []model.Link{{Note: "lifetime-of-abraham"}}}, relations)
+	}, Events: []model.Link{{Note: "birth-of-abraham"}, {Note: "exodus"}}, Periods: []model.Link{{Note: "lifetime-of-abraham"}}, Verses: map[string]map[string]Verse{
+		"genesis-11": {"v26": {Events: []model.Link{{Note: "birth-of-abraham"}}, Periods: []model.Link{{Note: "lifetime-of-abraham"}}}},
+	}}, relations)
 }
 
 func TestLoad_NotALink(t *testing.T) {

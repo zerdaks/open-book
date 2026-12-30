@@ -9,9 +9,10 @@ import (
 )
 
 type Relations struct {
-	Notes   map[string]Note `json:"notes"`   // by file name, such as "abraham"
-	Events  []model.Link    `json:"events"`  // every event, in order
-	Periods []model.Link    `json:"periods"` // every period, in order
+	Notes   map[string]Note             `json:"notes"`   // by file name, such as "abraham"
+	Events  []model.Link                `json:"events"`  // every event, in order
+	Periods []model.Link                `json:"periods"` // every period, in order
+	Verses  map[string]map[string]Verse `json:"verses"`  // by chapter and verse, such as "genesis-11" and "v10"
 }
 
 type Note struct {
@@ -28,6 +29,12 @@ type Note struct {
 	Periods    []model.Link `json:"periods"`
 	Parts      []model.Link `json:"parts"`
 	FollowedBy []model.Link `json:"followed_by"`
+}
+
+// Verse holds what stands beside a verse.
+type Verse struct {
+	Events  []model.Link `json:"events"`
+	Periods []model.Link `json:"periods"`
 }
 
 func Load(file []byte) (Relations, error) {

@@ -7,6 +7,7 @@ import (
 
 	"github.com/zerdaks/open-book/internal/model"
 	"github.com/zerdaks/open-book/internal/notes"
+	"github.com/zerdaks/open-book/internal/relations"
 )
 
 func TestNewMargin(t *testing.T) {
@@ -30,6 +31,10 @@ func TestNewMargin(t *testing.T) {
 			}},
 		},
 		Periods: map[string]model.Period{"sojourn": {Aliases: model.Aliases{"Sojourn"}}},
+		Relations: relations.Relations{Verses: map[string]map[string]relations.Verse{"genesis-12": {"v1": {
+			Events:  []model.Link{{Note: "call"}, {Note: "journey"}},
+			Periods: []model.Link{sojourn},
+		}}}},
 	}
 
 	assert.Equal(t, Margin{

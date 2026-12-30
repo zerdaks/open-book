@@ -9,6 +9,7 @@ test_file if {
 		"notes": {"terah": {"children": ["[[abraham]]"]}, "abraham": {"ancestors": ["[[terah]]"]}},
 		"events": ["[[birth-of-abraham]]", "[[a-death]]"],
 		"periods": ["[[sojourn]]", "[[a-conquest]]"],
+		"verses": {"genesis-11": {"v26": {"events": ["[[birth-of-abraham]]", "[[a-death]]"]}}},
 	} with data.vault as {
 		"people": {"abraham": {"father": "[[terah]]"}},
 		"events": {
