@@ -19,16 +19,20 @@ cases := {
 		"problem": "skip: recNobody is not in the sources",
 	},
 	"link_kinds": {
-		"decisions": [{"op": "replace", "path": "events/Birth of Abraham/location", "value": ["[[shem]]"]}],
-		"problem": "Birth of Abraham: location: [[shem]] is not one of the places",
+		"decisions": [{"op": "replace", "path": "events/Birth of Abraham/location", "value": ["[[shem|Shem]]"]}],
+		"problem": "Birth of Abraham: location: [[shem|Shem]] is not one of the places",
 	},
 	"link_kinds: person": {
-		"decisions": [{"op": "replace", "path": "people/Lot/father", "value": "[[ur-city]]"}],
-		"problem": "Lot: father: [[ur-city]] is not one of the people",
+		"decisions": [{"op": "replace", "path": "people/Lot/father", "value": "[[ur-city|Ur (city)]]"}],
+		"problem": "Lot: father: [[ur-city|Ur (city)]] is not one of the people",
 	},
 	"link_kinds: place": {
-		"decisions": [{"op": "add", "path": "places/Ur (city)/located_in", "value": "[[shem]]"}],
-		"problem": "Ur (city): located_in: [[shem]] is not one of the places",
+		"decisions": [{"op": "add", "path": "places/Ur (city)/located_in", "value": "[[shem|Shem]]"}],
+		"problem": "Ur (city): located_in: [[shem|Shem]] is not one of the places",
+	},
+	"link_kinds: wrong name": {
+		"decisions": [{"op": "replace", "path": "people/Shem/father", "value": "[[noah-son-of-lamech|Noah]]"}],
+		"problem": "Shem: father: [[noah-son-of-lamech|Noah]] is not one of the people",
 	},
 	"linked_names": {
 		"decisions": [{"op": "replace", "path": "links/30", "value": [{"Sarai": "Sarai"}]}],
@@ -36,34 +40,34 @@ cases := {
 	},
 	"links_both_ways": {
 		"decisions": [{"op": "remove", "path": "places/Babylon/said_to_be_the_same_as"}],
-		"problem": "Shinar: said_to_be_the_same_as: [[babylon]] does not link back",
+		"problem": "Shinar: said_to_be_the_same_as: [[babylon|Babylon]] does not link back",
 	},
 	"links_match_sources: missing": {
 		"decisions": [{"op": "remove", "path": "events/Birth of Abraham/location"}],
-		"problem": "Birth of Abraham: location: the sources give [[ur-city]]",
+		"problem": "Birth of Abraham: location: the sources give [[ur-city|Ur (city)]]",
 	},
 	"links_match_sources: wrong, despite leave_out": {
 		"decisions": [
-			{"op": "replace", "path": "events/Birth of Abraham/location", "value": ["[[babylon]]"]},
+			{"op": "replace", "path": "events/Birth of Abraham/location", "value": ["[[babylon|Babylon]]"]},
 			{"op": "add", "path": "events/Birth of Abraham/leave_out", "value": ["location"]},
 		],
-		"problem": "Birth of Abraham: location: no source gives [[babylon]]",
+		"problem": "Birth of Abraham: location: no source gives [[babylon|Babylon]]",
 	},
 	"links_match_sources: missing father": {
 		"decisions": [{"op": "remove", "path": "people/Lot/father"}],
-		"problem": "Lot: father: the sources give [[haran-son-of-terah]]",
+		"problem": "Lot: father: the sources give [[haran-son-of-terah|Haran (son of Terah)]]",
 	},
 	"links_match_sources: wrong father": {
-		"decisions": [{"op": "replace", "path": "people/Lot/father", "value": "[[abraham]]"}],
-		"problem": "Lot: father: no source gives [[abraham]]",
+		"decisions": [{"op": "replace", "path": "people/Lot/father", "value": "[[abraham|Abraham]]"}],
+		"problem": "Lot: father: no source gives [[abraham|Abraham]]",
 	},
 	"links_match_sources: missing sibling that only TIPNR gives": {
-		"decisions": [{"op": "replace", "path": "people/Abraham/sibling", "value": ["[[haran-son-of-terah]]", "[[nahor-son-of-terah]]"]}],
-		"problem": "Abraham: sibling: the sources give [[sarah]]",
+		"decisions": [{"op": "replace", "path": "people/Abraham/sibling", "value": ["[[haran-son-of-terah|Haran (son of Terah)]]", "[[nahor-son-of-terah|Nahor (son of Terah)]]"]}],
+		"problem": "Abraham: sibling: the sources give [[sarah|Sarah]]",
 	},
 	"links_match_sources: wrong place": {
-		"decisions": [{"op": "add", "path": "places/Ur (city)/located_in", "value": "[[shinar]]"}],
-		"problem": "Ur (city): located_in: no source gives [[shinar]]",
+		"decisions": [{"op": "add", "path": "places/Ur (city)/located_in", "value": "[[shinar|Shinar]]"}],
+		"problem": "Ur (city): located_in: no source gives [[shinar|Shinar]]",
 	},
 	"links_match_sources: no entry": {
 		"decisions": [{"op": "remove", "path": "people/Noah (son of Lamech)"}],
@@ -71,21 +75,21 @@ cases := {
 	},
 	"no_loops": {
 		"decisions": [
-			{"op": "add", "path": "people/Terah (son of Nahor)/father", "value": "[[abraham]]"},
-			{"op": "add", "path": "people/Abraham/father", "value": "[[terah-son-of-nahor]]"},
+			{"op": "add", "path": "people/Terah (son of Nahor)/father", "value": "[[abraham|Abraham]]"},
+			{"op": "add", "path": "people/Abraham/father", "value": "[[terah-son-of-nahor|Terah (son of Nahor)]]"},
 		],
-		"problem": "abraham leads back to itself",
+		"problem": "[[abraham|Abraham]] leads back to itself",
 	},
 	"no_loops: event": {
-		"decisions": [{"op": "add", "path": "events/Birth of Shem/follows", "value": "[[birth-of-arphaxad]]"}],
-		"problem": "birth-of-shem leads back to itself",
+		"decisions": [{"op": "add", "path": "events/Birth of Shem/follows", "value": "[[birth-of-arphaxad|Birth of Arphaxad]]"}],
+		"problem": "[[birth-of-shem|Birth of Shem]] leads back to itself",
 	},
 	"no_loops: period": {
 		"decisions": [
-			{"op": "add", "path": "periods/Lifetime of Shem/follows", "value": "[[lifetime-of-arphaxad]]"},
-			{"op": "add", "path": "periods/Lifetime of Arphaxad/follows", "value": "[[lifetime-of-shem]]"},
+			{"op": "add", "path": "periods/Lifetime of Shem/follows", "value": "[[lifetime-of-arphaxad|Lifetime of Arphaxad]]"},
+			{"op": "add", "path": "periods/Lifetime of Arphaxad/follows", "value": "[[lifetime-of-shem|Lifetime of Shem]]"},
 		],
-		"problem": "lifetime-of-shem leads back to itself",
+		"problem": "[[lifetime-of-shem|Lifetime of Shem]] leads back to itself",
 	},
 	"openbible": {
 		"decisions": [
@@ -115,12 +119,12 @@ cases := {
 		"problem": "Lot: recH5aFqTzpwfDSRi has an entry, but is skipped everywhere",
 	},
 	"uncertain: in no other field": {
-		"decisions": [{"op": "add", "path": "people/Lot/uncertain", "value": ["[[abraham]]"]}],
-		"problem": "Lot: uncertain: [[abraham]] is not in any other field",
+		"decisions": [{"op": "add", "path": "people/Lot/uncertain", "value": ["[[abraham|Abraham]]"]}],
+		"problem": "Lot: uncertain: [[abraham|Abraham]] is not in any other field",
 	},
 	"uncertain: marked with ? in TIPNR": {
 		"decisions": [{"op": "remove", "path": "people/Shem/uncertain"}],
-		"problem": "Shem: mother: [[naamah-daughter-of-lamech]] must be in uncertain: TIPNR marks it with ?",
+		"problem": "Shem: mother: [[naamah-daughter-of-lamech|Naamah (daughter of Lamech)]] must be in uncertain: TIPNR marks it with ?",
 	},
 	"unique_file_names": {
 		"decisions": [{"op": "add", "path": "places/Haran City", "value": {}}],

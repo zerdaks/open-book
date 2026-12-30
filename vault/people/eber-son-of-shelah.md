@@ -4,7 +4,7 @@ aliases:
   - Eber
   - Heber
 instance_of: person
-father: "[[shelah-son-of-arphaxad]]"
+father: "[[shelah-son-of-arphaxad|Shelah (son of Arphaxad)]]"
 date_of_birth: -2281
 date_of_death: -1817
 verse_count: 12

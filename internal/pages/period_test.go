@@ -31,6 +31,7 @@ func TestNewPeriod(t *testing.T) {
 		},
 		People: map[string]model.Person{"abraham": {Aliases: model.Aliases{"Abraham"}}},
 		Groups: map[string]model.Group{"hebrews": {Aliases: model.Aliases{"Hebrews"}}},
+		Names:  map[string]string{"pharaoh": "Pharaoh"},
 		Relations: relations.Relations{
 			Notes: map[string]relations.Note{"sojourn": {
 				FollowedBy: []model.Link{{Note: "wilderness"}},

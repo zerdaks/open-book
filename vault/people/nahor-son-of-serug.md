@@ -4,7 +4,7 @@ aliases:
   - Nahor
   - Nachor
 instance_of: person
-father: "[[serug]]"
+father: "[[serug|Serug]]"
 date_of_birth: -2155
 date_of_death: -2007
 verse_count: 7

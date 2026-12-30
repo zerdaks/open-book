@@ -20,6 +20,16 @@ test_file if {
 	}
 }
 
+test_links_with_names if {
+	relations.notes == {
+		"noah": {"children": ["[[shem]]"]},
+		"shem": {"siblings": ["[[ham-son-of-noah]]"], "ancestors": ["[[noah]]"]},
+	} with data.vault.people as {"shem": {
+		"father": "[[noah|Noah (son of Lamech)]]",
+		"sibling": ["[[ham-son-of-noah|Ham (son of Noah)]]"],
+	}}
+}
+
 test_children if {
 	relations.notes.terah.children == ["[[haran]]", "[[abraham]]", "[[nahor]]", "[[sarah]]"] with data.vault.people as {
 		"sarah": {"father": "[[terah]]"},

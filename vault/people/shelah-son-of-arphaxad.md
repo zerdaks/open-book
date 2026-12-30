@@ -5,7 +5,7 @@ aliases:
   - Shelah
   - Sala
 instance_of: person
-father: "[[cainan-son-of-arphaxad]]"
+father: "[[cainan-son-of-arphaxad|Cainan (son of Arphaxad)]]"
 date_of_birth: -2311
 date_of_death: -1878
 verse_count: 8
@@ -15,7 +15,7 @@ sources:
   - TIPNR
   - Wikidata
 uncertain:
-  - "[[cainan-son-of-arphaxad]]"
+  - "[[cainan-son-of-arphaxad|Cainan (son of Arphaxad)]]"
 wikidata: Q1827950
 theographic_id:
   - recMoCCDPVw5IzYq8

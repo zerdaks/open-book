@@ -4,12 +4,12 @@ aliases:
   - Milcah
   - Milkah
 instance_of: person
-father: "[[haran-son-of-terah]]"
+father: "[[haran-son-of-terah|Haran (son of Terah)]]"
 spouse:
-  - "[[nahor-son-of-terah]]"
+  - "[[nahor-son-of-terah|Nahor (son of Terah)]]"
 sibling:
-  - "[[iscah]]"
-  - "[[lot]]"
+  - "[[iscah|Iscah]]"
+  - "[[lot|Lot]]"
 verse_count: 6
 sources:
   - Theographic Bible Metadata

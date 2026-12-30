@@ -5,7 +5,7 @@
 $schema: https://json-schema.org/draft/2020-12/schema
 $defs:
   item:
-    description: A link, such as "[[terah]]".
+    description: A link, such as "[[haran-city|Haran (city)]]".
     type: string
     pattern: ^\[\[[^\[\]#]+\]\]$
   items:

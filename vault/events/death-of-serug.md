@@ -3,9 +3,9 @@ aliases:
   - Death of Serug
 instance_of: event
 participant:
-  - "[[serug]]"
-time_period: "[[lifetime-of-serug]]"
-follows: "[[birth-of-serug]]"
+  - "[[serug|Serug]]"
+time_period: "[[lifetime-of-serug|Lifetime of Serug]]"
+follows: "[[birth-of-serug|Birth of Serug]]"
 verses:
   - "[[genesis-11#^v23|Genesis 11:23]]"
 point_in_time: -1955

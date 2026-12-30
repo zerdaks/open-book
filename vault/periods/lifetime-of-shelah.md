@@ -3,7 +3,7 @@ aliases:
   - Lifetime of Shelah
 instance_of: period
 participant:
-  - "[[shelah-son-of-arphaxad]]"
+  - "[[shelah-son-of-arphaxad|Shelah (son of Arphaxad)]]"
 start_time: -2311
 end_time: -1878
 chronology: traditional

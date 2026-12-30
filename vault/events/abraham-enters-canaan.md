@@ -3,19 +3,19 @@ aliases:
   - Abraham enters Canaan
 instance_of: event
 participant:
-  - "[[abraham]]"
-  - "[[lot]]"
-  - "[[sarah]]"
+  - "[[abraham|Abraham]]"
+  - "[[lot|Lot]]"
+  - "[[sarah|Sarah]]"
 location:
-  - "[[canaan-land]]"
-  - "[[haran-city]]"
-  - "[[shechem-city]]"
-  - "[[oak-of-moreh]]"
-  - "[[ai-benjamin]]"
-  - "[[bethel-benjamin]]"
-  - "[[negev]]"
-time_period: "[[sojourn-in-canaan-and-egypt]]"
-follows: "[[birth-of-abraham]]"
+  - "[[canaan-land|Canaan (land)]]"
+  - "[[haran-city|Haran (city)]]"
+  - "[[shechem-city|Shechem (city)]]"
+  - "[[oak-of-moreh|Oak of Moreh]]"
+  - "[[ai-benjamin|Ai (Benjamin)]]"
+  - "[[bethel-benjamin|Bethel (Benjamin)]]"
+  - "[[negev|Negev]]"
+time_period: "[[sojourn-in-canaan-and-egypt|Sojourn in Canaan and Egypt]]"
+follows: "[[birth-of-abraham|Birth of Abraham]]"
 verses:
   - "[[genesis-11#^v31|Genesis 11:31–32]]"
   - "[[genesis-12#^v1|Genesis 12:1–9]]"

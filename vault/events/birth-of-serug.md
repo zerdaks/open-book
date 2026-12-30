@@ -3,10 +3,10 @@ aliases:
   - Birth of Serug
 instance_of: event
 participant:
-  - "[[serug]]"
-  - "[[reu]]"
-time_period: "[[lifetime-of-serug]]"
-follows: "[[birth-of-reu]]"
+  - "[[serug|Serug]]"
+  - "[[reu|Reu]]"
+time_period: "[[lifetime-of-serug|Lifetime of Serug]]"
+follows: "[[birth-of-reu|Birth of Reu]]"
 verses:
   - "[[genesis-11#^v20|Genesis 11:20]]"
 point_in_time: -2185

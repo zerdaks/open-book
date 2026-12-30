@@ -3,12 +3,12 @@ aliases:
   - Arphaxad
   - Arpachshad
 instance_of: person
-father: "[[shem]]"
+father: "[[shem|Shem]]"
 sibling:
-  - "[[aram-son-of-shem]]"
-  - "[[asshur]]"
-  - "[[elam-son-of-shem]]"
-  - "[[lud]]"
+  - "[[aram-son-of-shem|Aram (son of Shem)]]"
+  - "[[asshur|Asshur]]"
+  - "[[elam-son-of-shem|Elam (son of Shem)]]"
+  - "[[lud|Lud]]"
 date_of_birth: -2346
 date_of_death: -1908
 verse_count: 10

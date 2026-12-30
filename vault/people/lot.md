@@ -2,10 +2,10 @@
 aliases:
   - Lot
 instance_of: person
-father: "[[haran-son-of-terah]]"
+father: "[[haran-son-of-terah|Haran (son of Terah)]]"
 sibling:
-  - "[[iscah]]"
-  - "[[milcah-daughter-of-haran]]"
+  - "[[iscah|Iscah]]"
+  - "[[milcah-daughter-of-haran|Milcah (daughter of Haran)]]"
 verse_count: 34
 sources:
   - Theographic Bible Metadata

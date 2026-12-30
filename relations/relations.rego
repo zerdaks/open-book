@@ -89,8 +89,8 @@ links_in(value) := [link | some link in value; startswith(link, "[[")] if is_arr
 
 links_in(value) := [value] if startswith(value, "[[")
 
-# note_of returns "abraham" for "[[abraham]]".
-note_of(link) := trim(link, "[]")
+# note_of returns "abraham" for "[[abraham|Abraham]]" or "[[abraham]]".
+note_of(link) := split(trim(link, "[]"), "|")[0]
 
 # eldest links to people in order of birth, then those with no date of birth, then those
 # with no note yet.

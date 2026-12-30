@@ -3,10 +3,10 @@ aliases:
   - Birth of Arphaxad
 instance_of: event
 participant:
-  - "[[arphaxad]]"
-  - "[[shem]]"
-time_period: "[[lifetime-of-arphaxad]]"
-follows: "[[birth-of-shem]]"
+  - "[[arphaxad|Arphaxad]]"
+  - "[[shem|Shem]]"
+time_period: "[[lifetime-of-arphaxad|Lifetime of Arphaxad]]"
+follows: "[[birth-of-shem|Birth of Shem]]"
 verses:
   - "[[genesis-11#^v10|Genesis 11:10]]"
 point_in_time: -2346

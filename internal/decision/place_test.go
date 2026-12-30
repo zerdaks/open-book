@@ -14,7 +14,7 @@ func TestPlace(t *testing.T) {
 		LeaveOut:          []string{"located_in"},
 		OpenBible:         "a217d18",
 		Site:              "mc9a69d",
-		LocatedIn:         "[[shinar]]",
-		SaidToBeTheSameAs: []string{"[[shinar]]"},
+		LocatedIn:         "[[shinar|Shinar]]",
+		SaidToBeTheSameAs: []string{"[[shinar|Shinar]]"},
 	}}, loadTestdata(t, "place.yaml").Places)
 }

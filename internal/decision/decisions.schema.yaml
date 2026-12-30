@@ -338,9 +338,9 @@ $defs:
       type: [string, "null"]
       minLength: 1
   note-link:
-    description: A link to a note, such as "[[nation-of-israel]]".
+    description: A link to a note, with the name of its entry, such as "[[nation-of-israel|Nation of Israel]]".
     type: string
-    pattern: ^\[\[[^\[\]#]+\]\]$
+    pattern: ^\[\[[a-z0-9-]+\|[^\[\]|]+\]\]$
   words:
     description: Words of the translation, such as Abram.
     pattern: \S

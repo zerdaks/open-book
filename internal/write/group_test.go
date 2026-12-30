@@ -124,7 +124,7 @@ groups:
   Tribe of Issachar:
     theographic_id: recad5Sz0E9gKbWYe
     wikidata: ~
-    part_of: "[[nation-of-israel]]"
+    part_of: "[[nation-of-israel|Nation of Israel]]"
 links:
   29:
     - tribe of Issachar: Tribe of Issachar
@@ -136,7 +136,7 @@ links:
 
 	groups, err := newGroups(document, allMappings.Group, allDecisions, chapter)
 	require.NoError(t, err)
-	assert.Equal(t, model.Link{Note: "nation-of-israel"}, groups["tribe-of-issachar"].PartOf)
+	assert.Equal(t, model.Link{Note: "nation-of-israel", Text: "Nation of Israel"}, groups["tribe-of-issachar"].PartOf)
 }
 
 func TestNewGroups_OnlyInWikidata(t *testing.T) {

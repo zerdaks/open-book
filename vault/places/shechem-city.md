@@ -6,7 +6,7 @@ aliases:
   - Sichem
   - Sychem
 instance_of: place
-located_in: "[[west-manasseh]]"
+located_in: "[[west-manasseh|West Manasseh]]"
 place_type:
   - settlement
 coordinate_location: [32.213611, 35.281944]

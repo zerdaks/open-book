@@ -1,7 +1,6 @@
 package pages
 
 import (
-	"slices"
 	"strings"
 
 	"github.com/zerdaks/open-book/internal/model"
@@ -19,7 +18,7 @@ func linkToPerson(all *notes.Notes, link model.Link) Link {
 		return Link{Name: person.Aliases.Name(), Href: "/people/" + link.Note + "/"}
 	}
 
-	return Link{Name: nameFromLink(link)}
+	return Link{Name: nameWithoutNote(all, link)}
 }
 
 func linkToPlace(all *notes.Notes, link model.Link) Link {
@@ -27,7 +26,7 @@ func linkToPlace(all *notes.Notes, link model.Link) Link {
 		return Link{Name: place.Aliases.Name(), Href: "/places/" + link.Note + "/"}
 	}
 
-	return Link{Name: nameFromLink(link)}
+	return Link{Name: nameWithoutNote(all, link)}
 }
 
 func linkToGroup(all *notes.Notes, link model.Link) Link {
@@ -35,7 +34,7 @@ func linkToGroup(all *notes.Notes, link model.Link) Link {
 		return Link{Name: group.Aliases.Name(), Href: "/groups/" + link.Note + "/"}
 	}
 
-	return Link{Name: nameFromLink(link)}
+	return Link{Name: nameWithoutNote(all, link)}
 }
 
 func linkToEvent(all *notes.Notes, link model.Link) Link {
@@ -43,7 +42,7 @@ func linkToEvent(all *notes.Notes, link model.Link) Link {
 		return Link{Name: event.Aliases.Name(), Href: "/events/" + link.Note + "/"}
 	}
 
-	return Link{Name: nameFromLink(link)}
+	return Link{Name: nameWithoutNote(all, link)}
 }
 
 func linkToPeriod(all *notes.Notes, link model.Link) Link {
@@ -51,7 +50,7 @@ func linkToPeriod(all *notes.Notes, link model.Link) Link {
 		return Link{Name: period.Aliases.Name(), Href: "/periods/" + link.Note + "/"}
 	}
 
-	return Link{Name: nameFromLink(link)}
+	return Link{Name: nameWithoutNote(all, link)}
 }
 
 func linkToParticipant(all *notes.Notes, link model.Link) Link {
@@ -63,7 +62,7 @@ func linkToParticipant(all *notes.Notes, link model.Link) Link {
 		return linkToGroup(all, link)
 	}
 
-	return Link{Name: nameFromLink(link)}
+	return Link{Name: nameWithoutNote(all, link)}
 }
 
 // linkToVerse has no address if the chapter is not in the vault.
@@ -106,17 +105,12 @@ func links(all *notes.Notes, list []model.Link, to linkTo) []Link {
 	return made
 }
 
-// nameFromLink makes a name for a link with no note, such as "Birth of Shem"
-// from "birth-of-shem".
-func nameFromLink(link model.Link) string {
-	lowercase := []string{"of", "in", "and", "the", "to", "son", "daughter", "city"}
-	words := strings.Split(link.Note, "-")
-
-	for i, word := range words {
-		if word != "" && (i == 0 || !slices.Contains(lowercase, word)) {
-			words[i] = strings.ToUpper(word[:1]) + word[1:]
-		}
+// nameWithoutNote returns the name that other notes' links show, or the file name if none
+// shows one, as when docs/relations.json is out of date.
+func nameWithoutNote(all *notes.Notes, link model.Link) string {
+	if name, ok := all.Names[link.Note]; ok {
+		return name
 	}
 
-	return strings.Join(words, " ")
+	return link.Note
 }

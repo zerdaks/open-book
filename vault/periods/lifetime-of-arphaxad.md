@@ -3,7 +3,7 @@ aliases:
   - Lifetime of Arphaxad
 instance_of: period
 participant:
-  - "[[arphaxad]]"
+  - "[[arphaxad|Arphaxad]]"
 start_time: -2346
 end_time: -1908
 chronology: traditional

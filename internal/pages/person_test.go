@@ -46,6 +46,7 @@ func TestNewPerson(t *testing.T) {
 		},
 		Places: map[string]model.Place{"hebron": {Aliases: model.Aliases{"Hebron"}}},
 		Groups: map[string]model.Group{"hebrews": {Aliases: model.Aliases{"Hebrews"}}},
+		Names:  map[string]string{"sarah": "Sarah", "rebekah": "Rebekah", "ishmael": "Ishmael", "gerar": "Gerar"},
 		Relations: relations.Relations{Notes: map[string]relations.Note{
 			"abraham": {Children: []model.Link{{Note: "isaac"}}},
 			"sarah":   {Children: []model.Link{{Note: "isaac"}}},

@@ -3,12 +3,12 @@ people:
     theographic_id: reccdFYIq50NyxNej
     tipnr_id: Abraham@Gen.11.26-1Pe
     wikidata: Q9181
-    father: "[[terah-son-of-nahor]]"
-    mother: "[[amathlaah]]"
-    spouse: ["[[hagar]]", "[[sarah]]"]
-    sibling: ["[[haran-son-of-terah]]", "[[sarah]]"]
-    place_of_birth: "[[ur-city]]"
-    place_of_death: "[[hebron]]"
-    member_of: ["[[hebrews]]"]
-    uncertain: ["[[amathlaah]]"]
+    father: "[[terah-son-of-nahor|Terah (son of Nahor)]]"
+    mother: "[[amathlaah|Amathlaah]]"
+    spouse: ["[[hagar|Hagar]]", "[[sarah|Sarah]]"]
+    sibling: ["[[haran-son-of-terah|Haran (son of Terah)]]", "[[sarah|Sarah]]"]
+    place_of_birth: "[[ur-city|Ur (city)]]"
+    place_of_death: "[[hebron|Hebron]]"
+    member_of: ["[[hebrews|Hebrews]]"]
+    uncertain: ["[[amathlaah|Amathlaah]]"]
     leave_out: [father, spouse]

@@ -35,6 +35,7 @@ func TestNewGroup(t *testing.T) {
 				{Number: "13", ID: "v13", Text: "Abram the [[hebrews|Hebrew]]"},
 			}}},
 		},
+		Names: map[string]string{"semites": "Semites"},
 		Relations: relations.Relations{Notes: map[string]relations.Note{"hebrews": {
 			Members:   []model.Link{{Note: "abraham"}},
 			Subgroups: []model.Link{{Note: "levites"}},

@@ -3,10 +3,10 @@ aliases:
   - Iscah
   - Iskah
 instance_of: person
-father: "[[haran-son-of-terah]]"
+father: "[[haran-son-of-terah|Haran (son of Terah)]]"
 sibling:
-  - "[[lot]]"
-  - "[[milcah-daughter-of-haran]]"
+  - "[[lot|Lot]]"
+  - "[[milcah-daughter-of-haran|Milcah (daughter of Haran)]]"
 verse_count: 1
 sources:
   - Theographic Bible Metadata

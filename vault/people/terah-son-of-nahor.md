@@ -4,10 +4,10 @@ aliases:
   - Terah
   - Thara
 instance_of: person
-father: "[[nahor-son-of-serug]]"
+father: "[[nahor-son-of-serug|Nahor (son of Serug)]]"
 date_of_birth: -2126
 date_of_death: -1921
-place_of_death: "[[haran-city]]"
+place_of_death: "[[haran-city|Haran (city)]]"
 verse_count: 10
 chronology: traditional
 sources:

@@ -2,6 +2,6 @@ periods:
   Lifetime of Abraham:
     theographic_id: recfnatCOLEHFYeLB
     wikidata: Q2
-    participant: ["[[abraham]]", "[[sarah]]"]
-    follows: "[[lifetime-of-terah]]"
+    participant: ["[[abraham|Abraham]]", "[[sarah|Sarah]]"]
+    follows: "[[lifetime-of-terah|Lifetime of Terah]]"
     leave_out: [follows]

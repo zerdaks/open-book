@@ -16,6 +16,13 @@ func TestLinkTo(t *testing.T) {
 		Groups:  map[string]model.Group{"hebrews": {Aliases: model.Aliases{"Hebrews"}}},
 		Events:  map[string]model.Event{"flood": {Aliases: model.Aliases{"Flood"}}},
 		Periods: map[string]model.Period{"exile": {Aliases: model.Aliases{"Exile"}}},
+		Names: map[string]string{
+			"hagar":           "Hagar",
+			"benjamin-land":   "Benjamin (land)",
+			"amorites":        "Amorites",
+			"birth-of-shem":   "Birth of Shem",
+			"patriarchal-age": "Patriarchal Age",
+		},
 	}
 
 	assert.Equal(t, Link{Name: "Terah (son of Nahor)", Href: "/people/terah-son-of-nahor/"},
@@ -27,7 +34,7 @@ func TestLinkTo(t *testing.T) {
 
 	// Without a note.
 	assert.Equal(t, Link{Name: "Hagar"}, linkToPerson(all, model.Link{Note: "hagar"}))
-	assert.Equal(t, Link{Name: "Haran city"}, linkToPlace(all, model.Link{Note: "haran-city"}))
+	assert.Equal(t, Link{Name: "Benjamin (land)"}, linkToPlace(all, model.Link{Note: "benjamin-land"}))
 	assert.Equal(t, Link{Name: "Amorites"}, linkToGroup(all, model.Link{Note: "amorites"}))
 	assert.Equal(t, Link{Name: "Birth of Shem"}, linkToEvent(all, model.Link{Note: "birth-of-shem"}))
 	assert.Equal(t, Link{Name: "Patriarchal Age"}, linkToPeriod(all, model.Link{Note: "patriarchal-age"}))
@@ -37,6 +44,7 @@ func TestLinkToParticipant(t *testing.T) {
 	all := &notes.Notes{
 		People: map[string]model.Person{"abraham": {Aliases: model.Aliases{"Abraham"}}},
 		Groups: map[string]model.Group{"hebrews": {Aliases: model.Aliases{"Hebrews"}}},
+		Names:  map[string]string{"pharaoh": "Pharaoh"},
 	}
 
 	assert.Equal(t, Link{Name: "Abraham", Href: "/people/abraham/"}, linkToParticipant(all, model.Link{Note: "abraham"}))
@@ -53,13 +61,9 @@ func TestLinkToVerse(t *testing.T) {
 		linkToVerse(all, model.Link{Note: "genesis-12", Verse: "v1", Text: "Genesis 12:1–9"}))
 }
 
-func TestNameFromLink(t *testing.T) {
-	for note, want := range map[string]string{
-		"birth-of-shem":            "Birth of Shem",
-		"noah-son-of-lamech":       "Noah son of Lamech",
-		"milcah-daughter-of-haran": "Milcah daughter of Haran",
-		"the-flood":                "The Flood",
-	} {
-		assert.Equal(t, want, nameFromLink(model.Link{Note: note}))
-	}
+func TestNameWithoutNote(t *testing.T) {
+	all := &notes.Notes{Names: map[string]string{"noah-son-of-lamech": "Noah (son of Lamech)"}}
+
+	assert.Equal(t, "Noah (son of Lamech)", nameWithoutNote(all, model.Link{Note: "noah-son-of-lamech"}))
+	assert.Equal(t, "ham-son-of-noah", nameWithoutNote(all, model.Link{Note: "ham-son-of-noah"}))
 }

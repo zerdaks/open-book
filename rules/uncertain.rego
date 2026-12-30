@@ -6,7 +6,7 @@ package checks
 # Wrong, since TIPNR marks Naamah with ?:
 #
 #   Shem:
-#     mother: "[[naamah-daughter-of-lamech]]"
+#     mother: "[[naamah-daughter-of-lamech|Naamah (daughter of Lamech)]]"
 problem contains sprintf("%s: uncertain: %s is not in any other field", [name, link]) if {
 	some name, entry in data.docs.decisions[_].people
 	some link in entry.uncertain

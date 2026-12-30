@@ -1,11 +1,12 @@
 package checks
 
-# A link must lead to an entry of the right kind, such as a place for an event's location.
+# A link must lead to an entry of the right kind, such as a place for an event's location, and
+# show the entry's name.
 #
 # Wrong, since Shem is a person:
 #
 #   Birth of Abraham:
-#     location: ["[[shem]]"]
+#     location: ["[[shem|Shem]]"]
 problem contains sprintf("%s: %s: %s is not one of the %s", [name, field, link, concat(" or ", kinds)]) if {
 	some kind, fields in link_kinds
 	some name, entry in data.docs.decisions[_][kind]
@@ -15,7 +16,7 @@ problem contains sprintf("%s: %s: %s is not one of the %s", [name, field, link, 
 }
 
 leads_to(link, kinds) if {
-	some kind in kinds_of[file_name(link)]
+	some kind in kinds_of[link]
 	kind in kinds
 }
 
@@ -47,8 +48,8 @@ link_kinds := {
 	},
 }
 
-# The kinds of entry with this file name, such as "haran-city".
-kinds_of[file_name(name)] contains kind if {
+# The kinds of entry with this link, such as "[[haran-city|Haran (city)]]".
+kinds_of[link_to(name)] contains kind if {
 	some kind in ["people", "places", "groups", "events", "periods"]
 	some name, _ in data.docs.decisions[_][kind]
 }

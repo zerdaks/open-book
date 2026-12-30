@@ -6,7 +6,7 @@ package checks
 # Wrong, since Theographic says Abraham was born in Ur:
 #
 #   Birth of Abraham:
-#     location: ["[[babylon]]"]
+#     location: ["[[babylon|Babylon]]"]
 problem contains sprintf("%s: %s: the sources give %s", [name, field, link]) if {
 	some [chapter, kind, name, field], links in compared
 	some link in (links.given - links.written)
@@ -79,7 +79,7 @@ source_fields := {
 	"follows": ["predecessor"],
 }
 
-links_to[[kind, id]] contains sprintf("[[%s]]", [file_name(name)]) if {
+links_to[[kind, id]] contains link_to(name) if {
 	some kind in ["people", "places", "groups", "events", "periods"]
 	some name, entry in data.docs.decisions[_][kind]
 	some field in ["theographic_id", "tipnr_id"]
