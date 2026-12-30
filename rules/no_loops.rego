@@ -1,7 +1,7 @@
 package checks
 
-# No one can be their own ancestor, or the site's build never finishes. Nothing can be
-# part of itself, inside itself or follow itself, either.
+# No one can be their own ancestor, and nothing can be part of itself, inside itself or follow
+# itself.
 #
 # Wrong, since Terah would be his own grandfather:
 #
