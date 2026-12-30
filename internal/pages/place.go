@@ -33,10 +33,10 @@ func NewPlace(all *notes.Notes, file string) Place {
 		OtherNames:           place.Aliases[1:],
 		Types:                append([]string{}, place.PlaceType...), // not nil
 		LocatedIn:            maybeLink(all, place.LocatedIn, linkToPlace),
-		PlacesIn:             links(all, all.PlacesIn(file), linkToPlace),
+		PlacesIn:             links(all, all.Relations[file].Places, linkToPlace),
 		SaidToBeTheSameAs:    links(all, place.SaidToBeTheSameAs, linkToPlace),
-		BornHere:             links(all, all.BornIn(file), linkToPerson),
-		DiedHere:             links(all, all.DiedIn(file), linkToPerson),
+		BornHere:             links(all, all.Relations[file].BornHere, linkToPerson),
+		DiedHere:             links(all, all.Relations[file].DiedHere, linkToPerson),
 		Borders:              linksToBorders(all, all.BordersOf(file)),
 		Coordinates:          place.CoordinateLocation,
 		CoordinateConfidence: place.CoordinateConfidence,

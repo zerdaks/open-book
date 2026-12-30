@@ -7,6 +7,7 @@ import (
 
 	"github.com/zerdaks/open-book/internal/model"
 	"github.com/zerdaks/open-book/internal/notes"
+	"github.com/zerdaks/open-book/internal/relations"
 )
 
 func TestNewGroup(t *testing.T) {
@@ -34,6 +35,10 @@ func TestNewGroup(t *testing.T) {
 				{Number: "13", ID: "v13", Text: "Abram the [[hebrews|Hebrew]]", Links: []model.Link{{Note: "hebrews"}}},
 			}}},
 		},
+		Relations: relations.Relations{"hebrews": {
+			Members:   []model.Link{{Note: "abraham"}},
+			Subgroups: []model.Link{{Note: "levites"}},
+		}},
 	}
 
 	assert.Equal(t, Group{
