@@ -86,5 +86,6 @@ flowchart TD
   - A link the sources give must be there, unless its field is in `leave_out`.
   - A link that TIPNR marks with `?` must also be in `uncertain`, where the agent can list
     others it doubts.
+  - If a verse links a word, every use of that word in the verse must be linked, or marked
+    `~`.
   - A link that no source gives is never allowed.
-  - A word in a verse that the agent doesn't want to link is marked `~`.
