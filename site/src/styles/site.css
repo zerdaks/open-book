@@ -1110,3 +1110,28 @@ main > ul:has(a[href*="/bible/"]) + p {
   outline: 2px solid var(--muted);
   outline-offset: 1px;
 }
+
+/* On a phone, there is no room beside the text: it takes the full width, and a
+   verse's margin note stands above the verse. */
+@media (max-width: 40rem) {
+  header,
+  main,
+  footer {
+    padding-right: 2rem;
+  }
+
+  .toggles {
+    margin-bottom: 2rem;
+  }
+
+  .chapter > ul {
+    float: none;
+    width: auto;
+    margin: 1.4rem 0 0.35rem;
+  }
+
+  .entry,
+  #timeline ~ ol {
+    --label-width: 7rem;
+  }
+}
