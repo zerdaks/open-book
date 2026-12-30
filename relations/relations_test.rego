@@ -10,3 +10,14 @@ test_children if {
 		"haran": {"father": "[[terah]]", "date_of_birth": -2056},
 	}
 }
+
+test_children_of_both_parents if {
+	relations.notes == {
+		"abraham": {"children": ["[[ishmael]]", "[[isaac]]"]},
+		"sarah": {"children": ["[[isaac]]"]},
+	} with data.vault.people as {
+		"abraham": {},
+		"isaac": {"father": "[[abraham]]", "mother": "[[sarah]]", "date_of_birth": -1896},
+		"ishmael": {"father": "[[abraham]]", "date_of_birth": -1910},
+	}
+}

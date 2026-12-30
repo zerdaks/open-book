@@ -74,7 +74,7 @@ func personLinks(all *notes.Notes, person model.Person, list []model.Link, to li
 }
 
 func childLinks(all *notes.Notes, parent string) []Link {
-	children := all.Children(parent)
+	children := all.Relations[parent].Children
 	made := make([]Link, 0, len(children)) // not nil
 
 	for _, child := range children {

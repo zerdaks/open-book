@@ -13,19 +13,6 @@ func (n *Notes) Siblings(person string) []model.Link {
 	return n.eldestFirst(n.People[person].Sibling)
 }
 
-// Children returns everyone whose father or mother is the person, eldest first.
-func (n *Notes) Children(person string) []model.Link {
-	var children []model.Link
-
-	for name, child := range n.People {
-		if child.Father.Note == person || child.Mother.Note == person {
-			children = append(children, model.Link{Note: name})
-		}
-	}
-
-	return n.eldestFirst(children)
-}
-
 // eldestFirst returns the people in order: those with a date of birth, those
 // without one, then those with no note yet.
 func (n *Notes) eldestFirst(people []model.Link) []model.Link {

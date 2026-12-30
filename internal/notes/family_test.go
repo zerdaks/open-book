@@ -26,16 +26,3 @@ func TestSiblings(t *testing.T) {
 	assert.Equal(t, model.Link{Note: "no-note"}, siblings[0], "the note keeps its own order")
 	assert.Empty(t, all.Siblings("no-date"))
 }
-
-func TestChildren(t *testing.T) {
-	abraham, sarah := model.Link{Note: "abraham"}, model.Link{Note: "sarah"}
-	all := &Notes{People: map[string]model.Person{
-		"abraham": {},
-		"isaac":   {Father: abraham, Mother: sarah, DateOfBirth: -1896},
-		"ishmael": {Father: abraham, DateOfBirth: -1910},
-	}}
-
-	assert.Equal(t, []model.Link{{Note: "ishmael"}, {Note: "isaac"}}, all.Children("abraham"))
-	assert.Equal(t, []model.Link{{Note: "isaac"}}, all.Children("sarah"), "a mother, with no note yet")
-	assert.Empty(t, all.Children("isaac"))
-}
