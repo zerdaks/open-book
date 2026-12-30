@@ -12,13 +12,17 @@ import (
 type Relations map[string]Note
 
 type Note struct {
-	Children  []model.Link `json:"children"`
-	Siblings  []model.Link `json:"siblings"`
-	BornHere  []model.Link `json:"born_here"`
-	DiedHere  []model.Link `json:"died_here"`
-	Places    []model.Link `json:"places"`
-	Members   []model.Link `json:"members"`
-	Subgroups []model.Link `json:"subgroups"`
+	Children   []model.Link `json:"children"`
+	Siblings   []model.Link `json:"siblings"`
+	BornHere   []model.Link `json:"born_here"`
+	DiedHere   []model.Link `json:"died_here"`
+	Places     []model.Link `json:"places"`
+	Members    []model.Link `json:"members"`
+	Subgroups  []model.Link `json:"subgroups"`
+	Events     []model.Link `json:"events"`
+	Periods    []model.Link `json:"periods"`
+	Parts      []model.Link `json:"parts"`
+	FollowedBy []model.Link `json:"followed_by"`
 }
 
 func Load(file []byte) (Relations, error) {

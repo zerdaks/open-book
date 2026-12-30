@@ -54,7 +54,7 @@ func NewPeriods(all *notes.Notes) DatedList {
 func listedEvent(all *notes.Notes, link model.Link) ListedEntry {
 	entry := ListedEntry{DatedEntry: datedEvent(all, link)}
 
-	for _, part := range all.PartsOf(link.Note) {
+	for _, part := range all.Relations[link.Note].Parts {
 		entry.Parts = append(entry.Parts, listedEvent(all, part))
 	}
 

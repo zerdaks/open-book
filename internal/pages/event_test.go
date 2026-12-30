@@ -7,6 +7,7 @@ import (
 
 	"github.com/zerdaks/open-book/internal/model"
 	"github.com/zerdaks/open-book/internal/notes"
+	"github.com/zerdaks/open-book/internal/relations"
 )
 
 func TestNewEvent(t *testing.T) {
@@ -43,6 +44,10 @@ func TestNewEvent(t *testing.T) {
 		Groups:   map[string]model.Group{"hebrews": {Aliases: model.Aliases{"Hebrews"}}},
 		Places:   map[string]model.Place{"canaan-land": {Aliases: model.Aliases{"Canaan (land)"}}},
 		Chapters: map[string]model.Chapter{"genesis-11": {}},
+		Relations: relations.Relations{"abraham-enters-canaan": {
+			Parts:      []model.Link{{Note: "altar-at-shechem"}},
+			FollowedBy: []model.Link{{Note: "battle-of-siddim"}},
+		}},
 	}
 
 	assert.Equal(t, Event{

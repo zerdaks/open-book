@@ -40,7 +40,7 @@ func NewPlace(all *notes.Notes, file string) Place {
 		Borders:              linksToBorders(all, all.BordersOf(file)),
 		Coordinates:          place.CoordinateLocation,
 		CoordinateConfidence: place.CoordinateConfidence,
-		Events:               links(all, all.EventsAt(file), linkToEvent),
+		Events:               links(all, all.Relations[file].Events, linkToEvent),
 		Mentions:             newMentions(all, file),
 		Sources:              place.Sources,
 	}

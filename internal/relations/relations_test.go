@@ -12,18 +12,24 @@ import (
 func TestLoad(t *testing.T) {
 	relations, err := Load([]byte(`{
 		"terah": {"children": ["[[abraham]]", "[[sarah]]"]},
-		"abraham": {"siblings": ["[[sarah]]"]},
+		"abraham": {"siblings": ["[[sarah]]"], "events": ["[[birth-of-abraham]]"], "periods": ["[[lifetime-of-abraham]]"]},
 		"ur-city": {"born_here": ["[[abraham]]"], "died_here": ["[[haran]]"]},
 		"canaan-land": {"places": ["[[hebron]]"]},
-		"hebrews": {"members": ["[[isaac]]"], "subgroups": ["[[levites]]"]}
+		"hebrews": {"members": ["[[isaac]]"], "subgroups": ["[[levites]]"]},
+		"exodus": {"parts": ["[[plagues]]"], "followed_by": ["[[conquest]]"]}
 	}`))
 	require.NoError(t, err)
 	assert.Equal(t, Relations{
-		"terah":       {Children: []model.Link{{Note: "abraham"}, {Note: "sarah"}}},
-		"abraham":     {Siblings: []model.Link{{Note: "sarah"}}},
+		"terah": {Children: []model.Link{{Note: "abraham"}, {Note: "sarah"}}},
+		"abraham": {
+			Siblings: []model.Link{{Note: "sarah"}},
+			Events:   []model.Link{{Note: "birth-of-abraham"}},
+			Periods:  []model.Link{{Note: "lifetime-of-abraham"}},
+		},
 		"ur-city":     {BornHere: []model.Link{{Note: "abraham"}}, DiedHere: []model.Link{{Note: "haran"}}},
 		"canaan-land": {Places: []model.Link{{Note: "hebron"}}},
 		"hebrews":     {Members: []model.Link{{Note: "isaac"}}, Subgroups: []model.Link{{Note: "levites"}}},
+		"exodus":      {Parts: []model.Link{{Note: "plagues"}}, FollowedBy: []model.Link{{Note: "conquest"}}},
 	}, relations)
 }
 
