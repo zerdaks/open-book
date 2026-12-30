@@ -1,0 +1,67 @@
+{
+  "cainan-son-of-arphaxad": {
+    "children": [
+      "[[shelah-son-of-arphaxad]]"
+    ]
+  },
+  "eber-son-of-shelah": {
+    "children": [
+      "[[peleg]]"
+    ]
+  },
+  "haran-son-of-terah": {
+    "children": [
+      "[[iscah]]",
+      "[[lot]]",
+      "[[milcah-daughter-of-haran]]"
+    ]
+  },
+  "naamah-daughter-of-lamech": {
+    "children": [
+      "[[shem]]"
+    ]
+  },
+  "nahor-son-of-serug": {
+    "children": [
+      "[[terah-son-of-nahor]]"
+    ]
+  },
+  "noah-son-of-lamech": {
+    "children": [
+      "[[shem]]"
+    ]
+  },
+  "peleg": {
+    "children": [
+      "[[reu]]"
+    ]
+  },
+  "reu": {
+    "children": [
+      "[[serug]]"
+    ]
+  },
+  "serug": {
+    "children": [
+      "[[nahor-son-of-serug]]"
+    ]
+  },
+  "shelah-son-of-arphaxad": {
+    "children": [
+      "[[eber-son-of-shelah]]"
+    ]
+  },
+  "shem": {
+    "children": [
+      "[[arphaxad]]"
+    ]
+  },
+  "terah-son-of-nahor": {
+    "children": [
+      "[[abraham]]",
+      "[[sarah]]",
+      "[[haran-son-of-terah]]",
+      "[[nahor-son-of-terah]]"
+    ]
+  }
+}

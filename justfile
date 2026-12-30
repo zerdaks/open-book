@@ -45,6 +45,8 @@ test:
     cd site && npm test -- --coverage
     echo "{{RED}}{{BOLD}}Running rule tests...{{RESET}}"
     just eval-rules 'data.checks_test.failed[_]'
+    echo "{{RED}}{{BOLD}}Running relation tests...{{RESET}}"
+    opa test relations
 
 # Lint, type-check and check formatting
 [group('dev')]
@@ -56,7 +58,7 @@ lint:
     cd site && npm run check
     cd site && npx prettier --check src eslint.config.js astro.config.mjs vitest.config.ts
     git ls-files '*.sh' '*.bash' '*hooks/*' | xargs shellcheck
-    opa fmt --list --fail rules
+    opa fmt --list --fail rules relations
 
 # Write the site's page data from the vault, then run the site locally
 [group('dev')]
@@ -89,6 +91,14 @@ import chapter:
 write:
     echo "{{RED}}{{BOLD}}Writing the notes...{{RESET}}"
     go run ./cmd/write
+
+# Work out what the notes don't say themselves, such as a person's children, into docs/relations.json
+[group('vault')]
+relations:
+    echo "{{RED}}{{BOLD}}Working out the relations...{{RESET}}"
+    mkdir -p tmp
+    go run ./cmd/ruledata > tmp/ruledata.yaml
+    opa eval --format pretty --data relations --data tmp/ruledata.yaml data.relations.notes > docs/relations.json
 
 # Check the vault, the decisions and the field mappings
 [group('vault')]
