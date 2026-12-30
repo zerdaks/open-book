@@ -22,6 +22,17 @@ just run
 
 To read the notes, open `vault/` in Obsidian.
 
+## Adding a chapter
+
+```bash
+just fetch                  # download the sources, once
+just import genesis-13      # write the brief
+/add-chapter genesis-13     # in Claude Code: write the decisions, then review them
+just write                  # write the notes
+just relations              # update docs/relations.json
+just check lint test build
+```
+
 ## Layout
 
 Go code follows the common [project layout](https://github.com/golang-standards/project-layout) convention.
