@@ -16,8 +16,8 @@ func TestNewPlace(t *testing.T) {
 		Places: map[string]model.Place{
 			"canaan-land": {
 				Aliases:              model.Aliases{"Canaan (land)", "Canaan"},
-				LocatedIn:            model.Link{Note: "levant"},
-				SaidToBeTheSameAs:    []model.Link{{Note: "phoenicia"}},
+				LocatedIn:            model.Link{Note: "levant", Text: "Levant"},
+				SaidToBeTheSameAs:    []model.Link{{Note: "phoenicia", Text: "Phoenicia"}},
 				PlaceType:            []string{"region", "settlement"},
 				CoordinateLocation:   []float64{32.766667, 35.333333},
 				CoordinateConfidence: 1000,
@@ -45,7 +45,6 @@ func TestNewPlace(t *testing.T) {
 				{Number: "31", ID: "v31", Text: "to go to [[canaan-land|Canaan]]"},
 			}}},
 		},
-		Names: map[string]string{"levant": "Levant", "phoenicia": "Phoenicia"},
 		Relations: relations.Relations{Notes: map[string]relations.Note{"canaan-land": {
 			Places:   []model.Link{{Note: "hebron"}},
 			BornHere: []model.Link{{Note: "isaac"}},

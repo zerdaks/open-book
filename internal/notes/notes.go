@@ -5,16 +5,11 @@ import (
 	"fmt"
 	"io/fs"
 	"path"
-	"regexp"
 	"strings"
 
 	"github.com/zerdaks/open-book/internal/model"
 	"github.com/zerdaks/open-book/internal/relations"
 )
-
-// namedLink finds a link in a note's properties, such as "[[benjamin-land|Benjamin (land)]]".
-// Links to verses, and links in a chapter's text, which have no quotes, are left out.
-var namedLink = regexp.MustCompile(`"\[\[([a-z0-9-]+)\|([^\]]+)\]\]"`)
 
 // Notes holds every note by its file name, such as "abraham".
 type Notes struct {
@@ -25,8 +20,6 @@ type Notes struct {
 	Events   map[string]model.Event
 	Periods  map[string]model.Period
 	Borders  map[string]model.Border
-
-	Names map[string]string // the name that links show for each note, even one that is not in the vault yet
 
 	Relations relations.Relations // set by the caller, since it is not in the vault
 }
@@ -89,16 +82,11 @@ func newNotes() *Notes {
 		Events:   map[string]model.Event{},
 		Periods:  map[string]model.Period{},
 		Borders:  map[string]model.Border{},
-		Names:    map[string]string{},
 	}
 }
 
 // add leaves out a note that is in none of these folders.
 func (n *Notes) add(schemas *model.Schemas, note noteFile, data []byte) error {
-	for _, link := range namedLink.FindAllSubmatch(data, -1) {
-		n.Names[string(link[1])] = string(link[2])
-	}
-
 	switch note.folder {
 	case "bible":
 		return addNote(n.Chapters, schemas.Chapter, note.name, data)

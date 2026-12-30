@@ -18,7 +18,7 @@ func linkToPerson(all *notes.Notes, link model.Link) Link {
 		return Link{Name: person.Aliases.Name(), Href: "/people/" + link.Note + "/"}
 	}
 
-	return Link{Name: nameWithoutNote(all, link)}
+	return Link{Name: link.Text}
 }
 
 func linkToPlace(all *notes.Notes, link model.Link) Link {
@@ -26,7 +26,7 @@ func linkToPlace(all *notes.Notes, link model.Link) Link {
 		return Link{Name: place.Aliases.Name(), Href: "/places/" + link.Note + "/"}
 	}
 
-	return Link{Name: nameWithoutNote(all, link)}
+	return Link{Name: link.Text}
 }
 
 func linkToGroup(all *notes.Notes, link model.Link) Link {
@@ -34,7 +34,7 @@ func linkToGroup(all *notes.Notes, link model.Link) Link {
 		return Link{Name: group.Aliases.Name(), Href: "/groups/" + link.Note + "/"}
 	}
 
-	return Link{Name: nameWithoutNote(all, link)}
+	return Link{Name: link.Text}
 }
 
 func linkToEvent(all *notes.Notes, link model.Link) Link {
@@ -42,7 +42,7 @@ func linkToEvent(all *notes.Notes, link model.Link) Link {
 		return Link{Name: event.Aliases.Name(), Href: "/events/" + link.Note + "/"}
 	}
 
-	return Link{Name: nameWithoutNote(all, link)}
+	return Link{Name: link.Text}
 }
 
 func linkToPeriod(all *notes.Notes, link model.Link) Link {
@@ -50,7 +50,7 @@ func linkToPeriod(all *notes.Notes, link model.Link) Link {
 		return Link{Name: period.Aliases.Name(), Href: "/periods/" + link.Note + "/"}
 	}
 
-	return Link{Name: nameWithoutNote(all, link)}
+	return Link{Name: link.Text}
 }
 
 func linkToParticipant(all *notes.Notes, link model.Link) Link {
@@ -62,7 +62,7 @@ func linkToParticipant(all *notes.Notes, link model.Link) Link {
 		return linkToGroup(all, link)
 	}
 
-	return Link{Name: nameWithoutNote(all, link)}
+	return Link{Name: link.Text}
 }
 
 // linkToVerse has no address if the chapter is not in the vault.
@@ -103,14 +103,4 @@ func links(all *notes.Notes, list []model.Link, to linkTo) []Link {
 	}
 
 	return made
-}
-
-// nameWithoutNote returns the name that other notes' links show, or the file name if none
-// shows one, as when docs/relations.json is out of date.
-func nameWithoutNote(all *notes.Notes, link model.Link) string {
-	if name, ok := all.Names[link.Note]; ok {
-		return name
-	}
-
-	return link.Note
 }

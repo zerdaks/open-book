@@ -1,45 +1,45 @@
 {
   "events": [
-    "[[birth-of-arphaxad]]",
-    "[[birth-of-shelah]]",
-    "[[birth-of-eber]]",
-    "[[birth-of-peleg]]",
-    "[[tower-of-babel]]",
-    "[[birth-of-reu]]",
-    "[[birth-of-serug]]",
-    "[[birth-of-nahor]]",
-    "[[birth-of-terah]]",
-    "[[death-of-peleg]]",
-    "[[death-of-nahor]]",
-    "[[birth-of-abraham]]",
-    "[[death-of-reu]]",
-    "[[death-of-serug]]",
-    "[[abraham-enters-canaan]]",
-    "[[death-of-terah]]",
-    "[[abrahamic-covenant]]",
-    "[[abraham-goes-to-egypt]]",
-    "[[death-of-arphaxad]]",
-    "[[death-of-shelah]]",
-    "[[death-of-shem]]",
-    "[[death-of-eber]]"
+    "[[birth-of-arphaxad|Birth of Arphaxad]]",
+    "[[birth-of-shelah|Birth of Shelah]]",
+    "[[birth-of-eber|Birth of Eber]]",
+    "[[birth-of-peleg|Birth of Peleg]]",
+    "[[tower-of-babel|Tower of Babel]]",
+    "[[birth-of-reu|Birth of Reu]]",
+    "[[birth-of-serug|Birth of Serug]]",
+    "[[birth-of-nahor|Birth of Nahor]]",
+    "[[birth-of-terah|Birth of Terah]]",
+    "[[death-of-peleg|Death of Peleg]]",
+    "[[death-of-nahor|Death of Nahor]]",
+    "[[birth-of-abraham|Birth of Abraham]]",
+    "[[death-of-reu|Death of Reu]]",
+    "[[death-of-serug|Death of Serug]]",
+    "[[abraham-enters-canaan|Abraham enters Canaan]]",
+    "[[death-of-terah|Death of Terah]]",
+    "[[abrahamic-covenant|Abrahamic Covenant]]",
+    "[[abraham-goes-to-egypt|Abraham goes to Egypt]]",
+    "[[death-of-arphaxad|Death of Arphaxad]]",
+    "[[death-of-shelah|Death of Shelah]]",
+    "[[death-of-shem|Death of Shem]]",
+    "[[death-of-eber|Death of Eber]]"
   ],
   "notes": {
     "abraham": {
       "ancestors": [
-        "[[cainan-son-of-arphaxad]]",
-        "[[shelah-son-of-arphaxad]]",
-        "[[eber-son-of-shelah]]",
-        "[[peleg]]",
-        "[[reu]]",
-        "[[serug]]",
-        "[[nahor-son-of-serug]]",
-        "[[terah-son-of-nahor]]"
+        "[[cainan-son-of-arphaxad|Cainan (son of Arphaxad)]]",
+        "[[shelah-son-of-arphaxad|Shelah (son of Arphaxad)]]",
+        "[[eber-son-of-shelah|Eber (son of Shelah)]]",
+        "[[peleg|Peleg]]",
+        "[[reu|Reu]]",
+        "[[serug|Serug]]",
+        "[[nahor-son-of-serug|Nahor (son of Serug)]]",
+        "[[terah-son-of-nahor|Terah (son of Nahor)]]"
       ],
       "events": [
-        "[[birth-of-abraham]]",
-        "[[abraham-enters-canaan]]",
-        "[[abrahamic-covenant]]",
-        "[[abraham-goes-to-egypt]]"
+        "[[birth-of-abraham|Birth of Abraham]]",
+        "[[abraham-enters-canaan|Abraham enters Canaan]]",
+        "[[abrahamic-covenant|Abrahamic Covenant]]",
+        "[[abraham-goes-to-egypt|Abraham goes to Egypt]]"
       ],
       "mentions": [
         "[[genesis-11#^v26]]",
@@ -61,23 +61,23 @@
         "[[genesis-12#^v20]]"
       ],
       "periods": [
-        "[[lifetime-of-abraham]]",
-        "[[sojourn-in-canaan-and-egypt]]"
+        "[[lifetime-of-abraham|Lifetime of Abraham]]",
+        "[[sojourn-in-canaan-and-egypt|Sojourn in Canaan and Egypt]]"
       ],
       "siblings": [
-        "[[sarah]]",
-        "[[haran-son-of-terah]]",
-        "[[nahor-son-of-terah]]"
+        "[[sarah|Sarah]]",
+        "[[haran-son-of-terah|Haran (son of Terah)]]",
+        "[[nahor-son-of-terah|Nahor (son of Terah)]]"
       ]
     },
     "abraham-enters-canaan": {
       "followed_by": [
-        "[[abraham-goes-to-egypt]]"
+        "[[abraham-goes-to-egypt|Abraham goes to Egypt]]"
       ]
     },
     "ai-benjamin": {
       "events": [
-        "[[abraham-enters-canaan]]"
+        "[[abraham-enters-canaan|Abraham enters Canaan]]"
       ],
       "mentions": [
         "[[genesis-12#^v8]]"
@@ -85,13 +85,13 @@
     },
     "arphaxad": {
       "ancestors": [
-        "[[noah-son-of-lamech]]",
-        "[[shem]]"
+        "[[noah-son-of-lamech|Noah (son of Lamech)]]",
+        "[[shem|Shem]]"
       ],
       "events": [
-        "[[birth-of-arphaxad]]",
-        "[[birth-of-shelah]]",
-        "[[death-of-arphaxad]]"
+        "[[birth-of-arphaxad|Birth of Arphaxad]]",
+        "[[birth-of-shelah|Birth of Shelah]]",
+        "[[death-of-arphaxad|Death of Arphaxad]]"
       ],
       "mentions": [
         "[[genesis-11#^v10]]",
@@ -100,18 +100,18 @@
         "[[genesis-11#^v13]]"
       ],
       "periods": [
-        "[[lifetime-of-arphaxad]]"
+        "[[lifetime-of-arphaxad|Lifetime of Arphaxad]]"
       ],
       "siblings": [
-        "[[aram-son-of-shem]]",
-        "[[asshur]]",
-        "[[elam-son-of-shem]]",
-        "[[lud]]"
+        "[[aram-son-of-shem|Aram (son of Shem)]]",
+        "[[asshur|Asshur]]",
+        "[[elam-son-of-shem|Elam (son of Shem)]]",
+        "[[lud|Lud]]"
       ]
     },
     "babylon": {
       "events": [
-        "[[tower-of-babel]]"
+        "[[tower-of-babel|Tower of Babel]]"
       ],
       "mentions": [
         "[[genesis-11#^v9]]"
@@ -119,12 +119,12 @@
     },
     "benjamin-land": {
       "places": [
-        "[[bethel-benjamin]]"
+        "[[bethel-benjamin|Bethel (Benjamin)]]"
       ]
     },
     "bethel-benjamin": {
       "events": [
-        "[[abraham-enters-canaan]]"
+        "[[abraham-enters-canaan|Abraham enters Canaan]]"
       ],
       "mentions": [
         "[[genesis-12#^v8]]"
@@ -132,72 +132,72 @@
     },
     "birth-of-abraham": {
       "followed_by": [
-        "[[abraham-enters-canaan]]",
-        "[[abrahamic-covenant]]"
+        "[[abraham-enters-canaan|Abraham enters Canaan]]",
+        "[[abrahamic-covenant|Abrahamic Covenant]]"
       ]
     },
     "birth-of-arphaxad": {
       "followed_by": [
-        "[[birth-of-shelah]]",
-        "[[death-of-arphaxad]]"
+        "[[birth-of-shelah|Birth of Shelah]]",
+        "[[death-of-arphaxad|Death of Arphaxad]]"
       ]
     },
     "birth-of-eber": {
       "followed_by": [
-        "[[birth-of-peleg]]",
-        "[[death-of-eber]]"
+        "[[birth-of-peleg|Birth of Peleg]]",
+        "[[death-of-eber|Death of Eber]]"
       ]
     },
     "birth-of-nahor": {
       "followed_by": [
-        "[[birth-of-terah]]",
-        "[[death-of-nahor]]"
+        "[[birth-of-terah|Birth of Terah]]",
+        "[[death-of-nahor|Death of Nahor]]"
       ]
     },
     "birth-of-peleg": {
       "followed_by": [
-        "[[birth-of-reu]]",
-        "[[death-of-peleg]]"
+        "[[birth-of-reu|Birth of Reu]]",
+        "[[death-of-peleg|Death of Peleg]]"
       ]
     },
     "birth-of-reu": {
       "followed_by": [
-        "[[birth-of-serug]]",
-        "[[death-of-reu]]"
+        "[[birth-of-serug|Birth of Serug]]",
+        "[[death-of-reu|Death of Reu]]"
       ]
     },
     "birth-of-serug": {
       "followed_by": [
-        "[[birth-of-nahor]]",
-        "[[death-of-serug]]"
+        "[[birth-of-nahor|Birth of Nahor]]",
+        "[[death-of-serug|Death of Serug]]"
       ]
     },
     "birth-of-shelah": {
       "followed_by": [
-        "[[birth-of-eber]]",
-        "[[death-of-shelah]]"
+        "[[birth-of-eber|Birth of Eber]]",
+        "[[death-of-shelah|Death of Shelah]]"
       ]
     },
     "birth-of-shem": {
       "followed_by": [
-        "[[birth-of-arphaxad]]",
-        "[[death-of-shem]]"
+        "[[birth-of-arphaxad|Birth of Arphaxad]]",
+        "[[death-of-shem|Death of Shem]]"
       ]
     },
     "birth-of-terah": {
       "followed_by": [
-        "[[birth-of-abraham]]",
-        "[[death-of-terah]]"
+        "[[birth-of-abraham|Birth of Abraham]]",
+        "[[death-of-terah|Death of Terah]]"
       ]
     },
     "cainan-son-of-arphaxad": {
       "children": [
-        "[[shelah-son-of-arphaxad]]"
+        "[[shelah-son-of-arphaxad|Shelah (son of Arphaxad)]]"
       ]
     },
     "canaan-land": {
       "events": [
-        "[[abraham-enters-canaan]]"
+        "[[abraham-enters-canaan|Abraham enters Canaan]]"
       ],
       "mentions": [
         "[[genesis-11#^v31]]",
@@ -217,16 +217,16 @@
     },
     "eber-son-of-shelah": {
       "ancestors": [
-        "[[cainan-son-of-arphaxad]]",
-        "[[shelah-son-of-arphaxad]]"
+        "[[cainan-son-of-arphaxad|Cainan (son of Arphaxad)]]",
+        "[[shelah-son-of-arphaxad|Shelah (son of Arphaxad)]]"
       ],
       "children": [
-        "[[peleg]]"
+        "[[peleg|Peleg]]"
       ],
       "events": [
-        "[[birth-of-eber]]",
-        "[[birth-of-peleg]]",
-        "[[death-of-eber]]"
+        "[[birth-of-eber|Birth of Eber]]",
+        "[[birth-of-peleg|Birth of Peleg]]",
+        "[[death-of-eber|Death of Eber]]"
       ],
       "mentions": [
         "[[genesis-11#^v14]]",
@@ -235,12 +235,12 @@
         "[[genesis-11#^v17]]"
       ],
       "periods": [
-        "[[lifetime-of-eber]]"
+        "[[lifetime-of-eber|Lifetime of Eber]]"
       ]
     },
     "egypt-land": {
       "events": [
-        "[[abraham-goes-to-egypt]]"
+        "[[abraham-goes-to-egypt|Abraham goes to Egypt]]"
       ],
       "mentions": [
         "[[genesis-12#^v10]]",
@@ -256,11 +256,11 @@
     },
     "haran-city": {
       "died_here": [
-        "[[terah-son-of-nahor]]"
+        "[[terah-son-of-nahor|Terah (son of Nahor)]]"
       ],
       "events": [
-        "[[abraham-enters-canaan]]",
-        "[[death-of-terah]]"
+        "[[abraham-enters-canaan|Abraham enters Canaan]]",
+        "[[death-of-terah|Death of Terah]]"
       ],
       "mentions": [
         "[[genesis-11#^v31]]",
@@ -271,19 +271,19 @@
     },
     "haran-son-of-terah": {
       "ancestors": [
-        "[[cainan-son-of-arphaxad]]",
-        "[[shelah-son-of-arphaxad]]",
-        "[[eber-son-of-shelah]]",
-        "[[peleg]]",
-        "[[reu]]",
-        "[[serug]]",
-        "[[nahor-son-of-serug]]",
-        "[[terah-son-of-nahor]]"
+        "[[cainan-son-of-arphaxad|Cainan (son of Arphaxad)]]",
+        "[[shelah-son-of-arphaxad|Shelah (son of Arphaxad)]]",
+        "[[eber-son-of-shelah|Eber (son of Shelah)]]",
+        "[[peleg|Peleg]]",
+        "[[reu|Reu]]",
+        "[[serug|Serug]]",
+        "[[nahor-son-of-serug|Nahor (son of Serug)]]",
+        "[[terah-son-of-nahor|Terah (son of Nahor)]]"
       ],
       "children": [
-        "[[iscah]]",
-        "[[lot]]",
-        "[[milcah-daughter-of-haran]]"
+        "[[iscah|Iscah]]",
+        "[[lot|Lot]]",
+        "[[milcah-daughter-of-haran|Milcah (daughter of Haran)]]"
       ],
       "mentions": [
         "[[genesis-11#^v26]]",
@@ -293,103 +293,103 @@
         "[[genesis-11#^v31]]"
       ],
       "siblings": [
-        "[[abraham]]",
-        "[[sarah]]",
-        "[[nahor-son-of-terah]]"
+        "[[abraham|Abraham]]",
+        "[[sarah|Sarah]]",
+        "[[nahor-son-of-terah|Nahor (son of Terah)]]"
       ]
     },
     "iscah": {
       "ancestors": [
-        "[[cainan-son-of-arphaxad]]",
-        "[[shelah-son-of-arphaxad]]",
-        "[[eber-son-of-shelah]]",
-        "[[peleg]]",
-        "[[reu]]",
-        "[[serug]]",
-        "[[nahor-son-of-serug]]",
-        "[[terah-son-of-nahor]]",
-        "[[haran-son-of-terah]]"
+        "[[cainan-son-of-arphaxad|Cainan (son of Arphaxad)]]",
+        "[[shelah-son-of-arphaxad|Shelah (son of Arphaxad)]]",
+        "[[eber-son-of-shelah|Eber (son of Shelah)]]",
+        "[[peleg|Peleg]]",
+        "[[reu|Reu]]",
+        "[[serug|Serug]]",
+        "[[nahor-son-of-serug|Nahor (son of Serug)]]",
+        "[[terah-son-of-nahor|Terah (son of Nahor)]]",
+        "[[haran-son-of-terah|Haran (son of Terah)]]"
       ],
       "mentions": [
         "[[genesis-11#^v29]]"
       ],
       "siblings": [
-        "[[lot]]",
-        "[[milcah-daughter-of-haran]]"
+        "[[lot|Lot]]",
+        "[[milcah-daughter-of-haran|Milcah (daughter of Haran)]]"
       ]
     },
     "lifetime-of-abraham": {
       "events": [
-        "[[birth-of-abraham]]"
+        "[[birth-of-abraham|Birth of Abraham]]"
       ]
     },
     "lifetime-of-arphaxad": {
       "events": [
-        "[[birth-of-arphaxad]]",
-        "[[death-of-arphaxad]]"
+        "[[birth-of-arphaxad|Birth of Arphaxad]]",
+        "[[death-of-arphaxad|Death of Arphaxad]]"
       ]
     },
     "lifetime-of-eber": {
       "events": [
-        "[[birth-of-eber]]",
-        "[[death-of-eber]]"
+        "[[birth-of-eber|Birth of Eber]]",
+        "[[death-of-eber|Death of Eber]]"
       ]
     },
     "lifetime-of-nahor": {
       "events": [
-        "[[birth-of-nahor]]",
-        "[[death-of-nahor]]"
+        "[[birth-of-nahor|Birth of Nahor]]",
+        "[[death-of-nahor|Death of Nahor]]"
       ]
     },
     "lifetime-of-peleg": {
       "events": [
-        "[[birth-of-peleg]]",
-        "[[death-of-peleg]]"
+        "[[birth-of-peleg|Birth of Peleg]]",
+        "[[death-of-peleg|Death of Peleg]]"
       ]
     },
     "lifetime-of-reu": {
       "events": [
-        "[[birth-of-reu]]",
-        "[[death-of-reu]]"
+        "[[birth-of-reu|Birth of Reu]]",
+        "[[death-of-reu|Death of Reu]]"
       ]
     },
     "lifetime-of-serug": {
       "events": [
-        "[[birth-of-serug]]",
-        "[[death-of-serug]]"
+        "[[birth-of-serug|Birth of Serug]]",
+        "[[death-of-serug|Death of Serug]]"
       ]
     },
     "lifetime-of-shelah": {
       "events": [
-        "[[birth-of-shelah]]",
-        "[[death-of-shelah]]"
+        "[[birth-of-shelah|Birth of Shelah]]",
+        "[[death-of-shelah|Death of Shelah]]"
       ]
     },
     "lifetime-of-shem": {
       "events": [
-        "[[death-of-shem]]"
+        "[[death-of-shem|Death of Shem]]"
       ]
     },
     "lifetime-of-terah": {
       "events": [
-        "[[birth-of-terah]]",
-        "[[death-of-terah]]"
+        "[[birth-of-terah|Birth of Terah]]",
+        "[[death-of-terah|Death of Terah]]"
       ]
     },
     "lot": {
       "ancestors": [
-        "[[cainan-son-of-arphaxad]]",
-        "[[shelah-son-of-arphaxad]]",
-        "[[eber-son-of-shelah]]",
-        "[[peleg]]",
-        "[[reu]]",
-        "[[serug]]",
-        "[[nahor-son-of-serug]]",
-        "[[terah-son-of-nahor]]",
-        "[[haran-son-of-terah]]"
+        "[[cainan-son-of-arphaxad|Cainan (son of Arphaxad)]]",
+        "[[shelah-son-of-arphaxad|Shelah (son of Arphaxad)]]",
+        "[[eber-son-of-shelah|Eber (son of Shelah)]]",
+        "[[peleg|Peleg]]",
+        "[[reu|Reu]]",
+        "[[serug|Serug]]",
+        "[[nahor-son-of-serug|Nahor (son of Serug)]]",
+        "[[terah-son-of-nahor|Terah (son of Nahor)]]",
+        "[[haran-son-of-terah|Haran (son of Terah)]]"
       ],
       "events": [
-        "[[abraham-enters-canaan]]"
+        "[[abraham-enters-canaan|Abraham enters Canaan]]"
       ],
       "mentions": [
         "[[genesis-11#^v27]]",
@@ -398,54 +398,54 @@
         "[[genesis-12#^v5]]"
       ],
       "periods": [
-        "[[sojourn-in-canaan-and-egypt]]"
+        "[[sojourn-in-canaan-and-egypt|Sojourn in Canaan and Egypt]]"
       ],
       "siblings": [
-        "[[iscah]]",
-        "[[milcah-daughter-of-haran]]"
+        "[[iscah|Iscah]]",
+        "[[milcah-daughter-of-haran|Milcah (daughter of Haran)]]"
       ]
     },
     "milcah-daughter-of-haran": {
       "ancestors": [
-        "[[cainan-son-of-arphaxad]]",
-        "[[shelah-son-of-arphaxad]]",
-        "[[eber-son-of-shelah]]",
-        "[[peleg]]",
-        "[[reu]]",
-        "[[serug]]",
-        "[[nahor-son-of-serug]]",
-        "[[terah-son-of-nahor]]",
-        "[[haran-son-of-terah]]"
+        "[[cainan-son-of-arphaxad|Cainan (son of Arphaxad)]]",
+        "[[shelah-son-of-arphaxad|Shelah (son of Arphaxad)]]",
+        "[[eber-son-of-shelah|Eber (son of Shelah)]]",
+        "[[peleg|Peleg]]",
+        "[[reu|Reu]]",
+        "[[serug|Serug]]",
+        "[[nahor-son-of-serug|Nahor (son of Serug)]]",
+        "[[terah-son-of-nahor|Terah (son of Nahor)]]",
+        "[[haran-son-of-terah|Haran (son of Terah)]]"
       ],
       "mentions": [
         "[[genesis-11#^v29]]"
       ],
       "siblings": [
-        "[[iscah]]",
-        "[[lot]]"
+        "[[iscah|Iscah]]",
+        "[[lot|Lot]]"
       ]
     },
     "naamah-daughter-of-lamech": {
       "children": [
-        "[[shem]]"
+        "[[shem|Shem]]"
       ]
     },
     "nahor-son-of-serug": {
       "ancestors": [
-        "[[cainan-son-of-arphaxad]]",
-        "[[shelah-son-of-arphaxad]]",
-        "[[eber-son-of-shelah]]",
-        "[[peleg]]",
-        "[[reu]]",
-        "[[serug]]"
+        "[[cainan-son-of-arphaxad|Cainan (son of Arphaxad)]]",
+        "[[shelah-son-of-arphaxad|Shelah (son of Arphaxad)]]",
+        "[[eber-son-of-shelah|Eber (son of Shelah)]]",
+        "[[peleg|Peleg]]",
+        "[[reu|Reu]]",
+        "[[serug|Serug]]"
       ],
       "children": [
-        "[[terah-son-of-nahor]]"
+        "[[terah-son-of-nahor|Terah (son of Nahor)]]"
       ],
       "events": [
-        "[[birth-of-nahor]]",
-        "[[birth-of-terah]]",
-        "[[death-of-nahor]]"
+        "[[birth-of-nahor|Birth of Nahor]]",
+        "[[birth-of-terah|Birth of Terah]]",
+        "[[death-of-nahor|Death of Nahor]]"
       ],
       "mentions": [
         "[[genesis-11#^v22]]",
@@ -454,19 +454,19 @@
         "[[genesis-11#^v25]]"
       ],
       "periods": [
-        "[[lifetime-of-nahor]]"
+        "[[lifetime-of-nahor|Lifetime of Nahor]]"
       ]
     },
     "nahor-son-of-terah": {
       "ancestors": [
-        "[[cainan-son-of-arphaxad]]",
-        "[[shelah-son-of-arphaxad]]",
-        "[[eber-son-of-shelah]]",
-        "[[peleg]]",
-        "[[reu]]",
-        "[[serug]]",
-        "[[nahor-son-of-serug]]",
-        "[[terah-son-of-nahor]]"
+        "[[cainan-son-of-arphaxad|Cainan (son of Arphaxad)]]",
+        "[[shelah-son-of-arphaxad|Shelah (son of Arphaxad)]]",
+        "[[eber-son-of-shelah|Eber (son of Shelah)]]",
+        "[[peleg|Peleg]]",
+        "[[reu|Reu]]",
+        "[[serug|Serug]]",
+        "[[nahor-son-of-serug|Nahor (son of Serug)]]",
+        "[[terah-son-of-nahor|Terah (son of Nahor)]]"
       ],
       "mentions": [
         "[[genesis-11#^v26]]",
@@ -474,14 +474,14 @@
         "[[genesis-11#^v29]]"
       ],
       "siblings": [
-        "[[abraham]]",
-        "[[sarah]]",
-        "[[haran-son-of-terah]]"
+        "[[abraham|Abraham]]",
+        "[[sarah|Sarah]]",
+        "[[haran-son-of-terah|Haran (son of Terah)]]"
       ]
     },
     "negev": {
       "events": [
-        "[[abraham-enters-canaan]]"
+        "[[abraham-enters-canaan|Abraham enters Canaan]]"
       ],
       "mentions": [
         "[[genesis-12#^v9]]"
@@ -489,12 +489,12 @@
     },
     "noah-son-of-lamech": {
       "children": [
-        "[[shem]]"
+        "[[shem|Shem]]"
       ]
     },
     "oak-of-moreh": {
       "events": [
-        "[[abraham-enters-canaan]]"
+        "[[abraham-enters-canaan|Abraham enters Canaan]]"
       ],
       "mentions": [
         "[[genesis-12#^v6]]"
@@ -502,17 +502,17 @@
     },
     "peleg": {
       "ancestors": [
-        "[[cainan-son-of-arphaxad]]",
-        "[[shelah-son-of-arphaxad]]",
-        "[[eber-son-of-shelah]]"
+        "[[cainan-son-of-arphaxad|Cainan (son of Arphaxad)]]",
+        "[[shelah-son-of-arphaxad|Shelah (son of Arphaxad)]]",
+        "[[eber-son-of-shelah|Eber (son of Shelah)]]"
       ],
       "children": [
-        "[[reu]]"
+        "[[reu|Reu]]"
       ],
       "events": [
-        "[[birth-of-peleg]]",
-        "[[birth-of-reu]]",
-        "[[death-of-peleg]]"
+        "[[birth-of-peleg|Birth of Peleg]]",
+        "[[birth-of-reu|Birth of Reu]]",
+        "[[death-of-peleg|Death of Peleg]]"
       ],
       "mentions": [
         "[[genesis-11#^v16]]",
@@ -521,15 +521,15 @@
         "[[genesis-11#^v19]]"
       ],
       "periods": [
-        "[[lifetime-of-peleg]]"
+        "[[lifetime-of-peleg|Lifetime of Peleg]]"
       ],
       "siblings": [
-        "[[joktan]]"
+        "[[joktan|Joktan]]"
       ]
     },
     "pharaoh-time-of-abraham": {
       "events": [
-        "[[abraham-goes-to-egypt]]"
+        "[[abraham-goes-to-egypt|Abraham goes to Egypt]]"
       ],
       "mentions": [
         "[[genesis-12#^v15]]",
@@ -538,23 +538,23 @@
         "[[genesis-12#^v20]]"
       ],
       "periods": [
-        "[[sojourn-in-canaan-and-egypt]]"
+        "[[sojourn-in-canaan-and-egypt|Sojourn in Canaan and Egypt]]"
       ]
     },
     "reu": {
       "ancestors": [
-        "[[cainan-son-of-arphaxad]]",
-        "[[shelah-son-of-arphaxad]]",
-        "[[eber-son-of-shelah]]",
-        "[[peleg]]"
+        "[[cainan-son-of-arphaxad|Cainan (son of Arphaxad)]]",
+        "[[shelah-son-of-arphaxad|Shelah (son of Arphaxad)]]",
+        "[[eber-son-of-shelah|Eber (son of Shelah)]]",
+        "[[peleg|Peleg]]"
       ],
       "children": [
-        "[[serug]]"
+        "[[serug|Serug]]"
       ],
       "events": [
-        "[[birth-of-reu]]",
-        "[[birth-of-serug]]",
-        "[[death-of-reu]]"
+        "[[birth-of-reu|Birth of Reu]]",
+        "[[birth-of-serug|Birth of Serug]]",
+        "[[death-of-reu|Death of Reu]]"
       ],
       "mentions": [
         "[[genesis-11#^v18]]",
@@ -563,23 +563,23 @@
         "[[genesis-11#^v21]]"
       ],
       "periods": [
-        "[[lifetime-of-reu]]"
+        "[[lifetime-of-reu|Lifetime of Reu]]"
       ]
     },
     "sarah": {
       "ancestors": [
-        "[[cainan-son-of-arphaxad]]",
-        "[[shelah-son-of-arphaxad]]",
-        "[[eber-son-of-shelah]]",
-        "[[peleg]]",
-        "[[reu]]",
-        "[[serug]]",
-        "[[nahor-son-of-serug]]",
-        "[[terah-son-of-nahor]]"
+        "[[cainan-son-of-arphaxad|Cainan (son of Arphaxad)]]",
+        "[[shelah-son-of-arphaxad|Shelah (son of Arphaxad)]]",
+        "[[eber-son-of-shelah|Eber (son of Shelah)]]",
+        "[[peleg|Peleg]]",
+        "[[reu|Reu]]",
+        "[[serug|Serug]]",
+        "[[nahor-son-of-serug|Nahor (son of Serug)]]",
+        "[[terah-son-of-nahor|Terah (son of Nahor)]]"
       ],
       "events": [
-        "[[abraham-enters-canaan]]",
-        "[[abraham-goes-to-egypt]]"
+        "[[abraham-enters-canaan|Abraham enters Canaan]]",
+        "[[abraham-goes-to-egypt|Abraham goes to Egypt]]"
       ],
       "mentions": [
         "[[genesis-11#^v29]]",
@@ -591,29 +591,29 @@
         "[[genesis-12#^v17]]"
       ],
       "periods": [
-        "[[sojourn-in-canaan-and-egypt]]"
+        "[[sojourn-in-canaan-and-egypt|Sojourn in Canaan and Egypt]]"
       ],
       "siblings": [
-        "[[abraham]]",
-        "[[haran-son-of-terah]]",
-        "[[nahor-son-of-terah]]"
+        "[[abraham|Abraham]]",
+        "[[haran-son-of-terah|Haran (son of Terah)]]",
+        "[[nahor-son-of-terah|Nahor (son of Terah)]]"
       ]
     },
     "serug": {
       "ancestors": [
-        "[[cainan-son-of-arphaxad]]",
-        "[[shelah-son-of-arphaxad]]",
-        "[[eber-son-of-shelah]]",
-        "[[peleg]]",
-        "[[reu]]"
+        "[[cainan-son-of-arphaxad|Cainan (son of Arphaxad)]]",
+        "[[shelah-son-of-arphaxad|Shelah (son of Arphaxad)]]",
+        "[[eber-son-of-shelah|Eber (son of Shelah)]]",
+        "[[peleg|Peleg]]",
+        "[[reu|Reu]]"
       ],
       "children": [
-        "[[nahor-son-of-serug]]"
+        "[[nahor-son-of-serug|Nahor (son of Serug)]]"
       ],
       "events": [
-        "[[birth-of-serug]]",
-        "[[birth-of-nahor]]",
-        "[[death-of-serug]]"
+        "[[birth-of-serug|Birth of Serug]]",
+        "[[birth-of-nahor|Birth of Nahor]]",
+        "[[death-of-serug|Death of Serug]]"
       ],
       "mentions": [
         "[[genesis-11#^v20]]",
@@ -622,12 +622,12 @@
         "[[genesis-11#^v23]]"
       ],
       "periods": [
-        "[[lifetime-of-serug]]"
+        "[[lifetime-of-serug|Lifetime of Serug]]"
       ]
     },
     "shechem-city": {
       "events": [
-        "[[abraham-enters-canaan]]"
+        "[[abraham-enters-canaan|Abraham enters Canaan]]"
       ],
       "mentions": [
         "[[genesis-12#^v6]]"
@@ -635,15 +635,15 @@
     },
     "shelah-son-of-arphaxad": {
       "ancestors": [
-        "[[cainan-son-of-arphaxad]]"
+        "[[cainan-son-of-arphaxad|Cainan (son of Arphaxad)]]"
       ],
       "children": [
-        "[[eber-son-of-shelah]]"
+        "[[eber-son-of-shelah|Eber (son of Shelah)]]"
       ],
       "events": [
-        "[[birth-of-shelah]]",
-        "[[birth-of-eber]]",
-        "[[death-of-shelah]]"
+        "[[birth-of-shelah|Birth of Shelah]]",
+        "[[birth-of-eber|Birth of Eber]]",
+        "[[death-of-shelah|Death of Shelah]]"
       ],
       "mentions": [
         "[[genesis-11#^v12]]",
@@ -652,30 +652,30 @@
         "[[genesis-11#^v15]]"
       ],
       "periods": [
-        "[[lifetime-of-shelah]]"
+        "[[lifetime-of-shelah|Lifetime of Shelah]]"
       ]
     },
     "shem": {
       "ancestors": [
-        "[[noah-son-of-lamech]]"
+        "[[noah-son-of-lamech|Noah (son of Lamech)]]"
       ],
       "children": [
-        "[[arphaxad]]"
+        "[[arphaxad|Arphaxad]]"
       ],
       "events": [
-        "[[birth-of-arphaxad]]",
-        "[[death-of-shem]]"
+        "[[birth-of-arphaxad|Birth of Arphaxad]]",
+        "[[death-of-shem|Death of Shem]]"
       ],
       "mentions": [
         "[[genesis-11#^v10]]",
         "[[genesis-11#^v11]]"
       ],
       "periods": [
-        "[[lifetime-of-shem]]"
+        "[[lifetime-of-shem|Lifetime of Shem]]"
       ],
       "siblings": [
-        "[[ham-son-of-noah]]",
-        "[[japheth]]"
+        "[[ham-son-of-noah|Ham (son of Noah)]]",
+        "[[japheth|Japheth]]"
       ]
     },
     "shinar": {
@@ -685,30 +685,30 @@
     },
     "sojourn-in-canaan-and-egypt": {
       "events": [
-        "[[abraham-enters-canaan]]",
-        "[[abraham-goes-to-egypt]]"
+        "[[abraham-enters-canaan|Abraham enters Canaan]]",
+        "[[abraham-goes-to-egypt|Abraham goes to Egypt]]"
       ]
     },
     "terah-son-of-nahor": {
       "ancestors": [
-        "[[cainan-son-of-arphaxad]]",
-        "[[shelah-son-of-arphaxad]]",
-        "[[eber-son-of-shelah]]",
-        "[[peleg]]",
-        "[[reu]]",
-        "[[serug]]",
-        "[[nahor-son-of-serug]]"
+        "[[cainan-son-of-arphaxad|Cainan (son of Arphaxad)]]",
+        "[[shelah-son-of-arphaxad|Shelah (son of Arphaxad)]]",
+        "[[eber-son-of-shelah|Eber (son of Shelah)]]",
+        "[[peleg|Peleg]]",
+        "[[reu|Reu]]",
+        "[[serug|Serug]]",
+        "[[nahor-son-of-serug|Nahor (son of Serug)]]"
       ],
       "children": [
-        "[[abraham]]",
-        "[[sarah]]",
-        "[[haran-son-of-terah]]",
-        "[[nahor-son-of-terah]]"
+        "[[abraham|Abraham]]",
+        "[[sarah|Sarah]]",
+        "[[haran-son-of-terah|Haran (son of Terah)]]",
+        "[[nahor-son-of-terah|Nahor (son of Terah)]]"
       ],
       "events": [
-        "[[birth-of-terah]]",
-        "[[birth-of-abraham]]",
-        "[[death-of-terah]]"
+        "[[birth-of-terah|Birth of Terah]]",
+        "[[birth-of-abraham|Birth of Abraham]]",
+        "[[death-of-terah|Death of Terah]]"
       ],
       "mentions": [
         "[[genesis-11#^v24]]",
@@ -720,20 +720,20 @@
         "[[genesis-11#^v32]]"
       ],
       "periods": [
-        "[[lifetime-of-terah]]"
+        "[[lifetime-of-terah|Lifetime of Terah]]"
       ]
     },
     "ur-city": {
       "born_here": [
-        "[[abraham]]",
-        "[[haran-son-of-terah]]",
-        "[[nahor-son-of-terah]]"
+        "[[abraham|Abraham]]",
+        "[[haran-son-of-terah|Haran (son of Terah)]]",
+        "[[nahor-son-of-terah|Nahor (son of Terah)]]"
       ],
       "died_here": [
-        "[[haran-son-of-terah]]"
+        "[[haran-son-of-terah|Haran (son of Terah)]]"
       ],
       "events": [
-        "[[birth-of-abraham]]"
+        "[[birth-of-abraham|Birth of Abraham]]"
       ],
       "mentions": [
         "[[genesis-11#^v28]]",
@@ -742,172 +742,172 @@
     },
     "west-manasseh": {
       "places": [
-        "[[shechem-city]]"
+        "[[shechem-city|Shechem (city)]]"
       ]
     }
   },
   "periods": [
-    "[[lifetime-of-shem]]",
-    "[[lifetime-of-arphaxad]]",
-    "[[lifetime-of-shelah]]",
-    "[[lifetime-of-eber]]",
-    "[[lifetime-of-peleg]]",
-    "[[lifetime-of-reu]]",
-    "[[lifetime-of-serug]]",
-    "[[lifetime-of-nahor]]",
-    "[[lifetime-of-terah]]",
-    "[[lifetime-of-abraham]]",
-    "[[sojourn-in-canaan-and-egypt]]"
+    "[[lifetime-of-shem|Lifetime of Shem]]",
+    "[[lifetime-of-arphaxad|Lifetime of Arphaxad]]",
+    "[[lifetime-of-shelah|Lifetime of Shelah]]",
+    "[[lifetime-of-eber|Lifetime of Eber]]",
+    "[[lifetime-of-peleg|Lifetime of Peleg]]",
+    "[[lifetime-of-reu|Lifetime of Reu]]",
+    "[[lifetime-of-serug|Lifetime of Serug]]",
+    "[[lifetime-of-nahor|Lifetime of Nahor]]",
+    "[[lifetime-of-terah|Lifetime of Terah]]",
+    "[[lifetime-of-abraham|Lifetime of Abraham]]",
+    "[[sojourn-in-canaan-and-egypt|Sojourn in Canaan and Egypt]]"
   ],
   "verses": {
     "genesis-11": {
       "v1": {
         "events": [
-          "[[tower-of-babel]]"
+          "[[tower-of-babel|Tower of Babel]]"
         ]
       },
       "v10": {
         "events": [
-          "[[birth-of-arphaxad]]"
+          "[[birth-of-arphaxad|Birth of Arphaxad]]"
         ],
         "periods": [
-          "[[lifetime-of-arphaxad]]"
+          "[[lifetime-of-arphaxad|Lifetime of Arphaxad]]"
         ]
       },
       "v11": {
         "events": [
-          "[[death-of-shem]]"
+          "[[death-of-shem|Death of Shem]]"
         ],
         "periods": [
-          "[[lifetime-of-shem]]"
+          "[[lifetime-of-shem|Lifetime of Shem]]"
         ]
       },
       "v12": {
         "events": [
-          "[[birth-of-shelah]]"
+          "[[birth-of-shelah|Birth of Shelah]]"
         ],
         "periods": [
-          "[[lifetime-of-shelah]]"
+          "[[lifetime-of-shelah|Lifetime of Shelah]]"
         ]
       },
       "v13": {
         "events": [
-          "[[death-of-arphaxad]]"
+          "[[death-of-arphaxad|Death of Arphaxad]]"
         ]
       },
       "v14": {
         "events": [
-          "[[birth-of-eber]]"
+          "[[birth-of-eber|Birth of Eber]]"
         ],
         "periods": [
-          "[[lifetime-of-eber]]"
+          "[[lifetime-of-eber|Lifetime of Eber]]"
         ]
       },
       "v15": {
         "events": [
-          "[[death-of-shelah]]"
+          "[[death-of-shelah|Death of Shelah]]"
         ]
       },
       "v16": {
         "events": [
-          "[[birth-of-peleg]]"
+          "[[birth-of-peleg|Birth of Peleg]]"
         ],
         "periods": [
-          "[[lifetime-of-peleg]]"
+          "[[lifetime-of-peleg|Lifetime of Peleg]]"
         ]
       },
       "v17": {
         "events": [
-          "[[death-of-eber]]"
+          "[[death-of-eber|Death of Eber]]"
         ]
       },
       "v18": {
         "events": [
-          "[[birth-of-reu]]"
+          "[[birth-of-reu|Birth of Reu]]"
         ],
         "periods": [
-          "[[lifetime-of-reu]]"
+          "[[lifetime-of-reu|Lifetime of Reu]]"
         ]
       },
       "v19": {
         "events": [
-          "[[death-of-peleg]]"
+          "[[death-of-peleg|Death of Peleg]]"
         ]
       },
       "v20": {
         "events": [
-          "[[birth-of-serug]]"
+          "[[birth-of-serug|Birth of Serug]]"
         ],
         "periods": [
-          "[[lifetime-of-serug]]"
+          "[[lifetime-of-serug|Lifetime of Serug]]"
         ]
       },
       "v21": {
         "events": [
-          "[[death-of-reu]]"
+          "[[death-of-reu|Death of Reu]]"
         ]
       },
       "v22": {
         "events": [
-          "[[birth-of-nahor]]"
+          "[[birth-of-nahor|Birth of Nahor]]"
         ],
         "periods": [
-          "[[lifetime-of-nahor]]"
+          "[[lifetime-of-nahor|Lifetime of Nahor]]"
         ]
       },
       "v23": {
         "events": [
-          "[[death-of-serug]]"
+          "[[death-of-serug|Death of Serug]]"
         ]
       },
       "v24": {
         "events": [
-          "[[birth-of-terah]]"
+          "[[birth-of-terah|Birth of Terah]]"
         ],
         "periods": [
-          "[[lifetime-of-terah]]"
+          "[[lifetime-of-terah|Lifetime of Terah]]"
         ]
       },
       "v25": {
         "events": [
-          "[[death-of-nahor]]"
+          "[[death-of-nahor|Death of Nahor]]"
         ]
       },
       "v26": {
         "events": [
-          "[[birth-of-abraham]]"
+          "[[birth-of-abraham|Birth of Abraham]]"
         ],
         "periods": [
-          "[[lifetime-of-abraham]]"
+          "[[lifetime-of-abraham|Lifetime of Abraham]]"
         ]
       },
       "v31": {
         "events": [
-          "[[abraham-enters-canaan]]"
+          "[[abraham-enters-canaan|Abraham enters Canaan]]"
         ],
         "periods": [
-          "[[sojourn-in-canaan-and-egypt]]"
+          "[[sojourn-in-canaan-and-egypt|Sojourn in Canaan and Egypt]]"
         ]
       },
       "v32": {
         "events": [
-          "[[death-of-terah]]"
+          "[[death-of-terah|Death of Terah]]"
         ]
       }
     },
     "genesis-12": {
       "v1": {
         "events": [
-          "[[abraham-enters-canaan]]",
-          "[[abrahamic-covenant]]"
+          "[[abraham-enters-canaan|Abraham enters Canaan]]",
+          "[[abrahamic-covenant|Abrahamic Covenant]]"
         ],
         "periods": [
-          "[[sojourn-in-canaan-and-egypt]]"
+          "[[sojourn-in-canaan-and-egypt|Sojourn in Canaan and Egypt]]"
         ]
       },
       "v10": {
         "events": [
-          "[[abraham-goes-to-egypt]]"
+          "[[abraham-goes-to-egypt|Abraham goes to Egypt]]"
         ]
       }
     }

@@ -20,11 +20,16 @@ test_file if {
 	}
 }
 
+# Noah and Ham have no note, so their names are in the links to them.
 test_links_with_names if {
 	relations.notes == {
-		"noah": {"children": ["[[shem]]"]},
-		"shem": {"siblings": ["[[ham-son-of-noah]]"], "ancestors": ["[[noah]]"]},
+		"noah": {"children": ["[[shem|Shem]]"]},
+		"shem": {
+			"siblings": ["[[ham-son-of-noah|Ham (son of Noah)]]"],
+			"ancestors": ["[[noah|Noah (son of Lamech)]]"],
+		},
 	} with data.vault.people as {"shem": {
+		"aliases": ["Shem", "Sem"],
 		"father": "[[noah|Noah (son of Lamech)]]",
 		"sibling": ["[[ham-son-of-noah|Ham (son of Noah)]]"],
 	}}

@@ -110,5 +110,20 @@ by_name(names) := links(sort(names))
 # earliest links to events or periods in their order.
 earliest(kind, names) := links([name | some name in in_order[kind]; name in names])
 
-# links returns ["[[abraham]]"] for ["abraham"].
-links(names) := [sprintf("[[%s]]", [name]) | some name in names]
+# links returns ["[[haran-city|Haran (city)]]"] for ["haran-city"].
+links(names) := [link_to(name) | some name in names]
+
+link_to(name) := sprintf("[[%s|%s]]", [name, shown_name[name]])
+
+# A border has no name to show.
+link_to(name) := sprintf("[[%s]]", [name]) if not shown_name[name]
+
+# Each note's name, such as "Haran (city)" for "haran-city".
+shown_name[name] := note.aliases[0] if some name, note in data.vault[_]
+
+# The name of someone or something with no note yet is in the links to it.
+shown_name[note_of(link)] := shown if {
+	some link in links_in(data.vault[_][_][_])
+	not contains(link, "#") # a link to a verse
+	[_, shown] := split(trim(link, "[]"), "|")
+}
