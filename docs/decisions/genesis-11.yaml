@@ -242,95 +242,113 @@ events:
     theographic_id: recy4o2BxavybTuX6
     wikidata: Q41213
     location: ["[[babylon]]"]
-  Birth of Shem: {theographic_id: recpUCaR0HNgYjco5}
+  Birth of Shem: {theographic_id: recpUCaR0HNgYjco5, wikidata: ~}
   Birth of Arphaxad:
     theographic_id: rec7uQ8Nhf6h5zdfj
+    wikidata: ~
     participant: ["[[arphaxad]]", "[[shem]]"]
     time_period: "[[lifetime-of-arphaxad]]"
     follows: "[[birth-of-shem]]"
   Birth of Shelah:
     theographic_id: recN97j5QCkdCwVOC
+    wikidata: ~
     participant: ["[[shelah-son-of-arphaxad]]", "[[arphaxad]]"]
     time_period: "[[lifetime-of-shelah]]"
     follows: "[[birth-of-arphaxad]]"
   Birth of Eber:
     theographic_id: rec1JFgGFGfK07blt
+    wikidata: ~
     participant: ["[[eber-son-of-shelah]]", "[[shelah-son-of-arphaxad]]"]
     time_period: "[[lifetime-of-eber]]"
     follows: "[[birth-of-shelah]]"
   Birth of Peleg:
     theographic_id: recsQpAQgJcwaSk9l
+    wikidata: ~
     participant: ["[[peleg]]", "[[eber-son-of-shelah]]"]
     time_period: "[[lifetime-of-peleg]]"
     follows: "[[birth-of-eber]]"
   Birth of Reu:
     theographic_id: recO9NRftpoIMlYmr
+    wikidata: ~
     participant: ["[[reu]]", "[[peleg]]"]
     time_period: "[[lifetime-of-reu]]"
     follows: "[[birth-of-peleg]]"
   Birth of Serug:
     theographic_id: recfX4yWDQUMG8Oqh
+    wikidata: ~
     participant: ["[[serug]]", "[[reu]]"]
     time_period: "[[lifetime-of-serug]]"
     follows: "[[birth-of-reu]]"
   Birth of Nahor:
     theographic_id: rec1LWfxUiRxxCrbn
+    wikidata: ~
     participant: ["[[nahor-son-of-serug]]", "[[serug]]"]
     time_period: "[[lifetime-of-nahor]]"
     follows: "[[birth-of-serug]]"
   Birth of Terah:
     theographic_id: recePREjv2zZ8Esoo
+    wikidata: ~
     participant: ["[[terah-son-of-nahor]]", "[[nahor-son-of-serug]]"]
     time_period: "[[lifetime-of-terah]]"
     follows: "[[birth-of-nahor]]"
   Birth of Abraham:
     theographic_id: recXveJRjCtPNMLqs
+    wikidata: ~
     participant: ["[[abraham]]", "[[terah-son-of-nahor]]"]
     location: ["[[ur-city]]"]
     time_period: "[[lifetime-of-abraham]]"
     follows: "[[birth-of-terah]]"
   Death of Shem:
     theographic_id: recTZ4anILXT9AMbx
+    wikidata: ~
     participant: ["[[shem]]"]
     time_period: "[[lifetime-of-shem]]"
     follows: "[[birth-of-shem]]"
   Death of Arphaxad:
     theographic_id: reciSatPkxfnd664i
+    wikidata: ~
     participant: ["[[arphaxad]]"]
     time_period: "[[lifetime-of-arphaxad]]"
     follows: "[[birth-of-arphaxad]]"
   Death of Shelah:
     theographic_id: recefHHfdDlITHHsH
+    wikidata: ~
     participant: ["[[shelah-son-of-arphaxad]]"]
     time_period: "[[lifetime-of-shelah]]"
     follows: "[[birth-of-shelah]]"
   Death of Eber:
     theographic_id: rec6BqgiWIs1ADP6z
+    wikidata: ~
     participant: ["[[eber-son-of-shelah]]"]
     time_period: "[[lifetime-of-eber]]"
     follows: "[[birth-of-eber]]"
   Death of Peleg:
     theographic_id: recyn98EnxpfPAaEq
+    wikidata: ~
     participant: ["[[peleg]]"]
     time_period: "[[lifetime-of-peleg]]"
     follows: "[[birth-of-peleg]]"
   Death of Reu:
     theographic_id: rec8LzDmLtoQ5PD6q
+    wikidata: ~
     participant: ["[[reu]]"]
     time_period: "[[lifetime-of-reu]]"
     follows: "[[birth-of-reu]]"
   Death of Serug:
     theographic_id: rechmkETHJXlw66eb
+    wikidata: ~
     participant: ["[[serug]]"]
     time_period: "[[lifetime-of-serug]]"
     follows: "[[birth-of-serug]]"
   Death of Nahor:
     theographic_id: rec118tvZQItG2hEI
+    wikidata: ~
     participant: ["[[nahor-son-of-serug]]"]
     time_period: "[[lifetime-of-nahor]]"
     follows: "[[birth-of-nahor]]"
   Death of Terah:
     theographic_id: recYgh6yAIxRItDC9
+    wikidata: ~
     participant: ["[[terah-son-of-nahor]]"]
     location: ["[[haran-city]]"]
     time_period: "[[lifetime-of-terah]]"
@@ -343,17 +361,17 @@ events:
     time_period: "[[sojourn-in-canaan-and-egypt]]"
     follows: "[[birth-of-abraham]]"
 periods:
-  Lifetime of Shem: {theographic_id: recxg4gEuXG5R6PUZ, participant: ["[[shem]]"]}
-  Lifetime of Arphaxad: {theographic_id: recQDMfXnyQKhXj01, participant: ["[[arphaxad]]"]}
-  Lifetime of Shelah: {theographic_id: rectmsC3P5l7oRNpD, participant: ["[[shelah-son-of-arphaxad]]"]}
-  Lifetime of Eber: {theographic_id: rec3cw1D7e1QItoGc, participant: ["[[eber-son-of-shelah]]"]}
-  Lifetime of Peleg: {theographic_id: recFXC4GpemMuhURF, participant: ["[[peleg]]"]}
-  Lifetime of Reu: {theographic_id: recZegzr6mX3DH8vc, participant: ["[[reu]]"]}
-  Lifetime of Serug: {theographic_id: recLx9SIvsFEIJgVo, participant: ["[[serug]]"]}
-  Lifetime of Nahor: {theographic_id: recIfpeMJFEOdSQhh, participant: ["[[nahor-son-of-serug]]"]}
-  Lifetime of Terah: {theographic_id: recB5Rg7JlgsMcPyq, participant: ["[[terah-son-of-nahor]]"]}
-  Lifetime of Abraham: {theographic_id: recfnatCOLEHFYeLB, participant: ["[[abraham]]"]}
-  Sojourn in Canaan and Egypt: {theographic_id: recc78JIsfuTy7cNu, participant: ["[[abraham]]", "[[sarah]]", "[[lot]]", "[[pharaoh-time-of-abraham]]"]}
+  Lifetime of Shem: {theographic_id: recxg4gEuXG5R6PUZ, wikidata: ~, participant: ["[[shem]]"]}
+  Lifetime of Arphaxad: {theographic_id: recQDMfXnyQKhXj01, wikidata: ~, participant: ["[[arphaxad]]"]}
+  Lifetime of Shelah: {theographic_id: rectmsC3P5l7oRNpD, wikidata: ~, participant: ["[[shelah-son-of-arphaxad]]"]}
+  Lifetime of Eber: {theographic_id: rec3cw1D7e1QItoGc, wikidata: ~, participant: ["[[eber-son-of-shelah]]"]}
+  Lifetime of Peleg: {theographic_id: recFXC4GpemMuhURF, wikidata: ~, participant: ["[[peleg]]"]}
+  Lifetime of Reu: {theographic_id: recZegzr6mX3DH8vc, wikidata: ~, participant: ["[[reu]]"]}
+  Lifetime of Serug: {theographic_id: recLx9SIvsFEIJgVo, wikidata: ~, participant: ["[[serug]]"]}
+  Lifetime of Nahor: {theographic_id: recIfpeMJFEOdSQhh, wikidata: ~, participant: ["[[nahor-son-of-serug]]"]}
+  Lifetime of Terah: {theographic_id: recB5Rg7JlgsMcPyq, wikidata: ~, participant: ["[[terah-son-of-nahor]]"]}
+  Lifetime of Abraham: {theographic_id: recfnatCOLEHFYeLB, wikidata: ~, participant: ["[[abraham]]"]}
+  Sojourn in Canaan and Egypt: {theographic_id: recc78JIsfuTy7cNu, wikidata: ~, participant: ["[[abraham]]", "[[sarah]]", "[[lot]]", "[[pharaoh-time-of-abraham]]"]}
 links:
   2:
     - Shinar: Shinar
