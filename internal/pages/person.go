@@ -40,7 +40,7 @@ func NewPerson(all *notes.Notes, file string) Person {
 		Father:       maybePersonLink(all, person, person.Father, linkToPerson),
 		Mother:       maybePersonLink(all, person, person.Mother, linkToPerson),
 		Spouses:      personLinks(all, person, person.Spouse, linkToPerson),
-		Siblings:     personLinks(all, person, all.Siblings(file), linkToPerson),
+		Siblings:     personLinks(all, person, all.Relations[file].Siblings, linkToPerson),
 		Children:     childLinks(all, file),
 		PlaceOfBirth: maybePersonLink(all, person, person.PlaceOfBirth, linkToPlace),
 		PlaceOfDeath: maybePersonLink(all, person, person.PlaceOfDeath, linkToPlace),

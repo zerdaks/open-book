@@ -7,6 +7,7 @@ import (
 
 	"github.com/zerdaks/open-book/internal/model"
 	"github.com/zerdaks/open-book/internal/notes"
+	"github.com/zerdaks/open-book/internal/relations"
 )
 
 func TestNewPlace(t *testing.T) {
@@ -44,6 +45,11 @@ func TestNewPlace(t *testing.T) {
 				{Number: "31", ID: "v31", Text: "to go to [[canaan-land|Canaan]]", Links: []model.Link{canaan}},
 			}}},
 		},
+		Relations: relations.Relations{"canaan-land": {
+			Places:   []model.Link{{Note: "hebron"}},
+			BornHere: []model.Link{{Note: "isaac"}},
+			DiedHere: []model.Link{{Note: "sarah"}},
+		}},
 	}
 
 	assert.Equal(t, Place{

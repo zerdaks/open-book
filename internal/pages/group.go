@@ -23,9 +23,9 @@ func NewGroup(all *notes.Notes, file string) Group {
 	return Group{
 		Name:       group.Aliases.Name(),
 		OtherNames: group.Aliases[1:],
-		Members:    links(all, all.Members(file), linkToPerson),
+		Members:    links(all, all.Relations[file].Members, linkToPerson),
 		PartOf:     maybeLink(all, group.PartOf, linkToGroup),
-		Subgroups:  links(all, all.Subgroups(file), linkToGroup),
+		Subgroups:  links(all, all.Relations[file].Subgroups, linkToGroup),
 		Events:     links(all, all.EventsOf(file), linkToEvent),
 		Periods:    links(all, all.PeriodsOf(file), linkToPeriod),
 		Mentions:   newMentions(all, file),
