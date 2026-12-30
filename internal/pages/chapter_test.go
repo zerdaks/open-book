@@ -7,6 +7,7 @@ import (
 
 	"github.com/zerdaks/open-book/internal/model"
 	"github.com/zerdaks/open-book/internal/notes"
+	"github.com/zerdaks/open-book/internal/relations"
 )
 
 func TestNewChapter(t *testing.T) {
@@ -27,6 +28,9 @@ func TestNewChapter(t *testing.T) {
 				{Number: "3", Text: "with [[lot|Lot]]."},
 			}}},
 		},
+		Relations: relations.Relations{Verses: map[string]map[string]relations.Verse{
+			"genesis-9": {"v2": {Events: []model.Link{{Note: "birth-of-lot"}}}},
+		}},
 	}
 
 	// Lot and Genesis 8 have no note.

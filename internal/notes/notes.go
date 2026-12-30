@@ -22,9 +22,6 @@ type Notes struct {
 	Borders  map[string]model.Border
 
 	Relations relations.Relations // set by the caller, since it is not in the vault
-
-	// Sorted the first time they are needed, so the notes must not change after that.
-	eventOrder, periodOrder []model.Link
 }
 
 // Load stops at the first bad note.

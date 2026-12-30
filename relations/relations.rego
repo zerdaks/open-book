@@ -1,10 +1,12 @@
 package relations
 
-# What docs/relations.json holds: each note's lists, and every event and period in order.
+# What docs/relations.json holds: each note's lists, every event and period in order, and
+# what stands beside each verse.
 file := {
 	"notes": notes,
 	"events": links(in_order.events),
 	"periods": links(in_order.periods),
+	"verses": verses,
 }
 
 notes[person].children := eldest(children) if some person, children in children_of

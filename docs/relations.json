@@ -586,5 +586,158 @@
     "[[lifetime-of-terah]]",
     "[[lifetime-of-abraham]]",
     "[[sojourn-in-canaan-and-egypt]]"
-  ]
+  ],
+  "verses": {
+    "genesis-11": {
+      "v1": {
+        "events": [
+          "[[tower-of-babel]]"
+        ]
+      },
+      "v10": {
+        "events": [
+          "[[birth-of-arphaxad]]"
+        ],
+        "periods": [
+          "[[lifetime-of-arphaxad]]"
+        ]
+      },
+      "v11": {
+        "events": [
+          "[[death-of-shem]]"
+        ],
+        "periods": [
+          "[[lifetime-of-shem]]"
+        ]
+      },
+      "v12": {
+        "events": [
+          "[[birth-of-shelah]]"
+        ],
+        "periods": [
+          "[[lifetime-of-shelah]]"
+        ]
+      },
+      "v13": {
+        "events": [
+          "[[death-of-arphaxad]]"
+        ]
+      },
+      "v14": {
+        "events": [
+          "[[birth-of-eber]]"
+        ],
+        "periods": [
+          "[[lifetime-of-eber]]"
+        ]
+      },
+      "v15": {
+        "events": [
+          "[[death-of-shelah]]"
+        ]
+      },
+      "v16": {
+        "events": [
+          "[[birth-of-peleg]]"
+        ],
+        "periods": [
+          "[[lifetime-of-peleg]]"
+        ]
+      },
+      "v17": {
+        "events": [
+          "[[death-of-eber]]"
+        ]
+      },
+      "v18": {
+        "events": [
+          "[[birth-of-reu]]"
+        ],
+        "periods": [
+          "[[lifetime-of-reu]]"
+        ]
+      },
+      "v19": {
+        "events": [
+          "[[death-of-peleg]]"
+        ]
+      },
+      "v20": {
+        "events": [
+          "[[birth-of-serug]]"
+        ],
+        "periods": [
+          "[[lifetime-of-serug]]"
+        ]
+      },
+      "v21": {
+        "events": [
+          "[[death-of-reu]]"
+        ]
+      },
+      "v22": {
+        "events": [
+          "[[birth-of-nahor]]"
+        ],
+        "periods": [
+          "[[lifetime-of-nahor]]"
+        ]
+      },
+      "v23": {
+        "events": [
+          "[[death-of-serug]]"
+        ]
+      },
+      "v24": {
+        "events": [
+          "[[birth-of-terah]]"
+        ],
+        "periods": [
+          "[[lifetime-of-terah]]"
+        ]
+      },
+      "v25": {
+        "events": [
+          "[[death-of-nahor]]"
+        ]
+      },
+      "v26": {
+        "events": [
+          "[[birth-of-abraham]]"
+        ],
+        "periods": [
+          "[[lifetime-of-abraham]]"
+        ]
+      },
+      "v31": {
+        "events": [
+          "[[abraham-enters-canaan]]"
+        ],
+        "periods": [
+          "[[sojourn-in-canaan-and-egypt]]"
+        ]
+      },
+      "v32": {
+        "events": [
+          "[[death-of-terah]]"
+        ]
+      }
+    },
+    "genesis-12": {
+      "v1": {
+        "events": [
+          "[[abraham-enters-canaan]]",
+          "[[abrahamic-covenant]]"
+        ],
+        "periods": [
+          "[[sojourn-in-canaan-and-egypt]]"
+        ]
+      },
+      "v10": {
+        "events": [
+          "[[abraham-goes-to-egypt]]"
+        ]
+      }
+    }
+  }
 }
