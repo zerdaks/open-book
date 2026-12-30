@@ -81,8 +81,9 @@ flowchart TD
 
 - Single-file validation checks what a file must always have, such as an ID, and that its
   fields agree, such as a birth before a death.
-- Cross-file validation checks a file against the others, such as an event's location
-  against what the sources give.
-
-To leave out something the sources give, the agent lists the field in `leave_out`. That
-never allows a link that no source gives.
+- Cross-file validation checks a file against the others, such as the links in the
+  decisions, like an event's location, against what the sources give:
+  - A link the sources give must be there, unless its field is in `leave_out`.
+  - A link that TIPNR marks with `?` must also be in `uncertain`, where the agent can list
+    others it doubts.
+  - A link that no source gives is never allowed.
