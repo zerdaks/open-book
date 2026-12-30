@@ -1,6 +1,8 @@
 package checks
 
-# Every person and place the sources find in a verse must be linked or skipped there.
+# Every person, group and place the sources find in a verse must be linked or skipped there.
+# This can't tell if only one of a land and its people is linked, since TIPNR gives both the
+# same ID, as with Egypt and the Egyptians in Genesis 12:14.
 #
 # Wrong, since the sources also find Lot in Genesis 11:27:
 #
