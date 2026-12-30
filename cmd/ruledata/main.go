@@ -1,13 +1,12 @@
-// Command ruledata prints one YAML document with everything the rules in rules check. It
-// puts the first YAML document of each file, which in a note is its front matter, under the
-// file's path without the extension, split at "/" and ".". So
-// internal/model/place.schema.yaml is data.internal.model.place.schema in a rule.
+// Command ruledata prints the data that OPA reads, as one YAML document: the briefs, the
+// decisions, the field mappings, the schemas and the notes' front matter. Each file's data is
+// under its path, so internal/model/place.schema.yaml is data.internal.model.place.schema.
 //
 // Usage:
 //
 //	ruledata
 //
-// It exits 1 if it finds a problem, cannot read a file or is given arguments.
+// It exits 1 if it cannot read a file or is given arguments.
 package main
 
 import (
