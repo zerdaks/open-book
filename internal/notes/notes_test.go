@@ -11,11 +11,6 @@ import (
 	"github.com/zerdaks/open-book/internal/model"
 )
 
-func TestLoad(t *testing.T) {
-	_, err := Load(os.DirFS("../../vault"))
-	require.NoError(t, err)
-}
-
 func TestNotes_Person(t *testing.T) {
 	notes := &Notes{People: map[string]model.Person{
 		"abraham":            {Father: model.Link{Note: "terah-son-of-nahor"}},

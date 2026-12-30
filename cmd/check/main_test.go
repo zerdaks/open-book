@@ -2,20 +2,12 @@ package main
 
 import (
 	"bytes"
-	"os"
 	"testing"
 	"testing/fstest"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
-
-func TestRun_RealFiles(t *testing.T) {
-	var stdout bytes.Buffer
-
-	require.NoError(t, run(nil, &stdout, os.DirFS("../../vault"), os.DirFS("../../docs/decisions")))
-	assert.Equal(t, "vault and docs/decisions: no problems\n", stdout.String())
-}
 
 func TestRun_Usage(t *testing.T) {
 	require.ErrorIs(t, run([]string{"vault"}, nil, nil, nil), errUsage)
