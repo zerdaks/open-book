@@ -29,6 +29,7 @@ type Note struct {
 	Periods    []model.Link `json:"periods"`
 	Parts      []model.Link `json:"parts"`
 	FollowedBy []model.Link `json:"followed_by"`
+	Mentions   []model.Link `json:"mentions"` // the verses that name it
 }
 
 // Verse holds what stands beside a verse.

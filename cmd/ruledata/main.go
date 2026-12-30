@@ -1,6 +1,8 @@
 // Command ruledata prints the data that OPA reads, as one YAML document: the briefs, the
-// decisions, the field mappings, the schemas and the notes' front matter. Each file's data is
-// under its path, so internal/model/place.schema.yaml is data.internal.model.place.schema.
+// decisions, the field mappings, the schemas, the notes' front matter and the chapters' whole
+// text. Each file's data is under its path, so internal/model/place.schema.yaml is
+// data.internal.model.place.schema, and vault/bible/genesis/genesis-11.md is
+// data.vault.bible.genesis["genesis-11"].
 //
 // Usage:
 //
@@ -30,6 +32,7 @@ var patterns = []string{
 	"internal/write/mappings/*.yaml",
 	"internal/model/*.yaml",
 	"vault/*/*.md",
+	"vault/bible/*/*.md",
 }
 
 func main() {
@@ -74,12 +77,17 @@ func run(args []string, stdout io.Writer, folder fs.FS) error {
 	return nil
 }
 
-// load reads only the first YAML document, since a note's text after it is not YAML. It
-// returns nil for an empty file, such as the decisions on a chapter that names nobody.
+// load returns a chapter's whole text, since its verses are not YAML. From any other file, it
+// reads only the first YAML document, since a note's text after it is not YAML. It returns nil
+// for an empty file, such as the decisions on a chapter that names nobody.
 func load(folder fs.FS, file string) (any, error) {
 	data, err := fs.ReadFile(folder, file)
 	if err != nil {
 		return nil, fmt.Errorf("read: %w", err)
+	}
+
+	if strings.HasPrefix(file, "vault/bible/") {
+		return string(data), nil
 	}
 
 	var document any

@@ -18,7 +18,7 @@ func TestRun(t *testing.T) {
 		"internal/write/mappings/event.yaml":   {Data: []byte("location: [a]\n")},
 		"internal/model/place.schema.yaml":     {Data: []byte("type: object\n")},
 		"vault/places/ur-city.md":              {Data: []byte("---\naliases: [Ur (city)]\n---\n\n1 \"Come: [[ur-city|Ur]] {*@ ^v1\n")},
-		"vault/bible/genesis/genesis-11.md":    {Data: []byte("---\naliases: [Genesis 11]\n---\n")},
+		"vault/bible/genesis/genesis-11.md":    {Data: []byte("---\naliases: [Genesis 11]\n---\n\n1 The \"[[ur-city|Ur]]: {*@ ^v1\n")},
 		"docs/chapters.md":                     {Data: []byte("# Chapters\n")},
 		"internal/source/inconsistencies.yaml": {Data: []byte("names: []\n")},
 	}))
@@ -43,6 +43,14 @@ internal:
                 location:
                     - a
 vault:
+    bible:
+        genesis:
+            genesis-11: |
+                ---
+                aliases: [Genesis 11]
+                ---
+
+                1 The "[[ur-city|Ur]]: {*@ ^v1
     places:
         ur-city:
             aliases:

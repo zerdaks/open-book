@@ -15,7 +15,7 @@ func TestLoad(t *testing.T) {
 		"abraham": {"siblings": ["[[sarah]]"], "events": ["[[birth-of-abraham]]"], "periods": ["[[lifetime-of-abraham]]"]},
 		"ur-city": {"born_here": ["[[abraham]]"], "died_here": ["[[haran]]"]},
 		"canaan-land": {"places": ["[[hebron]]"], "borders": ["[[canaan-genesis-10]]"]},
-		"hebrews": {"members": ["[[isaac]]"], "subgroups": ["[[levites]]"]},
+		"hebrews": {"members": ["[[isaac]]"], "subgroups": ["[[levites]]"], "mentions": ["[[genesis-14#^v13]]"]},
 		"exodus": {"parts": ["[[plagues]]"], "followed_by": ["[[conquest]]"]}
 	}, "events": ["[[birth-of-abraham]]", "[[exodus]]"], "periods": ["[[lifetime-of-abraham]]"], "verses": {
 		"genesis-11": {"v26": {"events": ["[[birth-of-abraham]]"], "periods": ["[[lifetime-of-abraham]]"]}}
@@ -33,8 +33,12 @@ func TestLoad(t *testing.T) {
 		},
 		"ur-city":     {BornHere: []model.Link{{Note: "abraham"}}, DiedHere: []model.Link{{Note: "haran"}}},
 		"canaan-land": {Places: []model.Link{{Note: "hebron"}}, Borders: []model.Link{{Note: "canaan-genesis-10"}}},
-		"hebrews":     {Members: []model.Link{{Note: "isaac"}}, Subgroups: []model.Link{{Note: "levites"}}},
-		"exodus":      {Parts: []model.Link{{Note: "plagues"}}, FollowedBy: []model.Link{{Note: "conquest"}}},
+		"hebrews": {
+			Members:   []model.Link{{Note: "isaac"}},
+			Subgroups: []model.Link{{Note: "levites"}},
+			Mentions:  []model.Link{{Note: "genesis-14", Verse: "v13"}},
+		},
+		"exodus": {Parts: []model.Link{{Note: "plagues"}}, FollowedBy: []model.Link{{Note: "conquest"}}},
 	}, Events: []model.Link{{Note: "birth-of-abraham"}, {Note: "exodus"}}, Periods: []model.Link{{Note: "lifetime-of-abraham"}}, Verses: map[string]map[string]Verse{
 		"genesis-11": {"v26": {Events: []model.Link{{Note: "birth-of-abraham"}}, Periods: []model.Link{{Note: "lifetime-of-abraham"}}}},
 	}}, relations)
