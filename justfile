@@ -97,6 +97,12 @@ check:
     go run ./cmd/check
     just eval-rules 'data.checks.problem[_]'
 
+# Look up the Wikidata IDs in one chapter's decisions, such as genesis-12, to check that each is for the right thing
+[group('vault')]
+wikidata chapter:
+    echo "{{RED}}{{BOLD}}Looking up the Wikidata IDs of {{chapter}}...{{RESET}}"
+    go run ./cmd/wikidata {{chapter}}
+
 # Print what a query finds in the rules, and fail if it finds anything
 [group('vault')]
 [private]

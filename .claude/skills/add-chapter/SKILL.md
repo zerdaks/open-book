@@ -13,7 +13,8 @@ Write only to `docs/decisions/` and `docs/chapters.md`.
    stop.
 2. Write `docs/decisions/$ARGUMENTS.yaml`, following
    `internal/decision/decisions.schema.yaml`.
-3. Run `just check` until it finds no problem.
+3. Run `just check` until it finds no problem, then `just wikidata $ARGUMENTS`. Fix any ID
+   that isn't found or is for something else.
 4. Log each decision that needed judgement in `docs/chapters.md`, with the reason or any
    doubts.
 5. Show the new lines.
