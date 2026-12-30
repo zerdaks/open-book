@@ -7,6 +7,13 @@ notes[person].siblings := eldest({note_of(link) | some link in note.sibling}) if
 	note.sibling
 }
 
+notes[person].ancestors := [sprintf("[[%s]]", [name]) | some name in array.reverse(line)] if {
+	some person in object.keys(data.vault.people)
+	some path in graph.reachable_paths(parent, {person})
+	line := array.slice(path, 1, count(path)) # without the person
+	line != []
+}
+
 notes[place].born_here := eldest(people) if some place, people in linked.people.place_of_birth
 
 notes[place].died_here := eldest(people) if some place, people in linked.people.place_of_death
@@ -31,6 +38,21 @@ notes[period].followed_by := earliest("periods", periods) if some period, period
 children_of[person] contains child if some child in linked.people.father[person]
 
 children_of[person] contains child if some child in linked.people.mother[person]
+
+# Each person's father, or their mother if they have no father. Someone with neither, or with
+# no note yet, needs an empty entry, or OPA's walk leaves them out.
+parent[person] := [note_of(note.father)] if some person, note in data.vault.people
+
+parent[person] := [note_of(note.mother)] if {
+	some person, note in data.vault.people
+	not note.father
+}
+
+parent[person] := [] if {
+	some person in (object.keys(data.vault.people) | object.keys(children_of))
+	not data.vault.people[person].father
+	not data.vault.people[person].mother
+}
 
 # The events that a person or group took part in, that happened at a place, or that belong to
 # a period.

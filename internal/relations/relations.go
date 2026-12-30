@@ -14,6 +14,7 @@ type Relations map[string]Note
 type Note struct {
 	Children   []model.Link `json:"children"`
 	Siblings   []model.Link `json:"siblings"`
+	Ancestors  []model.Link `json:"ancestors"`
 	BornHere   []model.Link `json:"born_here"`
 	DiedHere   []model.Link `json:"died_here"`
 	Places     []model.Link `json:"places"`

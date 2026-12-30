@@ -25,15 +25,18 @@ func TestFamilyTree(t *testing.T) {
 		"eber":    {Father: link("shelah")},
 	}, Relations: relations.Relations{
 		"nahor":           {Children: []model.Link{link("terah")}},
-		"terah":           {Children: []model.Link{link("abraham"), link("sarah")}},
+		"terah":           {Children: []model.Link{link("abraham"), link("sarah")}, Ancestors: []model.Link{link("nahor")}},
 		"abraham":         {Children: []model.Link{link("isaac")}},
 		"sarah":           {Children: []model.Link{link("isaac")}},
 		"isaac":           {Children: []model.Link{link("jacob")}},
+		"jacob":           {Ancestors: []model.Link{link("nahor"), link("terah"), link("abraham"), link("isaac")}},
 		"daughter-of-lot": {Children: []model.Link{link("moab")}},
 		"moab":            {Children: []model.Link{link("ruth")}},
+		"ruth":            {Ancestors: []model.Link{link("daughter-of-lot"), link("moab")}},
 		"cainan":          {Children: []model.Link{link("shelah")}},
 		"melka":           {Children: []model.Link{link("shelah")}},
 		"shelah":          {Children: []model.Link{link("eber")}},
+		"eber":            {Ancestors: []model.Link{link("cainan"), link("shelah")}},
 	}}
 
 	assert.Equal(t, FamilyTree{

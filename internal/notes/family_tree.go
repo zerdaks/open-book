@@ -1,7 +1,6 @@
 package notes
 
 import (
-	"cmp"
 	"slices"
 
 	"github.com/zerdaks/open-book/internal/model"
@@ -22,7 +21,6 @@ type Descendant struct {
 	Children []Descendant
 }
 
-// FamilyTree never finishes if someone is their own ancestor.
 func (n *Notes) FamilyTree(person string) FamilyTree {
 	return FamilyTree{
 		Ancestors:   n.lineOfAncestors(person),
@@ -30,17 +28,13 @@ func (n *Notes) FamilyTree(person string) FamilyTree {
 	}
 }
 
-// lineOfAncestors goes through each father, or the mother if there is none.
+// lineOfAncestors goes back from the person, since each child's note says if the parent is
+// uncertain.
 func (n *Notes) lineOfAncestors(person string) []Ancestor {
 	var line []Ancestor
 
 	child := n.People[person]
-	for {
-		parent := cmp.Or(child.Father, child.Mother)
-		if parent.Note == "" {
-			break
-		}
-
+	for _, parent := range slices.Backward(n.Relations[person].Ancestors) {
 		line = append(line, Ancestor{Person: parent, Uncertain: child.IsUncertain(parent)})
 		child = n.People[parent.Note]
 	}

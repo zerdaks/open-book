@@ -1,5 +1,15 @@
 {
   "abraham": {
+    "ancestors": [
+      "[[cainan-son-of-arphaxad]]",
+      "[[shelah-son-of-arphaxad]]",
+      "[[eber-son-of-shelah]]",
+      "[[peleg]]",
+      "[[reu]]",
+      "[[serug]]",
+      "[[nahor-son-of-serug]]",
+      "[[terah-son-of-nahor]]"
+    ],
     "events": [
       "[[birth-of-abraham]]",
       "[[abraham-enters-canaan]]",
@@ -27,6 +37,10 @@
     ]
   },
   "arphaxad": {
+    "ancestors": [
+      "[[noah-son-of-lamech]]",
+      "[[shem]]"
+    ],
     "events": [
       "[[birth-of-arphaxad]]",
       "[[birth-of-shelah]]",
@@ -128,6 +142,10 @@
     ]
   },
   "eber-son-of-shelah": {
+    "ancestors": [
+      "[[cainan-son-of-arphaxad]]",
+      "[[shelah-son-of-arphaxad]]"
+    ],
     "children": [
       "[[peleg]]"
     ],
@@ -155,6 +173,16 @@
     ]
   },
   "haran-son-of-terah": {
+    "ancestors": [
+      "[[cainan-son-of-arphaxad]]",
+      "[[shelah-son-of-arphaxad]]",
+      "[[eber-son-of-shelah]]",
+      "[[peleg]]",
+      "[[reu]]",
+      "[[serug]]",
+      "[[nahor-son-of-serug]]",
+      "[[terah-son-of-nahor]]"
+    ],
     "children": [
       "[[iscah]]",
       "[[lot]]",
@@ -167,6 +195,17 @@
     ]
   },
   "iscah": {
+    "ancestors": [
+      "[[cainan-son-of-arphaxad]]",
+      "[[shelah-son-of-arphaxad]]",
+      "[[eber-son-of-shelah]]",
+      "[[peleg]]",
+      "[[reu]]",
+      "[[serug]]",
+      "[[nahor-son-of-serug]]",
+      "[[terah-son-of-nahor]]",
+      "[[haran-son-of-terah]]"
+    ],
     "siblings": [
       "[[lot]]",
       "[[milcah-daughter-of-haran]]"
@@ -231,6 +270,17 @@
     ]
   },
   "lot": {
+    "ancestors": [
+      "[[cainan-son-of-arphaxad]]",
+      "[[shelah-son-of-arphaxad]]",
+      "[[eber-son-of-shelah]]",
+      "[[peleg]]",
+      "[[reu]]",
+      "[[serug]]",
+      "[[nahor-son-of-serug]]",
+      "[[terah-son-of-nahor]]",
+      "[[haran-son-of-terah]]"
+    ],
     "events": [
       "[[abraham-enters-canaan]]"
     ],
@@ -243,6 +293,17 @@
     ]
   },
   "milcah-daughter-of-haran": {
+    "ancestors": [
+      "[[cainan-son-of-arphaxad]]",
+      "[[shelah-son-of-arphaxad]]",
+      "[[eber-son-of-shelah]]",
+      "[[peleg]]",
+      "[[reu]]",
+      "[[serug]]",
+      "[[nahor-son-of-serug]]",
+      "[[terah-son-of-nahor]]",
+      "[[haran-son-of-terah]]"
+    ],
     "siblings": [
       "[[iscah]]",
       "[[lot]]"
@@ -254,6 +315,14 @@
     ]
   },
   "nahor-son-of-serug": {
+    "ancestors": [
+      "[[cainan-son-of-arphaxad]]",
+      "[[shelah-son-of-arphaxad]]",
+      "[[eber-son-of-shelah]]",
+      "[[peleg]]",
+      "[[reu]]",
+      "[[serug]]"
+    ],
     "children": [
       "[[terah-son-of-nahor]]"
     ],
@@ -267,6 +336,16 @@
     ]
   },
   "nahor-son-of-terah": {
+    "ancestors": [
+      "[[cainan-son-of-arphaxad]]",
+      "[[shelah-son-of-arphaxad]]",
+      "[[eber-son-of-shelah]]",
+      "[[peleg]]",
+      "[[reu]]",
+      "[[serug]]",
+      "[[nahor-son-of-serug]]",
+      "[[terah-son-of-nahor]]"
+    ],
     "siblings": [
       "[[abraham]]",
       "[[sarah]]",
@@ -289,6 +368,11 @@
     ]
   },
   "peleg": {
+    "ancestors": [
+      "[[cainan-son-of-arphaxad]]",
+      "[[shelah-son-of-arphaxad]]",
+      "[[eber-son-of-shelah]]"
+    ],
     "children": [
       "[[reu]]"
     ],
@@ -313,6 +397,12 @@
     ]
   },
   "reu": {
+    "ancestors": [
+      "[[cainan-son-of-arphaxad]]",
+      "[[shelah-son-of-arphaxad]]",
+      "[[eber-son-of-shelah]]",
+      "[[peleg]]"
+    ],
     "children": [
       "[[serug]]"
     ],
@@ -326,6 +416,16 @@
     ]
   },
   "sarah": {
+    "ancestors": [
+      "[[cainan-son-of-arphaxad]]",
+      "[[shelah-son-of-arphaxad]]",
+      "[[eber-son-of-shelah]]",
+      "[[peleg]]",
+      "[[reu]]",
+      "[[serug]]",
+      "[[nahor-son-of-serug]]",
+      "[[terah-son-of-nahor]]"
+    ],
     "events": [
       "[[abraham-enters-canaan]]",
       "[[abraham-goes-to-egypt]]"
@@ -340,6 +440,13 @@
     ]
   },
   "serug": {
+    "ancestors": [
+      "[[cainan-son-of-arphaxad]]",
+      "[[shelah-son-of-arphaxad]]",
+      "[[eber-son-of-shelah]]",
+      "[[peleg]]",
+      "[[reu]]"
+    ],
     "children": [
       "[[nahor-son-of-serug]]"
     ],
@@ -358,6 +465,9 @@
     ]
   },
   "shelah-son-of-arphaxad": {
+    "ancestors": [
+      "[[cainan-son-of-arphaxad]]"
+    ],
     "children": [
       "[[eber-son-of-shelah]]"
     ],
@@ -371,6 +481,9 @@
     ]
   },
   "shem": {
+    "ancestors": [
+      "[[noah-son-of-lamech]]"
+    ],
     "children": [
       "[[arphaxad]]"
     ],
@@ -393,6 +506,15 @@
     ]
   },
   "terah-son-of-nahor": {
+    "ancestors": [
+      "[[cainan-son-of-arphaxad]]",
+      "[[shelah-son-of-arphaxad]]",
+      "[[eber-son-of-shelah]]",
+      "[[peleg]]",
+      "[[reu]]",
+      "[[serug]]",
+      "[[nahor-son-of-serug]]"
+    ],
     "children": [
       "[[abraham]]",
       "[[sarah]]",
