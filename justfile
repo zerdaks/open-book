@@ -47,6 +47,8 @@ test:
     just eval-rules 'data.checks_test.failed[_]'
     echo "{{RED}}{{BOLD}}Running relation tests...{{RESET}}"
     opa test relations
+    echo "{{RED}}{{BOLD}}Checking docs/relations.json against the notes...{{RESET}}"
+    just eval-relations | diff docs/relations.json - || { echo "docs/relations.json is out of date: run just relations"; exit 1; }
 
 # Lint, type-check and check formatting
 [group('dev')]
@@ -96,9 +98,15 @@ write:
 [group('vault')]
 relations:
     echo "{{RED}}{{BOLD}}Working out the relations...{{RESET}}"
+    just eval-relations > docs/relations.json
+
+# Print what the notes don't say themselves, such as a person's children
+[group('vault')]
+[private]
+eval-relations:
     mkdir -p tmp
     go run ./cmd/ruledata > tmp/ruledata.yaml
-    opa eval --format pretty --data relations --data tmp/ruledata.yaml data.relations.notes > docs/relations.json
+    opa eval --format pretty --data relations --data tmp/ruledata.yaml data.relations.notes
 
 # Check the vault, the decisions and the field mappings
 [group('vault')]
