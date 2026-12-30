@@ -14,11 +14,11 @@ func TestEvent(t *testing.T) {
 		"Tower of Babel": {
 			TheographicID: OneOrMore{"recy4o2BxavybTuX6"},
 			Wikidata:      "Q41213",
-			PartOf:        "[[primeval-history]]",
-			Participant:   []string{"[[noah]]", "[[shem]]"},
-			Location:      []string{"[[babylon]]", "[[shinar]]"},
-			TimePeriod:    "[[lifetime-of-shem]]",
-			Follows:       "[[flood]]",
+			PartOf:        "[[primeval-history|Primeval history]]",
+			Participant:   []string{"[[noah|Noah]]", "[[shem|Shem]]"},
+			Location:      []string{"[[babylon|Babylon]]", "[[shinar|Shinar]]"},
+			TimePeriod:    "[[lifetime-of-shem|Lifetime of Shem]]",
+			Follows:       "[[flood|Flood]]",
 			LeaveOut:      []string{"follows"},
 		},
 		"Covenant of the pieces": {

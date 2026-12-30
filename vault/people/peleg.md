@@ -3,9 +3,9 @@ aliases:
   - Peleg
   - Phalec
 instance_of: person
-father: "[[eber-son-of-shelah]]"
+father: "[[eber-son-of-shelah|Eber (son of Shelah)]]"
 sibling:
-  - "[[joktan]]"
+  - "[[joktan|Joktan]]"
 date_of_birth: -2247
 date_of_death: -2008
 verse_count: 8

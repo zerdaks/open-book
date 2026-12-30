@@ -3,10 +3,10 @@ aliases:
   - Birth of Reu
 instance_of: event
 participant:
-  - "[[reu]]"
-  - "[[peleg]]"
-time_period: "[[lifetime-of-reu]]"
-follows: "[[birth-of-peleg]]"
+  - "[[reu|Reu]]"
+  - "[[peleg|Peleg]]"
+time_period: "[[lifetime-of-reu|Lifetime of Reu]]"
+follows: "[[birth-of-peleg|Birth of Peleg]]"
 verses:
   - "[[genesis-11#^v18|Genesis 11:18]]"
 point_in_time: -2217

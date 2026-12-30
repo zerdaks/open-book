@@ -3,116 +3,116 @@ people:
     theographic_id: reccdFYIq50NyxNej
     tipnr_id: Abraham@Gen.11.26-1Pe
     wikidata: Q9181
-    father: "[[terah-son-of-nahor]]"
-    spouse: ["[[hagar]]", "[[keturah]]", "[[sarah]]"]
-    sibling: ["[[haran-son-of-terah]]", "[[nahor-son-of-terah]]", "[[sarah]]"]
-    place_of_birth: "[[ur-city]]"
+    father: "[[terah-son-of-nahor|Terah (son of Nahor)]]"
+    spouse: ["[[hagar|Hagar]]", "[[keturah|Keturah]]", "[[sarah|Sarah]]"]
+    sibling: ["[[haran-son-of-terah|Haran (son of Terah)]]", "[[nahor-son-of-terah|Nahor (son of Terah)]]", "[[sarah|Sarah]]"]
+    place_of_birth: "[[ur-city|Ur (city)]]"
   Arphaxad:
     theographic_id: recDncefA67SnXVsu
     tipnr_id: Arpachshad@Gen.10.22-Luk
     wikidata: Q457520
-    father: "[[shem]]"
-    sibling: ["[[aram-son-of-shem]]", "[[asshur]]", "[[elam-son-of-shem]]", "[[lud]]"]
+    father: "[[shem|Shem]]"
+    sibling: ["[[aram-son-of-shem|Aram (son of Shem)]]", "[[asshur|Asshur]]", "[[elam-son-of-shem|Elam (son of Shem)]]", "[[lud|Lud]]"]
   Eber (son of Shelah):
     theographic_id: recRO35quNb37mHVy
     tipnr_id: Eber@Gen.10.21-Luk
     wikidata: Q502282
-    father: "[[shelah-son-of-arphaxad]]"
+    father: "[[shelah-son-of-arphaxad|Shelah (son of Arphaxad)]]"
   Haran (son of Terah):
     theographic_id: recAZ1svRqs8DDACR
     tipnr_id: Haran@Gen.11.26-
     wikidata: Q1199156
-    father: "[[terah-son-of-nahor]]"
-    sibling: ["[[abraham]]", "[[nahor-son-of-terah]]", "[[sarah]]"]
-    place_of_birth: "[[ur-city]]"
-    place_of_death: "[[ur-city]]"
+    father: "[[terah-son-of-nahor|Terah (son of Nahor)]]"
+    sibling: ["[[abraham|Abraham]]", "[[nahor-son-of-terah|Nahor (son of Terah)]]", "[[sarah|Sarah]]"]
+    place_of_birth: "[[ur-city|Ur (city)]]"
+    place_of_death: "[[ur-city|Ur (city)]]"
   Iscah:
     theographic_id: recTm23wkG8napV5L
     tipnr_id: Iscah@Gen.11.29
     wikidata: Q6079192
-    father: "[[haran-son-of-terah]]"
-    sibling: ["[[lot]]", "[[milcah-daughter-of-haran]]"]
+    father: "[[haran-son-of-terah|Haran (son of Terah)]]"
+    sibling: ["[[lot|Lot]]", "[[milcah-daughter-of-haran|Milcah (daughter of Haran)]]"]
   Lot:
     theographic_id: recH5aFqTzpwfDSRi
     tipnr_id: Lot@Gen.11.27-2Pe
     wikidata: Q40574
-    father: "[[haran-son-of-terah]]"
-    sibling: ["[[iscah]]", "[[milcah-daughter-of-haran]]"]
+    father: "[[haran-son-of-terah|Haran (son of Terah)]]"
+    sibling: ["[[iscah|Iscah]]", "[[milcah-daughter-of-haran|Milcah (daughter of Haran)]]"]
     leave_out: [spouse] # TIPNR lists an unnamed wife, and his daughters as partners
   Milcah (daughter of Haran):
     theographic_id: recu1NkHTdTZhdbo7
     tipnr_id: Milcah@Gen.11.29-
     wikidata: Q1752707
-    father: "[[haran-son-of-terah]]"
-    spouse: ["[[nahor-son-of-terah]]"]
-    sibling: ["[[iscah]]", "[[lot]]"]
+    father: "[[haran-son-of-terah|Haran (son of Terah)]]"
+    spouse: ["[[nahor-son-of-terah|Nahor (son of Terah)]]"]
+    sibling: ["[[iscah|Iscah]]", "[[lot|Lot]]"]
   Nahor (son of Serug):
     theographic_id: recyVuQvM4Ue7gOd4
     tipnr_id: Nahor@Gen.11.22-Luk
     wikidata: Q888890
-    father: "[[serug]]"
+    father: "[[serug|Serug]]"
   Nahor (son of Terah):
     theographic_id: reco9eltuMG5wxarS
     tipnr_id: Nahor@Gen.11.26-
     wikidata: Q6323112
-    father: "[[terah-son-of-nahor]]"
-    spouse: ["[[milcah-daughter-of-haran]]", "[[reumah]]"]
-    sibling: ["[[abraham]]", "[[haran-son-of-terah]]", "[[sarah]]"]
-    place_of_birth: "[[ur-city]]"
+    father: "[[terah-son-of-nahor|Terah (son of Nahor)]]"
+    spouse: ["[[milcah-daughter-of-haran|Milcah (daughter of Haran)]]", "[[reumah|Reumah]]"]
+    sibling: ["[[abraham|Abraham]]", "[[haran-son-of-terah|Haran (son of Terah)]]", "[[sarah|Sarah]]"]
+    place_of_birth: "[[ur-city|Ur (city)]]"
   Peleg:
     theographic_id: recIkDyjqErbTqdt0
     tipnr_id: Peleg@Gen.10.25-Luk
     wikidata: Q1648259
-    father: "[[eber-son-of-shelah]]"
-    sibling: ["[[joktan]]"]
+    father: "[[eber-son-of-shelah|Eber (son of Shelah)]]"
+    sibling: ["[[joktan|Joktan]]"]
   Reu:
     theographic_id: recmCYRmiSdCy63Fc
     tipnr_id: Reu@Gen.11.18-Luk
     wikidata: Q2040793
-    father: "[[peleg]]"
+    father: "[[peleg|Peleg]]"
   Sarah:
     theographic_id: rechda7WMDuW1jBTq
     tipnr_id: Sarah@Gen.11.29-1Pe
     wikidata: Q194808
-    father: "[[terah-son-of-nahor]]"
-    spouse: ["[[abraham]]"]
-    sibling: ["[[haran-son-of-terah]]", "[[nahor-son-of-terah]]", "[[abraham]]"]
+    father: "[[terah-son-of-nahor|Terah (son of Nahor)]]"
+    spouse: ["[[abraham|Abraham]]"]
+    sibling: ["[[haran-son-of-terah|Haran (son of Terah)]]", "[[nahor-son-of-terah|Nahor (son of Terah)]]", "[[abraham|Abraham]]"]
   Serug:
     theographic_id: rec5I7GZ9sLwh0hI2
     tipnr_id: Serug@Gen.11.20-Luk
     wikidata: Q1161313
-    father: "[[reu]]"
+    father: "[[reu|Reu]]"
   Shelah (son of Arphaxad):
     theographic_id: recMoCCDPVw5IzYq8
     tipnr_id: Shelah@Gen.10.24-Luk
     wikidata: Q1827950
-    father: "[[cainan-son-of-arphaxad]]"
-    uncertain: ["[[cainan-son-of-arphaxad]]"] # Genesis 11:12 gives Arphaxad
+    father: "[[cainan-son-of-arphaxad|Cainan (son of Arphaxad)]]"
+    uncertain: ["[[cainan-son-of-arphaxad|Cainan (son of Arphaxad)]]"] # Genesis 11:12 gives Arphaxad
   Shem:
     theographic_id: recOCbR2kuXoxyvkq
     tipnr_id: Shem@Gen.5.32-Luk
     wikidata: Q200902
-    father: "[[noah-son-of-lamech]]"
-    mother: "[[naamah-daughter-of-lamech]]"
-    sibling: ["[[japheth]]", "[[ham-son-of-noah]]"]
-    uncertain: ["[[naamah-daughter-of-lamech]]"] # TIPNR marks her with ?
+    father: "[[noah-son-of-lamech|Noah (son of Lamech)]]"
+    mother: "[[naamah-daughter-of-lamech|Naamah (daughter of Lamech)]]"
+    sibling: ["[[japheth|Japheth]]", "[[ham-son-of-noah|Ham (son of Noah)]]"]
+    uncertain: ["[[naamah-daughter-of-lamech|Naamah (daughter of Lamech)]]"] # TIPNR marks her with ?
   Terah (son of Nahor):
     theographic_id: recXBYSWubfkpqNQm
     tipnr_id: Terah@Gen.11.24-Luk
     wikidata: Q586541
-    father: "[[nahor-son-of-serug]]"
-    place_of_death: "[[haran-city]]"
+    father: "[[nahor-son-of-serug|Nahor (son of Serug)]]"
+    place_of_death: "[[haran-city|Haran (city)]]"
   # Not in this chapter, but named by its people's records.
   Aram (son of Shem):
     theographic_id: recT8u51EoS9dm05Q
     tipnr_id: Aram@Gen.10.22-1Ch
     wikidata: Q625667
-    sibling: ["[[arphaxad]]"]
+    sibling: ["[[arphaxad|Arphaxad]]"]
   Asshur:
     theographic_id: recSlH57E2nlC5aif
     tipnr_id: Asshur@Gen.10.22-1Ch
     wikidata: Q2426606
-    sibling: ["[[arphaxad]]"]
+    sibling: ["[[arphaxad|Arphaxad]]"]
   Cainan (son of Arphaxad):
     theographic_id: recxe1obdXUDGPcZT
     tipnr_id: Cainan@Luk.3.36
@@ -121,37 +121,37 @@ people:
     theographic_id: recwvoWxx6OGXX1eK
     tipnr_id: Elam@Gen.10.22-1Ch
     wikidata: Q1147704
-    sibling: ["[[arphaxad]]"]
+    sibling: ["[[arphaxad|Arphaxad]]"]
   Hagar:
     theographic_id: recL1zd3NT68owBAG
     tipnr_id: Hagar@Gen.16.1-Gal
     wikidata: Q214617
-    spouse: ["[[abraham]]"]
+    spouse: ["[[abraham|Abraham]]"]
   Ham (son of Noah):
     theographic_id: recN6jpLG2OGhtemf
     tipnr_id: Ham@Gen.5.32-1Ch
     wikidata: Q229702
-    sibling: ["[[shem]]"]
+    sibling: ["[[shem|Shem]]"]
   Japheth:
     theographic_id: recya4tTkl2NXT35H
     tipnr_id: Japheth@Gen.5.32-1Ch
     wikidata: Q200637
-    sibling: ["[[shem]]"]
+    sibling: ["[[shem|Shem]]"]
   Joktan:
     theographic_id: recASuQRC4jxc1Zmv
     tipnr_id: Joktan@Gen.10.25-1Ch
     wikidata: Q1553059
-    sibling: ["[[peleg]]"]
+    sibling: ["[[peleg|Peleg]]"]
   Keturah:
     theographic_id: recr0xWgepJBPsiGH
     tipnr_id: Keturah@Gen.25.1-1Ch
     wikidata: Q908531
-    spouse: ["[[abraham]]"]
+    spouse: ["[[abraham|Abraham]]"]
   Lud:
     theographic_id: recFF4kBvfcodp6aG
     tipnr_id: Lud@Gen.10.22-Ezk
     wikidata: Q1815870
-    sibling: ["[[arphaxad]]"]
+    sibling: ["[[arphaxad|Arphaxad]]"]
   Naamah (daughter of Lamech):
     tipnr_id: Naamah@Gen.4.22
     wikidata: Q1542154
@@ -167,7 +167,7 @@ people:
     theographic_id: rec4O1x2QpHHS4lBI
     tipnr_id: Reumah@Gen.22.24
     wikidata: Q108773808
-    spouse: ["[[nahor-son-of-terah]]"]
+    spouse: ["[[nahor-son-of-terah|Nahor (son of Terah)]]"]
 places:
   Babylon: # "Babel" in verse 9
     theographic_id: [recpqKANUDcRgN4HU, recO7At5WvGRe0Xsu] # its records for Babylon and Babel
@@ -175,7 +175,7 @@ places:
     wikidata: Q5684
     openbible: a217d18 # its two records link to two places
     site: md561de
-    said_to_be_the_same_as: ["[[shinar]]"]
+    said_to_be_the_same_as: ["[[shinar|Shinar]]"]
   Canaan (land):
     theographic_id: recRxBBePxyyV6TFO
     tipnr_id: Canaan@Gen.10.18-Act
@@ -193,7 +193,7 @@ places:
     wikidata: Q1404297
     openbible: af725b1
     site: a8394b8
-    said_to_be_the_same_as: ["[[babylon]]"] # TIPNR makes it another name for Babylon
+    said_to_be_the_same_as: ["[[babylon|Babylon]]"] # TIPNR makes it another name for Babylon
   Ur (city):
     theographic_id: recgQtoCtBjbsPwAw
     tipnr_id: Ur@Gen.11.28-Neh
@@ -213,7 +213,7 @@ places:
     wikidata: Q3876767
     openbible: a64f355
     site: me58522
-    located_in: "[[benjamin-land]]"
+    located_in: "[[benjamin-land|Benjamin (land)]]"
   Oak of Moreh:
     theographic_id: recyFR0y4HsEM2kds
     tipnr_id: Moreh@Gen.12.6-Deu
@@ -232,7 +232,7 @@ places:
     wikidata: Q7951237
     openbible: adf74d4
     site: m657590
-    located_in: "[[west-manasseh]]"
+    located_in: "[[west-manasseh|West Manasseh]]"
 groups:
   Chaldeans:
     tipnr_id: Chaldea@Gen.11.28-Act
@@ -241,137 +241,137 @@ events:
   Tower of Babel:
     theographic_id: recy4o2BxavybTuX6
     wikidata: Q41213
-    location: ["[[babylon]]"]
+    location: ["[[babylon|Babylon]]"]
   Birth of Shem: {theographic_id: recpUCaR0HNgYjco5, wikidata: ~}
   Birth of Arphaxad:
     theographic_id: rec7uQ8Nhf6h5zdfj
     wikidata: ~
-    participant: ["[[arphaxad]]", "[[shem]]"]
-    time_period: "[[lifetime-of-arphaxad]]"
-    follows: "[[birth-of-shem]]"
+    participant: ["[[arphaxad|Arphaxad]]", "[[shem|Shem]]"]
+    time_period: "[[lifetime-of-arphaxad|Lifetime of Arphaxad]]"
+    follows: "[[birth-of-shem|Birth of Shem]]"
   Birth of Shelah:
     theographic_id: recN97j5QCkdCwVOC
     wikidata: ~
-    participant: ["[[shelah-son-of-arphaxad]]", "[[arphaxad]]"]
-    time_period: "[[lifetime-of-shelah]]"
-    follows: "[[birth-of-arphaxad]]"
+    participant: ["[[shelah-son-of-arphaxad|Shelah (son of Arphaxad)]]", "[[arphaxad|Arphaxad]]"]
+    time_period: "[[lifetime-of-shelah|Lifetime of Shelah]]"
+    follows: "[[birth-of-arphaxad|Birth of Arphaxad]]"
   Birth of Eber:
     theographic_id: rec1JFgGFGfK07blt
     wikidata: ~
-    participant: ["[[eber-son-of-shelah]]", "[[shelah-son-of-arphaxad]]"]
-    time_period: "[[lifetime-of-eber]]"
-    follows: "[[birth-of-shelah]]"
+    participant: ["[[eber-son-of-shelah|Eber (son of Shelah)]]", "[[shelah-son-of-arphaxad|Shelah (son of Arphaxad)]]"]
+    time_period: "[[lifetime-of-eber|Lifetime of Eber]]"
+    follows: "[[birth-of-shelah|Birth of Shelah]]"
   Birth of Peleg:
     theographic_id: recsQpAQgJcwaSk9l
     wikidata: ~
-    participant: ["[[peleg]]", "[[eber-son-of-shelah]]"]
-    time_period: "[[lifetime-of-peleg]]"
-    follows: "[[birth-of-eber]]"
+    participant: ["[[peleg|Peleg]]", "[[eber-son-of-shelah|Eber (son of Shelah)]]"]
+    time_period: "[[lifetime-of-peleg|Lifetime of Peleg]]"
+    follows: "[[birth-of-eber|Birth of Eber]]"
   Birth of Reu:
     theographic_id: recO9NRftpoIMlYmr
     wikidata: ~
-    participant: ["[[reu]]", "[[peleg]]"]
-    time_period: "[[lifetime-of-reu]]"
-    follows: "[[birth-of-peleg]]"
+    participant: ["[[reu|Reu]]", "[[peleg|Peleg]]"]
+    time_period: "[[lifetime-of-reu|Lifetime of Reu]]"
+    follows: "[[birth-of-peleg|Birth of Peleg]]"
   Birth of Serug:
     theographic_id: recfX4yWDQUMG8Oqh
     wikidata: ~
-    participant: ["[[serug]]", "[[reu]]"]
-    time_period: "[[lifetime-of-serug]]"
-    follows: "[[birth-of-reu]]"
+    participant: ["[[serug|Serug]]", "[[reu|Reu]]"]
+    time_period: "[[lifetime-of-serug|Lifetime of Serug]]"
+    follows: "[[birth-of-reu|Birth of Reu]]"
   Birth of Nahor:
     theographic_id: rec1LWfxUiRxxCrbn
     wikidata: ~
-    participant: ["[[nahor-son-of-serug]]", "[[serug]]"]
-    time_period: "[[lifetime-of-nahor]]"
-    follows: "[[birth-of-serug]]"
+    participant: ["[[nahor-son-of-serug|Nahor (son of Serug)]]", "[[serug|Serug]]"]
+    time_period: "[[lifetime-of-nahor|Lifetime of Nahor]]"
+    follows: "[[birth-of-serug|Birth of Serug]]"
   Birth of Terah:
     theographic_id: recePREjv2zZ8Esoo
     wikidata: ~
-    participant: ["[[terah-son-of-nahor]]", "[[nahor-son-of-serug]]"]
-    time_period: "[[lifetime-of-terah]]"
-    follows: "[[birth-of-nahor]]"
+    participant: ["[[terah-son-of-nahor|Terah (son of Nahor)]]", "[[nahor-son-of-serug|Nahor (son of Serug)]]"]
+    time_period: "[[lifetime-of-terah|Lifetime of Terah]]"
+    follows: "[[birth-of-nahor|Birth of Nahor]]"
   Birth of Abraham:
     theographic_id: recXveJRjCtPNMLqs
     wikidata: ~
-    participant: ["[[abraham]]", "[[terah-son-of-nahor]]"]
-    location: ["[[ur-city]]"]
-    time_period: "[[lifetime-of-abraham]]"
-    follows: "[[birth-of-terah]]"
+    participant: ["[[abraham|Abraham]]", "[[terah-son-of-nahor|Terah (son of Nahor)]]"]
+    location: ["[[ur-city|Ur (city)]]"]
+    time_period: "[[lifetime-of-abraham|Lifetime of Abraham]]"
+    follows: "[[birth-of-terah|Birth of Terah]]"
   Death of Shem:
     theographic_id: recTZ4anILXT9AMbx
     wikidata: ~
-    participant: ["[[shem]]"]
-    time_period: "[[lifetime-of-shem]]"
-    follows: "[[birth-of-shem]]"
+    participant: ["[[shem|Shem]]"]
+    time_period: "[[lifetime-of-shem|Lifetime of Shem]]"
+    follows: "[[birth-of-shem|Birth of Shem]]"
   Death of Arphaxad:
     theographic_id: reciSatPkxfnd664i
     wikidata: ~
-    participant: ["[[arphaxad]]"]
-    time_period: "[[lifetime-of-arphaxad]]"
-    follows: "[[birth-of-arphaxad]]"
+    participant: ["[[arphaxad|Arphaxad]]"]
+    time_period: "[[lifetime-of-arphaxad|Lifetime of Arphaxad]]"
+    follows: "[[birth-of-arphaxad|Birth of Arphaxad]]"
   Death of Shelah:
     theographic_id: recefHHfdDlITHHsH
     wikidata: ~
-    participant: ["[[shelah-son-of-arphaxad]]"]
-    time_period: "[[lifetime-of-shelah]]"
-    follows: "[[birth-of-shelah]]"
+    participant: ["[[shelah-son-of-arphaxad|Shelah (son of Arphaxad)]]"]
+    time_period: "[[lifetime-of-shelah|Lifetime of Shelah]]"
+    follows: "[[birth-of-shelah|Birth of Shelah]]"
   Death of Eber:
     theographic_id: rec6BqgiWIs1ADP6z
     wikidata: ~
-    participant: ["[[eber-son-of-shelah]]"]
-    time_period: "[[lifetime-of-eber]]"
-    follows: "[[birth-of-eber]]"
+    participant: ["[[eber-son-of-shelah|Eber (son of Shelah)]]"]
+    time_period: "[[lifetime-of-eber|Lifetime of Eber]]"
+    follows: "[[birth-of-eber|Birth of Eber]]"
   Death of Peleg:
     theographic_id: recyn98EnxpfPAaEq
     wikidata: ~
-    participant: ["[[peleg]]"]
-    time_period: "[[lifetime-of-peleg]]"
-    follows: "[[birth-of-peleg]]"
+    participant: ["[[peleg|Peleg]]"]
+    time_period: "[[lifetime-of-peleg|Lifetime of Peleg]]"
+    follows: "[[birth-of-peleg|Birth of Peleg]]"
   Death of Reu:
     theographic_id: rec8LzDmLtoQ5PD6q
     wikidata: ~
-    participant: ["[[reu]]"]
-    time_period: "[[lifetime-of-reu]]"
-    follows: "[[birth-of-reu]]"
+    participant: ["[[reu|Reu]]"]
+    time_period: "[[lifetime-of-reu|Lifetime of Reu]]"
+    follows: "[[birth-of-reu|Birth of Reu]]"
   Death of Serug:
     theographic_id: rechmkETHJXlw66eb
     wikidata: ~
-    participant: ["[[serug]]"]
-    time_period: "[[lifetime-of-serug]]"
-    follows: "[[birth-of-serug]]"
+    participant: ["[[serug|Serug]]"]
+    time_period: "[[lifetime-of-serug|Lifetime of Serug]]"
+    follows: "[[birth-of-serug|Birth of Serug]]"
   Death of Nahor:
     theographic_id: rec118tvZQItG2hEI
     wikidata: ~
-    participant: ["[[nahor-son-of-serug]]"]
-    time_period: "[[lifetime-of-nahor]]"
-    follows: "[[birth-of-nahor]]"
+    participant: ["[[nahor-son-of-serug|Nahor (son of Serug)]]"]
+    time_period: "[[lifetime-of-nahor|Lifetime of Nahor]]"
+    follows: "[[birth-of-nahor|Birth of Nahor]]"
   Death of Terah:
     theographic_id: recYgh6yAIxRItDC9
     wikidata: ~
-    participant: ["[[terah-son-of-nahor]]"]
-    location: ["[[haran-city]]"]
-    time_period: "[[lifetime-of-terah]]"
-    follows: "[[birth-of-terah]]"
+    participant: ["[[terah-son-of-nahor|Terah (son of Nahor)]]"]
+    location: ["[[haran-city|Haran (city)]]"]
+    time_period: "[[lifetime-of-terah|Lifetime of Terah]]"
+    follows: "[[birth-of-terah|Birth of Terah]]"
   Abraham enters Canaan:
     theographic_id: rechJv1ksZ00ye38i
     wikidata: Q65251090
-    participant: ["[[abraham]]", "[[lot]]", "[[sarah]]"]
-    location: ["[[canaan-land]]", "[[haran-city]]", "[[shechem-city]]", "[[oak-of-moreh]]", "[[ai-benjamin]]", "[[bethel-benjamin]]", "[[negev]]"]
-    time_period: "[[sojourn-in-canaan-and-egypt]]"
-    follows: "[[birth-of-abraham]]"
+    participant: ["[[abraham|Abraham]]", "[[lot|Lot]]", "[[sarah|Sarah]]"]
+    location: ["[[canaan-land|Canaan (land)]]", "[[haran-city|Haran (city)]]", "[[shechem-city|Shechem (city)]]", "[[oak-of-moreh|Oak of Moreh]]", "[[ai-benjamin|Ai (Benjamin)]]", "[[bethel-benjamin|Bethel (Benjamin)]]", "[[negev|Negev]]"]
+    time_period: "[[sojourn-in-canaan-and-egypt|Sojourn in Canaan and Egypt]]"
+    follows: "[[birth-of-abraham|Birth of Abraham]]"
 periods:
-  Lifetime of Shem: {theographic_id: recxg4gEuXG5R6PUZ, wikidata: ~, participant: ["[[shem]]"]}
-  Lifetime of Arphaxad: {theographic_id: recQDMfXnyQKhXj01, wikidata: ~, participant: ["[[arphaxad]]"]}
-  Lifetime of Shelah: {theographic_id: rectmsC3P5l7oRNpD, wikidata: ~, participant: ["[[shelah-son-of-arphaxad]]"]}
-  Lifetime of Eber: {theographic_id: rec3cw1D7e1QItoGc, wikidata: ~, participant: ["[[eber-son-of-shelah]]"]}
-  Lifetime of Peleg: {theographic_id: recFXC4GpemMuhURF, wikidata: ~, participant: ["[[peleg]]"]}
-  Lifetime of Reu: {theographic_id: recZegzr6mX3DH8vc, wikidata: ~, participant: ["[[reu]]"]}
-  Lifetime of Serug: {theographic_id: recLx9SIvsFEIJgVo, wikidata: ~, participant: ["[[serug]]"]}
-  Lifetime of Nahor: {theographic_id: recIfpeMJFEOdSQhh, wikidata: ~, participant: ["[[nahor-son-of-serug]]"]}
-  Lifetime of Terah: {theographic_id: recB5Rg7JlgsMcPyq, wikidata: ~, participant: ["[[terah-son-of-nahor]]"]}
-  Lifetime of Abraham: {theographic_id: recfnatCOLEHFYeLB, wikidata: ~, participant: ["[[abraham]]"]}
-  Sojourn in Canaan and Egypt: {theographic_id: recc78JIsfuTy7cNu, wikidata: ~, participant: ["[[abraham]]", "[[sarah]]", "[[lot]]", "[[pharaoh-time-of-abraham]]"]}
+  Lifetime of Shem: {theographic_id: recxg4gEuXG5R6PUZ, wikidata: ~, participant: ["[[shem|Shem]]"]}
+  Lifetime of Arphaxad: {theographic_id: recQDMfXnyQKhXj01, wikidata: ~, participant: ["[[arphaxad|Arphaxad]]"]}
+  Lifetime of Shelah: {theographic_id: rectmsC3P5l7oRNpD, wikidata: ~, participant: ["[[shelah-son-of-arphaxad|Shelah (son of Arphaxad)]]"]}
+  Lifetime of Eber: {theographic_id: rec3cw1D7e1QItoGc, wikidata: ~, participant: ["[[eber-son-of-shelah|Eber (son of Shelah)]]"]}
+  Lifetime of Peleg: {theographic_id: recFXC4GpemMuhURF, wikidata: ~, participant: ["[[peleg|Peleg]]"]}
+  Lifetime of Reu: {theographic_id: recZegzr6mX3DH8vc, wikidata: ~, participant: ["[[reu|Reu]]"]}
+  Lifetime of Serug: {theographic_id: recLx9SIvsFEIJgVo, wikidata: ~, participant: ["[[serug|Serug]]"]}
+  Lifetime of Nahor: {theographic_id: recIfpeMJFEOdSQhh, wikidata: ~, participant: ["[[nahor-son-of-serug|Nahor (son of Serug)]]"]}
+  Lifetime of Terah: {theographic_id: recB5Rg7JlgsMcPyq, wikidata: ~, participant: ["[[terah-son-of-nahor|Terah (son of Nahor)]]"]}
+  Lifetime of Abraham: {theographic_id: recfnatCOLEHFYeLB, wikidata: ~, participant: ["[[abraham|Abraham]]"]}
+  Sojourn in Canaan and Egypt: {theographic_id: recc78JIsfuTy7cNu, wikidata: ~, participant: ["[[abraham|Abraham]]", "[[sarah|Sarah]]", "[[lot|Lot]]", "[[pharaoh-time-of-abraham|Pharaoh (time of Abraham)]]"]}
 links:
   2:
     - Shinar: Shinar

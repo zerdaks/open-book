@@ -45,6 +45,7 @@ func TestNewPlace(t *testing.T) {
 				{Number: "31", ID: "v31", Text: "to go to [[canaan-land|Canaan]]"},
 			}}},
 		},
+		Names: map[string]string{"levant": "Levant", "phoenicia": "Phoenicia"},
 		Relations: relations.Relations{Notes: map[string]relations.Note{"canaan-land": {
 			Places:   []model.Link{{Note: "hebron"}},
 			BornHere: []model.Link{{Note: "isaac"}},

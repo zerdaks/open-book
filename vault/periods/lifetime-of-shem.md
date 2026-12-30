@@ -3,7 +3,7 @@ aliases:
   - Lifetime of Shem
 instance_of: period
 participant:
-  - "[[shem]]"
+  - "[[shem|Shem]]"
 start_time: -2446
 end_time: -1846
 chronology: traditional

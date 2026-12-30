@@ -3,10 +3,10 @@ aliases:
   - Birth of Nahor
 instance_of: event
 participant:
-  - "[[nahor-son-of-serug]]"
-  - "[[serug]]"
-time_period: "[[lifetime-of-nahor]]"
-follows: "[[birth-of-serug]]"
+  - "[[nahor-son-of-serug|Nahor (son of Serug)]]"
+  - "[[serug|Serug]]"
+time_period: "[[lifetime-of-nahor|Lifetime of Nahor]]"
+follows: "[[birth-of-serug|Birth of Serug]]"
 verses:
   - "[[genesis-11#^v22|Genesis 11:22]]"
 point_in_time: -2155

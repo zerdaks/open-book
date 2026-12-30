@@ -3,7 +3,7 @@ aliases:
   - Reu
   - Ragau
 instance_of: person
-father: "[[peleg]]"
+father: "[[peleg|Peleg]]"
 date_of_birth: -2217
 date_of_death: -1978
 verse_count: 6

@@ -3,18 +3,18 @@ aliases:
   - Abraham
   - Abram
 instance_of: person
-father: "[[terah-son-of-nahor]]"
+father: "[[terah-son-of-nahor|Terah (son of Nahor)]]"
 spouse:
-  - "[[hagar]]"
-  - "[[keturah]]"
-  - "[[sarah]]"
+  - "[[hagar|Hagar]]"
+  - "[[keturah|Keturah]]"
+  - "[[sarah|Sarah]]"
 sibling:
-  - "[[haran-son-of-terah]]"
-  - "[[nahor-son-of-terah]]"
-  - "[[sarah]]"
+  - "[[haran-son-of-terah|Haran (son of Terah)]]"
+  - "[[nahor-son-of-terah|Nahor (son of Terah)]]"
+  - "[[sarah|Sarah]]"
 date_of_birth: -1996
 date_of_death: -1821
-place_of_birth: "[[ur-city]]"
+place_of_birth: "[[ur-city|Ur (city)]]"
 verse_count: 277
 chronology: traditional
 sources:

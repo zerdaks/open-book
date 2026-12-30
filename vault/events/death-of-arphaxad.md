@@ -3,9 +3,9 @@ aliases:
   - Death of Arphaxad
 instance_of: event
 participant:
-  - "[[arphaxad]]"
-time_period: "[[lifetime-of-arphaxad]]"
-follows: "[[birth-of-arphaxad]]"
+  - "[[arphaxad|Arphaxad]]"
+time_period: "[[lifetime-of-arphaxad|Lifetime of Arphaxad]]"
+follows: "[[birth-of-arphaxad|Birth of Arphaxad]]"
 verses:
   - "[[genesis-11#^v13|Genesis 11:13]]"
 point_in_time: -1908

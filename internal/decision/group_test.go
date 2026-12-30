@@ -11,7 +11,7 @@ func TestGroup(t *testing.T) {
 		TheographicID: OneOrMore{"recH5aFqTzpwfDSRi"},
 		TIPNRID:       "Tribe of Levi",
 		Wikidata:      "Q48175",
-		PartOf:        "[[nation-of-israel]]",
+		PartOf:        "[[nation-of-israel|Nation of Israel]]",
 		LeaveOut:      []string{"part_of"},
 	}}, loadTestdata(t, "group.yaml").Groups)
 }

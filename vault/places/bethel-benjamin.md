@@ -12,7 +12,7 @@ aliases:
   - El Bethel
   - El-beth-el
 instance_of: place
-located_in: "[[benjamin-land]]"
+located_in: "[[benjamin-land|Benjamin (land)]]"
 place_type:
   - settlement
 coordinate_location: [31.922778, 35.241389]

@@ -23,15 +23,15 @@ events:
   Abrahamic Covenant:
     theographic_id: rec2pnFsObyEoOfGQ
     wikidata: ~
-    participant: ["[[abraham]]"]
-    follows: "[[birth-of-abraham]]"
+    participant: ["[[abraham|Abraham]]"]
+    follows: "[[birth-of-abraham|Birth of Abraham]]"
   Abraham goes to Egypt:
     theographic_id: recbqTND1uSdqNjOx
     wikidata: Q61125199
-    participant: ["[[abraham]]", "[[sarah]]", "[[pharaoh-time-of-abraham]]"]
-    location: ["[[egypt-land]]"]
-    time_period: "[[sojourn-in-canaan-and-egypt]]"
-    follows: "[[abraham-enters-canaan]]"
+    participant: ["[[abraham|Abraham]]", "[[sarah|Sarah]]", "[[pharaoh-time-of-abraham|Pharaoh (time of Abraham)]]"]
+    location: ["[[egypt-land|Egypt (land)]]"]
+    time_period: "[[sojourn-in-canaan-and-egypt|Sojourn in Canaan and Egypt]]"
+    follows: "[[abraham-enters-canaan|Abraham enters Canaan]]"
 links:
   1:
     - Abram: Abraham

@@ -2,11 +2,11 @@ events:
   Tower of Babel:
     theographic_id: recy4o2BxavybTuX6
     wikidata: Q41213
-    part_of: "[[primeval-history]]"
-    participant: ["[[noah]]", "[[shem]]"]
-    location: ["[[babylon]]", "[[shinar]]"]
-    time_period: "[[lifetime-of-shem]]"
-    follows: "[[flood]]"
+    part_of: "[[primeval-history|Primeval history]]"
+    participant: ["[[noah|Noah]]", "[[shem|Shem]]"]
+    location: ["[[babylon|Babylon]]", "[[shinar|Shinar]]"]
+    time_period: "[[lifetime-of-shem|Lifetime of Shem]]"
+    follows: "[[flood|Flood]]"
     leave_out: [follows]
   Covenant of the pieces:
     verses: ["[[genesis-15#^v7|Genesis 15:7–21]]"]

@@ -3,9 +3,9 @@ aliases:
   - Death of Reu
 instance_of: event
 participant:
-  - "[[reu]]"
-time_period: "[[lifetime-of-reu]]"
-follows: "[[birth-of-reu]]"
+  - "[[reu|Reu]]"
+time_period: "[[lifetime-of-reu|Lifetime of Reu]]"
+follows: "[[birth-of-reu|Birth of Reu]]"
 verses:
   - "[[genesis-11#^v21|Genesis 11:21]]"
 point_in_time: -1978

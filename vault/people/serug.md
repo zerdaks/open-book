@@ -3,7 +3,7 @@ aliases:
   - Serug
   - Saruch
 instance_of: person
-father: "[[reu]]"
+father: "[[reu|Reu]]"
 date_of_birth: -2185
 date_of_death: -1955
 verse_count: 6

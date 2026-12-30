@@ -3,7 +3,7 @@ aliases:
   - Shinar
 instance_of: place
 said_to_be_the_same_as:
-  - "[[babylon]]"
+  - "[[babylon|Babylon]]"
 place_type:
   - region
 coordinate_location: [32.543333, 44.422222]

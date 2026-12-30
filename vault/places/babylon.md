@@ -11,7 +11,7 @@ aliases:
   - Pekod
 instance_of: place
 said_to_be_the_same_as:
-  - "[[shinar]]"
+  - "[[shinar|Shinar]]"
 place_type:
   - settlement
 coordinate_location: [32.543333, 44.422222]

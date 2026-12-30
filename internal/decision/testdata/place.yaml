@@ -6,5 +6,5 @@ places:
     leave_out: [located_in]
     openbible: a217d18
     site: mc9a69d
-    located_in: "[[shinar]]"
-    said_to_be_the_same_as: ["[[shinar]]"]
+    located_in: "[[shinar|Shinar]]"
+    said_to_be_the_same_as: ["[[shinar|Shinar]]"]
