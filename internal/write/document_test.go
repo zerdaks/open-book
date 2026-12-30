@@ -18,12 +18,15 @@ func TestNewDocument(t *testing.T) {
 people:
   Lot:
     theographic_id: rec1
+    wikidata: ~
     leave_out: [spouse]
   Peleg:
     theographic_id: rec2
+    wikidata: ~
 places:
   Haran (city):
     theographic_id: [rec5, rec6]
+    wikidata: ~
 links:
   27:
     - Haran: Haran (son of Terah)

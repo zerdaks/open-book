@@ -56,7 +56,7 @@ func TestRun(t *testing.T) {
 	var stdout bytes.Buffer
 
 	require.NoError(t, run(t.Context(), []string{"genesis-11"}, &stdout, genesis11(`
-people: {Lot: {wikidata: Q2}, Abraham: {wikidata: Q1}, Iscah: {theographic_id: recTm23wkG8napV5L}}
+people: {Lot: {wikidata: Q2}, Abraham: {wikidata: Q1}, Iscah: {theographic_id: recTm23wkG8napV5L, wikidata: ~}}
 places: {Ur (city): {wikidata: Q3}}
 groups: {Chaldeans: {wikidata: Q4}}
 events: {Tower of Babel: {theographic_id: recTm23wkG8napV5L, wikidata: Q5}}

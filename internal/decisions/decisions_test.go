@@ -16,16 +16,16 @@ import (
 func TestLoad(t *testing.T) {
 	all, err := load(map[string]string{
 		"genesis-11.yaml": `
-people: {Abraham: {theographic_id: rec1}}
-places: {Haran (city): {theographic_id: rec2}}
-groups: {Chaldeans: {theographic_id: rec3}}
-events: {Tower of Babel: {theographic_id: rec4}}
-periods: {Lifetime of Abraham: {theographic_id: rec5}}
+people: {Abraham: {theographic_id: rec1, wikidata: ~}}
+places: {Haran (city): {theographic_id: rec2, wikidata: ~}}
+groups: {Chaldeans: {theographic_id: rec3, wikidata: ~}}
+events: {Tower of Babel: {theographic_id: rec4, wikidata: ~}}
+periods: {Lifetime of Abraham: {theographic_id: rec5, wikidata: ~}}
 links: {31: [Abram: Abraham, Haran: Haran (city)]}
 skip: {rec9: everywhere}
 `,
 		"genesis-12.yaml": `
-people: {Hagar: {theographic_id: rec6}}
+people: {Hagar: {theographic_id: rec6, wikidata: ~}}
 links: {1: [Abram: Abraham]}
 skip: {rec9: [2]}
 `,

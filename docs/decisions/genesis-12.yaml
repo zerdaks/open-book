@@ -11,6 +11,7 @@ places:
     wikidata: Q65251207
   West Manasseh:
     theographic_id: recB4j4FGhLQPCbqw
+    wikidata: ~
 groups:
   Canaanites:
     tipnr_id: Canaan@Gen.10.18-Act
@@ -21,6 +22,7 @@ groups:
 events:
   Abrahamic Covenant:
     theographic_id: rec2pnFsObyEoOfGQ
+    wikidata: ~
     participant: ["[[abraham]]"]
     follows: "[[birth-of-abraham]]"
   Abraham goes to Egypt:

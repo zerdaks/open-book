@@ -109,7 +109,7 @@ brief:
 
 	// Only Genesis 12 links to the Chaldeans, whose entry is in Genesis 11's file.
 	decisionsFolder := fstest.MapFS{
-		"genesis-11.yaml": {Data: []byte("groups: {Chaldeans: {theographic_id: recChaldeans}}")},
+		"genesis-11.yaml": {Data: []byte("groups: {Chaldeans: {theographic_id: recChaldeans, wikidata: ~}}")},
 		"genesis-12.yaml": {Data: []byte("links: {1: [LORD: Chaldeans]}")},
 	}
 
@@ -137,7 +137,7 @@ func TestRun_RenamedEntry(t *testing.T) {
 
 	for _, name := range []string{"Old Name", "New Name"} {
 		decisionsFolder := fstest.MapFS{"genesis-12.yaml": {
-			Data: []byte("groups: {" + name + ": {theographic_id: recChaldeans}}\nlinks: {1: [LORD: " + name + "]}"),
+			Data: []byte("groups: {" + name + ": {theographic_id: recChaldeans, wikidata: ~}}\nlinks: {1: [LORD: " + name + "]}"),
 		}}
 		require.NoError(t, run(nil, &bytes.Buffer{}, madeUp(), decisionsFolder, mappingsFolder, noHighlights, dir))
 	}
@@ -157,7 +157,7 @@ func TestRun_Problems(t *testing.T) {
 			want:  "docs/briefs: genesis-12.yaml: ",
 		},
 		"bad decisions": {
-			decisions: "people: {Lot: {theographic_id: rec1, nickname: L}}",
+			decisions: "people: {Lot: {theographic_id: rec1, wikidata: ~, nickname: L}}",
 			want:      "docs/decisions: genesis-12.yaml",
 		},
 		"bad highlights": {
@@ -181,7 +181,7 @@ brief:
       recAltar: {id: recAltar, fields: {title: Altar, point_in_time: -1921, verses: ["[[genesis-12#^v7|Genesis 12:7]]"]}}
       recCall: {id: recCall, fields: {title: Call, point_in_time: -1921}}
 `,
-			decisions: "events: {Altar at Shechem: {theographic_id: recAltar}, Call of Abram: {theographic_id: recCall}}",
+			decisions: "events: {Altar at Shechem: {theographic_id: recAltar, wikidata: ~}, Call of Abram: {theographic_id: recCall, wikidata: ~}}",
 			want:      "genesis-12: events/call-of-abram.md: properties: ",
 		},
 	}

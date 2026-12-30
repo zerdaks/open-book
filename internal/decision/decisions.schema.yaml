@@ -20,6 +20,10 @@
 #     Covenant of the pieces:           # an event Theographic lacks
 #       verses: ["[[genesis-15#^v7|Genesis 15:7–21]]"]
 #       wikidata: Q5179022
+#   periods:
+#     Lifetime of Abraham:
+#       theographic_id: recfnatCOLEHFYeLB
+#       wikidata: ~                     # Wikidata has no item for it
 #   links:
 #     4:
 #       - Abram: Abraham
@@ -82,10 +86,13 @@ $defs:
   person:
     type: object
     additionalProperties: false
+    required: [wikidata]
     anyOf:
       - required: [theographic_id]
       - required: [tipnr_id]
-      - required: [wikidata]
+      - properties: &has-item
+          wikidata:
+            type: string # not ~
     properties:
       <<: &identified
         theographic_id:
@@ -141,10 +148,11 @@ $defs:
   place:
     type: object
     additionalProperties: false
+    required: [wikidata]
     anyOf:
       - required: [theographic_id]
       - required: [tipnr_id]
-      - required: [wikidata]
+      - properties: *has-item
     dependentRequired:
       site: [openbible]
     # A place with an openbible needs a site, unless leave_out has site.
@@ -184,10 +192,11 @@ $defs:
   group:
     type: object
     additionalProperties: false
+    required: [wikidata]
     anyOf:
       - required: [theographic_id]
       - required: [tipnr_id]
-      - required: [wikidata]
+      - properties: *has-item
     properties:
       <<: *identified
       part_of:
@@ -200,9 +209,11 @@ $defs:
   event:
     type: object
     additionalProperties: false
+    required: [wikidata]
     anyOf:
       - required: [theographic_id]
-      - required: [wikidata, verses]
+      - required: [verses]
+        properties: *has-item
     # Only an event Theographic lacks has verses.
     dependentSchemas:
       verses:
@@ -250,7 +261,7 @@ $defs:
   period:
     type: object
     additionalProperties: false
-    required: [theographic_id]
+    required: [theographic_id, wikidata]
     properties:
       theographic_id:
         $ref: "#/$defs/theographic_id"
@@ -292,8 +303,11 @@ $defs:
       tribe has the tribe's name, such as Tribe of Levi.
     $ref: "#/$defs/tipnr-id"
   wikidata:
+    description: A Wikidata item ID, such as Q9181, or ~ if Wikidata has no item for it.
     $comment: The Wikidata item of the entity itself, not of a modern site.
-    $ref: "#/$defs/item-id"
+    anyOf:
+      - $ref: "#/$defs/item-id"
+      - type: "null"
   leave_out:
     description: >-
       The fields that leave out, on purpose, something the sources give, such as [spouse].

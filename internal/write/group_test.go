@@ -123,6 +123,7 @@ func TestNewGroups_PartOf(t *testing.T) {
 groups:
   Tribe of Issachar:
     theographic_id: recad5Sz0E9gKbWYe
+    wikidata: ~
     part_of: "[[nation-of-israel]]"
 links:
   29:
