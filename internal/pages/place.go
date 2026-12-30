@@ -37,7 +37,7 @@ func NewPlace(all *notes.Notes, file string) Place {
 		SaidToBeTheSameAs:    links(all, place.SaidToBeTheSameAs, linkToPlace),
 		BornHere:             links(all, all.Relations[file].BornHere, linkToPerson),
 		DiedHere:             links(all, all.Relations[file].DiedHere, linkToPerson),
-		Borders:              linksToBorders(all, all.BordersOf(file)),
+		Borders:              linksToBorders(all, all.Relations[file].Borders),
 		Coordinates:          place.CoordinateLocation,
 		CoordinateConfidence: place.CoordinateConfidence,
 		Events:               links(all, all.Relations[file].Events, linkToEvent),
@@ -47,11 +47,11 @@ func NewPlace(all *notes.Notes, file string) Place {
 }
 
 // linksToBorders links to every verse of each border, as a border has no page.
-func linksToBorders(all *notes.Notes, borders []model.Border) []Link {
+func linksToBorders(all *notes.Notes, borders []model.Link) []Link {
 	made := make([]Link, 0, len(borders)) // not nil
 
 	for _, border := range borders {
-		made = append(made, links(all, border.Verses, linkToVerse)...)
+		made = append(made, links(all, all.Borders[border.Note].Verses, linkToVerse)...)
 	}
 
 	return made

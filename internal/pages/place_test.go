@@ -49,6 +49,7 @@ func TestNewPlace(t *testing.T) {
 			Places:   []model.Link{{Note: "hebron"}},
 			BornHere: []model.Link{{Note: "isaac"}},
 			DiedHere: []model.Link{{Note: "sarah"}},
+			Borders:  []model.Link{{Note: "canaan-border"}, {Note: "numbers-border"}},
 			Events:   []model.Link{{Note: "abraham-enters-canaan"}},
 		}},
 	}

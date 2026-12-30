@@ -20,6 +20,11 @@ notes[place].died_here := eldest(people) if some place, people in linked.people.
 
 notes[place].places := by_name(places) if some place, places in linked.places.located_in
 
+notes[place].borders := [sprintf("[[%s]]", [name]) | some [_, name] in sort(rows)] if {
+	some place, borders in linked.borders.border_of
+	rows := [[first_verse(data.vault.borders[name]), name] | some name in borders]
+}
+
 notes[group].members := eldest(people) if some group, people in linked.people.member_of
 
 notes[group].subgroups := by_name(groups) if some group, groups in linked.groups.part_of

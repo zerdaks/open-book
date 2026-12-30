@@ -67,7 +67,8 @@ func Places(all *notes.Notes) []Place {
 func outlinesOf(all *notes.Notes, region string) []Outline {
 	var outlines []Outline
 
-	for _, border := range all.BordersOf(region) {
+	for _, link := range all.Relations[region].Borders {
+		border := all.Borders[link.Note]
 		if coordinates, ok := coordinatesOf(all, border.BorderPlaces); ok {
 			outlines = append(outlines, Outline{border.Reference(), coordinates})
 		}
