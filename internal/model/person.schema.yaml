@@ -74,16 +74,13 @@ properties:
   chronology:
     description: The chronology the note's dates follow.
     $ref: common.schema.yaml#/$defs/chronology
-    x-wikidata: P459
   sources:
     description: The names of the sources the note is built from.
     $ref: common.schema.yaml#/$defs/strings
-    x-wikidata: P248
   uncertain:
     title: Uncertain
     description: The links in the note's other properties that may be wrong.
     $ref: common.schema.yaml#/$defs/items
-    x-wikidata: P1480
   wikidata:
     description: The entity's own Wikidata item.
     $ref: common.schema.yaml#/$defs/item-id

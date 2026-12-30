@@ -1,6 +1,7 @@
-# The value types the note schemas share. In a note schema, title is a property's label
-# and x-wikidata gives its Wikidata ID (none: the project's own).
-# The titles, descriptions and x- keys describe; none decides whether a note passes.
+# The value types the note schemas share. In a note schema, title is a property's label.
+# x-wikidata is the Wikidata property it is named after. Only the name and the rough
+# meaning match, not how values are stored. A property without one is the project's own.
+# None of these, nor a description, decides whether a note passes.
 $schema: https://json-schema.org/draft/2020-12/schema
 $defs:
   item:
