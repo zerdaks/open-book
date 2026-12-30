@@ -75,24 +75,21 @@ func newVerses(
 			return nil, fmt.Errorf("verse number: %w", err)
 		}
 
-		text, linked, err := addLinks(texts[verse.Number], links[number])
+		text, err := addLinks(texts[verse.Number], links[number])
 		if err != nil {
 			return nil, fmt.Errorf("verse %d: %w", number, err)
 		}
 
-		verses = append(verses, model.Verse{Number: verse.Number, ID: "v" + verse.Number, Text: text, Links: linked})
+		verses = append(verses, model.Verse{Number: verse.Number, ID: "v" + verse.Number, Text: text})
 	}
 
 	return verses, nil
 }
 
-// addLinks returns the text with its links, and the links. It looks for each link's words after
-// the last link's, so the second "Terah" in a verse can have its own link.
-func addLinks(text string, links []decision.Link) (string, []model.Link, error) {
-	var (
-		done   strings.Builder
-		linked []model.Link
-	)
+// addLinks returns the text with its links. It looks for each link's words after the last
+// link's, so the second "Terah" in a verse can have its own link.
+func addLinks(text string, links []decision.Link) (string, error) {
+	var done strings.Builder
 
 	rest := text
 
@@ -100,7 +97,7 @@ func addLinks(text string, links []decision.Link) (string, []model.Link, error) 
 		// The rule in verse_words.rego finds whole words the same way.
 		found := regexp.MustCompile(`\b` + regexp.QuoteMeta(link.Words) + `\b`).FindStringIndex(rest)
 		if found == nil {
-			return "", nil, fmt.Errorf("words not found: %q", link.Words)
+			return "", fmt.Errorf("words not found: %q", link.Words)
 		}
 
 		shown := link.Words
@@ -109,8 +106,6 @@ func addLinks(text string, links []decision.Link) (string, []model.Link, error) 
 			added := model.Link{Note: newFileName(link.Name), Text: link.Words}
 			written, _ := added.MarshalText() // cannot fail
 			shown = string(written)
-
-			linked = append(linked, added)
 		}
 
 		done.WriteString(rest[:found[0]] + shown)
@@ -118,7 +113,7 @@ func addLinks(text string, links []decision.Link) (string, []model.Link, error) 
 		rest = rest[found[1]:]
 	}
 
-	return done.String() + rest, linked, nil
+	return done.String() + rest, nil
 }
 
 // newCrossReferences returns every verse's related verses, in the brief's order.

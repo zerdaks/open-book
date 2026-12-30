@@ -37,7 +37,6 @@ func TestNewChapter(t *testing.T) {
 			{Number: "1", ID: "v1", Text: "Now the whole world had one language"},
 			{
 				Number: "2", ID: "v2", Text: "they found a plain in the land of [[shinar|Shinar]]",
-				Links: []model.Link{{Note: "shinar", Text: "Shinar"}},
 			},
 		}}},
 	}, chapters)
@@ -148,7 +147,7 @@ func TestAddLinks(t *testing.T) {
 
 	for name, test := range tests {
 		t.Run(name, func(t *testing.T) {
-			text, _, err := addLinks(test.text, test.links)
+			text, err := addLinks(test.text, test.links)
 			require.NoError(t, err)
 			assert.Equal(t, test.want, text)
 		})

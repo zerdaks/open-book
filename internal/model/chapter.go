@@ -32,7 +32,6 @@ type Verse struct {
 	Number string
 	ID     string // such as "v1"
 	Text   string
-	Links  []Link
 }
 
 // Part is a piece of a verse.

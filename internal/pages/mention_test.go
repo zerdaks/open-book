@@ -14,8 +14,7 @@ func TestNewMentions(t *testing.T) {
 	all := &notes.Notes{Chapters: map[string]model.Chapter{
 		"genesis-11": {Aliases: model.Aliases{"Genesis 11"}, Text: model.ChapterText{Verses: []model.Verse{{
 			Number: "29", ID: "v29",
-			Text:  "[[abraham|Abram]] and [[nahor|Nahor]] took wives. ==The wife of [[abraham|Abram]]== was Sarai",
-			Links: []model.Link{{Note: "abraham"}, {Note: "nahor"}, {Note: "abraham"}},
+			Text: "[[abraham|Abram]] and [[nahor|Nahor]] took wives. ==The wife of [[abraham|Abram]]== was Sarai",
 		}}}},
 	}, Relations: relations.Relations{Notes: map[string]relations.Note{"abraham": {Mentions: []model.Link{
 		{Note: "genesis-11", Verse: "v29"},
