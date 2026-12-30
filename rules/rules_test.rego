@@ -181,6 +181,8 @@ causes_problem(test) if {
 	decisions := json.patch(data.testdata.decisions, object.get(test, "decisions", []))
 	mappings := json.patch(data.internal.write.mappings, object.get(test, "mappings", []))
 	test.problem in data.checks.problem with data.docs.decisions as {"genesis-11": decisions}
+		with data.docs.briefs as data.testdata.briefs
 		with data.internal.write.mappings as mappings
 		with data.vault.borders as object.get(test, "borders", {})
+		with data.vault.places as data.testdata.places
 }
