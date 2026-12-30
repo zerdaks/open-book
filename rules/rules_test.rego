@@ -102,6 +102,10 @@ cases := {
 		"decisions": [{"op": "add", "path": "places/Haran", "value": {}}],
 		"problem": "Haran needs a qualifier: TIPNR has several with this name",
 	},
+	"repeated_words": {
+		"decisions": [{"op": "remove", "path": "links/27/1"}],
+		"problem": "genesis-11: verse 27: Terah is not linked or marked ~ every time",
+	},
 	"sites: wrong": {
 		"decisions": [{"op": "replace", "path": "places/Ur (city)/site", "value": "mc9a69d"}],
 		"problem": "Ur (city): site must be one of a78592e, aa01373, m08a591, m240af5",
