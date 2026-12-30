@@ -87,3 +87,4 @@ flowchart TD
   - A link that TIPNR marks with `?` must also be in `uncertain`, where the agent can list
     others it doubts.
   - A link that no source gives is never allowed.
+  - A word in a verse that the agent doesn't want to link is marked `~`.

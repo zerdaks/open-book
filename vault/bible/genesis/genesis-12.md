@@ -15,7 +15,7 @@ aliases:
 
 6 [[abraham|Abram]] traveled through the land as far as the site of the [[oak-of-moreh|Oak of Moreh]] at [[shechem-city|Shechem]]. And at that time the [[canaanites|Canaanites]] were in the land. ^v6
 
-7 Then the LORD appeared to [[abraham|Abram]] and said, “I will give this land to your offspring.” So Abram built an altar there to the LORD, who had appeared to him. ^v7
+7 Then the LORD appeared to [[abraham|Abram]] and said, “I will give this land to your offspring.” So [[abraham|Abram]] built an altar there to the LORD, who had appeared to him. ^v7
 
 8 From there [[abraham|Abram]] moved on to the hill country east of [[bethel-benjamin|Bethel]] and pitched his tent, with [[bethel-benjamin|Bethel]] to the west and [[ai-benjamin|Ai]] to the east. There he built an altar to the LORD, and he called on the name of the LORD. ^v8
 
