@@ -30,7 +30,7 @@ type Event struct {
 // must be in all.Events.
 func NewEvent(all *notes.Notes, file string) Event {
 	event := all.Events[file]
-	before, after := around(all.EventsInOrder(), file)
+	before, after := around(all.Relations.Events, file)
 
 	return Event{
 		Name:         event.Aliases.Name(),
@@ -41,9 +41,9 @@ func NewEvent(all *notes.Notes, file string) Event {
 		Locations:    links(all, event.Location, linkToPlace),
 		Period:       maybeLink(all, event.TimePeriod, linkToPeriod),
 		PartOf:       maybeLink(all, event.PartOf, linkToEvent),
-		Parts:        links(all, all.Relations[file].Parts, linkToEvent),
+		Parts:        links(all, all.Relations.Notes[file].Parts, linkToEvent),
 		Follows:      maybeLink(all, event.Follows, linkToEvent),
-		FollowedBy:   links(all, all.Relations[file].FollowedBy, linkToEvent),
+		FollowedBy:   links(all, all.Relations.Notes[file].FollowedBy, linkToEvent),
 		Verses:       links(all, event.Verses, linkToVerse),
 		Before:       datedEvents(all, before),
 		After:        datedEvents(all, after),
@@ -61,9 +61,14 @@ func datedEvents(all *notes.Notes, events []model.Link) []DatedEntry {
 	return entries
 }
 
-// around returns the three links before the file's own, and the three after.
+// around returns the three links before the file's own, and the three after. There are none
+// if the file isn't in the order, as when docs/relations.json is missing.
 func around(order []model.Link, file string) ([]model.Link, []model.Link) {
 	at := slices.Index(order, model.Link{Note: file})
+	if at == -1 {
+		return nil, nil
+	}
+
 	before := order[:at]
 	after := order[at+1:]
 

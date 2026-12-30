@@ -31,7 +31,7 @@ type DatedEntry struct {
 func NewEvents(all *notes.Notes) DatedList {
 	list := DatedList{Centuries: []Century{}} // not nil, which JSON writes as null
 
-	for _, link := range all.EventsInOrder() {
+	for _, link := range all.Relations.Events {
 		event := all.Events[link.Note]
 		if _, ok := all.Event(event.PartOf); !ok { // else it is listed inside the bigger event
 			list.add(event.Year(), listedEvent(all, link))
@@ -44,7 +44,7 @@ func NewEvents(all *notes.Notes) DatedList {
 func NewPeriods(all *notes.Notes) DatedList {
 	list := DatedList{Centuries: []Century{}}
 
-	for _, link := range all.PeriodsInOrder() {
+	for _, link := range all.Relations.Periods {
 		list.add(all.Periods[link.Note].Year(), ListedEntry{DatedEntry: datedPeriod(all, link)})
 	}
 
@@ -54,7 +54,7 @@ func NewPeriods(all *notes.Notes) DatedList {
 func listedEvent(all *notes.Notes, link model.Link) ListedEntry {
 	entry := ListedEntry{DatedEntry: datedEvent(all, link)}
 
-	for _, part := range all.Relations[link.Note].Parts {
+	for _, part := range all.Relations.Notes[link.Note].Parts {
 		entry.Parts = append(entry.Parts, listedEvent(all, part))
 	}
 

@@ -10,16 +10,16 @@ import (
 )
 
 func TestLoad(t *testing.T) {
-	relations, err := Load([]byte(`{
+	relations, err := Load([]byte(`{"notes": {
 		"terah": {"children": ["[[abraham]]", "[[sarah]]"], "ancestors": ["[[serug]]", "[[nahor]]"]},
 		"abraham": {"siblings": ["[[sarah]]"], "events": ["[[birth-of-abraham]]"], "periods": ["[[lifetime-of-abraham]]"]},
 		"ur-city": {"born_here": ["[[abraham]]"], "died_here": ["[[haran]]"]},
 		"canaan-land": {"places": ["[[hebron]]"], "borders": ["[[canaan-genesis-10]]"]},
 		"hebrews": {"members": ["[[isaac]]"], "subgroups": ["[[levites]]"]},
 		"exodus": {"parts": ["[[plagues]]"], "followed_by": ["[[conquest]]"]}
-	}`))
+	}, "events": ["[[birth-of-abraham]]", "[[exodus]]"], "periods": ["[[lifetime-of-abraham]]"]}`))
 	require.NoError(t, err)
-	assert.Equal(t, Relations{
+	assert.Equal(t, Relations{Notes: map[string]Note{
 		"terah": {
 			Children:  []model.Link{{Note: "abraham"}, {Note: "sarah"}},
 			Ancestors: []model.Link{{Note: "serug"}, {Note: "nahor"}},
@@ -33,10 +33,10 @@ func TestLoad(t *testing.T) {
 		"canaan-land": {Places: []model.Link{{Note: "hebron"}}, Borders: []model.Link{{Note: "canaan-genesis-10"}}},
 		"hebrews":     {Members: []model.Link{{Note: "isaac"}}, Subgroups: []model.Link{{Note: "levites"}}},
 		"exodus":      {Parts: []model.Link{{Note: "plagues"}}, FollowedBy: []model.Link{{Note: "conquest"}}},
-	}, relations)
+	}, Events: []model.Link{{Note: "birth-of-abraham"}, {Note: "exodus"}}, Periods: []model.Link{{Note: "lifetime-of-abraham"}}}, relations)
 }
 
 func TestLoad_NotALink(t *testing.T) {
-	_, err := Load([]byte(`{"terah": {"children": ["abraham"]}}`))
+	_, err := Load([]byte(`{"notes": {"terah": {"children": ["abraham"]}}}`))
 	require.ErrorContains(t, err, `not a link: "abraham"`)
 }

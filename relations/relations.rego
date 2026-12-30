@@ -1,5 +1,12 @@
 package relations
 
+# What docs/relations.json holds: each note's lists, and every event and period in order.
+file := {
+	"notes": notes,
+	"events": links(in_order.events),
+	"periods": links(in_order.periods),
+}
+
 notes[person].children := eldest(children) if some person, children in children_of
 
 notes[person].siblings := eldest({note_of(link) | some link in note.sibling}) if {
@@ -7,7 +14,7 @@ notes[person].siblings := eldest({note_of(link) | some link in note.sibling}) if
 	note.sibling
 }
 
-notes[person].ancestors := [sprintf("[[%s]]", [name]) | some name in array.reverse(line)] if {
+notes[person].ancestors := links(array.reverse(line)) if {
 	some person in object.keys(data.vault.people)
 	some path in graph.reachable_paths(parent, {person})
 	line := array.slice(path, 1, count(path)) # without the person
@@ -20,7 +27,7 @@ notes[place].died_here := eldest(people) if some place, people in linked.people.
 
 notes[place].places := by_name(places) if some place, places in linked.places.located_in
 
-notes[place].borders := [sprintf("[[%s]]", [name]) | some [_, name] in sort(rows)] if {
+notes[place].borders := links([name | some [_, name] in sort(rows)]) if {
 	some place, borders in linked.borders.border_of
 	rows := [[first_verse(data.vault.borders[name]), name] | some name in borders]
 }
@@ -85,7 +92,7 @@ note_of(link) := trim(link, "[]")
 
 # eldest links to people in order of birth, then those with no date of birth, then those
 # with no note yet.
-eldest(people) := [sprintf("[[%s]]", [person]) | some [_, _, person] in sort([age(person) | some person in people])]
+eldest(people) := links([person | some [_, _, person] in sort([age(person) | some person in people])])
 
 age(person) := [0, data.vault.people[person].date_of_birth, person]
 
@@ -96,7 +103,10 @@ age(person) := [1, 0, person] if {
 
 age(person) := [2, 0, person] if not data.vault.people[person]
 
-by_name(names) := [sprintf("[[%s]]", [name]) | some name in sort(names)]
+by_name(names) := links(sort(names))
 
 # earliest links to events or periods in their order.
-earliest(kind, names) := [sprintf("[[%s]]", [name]) | some name in in_order[kind]; name in names]
+earliest(kind, names) := links([name | some name in in_order[kind]; name in names])
+
+# links returns ["[[abraham]]"] for ["abraham"].
+links(names) := [sprintf("[[%s]]", [name]) | some name in names]

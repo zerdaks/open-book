@@ -106,7 +106,7 @@ relations:
 eval-relations:
     mkdir -p tmp
     go run ./cmd/ruledata > tmp/ruledata.yaml
-    opa eval --format pretty --data relations --data tmp/ruledata.yaml data.relations.notes
+    opa eval --format pretty --data relations --data tmp/ruledata.yaml data.relations.file
 
 # Check the vault, the decisions and the field mappings
 [group('vault')]

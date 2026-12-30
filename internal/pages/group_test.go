@@ -35,12 +35,12 @@ func TestNewGroup(t *testing.T) {
 				{Number: "13", ID: "v13", Text: "Abram the [[hebrews|Hebrew]]", Links: []model.Link{{Note: "hebrews"}}},
 			}}},
 		},
-		Relations: relations.Relations{"hebrews": {
+		Relations: relations.Relations{Notes: map[string]relations.Note{"hebrews": {
 			Members:   []model.Link{{Note: "abraham"}},
 			Subgroups: []model.Link{{Note: "levites"}},
 			Events:    []model.Link{{Note: "exodus"}},
 			Periods:   []model.Link{{Note: "exile"}},
-		}},
+		}}},
 	}
 
 	assert.Equal(t, Group{

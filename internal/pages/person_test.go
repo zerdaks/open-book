@@ -46,7 +46,7 @@ func TestNewPerson(t *testing.T) {
 		},
 		Places: map[string]model.Place{"hebron": {Aliases: model.Aliases{"Hebron"}}},
 		Groups: map[string]model.Group{"hebrews": {Aliases: model.Aliases{"Hebrews"}}},
-		Relations: relations.Relations{
+		Relations: relations.Relations{Notes: map[string]relations.Note{
 			"abraham": {Children: []model.Link{{Note: "isaac"}}},
 			"sarah":   {Children: []model.Link{{Note: "isaac"}}},
 			"isaac": {
@@ -57,7 +57,7 @@ func TestNewPerson(t *testing.T) {
 				Periods:   []model.Link{{Note: "lifetime-of-isaac"}},
 			},
 			"jacob": {Children: []model.Link{{Note: "judah"}}},
-		},
+		}},
 	}
 
 	assert.Equal(t, Person{
@@ -106,10 +106,10 @@ func TestNewPerson_UncertainChild(t *testing.T) {
 		"naamah":   {Aliases: model.Aliases{"Naamah"}},
 		"shem":     {Aliases: model.Aliases{"Shem"}, Mother: naamah, Uncertain: []model.Link{naamah}},
 		"arphaxad": {Aliases: model.Aliases{"Arphaxad"}, Father: model.Link{Note: "shem"}},
-	}, Relations: relations.Relations{
+	}, Relations: relations.Relations{Notes: map[string]relations.Note{
 		"naamah": {Children: []model.Link{{Note: "shem"}}},
 		"shem":   {Children: []model.Link{{Note: "arphaxad"}}},
-	}}
+	}}}
 
 	shem := Link{Name: "Shem", Href: "/people/shem/", Uncertain: true}
 	arphaxad := Link{Name: "Arphaxad", Href: "/people/arphaxad/"}

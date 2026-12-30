@@ -2,6 +2,23 @@ package relations_test
 
 import data.relations
 
+test_file if {
+	verses := ["[[genesis-11#^v26|Genesis 11:26]]"]
+
+	relations.file == {
+		"notes": {"terah": {"children": ["[[abraham]]"]}, "abraham": {"ancestors": ["[[terah]]"]}},
+		"events": ["[[birth-of-abraham]]", "[[a-death]]"],
+		"periods": ["[[sojourn]]", "[[a-conquest]]"],
+	} with data.vault as {
+		"people": {"abraham": {"father": "[[terah]]"}},
+		"events": {
+			"a-death": {"point_in_time": -1921, "verses": verses},
+			"birth-of-abraham": {"point_in_time": -1996, "verses": verses},
+		},
+		"periods": {"a-conquest": {"start_time": -1451}, "sojourn": {"start_time": -1921}},
+	}
+}
+
 test_children if {
 	relations.notes.terah.children == ["[[haran]]", "[[abraham]]", "[[nahor]]", "[[sarah]]"] with data.vault.people as {
 		"sarah": {"father": "[[terah]]"},

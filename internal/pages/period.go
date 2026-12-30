@@ -24,7 +24,7 @@ type Period struct {
 // which must be in all.Periods.
 func NewPeriod(all *notes.Notes, file string) Period {
 	period := all.Periods[file]
-	before, after := around(all.PeriodsInOrder(), file)
+	before, after := around(all.Relations.Periods, file)
 
 	return Period{
 		Name:         period.Aliases.Name(),
@@ -33,8 +33,8 @@ func NewPeriod(all *notes.Notes, file string) Period {
 		Chronology:   period.Chronology,
 		Participants: links(all, period.Participant, linkToParticipant),
 		Follows:      maybeLink(all, period.Follows, linkToPeriod),
-		FollowedBy:   links(all, all.Relations[file].FollowedBy, linkToPeriod),
-		Events:       links(all, all.Relations[file].Events, linkToEvent),
+		FollowedBy:   links(all, all.Relations.Notes[file].FollowedBy, linkToPeriod),
+		Events:       links(all, all.Relations.Notes[file].Events, linkToEvent),
 		Before:       datedPeriods(all, before),
 		After:        datedPeriods(all, after),
 		Sources:      period.Sources,
