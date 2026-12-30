@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	"github.com/zerdaks/open-book/internal/model"
+	"github.com/zerdaks/open-book/internal/relations"
 )
 
 // Notes holds every note by its file name, such as "abraham".
@@ -19,6 +20,8 @@ type Notes struct {
 	Events   map[string]model.Event
 	Periods  map[string]model.Period
 	Borders  map[string]model.Border
+
+	Relations relations.Relations // set by the caller, since it is not in the vault
 
 	// Sorted the first time they are needed, so the notes must not change after that.
 	eventOrder, periodOrder []model.Link

@@ -1,6 +1,6 @@
-// Command site loads the notes in vault, then writes the data of the site's pages into
-// site/src/data and of its maps into site/public/places.json. If the notes have a problem,
-// it keeps the old files.
+// Command site loads the notes in vault and docs/relations.json, then writes the data of the
+// site's pages into site/src/data and of its maps into site/public/places.json. If the notes
+// or the relations have a problem, it keeps the old files.
 //
 // Usage:
 //
@@ -22,18 +22,19 @@ import (
 	"github.com/zerdaks/open-book/internal/mapdata"
 	"github.com/zerdaks/open-book/internal/notes"
 	"github.com/zerdaks/open-book/internal/pages"
+	"github.com/zerdaks/open-book/internal/relations"
 )
 
 var errUsage = errors.New("usage: site")
 
 func main() {
-	if err := run(os.Args[1:], os.Stdout, os.DirFS("vault"), "site"); err != nil {
+	if err := run(os.Args[1:], os.Stdout, os.DirFS("vault"), os.DirFS("docs"), "site"); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
 }
 
-func run(args []string, stdout io.Writer, vault fs.FS, dir string) error {
+func run(args []string, stdout io.Writer, vault, docsFolder fs.FS, dir string) error {
 	if len(args) > 0 {
 		return errUsage
 	}
@@ -41,6 +42,22 @@ func run(args []string, stdout io.Writer, vault fs.FS, dir string) error {
 	all, err := notes.Load(vault)
 	if err != nil {
 		return fmt.Errorf("vault: %w", err)
+	}
+
+	file, err := fs.ReadFile(docsFolder, "relations.json")
+	if err != nil && !errors.Is(err, fs.ErrNotExist) {
+		return fmt.Errorf("reading relations: %w", err)
+	}
+
+	if len(file) > 0 {
+		all.Relations, err = relations.Load(file)
+		if err != nil {
+			return fmt.Errorf("docs/relations.json: %w", err)
+		}
+	}
+
+	if len(all.Relations) == 0 {
+		_, _ = fmt.Fprintln(stdout, "warning: docs/relations.json is missing or empty, so pages leave out what it lists")
 	}
 
 	root, err := os.OpenRoot(dir)
