@@ -8,8 +8,11 @@ import (
 	"github.com/zerdaks/open-book/internal/model"
 )
 
-// Relations holds each note's relations, by file name, such as "abraham".
-type Relations map[string]Note
+type Relations struct {
+	Notes   map[string]Note `json:"notes"`   // by file name, such as "abraham"
+	Events  []model.Link    `json:"events"`  // every event, in order
+	Periods []model.Link    `json:"periods"` // every period, in order
+}
 
 type Note struct {
 	Children   []model.Link `json:"children"`
@@ -30,7 +33,7 @@ type Note struct {
 func Load(file []byte) (Relations, error) {
 	var relations Relations
 	if err := json.Unmarshal(file, &relations); err != nil {
-		return nil, fmt.Errorf("loading relations: %w", err)
+		return Relations{}, fmt.Errorf("loading relations: %w", err)
 	}
 
 	return relations, nil

@@ -16,7 +16,11 @@ import (
 
 const sources = "sources: [TIPNR]\nwikidata: Q1\n---\n"
 
-var docsFolder = fstest.MapFS{"relations.json": {Data: []byte(`{"eli": {"children": ["[[samuel]]"]}}`)}}
+var docsFolder = fstest.MapFS{"relations.json": {Data: []byte(`{
+	"notes": {"eli": {"children": ["[[samuel]]"]}},
+	"events": ["[[call-of-samuel]]"],
+	"periods": ["[[time-of-judges]]"]
+}`)}}
 
 func madeUp() fstest.MapFS {
 	return fstest.MapFS{
@@ -157,7 +161,7 @@ func TestRun_Problems(t *testing.T) {
 			want:      "docs/relations.json: loading relations: ",
 		},
 		"a child that isn't a link": {
-			relations: `{"eli": {"children": ["samuel"]}}`,
+			relations: `{"notes": {"eli": {"children": ["samuel"]}}}`,
 			want:      `not a link: "samuel"`,
 		},
 	}

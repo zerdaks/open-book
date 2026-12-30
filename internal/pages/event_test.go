@@ -44,10 +44,13 @@ func TestNewEvent(t *testing.T) {
 		Groups:   map[string]model.Group{"hebrews": {Aliases: model.Aliases{"Hebrews"}}},
 		Places:   map[string]model.Place{"canaan-land": {Aliases: model.Aliases{"Canaan (land)"}}},
 		Chapters: map[string]model.Chapter{"genesis-11": {}},
-		Relations: relations.Relations{"abraham-enters-canaan": {
-			Parts:      []model.Link{{Note: "altar-at-shechem"}},
-			FollowedBy: []model.Link{{Note: "battle-of-siddim"}},
-		}},
+		Relations: relations.Relations{
+			Notes: map[string]relations.Note{"abraham-enters-canaan": {
+				Parts:      []model.Link{{Note: "altar-at-shechem"}},
+				FollowedBy: []model.Link{{Note: "battle-of-siddim"}},
+			}},
+			Events: []model.Link{{Note: "birth-of-abraham"}, {Note: "abraham-enters-canaan"}, {Note: "altar-at-shechem"}, {Note: "battle-of-siddim"}},
+		},
 	}
 
 	assert.Equal(t, Event{
@@ -101,4 +104,8 @@ func TestAround(t *testing.T) {
 	before, after = around(order, "i")
 	assert.Equal(t, order[5:8], before)
 	assert.Empty(t, after, "the last has none after it")
+
+	before, after = around(order, "z")
+	assert.Empty(t, before, "not in the order")
+	assert.Empty(t, after, "not in the order")
 }

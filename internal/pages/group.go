@@ -23,11 +23,11 @@ func NewGroup(all *notes.Notes, file string) Group {
 	return Group{
 		Name:       group.Aliases.Name(),
 		OtherNames: group.Aliases[1:],
-		Members:    links(all, all.Relations[file].Members, linkToPerson),
+		Members:    links(all, all.Relations.Notes[file].Members, linkToPerson),
 		PartOf:     maybeLink(all, group.PartOf, linkToGroup),
-		Subgroups:  links(all, all.Relations[file].Subgroups, linkToGroup),
-		Events:     links(all, all.Relations[file].Events, linkToEvent),
-		Periods:    links(all, all.Relations[file].Periods, linkToPeriod),
+		Subgroups:  links(all, all.Relations.Notes[file].Subgroups, linkToGroup),
+		Events:     links(all, all.Relations.Notes[file].Events, linkToEvent),
+		Periods:    links(all, all.Relations.Notes[file].Periods, linkToPeriod),
 		Mentions:   newMentions(all, file),
 		Sources:    group.Sources,
 	}

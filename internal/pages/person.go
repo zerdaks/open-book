@@ -40,14 +40,14 @@ func NewPerson(all *notes.Notes, file string) Person {
 		Father:       maybePersonLink(all, person, person.Father, linkToPerson),
 		Mother:       maybePersonLink(all, person, person.Mother, linkToPerson),
 		Spouses:      personLinks(all, person, person.Spouse, linkToPerson),
-		Siblings:     personLinks(all, person, all.Relations[file].Siblings, linkToPerson),
+		Siblings:     personLinks(all, person, all.Relations.Notes[file].Siblings, linkToPerson),
 		Children:     childLinks(all, file),
 		PlaceOfBirth: maybePersonLink(all, person, person.PlaceOfBirth, linkToPlace),
 		PlaceOfDeath: maybePersonLink(all, person, person.PlaceOfDeath, linkToPlace),
 		MemberOf:     personLinks(all, person, person.MemberOf, linkToGroup),
 		FamilyTree:   newFamilyTree(all, file),
-		Events:       links(all, all.Relations[file].Events, linkToEvent),
-		Periods:      links(all, all.Relations[file].Periods, linkToPeriod),
+		Events:       links(all, all.Relations.Notes[file].Events, linkToEvent),
+		Periods:      links(all, all.Relations.Notes[file].Periods, linkToPeriod),
 		Mentions:     newMentions(all, file),
 		Sources:      person.Sources,
 	}
@@ -74,7 +74,7 @@ func personLinks(all *notes.Notes, person model.Person, list []model.Link, to li
 }
 
 func childLinks(all *notes.Notes, parent string) []Link {
-	children := all.Relations[parent].Children
+	children := all.Relations.Notes[parent].Children
 	made := make([]Link, 0, len(children)) // not nil
 
 	for _, child := range children {

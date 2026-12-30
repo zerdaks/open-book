@@ -45,13 +45,13 @@ func TestNewPlace(t *testing.T) {
 				{Number: "31", ID: "v31", Text: "to go to [[canaan-land|Canaan]]", Links: []model.Link{canaan}},
 			}}},
 		},
-		Relations: relations.Relations{"canaan-land": {
+		Relations: relations.Relations{Notes: map[string]relations.Note{"canaan-land": {
 			Places:   []model.Link{{Note: "hebron"}},
 			BornHere: []model.Link{{Note: "isaac"}},
 			DiedHere: []model.Link{{Note: "sarah"}},
 			Borders:  []model.Link{{Note: "canaan-border"}, {Note: "numbers-border"}},
 			Events:   []model.Link{{Note: "abraham-enters-canaan"}},
-		}},
+		}}},
 	}
 
 	assert.Equal(t, Place{

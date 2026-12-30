@@ -31,10 +31,13 @@ func TestNewPeriod(t *testing.T) {
 		},
 		People: map[string]model.Person{"abraham": {Aliases: model.Aliases{"Abraham"}}},
 		Groups: map[string]model.Group{"hebrews": {Aliases: model.Aliases{"Hebrews"}}},
-		Relations: relations.Relations{"sojourn": {
-			FollowedBy: []model.Link{{Note: "wilderness"}},
-			Events:     []model.Link{{Note: "abraham-enters-canaan"}},
-		}},
+		Relations: relations.Relations{
+			Notes: map[string]relations.Note{"sojourn": {
+				FollowedBy: []model.Link{{Note: "wilderness"}},
+				Events:     []model.Link{{Note: "abraham-enters-canaan"}},
+			}},
+			Periods: []model.Link{{Note: "lifetime-of-terah"}, {Note: "sojourn"}, {Note: "wilderness"}},
+		},
 	}
 
 	assert.Equal(t, Period{

@@ -34,7 +34,7 @@ func (n *Notes) lineOfAncestors(person string) []Ancestor {
 	var line []Ancestor
 
 	child := n.People[person]
-	for _, parent := range slices.Backward(n.Relations[person].Ancestors) {
+	for _, parent := range slices.Backward(n.Relations.Notes[person].Ancestors) {
 		line = append(line, Ancestor{Person: parent, Uncertain: child.IsUncertain(parent)})
 		child = n.People[parent.Note]
 	}
@@ -46,7 +46,7 @@ func (n *Notes) lineOfAncestors(person string) []Ancestor {
 
 // descendants gives someone reached twice their children only the first time.
 func (n *Notes) descendants(person string, seen map[string]bool) []Descendant {
-	children := n.Relations[person].Children
+	children := n.Relations.Notes[person].Children
 	descendants := make([]Descendant, 0, len(children))
 
 	for _, child := range children {

@@ -56,7 +56,7 @@ func run(args []string, stdout io.Writer, vault, docsFolder fs.FS, dir string) e
 		}
 	}
 
-	if len(all.Relations) == 0 {
+	if len(all.Relations.Notes) == 0 {
 		_, _ = fmt.Fprintln(stdout, "warning: docs/relations.json is missing or empty, so pages leave out what it lists")
 	}
 

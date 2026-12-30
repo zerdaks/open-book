@@ -17,6 +17,8 @@ func TestNewEvents(t *testing.T) {
 		"creation":         {Aliases: model.Aliases{"Creation"}, Verses: verses},
 		"death-of-reu":     {Aliases: model.Aliases{"Death of Reu"}, PointInTime: -1978, Verses: verses},
 		"death-of-salah":   {Aliases: model.Aliases{"Death of Salah"}, PointInTime: -1878, Verses: verses},
+	}, Relations: relations.Relations{
+		Events: []model.Link{{Note: "birth-of-abraham"}, {Note: "death-of-reu"}, {Note: "death-of-salah"}, {Note: "creation"}},
 	}}
 
 	assert.Equal(t, DatedList{[]Century{
@@ -43,9 +45,12 @@ func TestNewEventsInsideBiggerOnes(t *testing.T) {
 		"noahs-altar":     event("Noah's Altar", -2300, "leaving-the-ark"),
 		"plagues":         event("Plagues", -1491, "exodus"),
 	}, Relations: relations.Relations{
-		"the-great-flood": {Parts: []model.Link{{Note: "leaving-the-ark"}}},
-		"leaving-the-ark": {Parts: []model.Link{{Note: "noahs-altar"}}},
-		"exodus":          {Parts: []model.Link{{Note: "plagues"}}},
+		Notes: map[string]relations.Note{
+			"the-great-flood": {Parts: []model.Link{{Note: "leaving-the-ark"}}},
+			"leaving-the-ark": {Parts: []model.Link{{Note: "noahs-altar"}}},
+			"exodus":          {Parts: []model.Link{{Note: "plagues"}}},
+		},
+		Events: []model.Link{{Note: "the-great-flood"}, {Note: "leaving-the-ark"}, {Note: "noahs-altar"}, {Note: "plagues"}},
 	}}
 
 	assert.Equal(t, DatedList{[]Century{
@@ -65,7 +70,7 @@ func TestNewEventsInsideBiggerOnes(t *testing.T) {
 func TestNewPeriods(t *testing.T) {
 	all := &notes.Notes{Periods: map[string]model.Period{
 		"lifetime-of-terah": {Aliases: model.Aliases{"Lifetime of Terah"}, StartTime: -2126, EndTime: -1921},
-	}}
+	}, Relations: relations.Relations{Periods: []model.Link{{Note: "lifetime-of-terah"}}}}
 
 	assert.Equal(t, DatedList{[]Century{
 		{"22nd century BC", []ListedEntry{{DatedEntry: DatedEntry{"Lifetime of Terah", "/periods/lifetime-of-terah/", "2126 BC to 1921 BC"}}}},
