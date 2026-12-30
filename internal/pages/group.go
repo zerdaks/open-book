@@ -26,8 +26,8 @@ func NewGroup(all *notes.Notes, file string) Group {
 		Members:    links(all, all.Relations[file].Members, linkToPerson),
 		PartOf:     maybeLink(all, group.PartOf, linkToGroup),
 		Subgroups:  links(all, all.Relations[file].Subgroups, linkToGroup),
-		Events:     links(all, all.EventsOf(file), linkToEvent),
-		Periods:    links(all, all.PeriodsOf(file), linkToPeriod),
+		Events:     links(all, all.Relations[file].Events, linkToEvent),
+		Periods:    links(all, all.Relations[file].Periods, linkToPeriod),
 		Mentions:   newMentions(all, file),
 		Sources:    group.Sources,
 	}

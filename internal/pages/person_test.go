@@ -49,8 +49,13 @@ func TestNewPerson(t *testing.T) {
 		Relations: relations.Relations{
 			"abraham": {Children: []model.Link{{Note: "isaac"}}},
 			"sarah":   {Children: []model.Link{{Note: "isaac"}}},
-			"isaac":   {Children: []model.Link{{Note: "jacob"}}, Siblings: []model.Link{{Note: "ishmael"}}},
-			"jacob":   {Children: []model.Link{{Note: "judah"}}},
+			"isaac": {
+				Children: []model.Link{{Note: "jacob"}},
+				Siblings: []model.Link{{Note: "ishmael"}},
+				Events:   []model.Link{{Note: "birth-of-isaac"}},
+				Periods:  []model.Link{{Note: "lifetime-of-isaac"}},
+			},
+			"jacob": {Children: []model.Link{{Note: "judah"}}},
 		},
 	}
 

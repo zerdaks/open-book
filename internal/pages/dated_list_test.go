@@ -7,6 +7,7 @@ import (
 
 	"github.com/zerdaks/open-book/internal/model"
 	"github.com/zerdaks/open-book/internal/notes"
+	"github.com/zerdaks/open-book/internal/relations"
 )
 
 func TestNewEvents(t *testing.T) {
@@ -41,6 +42,10 @@ func TestNewEventsInsideBiggerOnes(t *testing.T) {
 		"leaving-the-ark": event("Leaving the Ark", -2300, "the-great-flood"),
 		"noahs-altar":     event("Noah's Altar", -2300, "leaving-the-ark"),
 		"plagues":         event("Plagues", -1491, "exodus"),
+	}, Relations: relations.Relations{
+		"the-great-flood": {Parts: []model.Link{{Note: "leaving-the-ark"}}},
+		"leaving-the-ark": {Parts: []model.Link{{Note: "noahs-altar"}}},
+		"exodus":          {Parts: []model.Link{{Note: "plagues"}}},
 	}}
 
 	assert.Equal(t, DatedList{[]Century{

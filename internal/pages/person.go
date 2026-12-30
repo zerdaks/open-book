@@ -46,8 +46,8 @@ func NewPerson(all *notes.Notes, file string) Person {
 		PlaceOfDeath: maybePersonLink(all, person, person.PlaceOfDeath, linkToPlace),
 		MemberOf:     personLinks(all, person, person.MemberOf, linkToGroup),
 		FamilyTree:   newFamilyTree(all, file),
-		Events:       links(all, all.EventsOf(file), linkToEvent),
-		Periods:      links(all, all.PeriodsOf(file), linkToPeriod),
+		Events:       links(all, all.Relations[file].Events, linkToEvent),
+		Periods:      links(all, all.Relations[file].Periods, linkToPeriod),
 		Mentions:     newMentions(all, file),
 		Sources:      person.Sources,
 	}

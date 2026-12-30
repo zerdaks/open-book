@@ -7,6 +7,7 @@ import (
 
 	"github.com/zerdaks/open-book/internal/model"
 	"github.com/zerdaks/open-book/internal/notes"
+	"github.com/zerdaks/open-book/internal/relations"
 )
 
 func TestNewPeriod(t *testing.T) {
@@ -30,6 +31,10 @@ func TestNewPeriod(t *testing.T) {
 		},
 		People: map[string]model.Person{"abraham": {Aliases: model.Aliases{"Abraham"}}},
 		Groups: map[string]model.Group{"hebrews": {Aliases: model.Aliases{"Hebrews"}}},
+		Relations: relations.Relations{"sojourn": {
+			FollowedBy: []model.Link{{Note: "wilderness"}},
+			Events:     []model.Link{{Note: "abraham-enters-canaan"}},
+		}},
 	}
 
 	assert.Equal(t, Period{

@@ -38,6 +38,8 @@ func TestNewGroup(t *testing.T) {
 		Relations: relations.Relations{"hebrews": {
 			Members:   []model.Link{{Note: "abraham"}},
 			Subgroups: []model.Link{{Note: "levites"}},
+			Events:    []model.Link{{Note: "exodus"}},
+			Periods:   []model.Link{{Note: "exile"}},
 		}},
 	}
 

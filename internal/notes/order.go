@@ -96,43 +96,6 @@ func afterFollowed(links []model.Link, followed func(string) string) []model.Lin
 	return ordered
 }
 
-// EventsOf returns the events that a person or group took part in, earliest
-// first.
-func (n *Notes) EventsOf(note string) []model.Link {
-	var events []model.Link
-
-	for name, event := range n.Events {
-		for _, participant := range event.Participant {
-			if participant.Note == note {
-				events = append(events, model.Link{Note: name})
-			}
-		}
-	}
-
-	return n.earliestEventFirst(events)
-}
-
-// PeriodsOf returns the periods that a person or group took part in, earliest
-// first.
-func (n *Notes) PeriodsOf(note string) []model.Link {
-	var periods []model.Link
-
-	for name, period := range n.Periods {
-		for _, participant := range period.Participant {
-			if participant.Note == note {
-				periods = append(periods, model.Link{Note: name})
-			}
-		}
-	}
-
-	return n.earliestPeriodFirst(periods)
-}
-
-// earliestEventFirst puts the events in the order of EventsInOrder.
-func (n *Notes) earliestEventFirst(events []model.Link) []model.Link {
-	return inOrderOf(n.EventsInOrder(), events)
-}
-
 // earliestPeriodFirst puts the periods in the order of PeriodsInOrder.
 func (n *Notes) earliestPeriodFirst(periods []model.Link) []model.Link {
 	return inOrderOf(n.PeriodsInOrder(), periods)
