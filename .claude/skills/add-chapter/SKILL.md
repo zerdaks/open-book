@@ -21,8 +21,8 @@ Write only to `docs/decisions/` and `docs/chapters.md`.
 6. Leave everything uncommitted.
 
 Take facts from the brief alone, not from your own knowledge. List a link in `uncertain`
-only if TIPNR marks it with `?`, or another source or the text contradicts it. Leave out
-one that is clearly wrong.
+only if TIPNR marks it with `?`, or another source or the text contradicts it. If one is
+clearly wrong, drop it and list its field in `leave_out`.
 
 Add an entry for every named person, place and event the sources link to, even if the
 chapter doesn't name it.
