@@ -6,6 +6,7 @@ import (
 	"github.com/stretchr/testify/assert"
 
 	"github.com/zerdaks/open-book/internal/model"
+	"github.com/zerdaks/open-book/internal/relations"
 )
 
 func TestFamilyTree(t *testing.T) {
@@ -22,6 +23,17 @@ func TestFamilyTree(t *testing.T) {
 		"lot":     {},
 		"shelah":  {Father: link("cainan"), Mother: link("melka"), Uncertain: []model.Link{link("cainan")}},
 		"eber":    {Father: link("shelah")},
+	}, Relations: relations.Relations{
+		"nahor":           {Children: []model.Link{link("terah")}},
+		"terah":           {Children: []model.Link{link("abraham"), link("sarah")}},
+		"abraham":         {Children: []model.Link{link("isaac")}},
+		"sarah":           {Children: []model.Link{link("isaac")}},
+		"isaac":           {Children: []model.Link{link("jacob")}},
+		"daughter-of-lot": {Children: []model.Link{link("moab")}},
+		"moab":            {Children: []model.Link{link("ruth")}},
+		"cainan":          {Children: []model.Link{link("shelah")}},
+		"melka":           {Children: []model.Link{link("shelah")}},
+		"shelah":          {Children: []model.Link{link("eber")}},
 	}}
 
 	assert.Equal(t, FamilyTree{

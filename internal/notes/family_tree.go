@@ -52,7 +52,7 @@ func (n *Notes) lineOfAncestors(person string) []Ancestor {
 
 // descendants gives someone reached twice their children only the first time.
 func (n *Notes) descendants(person string, seen map[string]bool) []Descendant {
-	children := n.Children(person)
+	children := n.Relations[person].Children
 	descendants := make([]Descendant, 0, len(children))
 
 	for _, child := range children {
