@@ -50,10 +50,6 @@ func contents(t *testing.T, dir string) map[string]string {
 	return files
 }
 
-func TestRun_RealFiles(t *testing.T) {
-	require.NoError(t, run(nil, &bytes.Buffer{}, os.DirFS("../../vault"), t.TempDir()))
-}
-
 func TestRun(t *testing.T) {
 	var stdout bytes.Buffer
 

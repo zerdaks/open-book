@@ -16,7 +16,7 @@ func TestLoadChapter(t *testing.T) {
 	chapter, err := bible.ParseChapter("genesis-11")
 	require.NoError(t, err)
 
-	loaded, err := LoadChapter(os.DirFS("../../docs/briefs"), chapter)
+	loaded, err := LoadChapter(os.DirFS("testdata"), chapter)
 	require.NoError(t, err)
 	assert.Equal(t, "Genesis 11", loaded.Chapter)
 
@@ -28,7 +28,7 @@ func TestLoadChapter(t *testing.T) {
 }
 
 func TestLoad(t *testing.T) {
-	file, err := os.ReadFile("../../docs/briefs/genesis-11.yaml")
+	file, err := os.ReadFile("testdata/genesis-11.yaml")
 	require.NoError(t, err)
 
 	loaded, err := Load(file)

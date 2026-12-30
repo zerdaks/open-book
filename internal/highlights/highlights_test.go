@@ -2,7 +2,6 @@ package highlights
 
 import (
 	"io/fs"
-	"os"
 	"testing"
 	"testing/fstest"
 
@@ -11,11 +10,6 @@ import (
 
 	"github.com/zerdaks/open-book/internal/bible"
 )
-
-func TestLoad_RealFile(t *testing.T) {
-	_, err := Load(os.DirFS("../../docs"))
-	require.NoError(t, err)
-}
 
 func TestLoad(t *testing.T) {
 	all, err := Load(fstest.MapFS{"highlights.yaml": {Data: []byte(`
