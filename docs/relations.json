@@ -1,4 +1,24 @@
 {
+  "abraham": {
+    "siblings": [
+      "[[sarah]]",
+      "[[haran-son-of-terah]]",
+      "[[nahor-son-of-terah]]"
+    ]
+  },
+  "arphaxad": {
+    "siblings": [
+      "[[aram-son-of-shem]]",
+      "[[asshur]]",
+      "[[elam-son-of-shem]]",
+      "[[lud]]"
+    ]
+  },
+  "benjamin-land": {
+    "places": [
+      "[[bethel-benjamin]]"
+    ]
+  },
   "cainan-son-of-arphaxad": {
     "children": [
       "[[shelah-son-of-arphaxad]]"
@@ -9,11 +29,39 @@
       "[[peleg]]"
     ]
   },
+  "haran-city": {
+    "died_here": [
+      "[[terah-son-of-nahor]]"
+    ]
+  },
   "haran-son-of-terah": {
     "children": [
       "[[iscah]]",
       "[[lot]]",
       "[[milcah-daughter-of-haran]]"
+    ],
+    "siblings": [
+      "[[abraham]]",
+      "[[sarah]]",
+      "[[nahor-son-of-terah]]"
+    ]
+  },
+  "iscah": {
+    "siblings": [
+      "[[lot]]",
+      "[[milcah-daughter-of-haran]]"
+    ]
+  },
+  "lot": {
+    "siblings": [
+      "[[iscah]]",
+      "[[milcah-daughter-of-haran]]"
+    ]
+  },
+  "milcah-daughter-of-haran": {
+    "siblings": [
+      "[[iscah]]",
+      "[[lot]]"
     ]
   },
   "naamah-daughter-of-lamech": {
@@ -26,6 +74,13 @@
       "[[terah-son-of-nahor]]"
     ]
   },
+  "nahor-son-of-terah": {
+    "siblings": [
+      "[[abraham]]",
+      "[[sarah]]",
+      "[[haran-son-of-terah]]"
+    ]
+  },
   "noah-son-of-lamech": {
     "children": [
       "[[shem]]"
@@ -34,11 +89,21 @@
   "peleg": {
     "children": [
       "[[reu]]"
+    ],
+    "siblings": [
+      "[[joktan]]"
     ]
   },
   "reu": {
     "children": [
       "[[serug]]"
+    ]
+  },
+  "sarah": {
+    "siblings": [
+      "[[abraham]]",
+      "[[haran-son-of-terah]]",
+      "[[nahor-son-of-terah]]"
     ]
   },
   "serug": {
@@ -54,6 +119,10 @@
   "shem": {
     "children": [
       "[[arphaxad]]"
+    ],
+    "siblings": [
+      "[[ham-son-of-noah]]",
+      "[[japheth]]"
     ]
   },
   "terah-son-of-nahor": {
@@ -62,6 +131,21 @@
       "[[sarah]]",
       "[[haran-son-of-terah]]",
       "[[nahor-son-of-terah]]"
+    ]
+  },
+  "ur-city": {
+    "born_here": [
+      "[[abraham]]",
+      "[[haran-son-of-terah]]",
+      "[[nahor-son-of-terah]]"
+    ],
+    "died_here": [
+      "[[haran-son-of-terah]]"
+    ]
+  },
+  "west-manasseh": {
+    "places": [
+      "[[shechem-city]]"
     ]
   }
 }
