@@ -17,10 +17,28 @@ notes[group].members := eldest(people) if some group, people in linked.people.me
 
 notes[group].subgroups := by_name(groups) if some group, groups in linked.groups.part_of
 
+notes[name].events := earliest("events", events) if some name, events in events_of
+
+notes[name].periods := earliest("periods", periods) if some name, periods in linked.periods.participant
+
+notes[event].parts := earliest("events", events) if some event, events in linked.events.part_of
+
+notes[event].followed_by := earliest("events", events) if some event, events in linked.events.follows
+
+notes[period].followed_by := earliest("periods", periods) if some period, periods in linked.periods.follows
+
 # Everyone whose father or mother is the person.
 children_of[person] contains child if some child in linked.people.father[person]
 
 children_of[person] contains child if some child in linked.people.mother[person]
+
+# The events that a person or group took part in, that happened at a place, or that belong to
+# a period.
+events_of[name] contains event if some event in linked.events.participant[name]
+
+events_of[name] contains event if some event in linked.events.location[name]
+
+events_of[name] contains event if some event in linked.events.time_period[name]
 
 # linked holds the notes that link to each note, by their kind and the property. So
 # linked.people.father.abraham is everyone whose father is Abraham.
@@ -52,3 +70,6 @@ age(person) := [1, 0, person] if {
 age(person) := [2, 0, person] if not data.vault.people[person]
 
 by_name(names) := [sprintf("[[%s]]", [name]) | some name in sort(names)]
+
+# earliest links to events or periods in their order.
+earliest(kind, names) := [sprintf("[[%s]]", [name]) | some name in in_order[kind]; name in names]

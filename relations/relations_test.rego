@@ -107,3 +107,109 @@ test_subgroups if {
 		"kohathites": {"part_of": "[[levites]]"},
 	}
 }
+
+# Sarah has only a period, and the flood is at Ararat.
+test_events_of_a_person_or_group if {
+	verses := ["[[genesis-11#^v26|Genesis 11:26]]"]
+
+	relations.notes == {
+		"abraham": {"events": ["[[birth-of-abraham]]", "[[abraham-enters-canaan]]"]},
+		"ararat": {"events": ["[[flood]]"]},
+		"hebrews": {"events": ["[[exodus]]"]},
+		"sarah": {"periods": ["[[lifetime-of-sarah]]"]},
+		"terah": {"events": ["[[birth-of-abraham]]"]},
+	} with data.vault as {
+		"events": {
+			"abraham-enters-canaan": {"point_in_time": -1921, "participant": ["[[abraham]]"], "verses": verses},
+			"birth-of-abraham": {"point_in_time": -1996, "participant": ["[[terah]]", "[[abraham]]"], "verses": verses},
+			"exodus": {"point_in_time": -1491, "participant": ["[[hebrews]]"], "verses": verses},
+			"flood": {"point_in_time": -2348, "location": ["[[ararat]]"], "verses": verses},
+		},
+		"periods": {"lifetime-of-sarah": {"participant": ["[[sarah]]"]}},
+	}
+}
+
+test_events_at_a_place if {
+	relations.notes == {
+		"canaan-land": {"events": ["[[enters-canaan]]"]},
+		"haran-city": {"events": ["[[enters-canaan]]", "[[death-of-terah]]", "[[a-late-event]]"]},
+	} with data.vault.events as {
+		"death-of-terah": {
+			"point_in_time": -1921,
+			"location": ["[[haran-city]]"],
+			"verses": ["[[genesis-11#^v32|Genesis 11:32]]"],
+		},
+		"enters-canaan": {
+			"point_in_time": -1921,
+			"location": ["[[canaan-land]]", "[[haran-city]]"],
+			"verses": ["[[genesis-11#^v31|Genesis 11:31]]"],
+		},
+		"a-late-event": {
+			"point_in_time": -1900,
+			"location": ["[[haran-city]]"],
+			"verses": ["[[genesis-11#^v1|Genesis 11:1]]"],
+		},
+	}
+}
+
+test_events_in_a_period if {
+	verses := ["[[genesis-11#^v24|Genesis 11:24]]"]
+
+	relations.notes == {"lifetime-of-terah": {"events": ["[[birth-of-terah]]", "[[a-death-of-terah]]"]}} with data.vault.events as {
+		"birth-of-terah": {"point_in_time": -2126, "time_period": "[[lifetime-of-terah]]", "verses": verses},
+		"a-death-of-terah": {"point_in_time": -1921, "time_period": "[[lifetime-of-terah]]", "verses": verses},
+		"tower-of-babel": {"point_in_time": -2246, "verses": verses},
+	}
+}
+
+# Sarah has only an event.
+test_periods if {
+	relations.notes == {
+		"abraham": {"periods": ["[[lifetime-of-abraham]]", "[[a-sojourn]]"]},
+		"hebrews": {"periods": ["[[a-sojourn]]"]},
+		"sarah": {"events": ["[[birth-of-sarah]]"]},
+	} with data.vault as {
+		"events": {"birth-of-sarah": {"participant": ["[[sarah]]"]}},
+		"periods": {
+			"a-sojourn": {"start_time": -1921, "end_time": -1491, "participant": ["[[abraham]]", "[[hebrews]]"]},
+			"lifetime-of-abraham": {"start_time": -1996, "end_time": -1821, "participant": ["[[abraham]]"]},
+		},
+	}
+}
+
+# The frogs are part of the plagues, not of the exodus too.
+test_parts if {
+	verses := ["[[exodus-7#^v14|Exodus 7:14]]"]
+
+	relations.notes == {
+		"exodus": {"parts": ["[[plagues]]", "[[a-sea-parted]]"]},
+		"plagues": {"parts": ["[[frogs]]"]},
+	} with data.vault.events as {
+		"exodus": {"point_in_time": -1491, "verses": verses},
+		"a-sea-parted": {"point_in_time": -1490, "part_of": "[[exodus]]", "verses": verses},
+		"plagues": {"point_in_time": -1491, "part_of": "[[exodus]]", "verses": verses},
+		"frogs": {"point_in_time": -1491, "part_of": "[[plagues]]", "verses": verses},
+	}
+}
+
+test_events_followed_by if {
+	verses := ["[[genesis-11#^v18|Genesis 11:18]]"]
+
+	relations.notes == {
+		"birth-of-peleg": {"followed_by": ["[[birth-of-reu]]", "[[a-death]]"]},
+		"birth-of-reu": {"followed_by": ["[[birth-of-serug]]"]},
+	} with data.vault.events as {
+		"birth-of-peleg": {"point_in_time": -2247, "verses": verses},
+		"birth-of-reu": {"point_in_time": -2217, "follows": "[[birth-of-peleg]]", "verses": verses},
+		"a-death": {"point_in_time": -2008, "follows": "[[birth-of-peleg]]", "verses": verses},
+		"birth-of-serug": {"point_in_time": -2185, "follows": "[[birth-of-reu]]", "verses": verses},
+	}
+}
+
+test_periods_followed_by if {
+	relations.notes == {"sojourn": {"followed_by": ["[[wilderness]]", "[[a-conquest]]"]}} with data.vault.periods as {
+		"sojourn": {"start_time": -1921, "end_time": -1491},
+		"wilderness": {"start_time": -1491, "end_time": -1451, "follows": "[[sojourn]]"},
+		"a-conquest": {"start_time": -1451, "end_time": -1444, "follows": "[[sojourn]]"},
+	}
+}

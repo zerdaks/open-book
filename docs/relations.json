@@ -1,12 +1,40 @@
 {
   "abraham": {
+    "events": [
+      "[[birth-of-abraham]]",
+      "[[abraham-enters-canaan]]",
+      "[[abrahamic-covenant]]",
+      "[[abraham-goes-to-egypt]]"
+    ],
+    "periods": [
+      "[[lifetime-of-abraham]]",
+      "[[sojourn-in-canaan-and-egypt]]"
+    ],
     "siblings": [
       "[[sarah]]",
       "[[haran-son-of-terah]]",
       "[[nahor-son-of-terah]]"
     ]
   },
+  "abraham-enters-canaan": {
+    "followed_by": [
+      "[[abraham-goes-to-egypt]]"
+    ]
+  },
+  "ai-benjamin": {
+    "events": [
+      "[[abraham-enters-canaan]]"
+    ]
+  },
   "arphaxad": {
+    "events": [
+      "[[birth-of-arphaxad]]",
+      "[[birth-of-shelah]]",
+      "[[death-of-arphaxad]]"
+    ],
+    "periods": [
+      "[[lifetime-of-arphaxad]]"
+    ],
     "siblings": [
       "[[aram-son-of-shem]]",
       "[[asshur]]",
@@ -14,9 +42,79 @@
       "[[lud]]"
     ]
   },
+  "babylon": {
+    "events": [
+      "[[tower-of-babel]]"
+    ]
+  },
   "benjamin-land": {
     "places": [
       "[[bethel-benjamin]]"
+    ]
+  },
+  "bethel-benjamin": {
+    "events": [
+      "[[abraham-enters-canaan]]"
+    ]
+  },
+  "birth-of-abraham": {
+    "followed_by": [
+      "[[abraham-enters-canaan]]",
+      "[[abrahamic-covenant]]"
+    ]
+  },
+  "birth-of-arphaxad": {
+    "followed_by": [
+      "[[birth-of-shelah]]",
+      "[[death-of-arphaxad]]"
+    ]
+  },
+  "birth-of-eber": {
+    "followed_by": [
+      "[[birth-of-peleg]]",
+      "[[death-of-eber]]"
+    ]
+  },
+  "birth-of-nahor": {
+    "followed_by": [
+      "[[birth-of-terah]]",
+      "[[death-of-nahor]]"
+    ]
+  },
+  "birth-of-peleg": {
+    "followed_by": [
+      "[[birth-of-reu]]",
+      "[[death-of-peleg]]"
+    ]
+  },
+  "birth-of-reu": {
+    "followed_by": [
+      "[[birth-of-serug]]",
+      "[[death-of-reu]]"
+    ]
+  },
+  "birth-of-serug": {
+    "followed_by": [
+      "[[birth-of-nahor]]",
+      "[[death-of-serug]]"
+    ]
+  },
+  "birth-of-shelah": {
+    "followed_by": [
+      "[[birth-of-eber]]",
+      "[[death-of-shelah]]"
+    ]
+  },
+  "birth-of-shem": {
+    "followed_by": [
+      "[[birth-of-arphaxad]]",
+      "[[death-of-shem]]"
+    ]
+  },
+  "birth-of-terah": {
+    "followed_by": [
+      "[[birth-of-abraham]]",
+      "[[death-of-terah]]"
     ]
   },
   "cainan-son-of-arphaxad": {
@@ -24,14 +122,36 @@
       "[[shelah-son-of-arphaxad]]"
     ]
   },
+  "canaan-land": {
+    "events": [
+      "[[abraham-enters-canaan]]"
+    ]
+  },
   "eber-son-of-shelah": {
     "children": [
       "[[peleg]]"
+    ],
+    "events": [
+      "[[birth-of-eber]]",
+      "[[birth-of-peleg]]",
+      "[[death-of-eber]]"
+    ],
+    "periods": [
+      "[[lifetime-of-eber]]"
+    ]
+  },
+  "egypt-land": {
+    "events": [
+      "[[abraham-goes-to-egypt]]"
     ]
   },
   "haran-city": {
     "died_here": [
       "[[terah-son-of-nahor]]"
+    ],
+    "events": [
+      "[[abraham-enters-canaan]]",
+      "[[death-of-terah]]"
     ]
   },
   "haran-son-of-terah": {
@@ -52,7 +172,71 @@
       "[[milcah-daughter-of-haran]]"
     ]
   },
+  "lifetime-of-abraham": {
+    "events": [
+      "[[birth-of-abraham]]"
+    ]
+  },
+  "lifetime-of-arphaxad": {
+    "events": [
+      "[[birth-of-arphaxad]]",
+      "[[death-of-arphaxad]]"
+    ]
+  },
+  "lifetime-of-eber": {
+    "events": [
+      "[[birth-of-eber]]",
+      "[[death-of-eber]]"
+    ]
+  },
+  "lifetime-of-nahor": {
+    "events": [
+      "[[birth-of-nahor]]",
+      "[[death-of-nahor]]"
+    ]
+  },
+  "lifetime-of-peleg": {
+    "events": [
+      "[[birth-of-peleg]]",
+      "[[death-of-peleg]]"
+    ]
+  },
+  "lifetime-of-reu": {
+    "events": [
+      "[[birth-of-reu]]",
+      "[[death-of-reu]]"
+    ]
+  },
+  "lifetime-of-serug": {
+    "events": [
+      "[[birth-of-serug]]",
+      "[[death-of-serug]]"
+    ]
+  },
+  "lifetime-of-shelah": {
+    "events": [
+      "[[birth-of-shelah]]",
+      "[[death-of-shelah]]"
+    ]
+  },
+  "lifetime-of-shem": {
+    "events": [
+      "[[death-of-shem]]"
+    ]
+  },
+  "lifetime-of-terah": {
+    "events": [
+      "[[birth-of-terah]]",
+      "[[death-of-terah]]"
+    ]
+  },
   "lot": {
+    "events": [
+      "[[abraham-enters-canaan]]"
+    ],
+    "periods": [
+      "[[sojourn-in-canaan-and-egypt]]"
+    ],
     "siblings": [
       "[[iscah]]",
       "[[milcah-daughter-of-haran]]"
@@ -72,6 +256,14 @@
   "nahor-son-of-serug": {
     "children": [
       "[[terah-son-of-nahor]]"
+    ],
+    "events": [
+      "[[birth-of-nahor]]",
+      "[[birth-of-terah]]",
+      "[[death-of-nahor]]"
+    ],
+    "periods": [
+      "[[lifetime-of-nahor]]"
     ]
   },
   "nahor-son-of-terah": {
@@ -81,25 +273,66 @@
       "[[haran-son-of-terah]]"
     ]
   },
+  "negev": {
+    "events": [
+      "[[abraham-enters-canaan]]"
+    ]
+  },
   "noah-son-of-lamech": {
     "children": [
       "[[shem]]"
+    ]
+  },
+  "oak-of-moreh": {
+    "events": [
+      "[[abraham-enters-canaan]]"
     ]
   },
   "peleg": {
     "children": [
       "[[reu]]"
     ],
+    "events": [
+      "[[birth-of-peleg]]",
+      "[[birth-of-reu]]",
+      "[[death-of-peleg]]"
+    ],
+    "periods": [
+      "[[lifetime-of-peleg]]"
+    ],
     "siblings": [
       "[[joktan]]"
+    ]
+  },
+  "pharaoh-time-of-abraham": {
+    "events": [
+      "[[abraham-goes-to-egypt]]"
+    ],
+    "periods": [
+      "[[sojourn-in-canaan-and-egypt]]"
     ]
   },
   "reu": {
     "children": [
       "[[serug]]"
+    ],
+    "events": [
+      "[[birth-of-reu]]",
+      "[[birth-of-serug]]",
+      "[[death-of-reu]]"
+    ],
+    "periods": [
+      "[[lifetime-of-reu]]"
     ]
   },
   "sarah": {
+    "events": [
+      "[[abraham-enters-canaan]]",
+      "[[abraham-goes-to-egypt]]"
+    ],
+    "periods": [
+      "[[sojourn-in-canaan-and-egypt]]"
+    ],
     "siblings": [
       "[[abraham]]",
       "[[haran-son-of-terah]]",
@@ -109,20 +342,54 @@
   "serug": {
     "children": [
       "[[nahor-son-of-serug]]"
+    ],
+    "events": [
+      "[[birth-of-serug]]",
+      "[[birth-of-nahor]]",
+      "[[death-of-serug]]"
+    ],
+    "periods": [
+      "[[lifetime-of-serug]]"
+    ]
+  },
+  "shechem-city": {
+    "events": [
+      "[[abraham-enters-canaan]]"
     ]
   },
   "shelah-son-of-arphaxad": {
     "children": [
       "[[eber-son-of-shelah]]"
+    ],
+    "events": [
+      "[[birth-of-shelah]]",
+      "[[birth-of-eber]]",
+      "[[death-of-shelah]]"
+    ],
+    "periods": [
+      "[[lifetime-of-shelah]]"
     ]
   },
   "shem": {
     "children": [
       "[[arphaxad]]"
     ],
+    "events": [
+      "[[birth-of-arphaxad]]",
+      "[[death-of-shem]]"
+    ],
+    "periods": [
+      "[[lifetime-of-shem]]"
+    ],
     "siblings": [
       "[[ham-son-of-noah]]",
       "[[japheth]]"
+    ]
+  },
+  "sojourn-in-canaan-and-egypt": {
+    "events": [
+      "[[abraham-enters-canaan]]",
+      "[[abraham-goes-to-egypt]]"
     ]
   },
   "terah-son-of-nahor": {
@@ -131,6 +398,14 @@
       "[[sarah]]",
       "[[haran-son-of-terah]]",
       "[[nahor-son-of-terah]]"
+    ],
+    "events": [
+      "[[birth-of-terah]]",
+      "[[birth-of-abraham]]",
+      "[[death-of-terah]]"
+    ],
+    "periods": [
+      "[[lifetime-of-terah]]"
     ]
   },
   "ur-city": {
@@ -141,6 +416,9 @@
     ],
     "died_here": [
       "[[haran-son-of-terah]]"
+    ],
+    "events": [
+      "[[birth-of-abraham]]"
     ]
   },
   "west-manasseh": {
