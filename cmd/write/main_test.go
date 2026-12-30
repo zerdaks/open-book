@@ -70,6 +70,8 @@ func contents(t *testing.T, dir string) map[string]string {
 	return files
 }
 
+// TestVault reads the real files, not testdata, since nothing else notices when a note doesn't
+// match the decisions.
 func TestVault(t *testing.T) {
 	want := map[string]string{}
 
