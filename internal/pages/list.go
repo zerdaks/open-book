@@ -14,16 +14,17 @@ type List struct {
 }
 
 type Entry struct {
-	Name   string `json:"name"`
-	Href   string `json:"href"`             // "/people/abraham/"
-	Verses int    `json:"verses,omitempty"` // how many verses name it
+	Name       string   `json:"name"`
+	OtherNames []string `json:"other_names,omitempty"` // the list's search finds them too
+	Href       string   `json:"href"`                  // "/people/abraham/"
+	Verses     int      `json:"verses,omitempty"`      // how many verses name it
 }
 
 func NewPeople(people map[string]model.Person) List {
 	entries := make([]Entry, 0, len(people)) // not nil, which JSON writes as null
 
 	for file, person := range people {
-		entries = append(entries, Entry{person.Aliases.Name(), "/people/" + file + "/", person.VerseCount})
+		entries = append(entries, Entry{person.Aliases.Name(), person.Aliases[1:], "/people/" + file + "/", person.VerseCount})
 	}
 
 	return newList(entries)
@@ -33,7 +34,7 @@ func NewPlaces(places map[string]model.Place) List {
 	entries := make([]Entry, 0, len(places))
 
 	for file, place := range places {
-		entries = append(entries, Entry{place.Aliases.Name(), "/places/" + file + "/", place.VerseCount})
+		entries = append(entries, Entry{place.Aliases.Name(), place.Aliases[1:], "/places/" + file + "/", place.VerseCount})
 	}
 
 	return newList(entries)
@@ -43,7 +44,7 @@ func NewGroups(groups map[string]model.Group) List {
 	entries := make([]Entry, 0, len(groups))
 
 	for file, group := range groups {
-		entries = append(entries, Entry{Name: group.Aliases.Name(), Href: "/groups/" + file + "/"})
+		entries = append(entries, Entry{group.Aliases.Name(), group.Aliases[1:], "/groups/" + file + "/", 0})
 	}
 
 	return newList(entries)
