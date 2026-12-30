@@ -44,15 +44,6 @@ func readVerse(line string) Verse {
 
 	verse.Text = line
 
-	parts := strings.Split(line, "[[")
-	for i, part := range parts[1:] {
-		text, _, _ := strings.Cut(part, "]]")
-		link := readLink(text)
-		link.Embed = strings.HasSuffix(parts[i], "!")
-
-		verse.Links = append(verse.Links, link)
-	}
-
 	return verse
 }
 

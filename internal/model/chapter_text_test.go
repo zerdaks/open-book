@@ -26,11 +26,9 @@ func TestReadVerse(t *testing.T) {
 		"1 They settled.":     {Number: "1", Text: "They settled."},
 		"1 [[a|A]] and [[b|B]] ^v1": {
 			Number: "1", ID: "v1", Text: "[[a|A]] and [[b|B]]",
-			Links: []Link{{Note: "a", Text: "A"}, {Note: "b", Text: "B"}},
 		},
 		"1 ![[a|A]] ^v1": {
 			Number: "1", ID: "v1", Text: "![[a|A]]",
-			Links: []Link{{Note: "a", Text: "A", Embed: true}},
 		},
 	}
 
