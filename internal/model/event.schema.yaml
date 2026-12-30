@@ -79,11 +79,9 @@ properties:
   chronology:
     description: The chronology the note's dates follow.
     $ref: common.schema.yaml#/$defs/chronology
-    x-wikidata: P459
   sources:
     description: The names of the sources the note is built from.
     $ref: common.schema.yaml#/$defs/strings
-    x-wikidata: P248
   wikidata:
     description: The entity's own Wikidata item.
     $ref: common.schema.yaml#/$defs/item-id
