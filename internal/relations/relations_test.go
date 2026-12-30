@@ -11,7 +11,7 @@ import (
 
 func TestLoad(t *testing.T) {
 	relations, err := Load([]byte(`{
-		"terah": {"children": ["[[abraham]]", "[[sarah]]"]},
+		"terah": {"children": ["[[abraham]]", "[[sarah]]"], "ancestors": ["[[serug]]", "[[nahor]]"]},
 		"abraham": {"siblings": ["[[sarah]]"], "events": ["[[birth-of-abraham]]"], "periods": ["[[lifetime-of-abraham]]"]},
 		"ur-city": {"born_here": ["[[abraham]]"], "died_here": ["[[haran]]"]},
 		"canaan-land": {"places": ["[[hebron]]"]},
@@ -20,7 +20,10 @@ func TestLoad(t *testing.T) {
 	}`))
 	require.NoError(t, err)
 	assert.Equal(t, Relations{
-		"terah": {Children: []model.Link{{Note: "abraham"}, {Note: "sarah"}}},
+		"terah": {
+			Children:  []model.Link{{Note: "abraham"}, {Note: "sarah"}},
+			Ancestors: []model.Link{{Note: "serug"}, {Note: "nahor"}},
+		},
 		"abraham": {
 			Siblings: []model.Link{{Note: "sarah"}},
 			Events:   []model.Link{{Note: "birth-of-abraham"}},

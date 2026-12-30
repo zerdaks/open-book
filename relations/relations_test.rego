@@ -12,13 +12,32 @@ test_children if {
 }
 
 test_children_of_both_parents if {
-	relations.notes == {
-		"abraham": {"children": ["[[ishmael]]", "[[isaac]]"]},
-		"sarah": {"children": ["[[isaac]]"]},
+	{name: note.children | some name, note in relations.notes} == {
+		"abraham": ["[[ishmael]]", "[[isaac]]"],
+		"sarah": ["[[isaac]]"],
 	} with data.vault.people as {
 		"abraham": {},
 		"isaac": {"father": "[[abraham]]", "mother": "[[sarah]]", "date_of_birth": -1896},
 		"ishmael": {"father": "[[abraham]]", "date_of_birth": -1910},
+	}
+}
+
+# Nahor and Lot's daughter have no note. Isaac's line goes through his father, not his mother.
+test_ancestors if {
+	{name: note.ancestors | some name, note in relations.notes} == {
+		"abraham": ["[[nahor]]", "[[terah]]"],
+		"isaac": ["[[nahor]]", "[[terah]]", "[[abraham]]"],
+		"moab": ["[[daughter-of-lot]]"],
+		"ruth": ["[[daughter-of-lot]]", "[[moab]]"],
+		"terah": ["[[nahor]]"],
+	} with data.vault.people as {
+		"abraham": {"father": "[[terah]]"},
+		"isaac": {"father": "[[abraham]]", "mother": "[[sarah]]"},
+		"lot": {},
+		"moab": {"mother": "[[daughter-of-lot]]"},
+		"ruth": {"mother": "[[moab]]"},
+		"sarah": {},
+		"terah": {"father": "[[nahor]]"},
 	}
 }
 
