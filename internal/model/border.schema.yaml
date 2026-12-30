@@ -11,26 +11,15 @@ properties:
     description: The note's type, which is also its folder's.
     const: border
     x-wikidata: P31
-    x-gap:
-      - "A word, where P31 takes an item."
-      - "One value, where P31 takes several."
   verses:
     description: >-
-      Links to verses, such as "[[numbers-34#^v3|Numbers 34:3–12]]". A chapter's events and
-      borders are derived, never stored.
+      Links to verses, such as "[[numbers-34#^v3|Numbers 34:3–12]]".
     $ref: common.schema.yaml#/$defs/verses
     x-wikidata: P958
-    x-gap:
-      - "Links, where P958 takes text."
-    x-derived:
-      events: ~
-      borders: Borders
   border_of:
     description: >-
       The region whose border the note traces, a place with a note.
     $ref: common.schema.yaml#/$defs/item
-    x-derived:
-      borders: Borders
   border_places:
     description: >-
       The places the border passes, each with a note and listed once, in order along one
@@ -40,8 +29,3 @@ properties:
     description: The names of the sources the note is built from.
     $ref: common.schema.yaml#/$defs/strings
     x-wikidata: P248
-    x-gap:
-      - "Names, where P248 takes items."
-      - >-
-        On the note, where P248 is a reference. Won't fix: Obsidian does not support
-        nested properties.
