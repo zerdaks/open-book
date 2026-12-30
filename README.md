@@ -3,7 +3,9 @@
 An Obsidian vault of linked notes on the Bible — people, places, groups, events,
 periods and cross-references — beside the text it annotates, and a static reading site
 that shows those annotations in context. An agent imports one chapter at a time from
-open sources, and a human reviews every import before it is committed.
+open sources, and a human reviews every import before it is committed. Each chapter goes
+through the same pipeline: the agent makes the decisions, code writes the notes, and
+automated checks compare the result against the sources and the project's rules.
 
 ## Running
 
