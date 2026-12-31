@@ -49,7 +49,6 @@ function addSmallMap(small: HTMLElement) {
           interactive: false,
         },
         marked,
-        here,
         smaller,
       );
     } catch {
@@ -115,7 +114,6 @@ function addMap(dialog: HTMLDialogElement, opener: HTMLElement) {
           touchPitch: false,
         },
         marked,
-        here,
       );
       const { lng, lat } = map.getCenter();
       start = { center: [lng, lat], zoom: map.getZoom() };
@@ -190,23 +188,23 @@ async function load() {
   return { library, places, here, marked };
 }
 
-// Returns a map with the dots its style uses. A place's map opens centred on the
-// place, at the zoom the build gave it, or fitted to the corners it gave, which
-// the map takes as longitude and latitude. A chapter's opens fitted to its
-// places.
+// Returns a map with the dots its style uses. A map of one place, a place's or a
+// chapter's, opens centred on the place, at the zoom the build gave it, or fitted
+// to the corners it gave, which the map takes as longitude and latitude. A map of
+// several opens fitted to them.
 function newMap(
   library: Library,
   options: MapOptions,
   marked: Place[],
-  here: Place | undefined,
   further = 0,
 ): Map {
   const [latitude, longitude] = marked[0].coordinate_location;
-  const corners = here ? here.view?.bounds : boundsOf(marked);
+  const only = marked.length === 1 ? marked[0] : undefined;
+  const corners = only ? only.view?.bounds : boundsOf(marked);
   const map = new library.Map({
     ...options,
     center: [longitude, latitude],
-    zoom: here?.view?.zoom && here.view.zoom - further,
+    zoom: only?.view?.zoom && only.view.zoom - further,
     ...(corners && {
       bounds: [
         [corners[0][1], corners[0][0]],
@@ -214,7 +212,7 @@ function newMap(
       ],
       fitBoundsOptions: {
         padding: 48 / 2 ** further,
-        ...(!here && { maxZoom: placeZoom }),
+        ...(!only && { maxZoom: placeZoom }),
       },
     }),
     attributionControl: { compact: false },
