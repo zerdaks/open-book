@@ -28,6 +28,9 @@ flowchart TD
 Each chapter has one brief. The agent makes its decisions from it, the rules check them
 against it, and `just write` makes the notes from it, so all three work from the same data.
 
+The site is purely a layer on top of the vault: everything it says about the Bible comes
+from the notes, either directly or through `docs/relations.json`, which is built from them.
+
 ## The layers
 
 | Layer                   | Where it lives                                               | What it does                                           |
