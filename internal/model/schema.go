@@ -23,6 +23,7 @@ type Schemas struct {
 	Period  Schema
 	Border  Schema
 	Work    Schema
+	Claim   Schema
 }
 
 // Schema checks the notes of one type.
@@ -68,6 +69,7 @@ func LoadSchemas(fsys fs.FS) (*Schemas, error) {
 		"period.schema.yaml":  &s.Period,
 		"border.schema.yaml":  &s.Border,
 		"work.schema.yaml":    &s.Work,
+		"claim.schema.yaml":   &s.Claim,
 	}
 
 	for file, schema := range schemas {
