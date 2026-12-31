@@ -1,6 +1,6 @@
 // Command ruledata prints the data that OPA reads, as one YAML document: the briefs, the
-// decisions, the field mappings, the schemas, the notes' front matter and the chapters' whole
-// text. Each file's data is under its path, so internal/model/place.schema.yaml is
+// decisions, the relations, the field mappings, the schemas, the notes' front matter and the
+// chapters' whole text. Each file's data is under its path, so internal/model/place.schema.yaml is
 // data.internal.model.place.schema, and vault/bible/genesis/genesis-11.md is
 // data.vault.bible.genesis["genesis-11"].
 //
@@ -29,6 +29,7 @@ var errUsage = errors.New("usage: ruledata")
 var patterns = []string{
 	"docs/briefs/*.yaml",
 	"docs/decisions/*.yaml",
+	"docs/relations.json",
 	"internal/write/mappings/*.yaml",
 	"internal/model/*.yaml",
 	"vault/*/*.md",

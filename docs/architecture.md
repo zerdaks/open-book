@@ -73,14 +73,14 @@ flowchart TD
 
 | File                                                        | Written by       | Validated by                                    |
 | ----------------------------------------------------------- | ---------------- | ----------------------------------------------- |
-| `docs/briefs/*.yaml`                                        | `just import`    | Go struct                                       |
+| `docs/briefs/*.yaml`                                        | `just import`    | Go struct, OPA rules                            |
 | `docs/decisions/*.yaml`                                     | `/add-chapter`   | JSON Schema, Go struct, OPA rules               |
 | `docs/highlights.yaml`                                      | by hand          | JSON Schema, Go struct, go-playground/validator |
 | `docs/chapters.md`                                          | `/add-chapter`   | -                                               |
 | `docs/borders.md`                                           | `/add-borders`   | -                                               |
 | `vault/borders/*.md`                                        | `/add-borders`   | JSON Schema, Go struct, OPA rules               |
-| `vault/{bible,people,places,groups,events,periods}/**/*.md` | `just write`     | JSON Schema, Go struct, go-playground/validator |
-| `docs/relations.json`                                       | `just relations` | Go struct                                       |
+| `vault/{bible,people,places,groups,events,periods}/**/*.md` | `just write`     | JSON Schema, Go struct, go-playground/validator, OPA rules |
+| `docs/relations.json`                                       | `just relations` | Go struct, OPA rules                            |
 | `internal/write/mappings/*.yaml`                            | by hand          | Go map, OPA rules                               |
 | `internal/source/inconsistencies.yaml`                      | by hand          | Go struct                                       |
 | `site/src/data/**/*.json`                                   | `just build`     | Go struct                                       |

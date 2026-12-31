@@ -1,7 +1,7 @@
 package checks_test
 
-# Each case changes Genesis 11's real decisions or the mappings, or adds borders, and the
-# problem it must cause.
+# Each case changes Genesis 11's real decisions or the mappings, or adds notes or relations, and
+# the problem it must cause.
 cases := {
 	"border_places": {
 		"borders": {"canaan-land-genesis-10-19": {
@@ -33,6 +33,18 @@ cases := {
 	"link_kinds: wrong name": {
 		"decisions": [{"op": "replace", "path": "people/Shem/father", "value": "[[noah-son-of-lamech|Noah]]"}],
 		"problem": "Shem: father: [[noah-son-of-lamech|Noah]] is not one of the people",
+	},
+	"link_names: note": {
+		"events": {"abraham-goes-to-egypt": {"location": ["[[haran-city|Haran]]"]}},
+		"problem": "vault/events/abraham-goes-to-egypt/location/0: [[haran-city|Haran]] has the wrong name",
+	},
+	"link_names: relations": {
+		"relations": {"notes": {"lot": {"siblings": ["[[iscah]]"]}}},
+		"problem": "docs/relations/notes/lot/siblings/0: [[iscah]] has the wrong name",
+	},
+	"link_names: verse in a chapter": {
+		"bible": {"genesis": {"genesis-11": "- Verse 1: [[acts-2#^v6|Acts 2:7]] (24)"}},
+		"problem": "vault/bible/genesis/genesis-11: [[acts-2#^v6|Acts 2:7]] has the wrong name",
 	},
 	"linked_names": {
 		"decisions": [{"op": "replace", "path": "links/30", "value": [{"Sarai": "Sarai"}]}],
@@ -138,6 +150,18 @@ cases := {
 		"decisions": [{"op": "add", "path": "events/Call of Abraham", "value": {"verses": ["[[genesis-11#^v50|Genesis 11:50]]"]}}],
 		"problem": "Call of Abraham: genesis-11 has no verse 50",
 	},
+	"verse_links: wrong name": {
+		"decisions": [{"op": "add", "path": "events/Call of Abraham", "value": {"verses": ["[[genesis-11#^v26|Genesis 11:27]]"]}}],
+		"problem": "Call of Abraham: verses: the name of [[genesis-11#^v26|Genesis 11:27]] is not the verse it opens",
+	},
+	"verse_links: border": {
+		"borders": {"ur-city-genesis-11-50": {"verses": ["[[genesis-11#^v50|Genesis 11:50]]"]}},
+		"problem": "ur-city-genesis-11-50: genesis-11 has no verse 50",
+	},
+	"verse_links: border with a wrong name": {
+		"borders": {"ur-city-genesis-11-28": {"verses": ["[[genesis-11#^v28|Genesis 12:28]]"]}},
+		"problem": "ur-city-genesis-11-28: verses: the name of [[genesis-11#^v28|Genesis 12:28]] is not the verse it opens",
+	},
 	"verse_names: person": {
 		"decisions": [{"op": "replace", "path": "links/27", "value": []}],
 		"problem": "genesis-11: verse 27: Lot@Gen.11.27-2Pe is not linked or skipped",
@@ -187,6 +211,9 @@ causes_problem(test) if {
 	test.problem in data.checks.problem with data.docs.decisions as {"genesis-11": decisions}
 		with data.docs.briefs as data.testdata.briefs
 		with data.internal.write.mappings as mappings
+		with data.docs.relations as object.get(test, "relations", {})
+		with data.vault.bible as object.get(test, "bible", {})
 		with data.vault.borders as object.get(test, "borders", {})
+		with data.vault.events as object.get(test, "events", {})
 		with data.vault.places as data.testdata.places
 }

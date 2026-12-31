@@ -15,6 +15,7 @@ func TestRun(t *testing.T) {
 	require.NoError(t, run(nil, &stdout, fstest.MapFS{
 		"docs/briefs/genesis-11.yaml":          {Data: []byte("brief: {chapter: Genesis 11}\n")},
 		"docs/decisions/genesis-11.yaml":       {Data: []byte("links: {2: [Shinar: Shinar]}\n")},
+		"docs/relations.json":                  {Data: []byte("{\"events\": [\"[[tower-of-babel|Tower of Babel]]\"]}\n")},
 		"internal/write/mappings/event.yaml":   {Data: []byte("location: [a]\n")},
 		"internal/model/place.schema.yaml":     {Data: []byte("type: object\n")},
 		"vault/places/ur-city.md":              {Data: []byte("---\naliases: [Ur (city)]\n---\n\n1 \"Come: [[ur-city|Ur]] {*@ ^v1\n")},
@@ -32,6 +33,9 @@ func TestRun(t *testing.T) {
             links:
                 2:
                     - Shinar: Shinar
+    relations:
+        events:
+            - '[[tower-of-babel|Tower of Babel]]'
 internal:
     model:
         place:
