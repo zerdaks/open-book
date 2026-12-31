@@ -759,9 +759,10 @@ h1:has(+ .view-map) {
   list-style: none;
 }
 
-/* A place's map, opened over its page */
+/* A place's map: small on its page, and opened over it */
 
-.map {
+.map,
+.small-map {
   --water: light-dark(#d3dfe5, #222d35);
   --river: light-dark(#b3c8d2, #38505e);
   --modern: light-dark(#9a8f86, #7d756e);
@@ -771,6 +772,9 @@ h1:has(+ .view-map) {
   --landform: light-dark(#8b6a43, #b8946a);
   --structure: light-dark(#4d4a46, #bdb9b2);
   --other-place: light-dark(#918d87, #6f6c67);
+}
+
+.map {
   box-sizing: border-box;
   width: min(56rem, calc(100vw - 3rem));
   padding: 0;
@@ -859,9 +863,40 @@ h1:has(+ .view-map) {
   outline-offset: 2px;
 }
 
-/* Until the map is drawn, its place holds a line of text. */
+.small-map {
+  position: relative;
+  margin-top: 1.2rem;
+  overflow: hidden;
+  border: 1px solid var(--faint);
+  border-radius: 0.3rem;
+  cursor: pointer;
+}
+
+.small-map button {
+  position: absolute;
+  z-index: 3;
+  top: 0.6rem;
+  right: 0.6rem;
+  backdrop-filter: blur(4px);
+}
+
+@media (scripting: none) {
+  .small-map {
+    display: none;
+  }
+}
+
 .map .view {
   height: min(36rem, 75vh);
+}
+
+.small-map .view {
+  height: 14rem;
+}
+
+/* Until the map is drawn, its place holds a line of text. */
+.map .view,
+.small-map .view {
   font:
     320 0.62rem/1.8 "Inter Variable",
     system-ui,
@@ -961,12 +996,14 @@ h1:has(+ .view-map) {
 }
 
 /* The credit the map service asks for */
-.map .view .maplibregl-ctrl-attrib {
+.map .view .maplibregl-ctrl-attrib,
+.small-map .view .maplibregl-ctrl-attrib {
   background: none;
   color: var(--muted);
 }
 
-.map .view .maplibregl-ctrl-attrib a {
+.map .view .maplibregl-ctrl-attrib a,
+.small-map .view .maplibregl-ctrl-attrib a {
   color: inherit;
 }
 

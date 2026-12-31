@@ -1,12 +1,14 @@
-// Opens a map over the page: a place's, from its page's link to OpenStreetMap,
-// which still works without this script, or a chapter's, with every place it
+// Draws a place's map, small and still, on its page, and opens the full map over
+// the page: a place's from its small map, or a chapter's, with every place it
 // mentions marked, from its page's button. The map shows land, water and places
-// in the Bible, with a scale; today's borders, countries and large cities show
-// only when the reader asks. Nothing is loaded until the reader opens it.
+// in the Bible, with a scale on the full map; today's borders, countries and
+// large cities show only when the reader asks. A chapter's page loads nothing
+// until the reader opens its map.
 import type {
   ExpressionSpecification,
   FilterSpecification,
   Map,
+  MapOptions,
   StyleSpecification,
 } from "maplibre-gl";
 import { lineStyle, outlineFeatures, type Outline } from "../lib/outlines";
@@ -18,11 +20,50 @@ const tiles = "https://tiles.openfreemap.org";
 // internal/mapdata/mapdata.go.
 const placeZoom = 7.3;
 
+// How much further out a small map is, to show about as much as the full one.
+const smaller = 1;
+
 const dialog = document.querySelector<HTMLDialogElement>("dialog.map");
-const opener = document.querySelector<HTMLElement>(
-  '.entry a[href^="https://www.openstreetmap.org/"], .view-map',
-);
+const small = document.querySelector<HTMLElement>(".small-map");
+const opener = small ?? document.querySelector<HTMLElement>(".view-map");
 if (dialog && opener) addMap(dialog, opener);
+if (small) addSmallMap(small);
+
+// Draws a place's map on its page, again whenever the colours change.
+function addSmallMap(small: HTMLElement) {
+  const view = small.querySelector<HTMLElement>(".view");
+  if (!view) return;
+  let map: Map | undefined;
+
+  async function draw(view: HTMLElement) {
+    if (!map) view.textContent = "Loading the map…";
+    try {
+      const { library, places, here, marked } = await load();
+      map?.remove();
+      view.textContent = "";
+      map = newMap(
+        library,
+        {
+          container: view,
+          style: style(places, marked, here?.outlines ?? [], true),
+          interactive: false,
+        },
+        marked,
+        here,
+        smaller,
+      );
+    } catch {
+      view.textContent = "The map could not be loaded.";
+    }
+  }
+
+  const redraw = () => draw(view);
+  redraw();
+  new MutationObserver(redraw).observe(document.documentElement, {
+    attributeFilter: ["data-theme"],
+  });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redraw);
+}
 
 function addMap(dialog: HTMLDialogElement, opener: HTMLElement) {
   const view = dialog.querySelector<HTMLElement>(".view");
@@ -55,54 +96,27 @@ function addMap(dialog: HTMLDialogElement, opener: HTMLElement) {
   async function draw(view: HTMLElement) {
     view.textContent = "Loading the map…";
     try {
-      const [library, { default: worker }, { default: css }, response] =
-        await Promise.all([
-          import("maplibre-gl"),
-          import("maplibre-gl/dist/maplibre-gl-worker.mjs?url"),
-          import("maplibre-gl/dist/maplibre-gl.css?url"),
-          fetch(`${import.meta.env.BASE_URL}places.json`),
-        ]);
-      const places: Place[] = await response.json();
-      await addStylesheet(css);
-      const here = places.find((place) => place.href === location.pathname);
-      const marked = here
-        ? [here]
-        : places.filter((place) => place.chapters?.includes(location.pathname));
-      if (marked.length === 0) throw new Error("no place here is on the map");
+      const { library, places, here, marked } = await load();
       // The reader may have closed the map meanwhile.
       if (!dialog.open || map) return;
 
       view.textContent = "";
-      library.setWorkerUrl(worker);
       const outlines = here?.outlines ?? [];
       outlineButtons = outlines.map(outlineButton);
       if (outlineButtons.length > 0) view.after(outlineList(outlineButtons));
-      // A place's map opens centred on the place, at the zoom the build gave
-      // it, or fitted to the corners it gave, which the map takes as longitude
-      // and latitude. A chapter's opens fitted to its places.
-      const [latitude, longitude] = marked[0].coordinate_location;
-      const corners = here ? here.view?.bounds : boundsOf(marked);
-      map = new library.Map({
-        container: view,
-        style: style(places, marked, outlines, shownOutlines()),
-        center: [longitude, latitude],
-        zoom: here?.view?.zoom,
-        ...(corners && {
-          bounds: [
-            [corners[0][1], corners[0][0]],
-            [corners[1][1], corners[1][0]],
-          ],
-          fitBoundsOptions: {
-            padding: 48,
-            ...(!here && { maxZoom: placeZoom }),
-          },
-        }),
-        maxZoom: 13,
-        dragRotate: false,
-        pitchWithRotate: false,
-        touchPitch: false,
-        attributionControl: { compact: false },
-      });
+      map = newMap(
+        library,
+        {
+          container: view,
+          style: style(places, marked, outlines, shownOutlines()),
+          maxZoom: 13,
+          dragRotate: false,
+          pitchWithRotate: false,
+          touchPitch: false,
+        },
+        marked,
+        here,
+      );
       const { lng, lat } = map.getCenter();
       start = { center: [lng, lat], zoom: map.getZoom() };
       map.touchZoomRotate.disableRotation();
@@ -112,23 +126,14 @@ function addMap(dialog: HTMLDialogElement, opener: HTMLElement) {
         "bottom-left",
       );
       showModern(modern?.getAttribute("aria-pressed") === "true");
-      map.once("styledata", () => {
-        for (const [kind, name] of Object.entries(dotColours)) {
-          const size = kind === "other" ? 3.5 : 5;
-          map?.addImage(`dot-${kind}`, dot(colour(name), size), {
-            pixelRatio: 2,
-          });
-        }
-      });
     } catch {
       view.textContent = "The map could not be loaded.";
     }
   }
 
   opener.addEventListener("click", (event) => {
-    // Leave "open in a new tab" to the browser.
-    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
-    event.preventDefault();
+    // The credit on a small map has links of its own.
+    if ((event.target as Element).closest("a")) return;
     dialog.showModal();
     draw(view);
   });
@@ -160,6 +165,67 @@ function addMap(dialog: HTMLDialogElement, opener: HTMLElement) {
     map?.remove();
     map = undefined;
   });
+}
+
+type Library = typeof import("maplibre-gl");
+
+// Loads the map library and the places, with the page's own place, if it is a
+// place's page, and the places to mark.
+async function load() {
+  const [library, { default: worker }, { default: css }, response] =
+    await Promise.all([
+      import("maplibre-gl"),
+      import("maplibre-gl/dist/maplibre-gl-worker.mjs?url"),
+      import("maplibre-gl/dist/maplibre-gl.css?url"),
+      fetch(`${import.meta.env.BASE_URL}places.json`),
+    ]);
+  const places: Place[] = await response.json();
+  await addStylesheet(css);
+  library.setWorkerUrl(worker);
+  const here = places.find((place) => place.href === location.pathname);
+  const marked = here
+    ? [here]
+    : places.filter((place) => place.chapters?.includes(location.pathname));
+  if (marked.length === 0) throw new Error("no place here is on the map");
+  return { library, places, here, marked };
+}
+
+// Returns a map with the dots its style uses. A place's map opens centred on the
+// place, at the zoom the build gave it, or fitted to the corners it gave, which
+// the map takes as longitude and latitude. A chapter's opens fitted to its
+// places.
+function newMap(
+  library: Library,
+  options: MapOptions,
+  marked: Place[],
+  here: Place | undefined,
+  further = 0,
+): Map {
+  const [latitude, longitude] = marked[0].coordinate_location;
+  const corners = here ? here.view?.bounds : boundsOf(marked);
+  const map = new library.Map({
+    ...options,
+    center: [longitude, latitude],
+    zoom: here?.view?.zoom && here.view.zoom - further,
+    ...(corners && {
+      bounds: [
+        [corners[0][1], corners[0][0]],
+        [corners[1][1], corners[1][0]],
+      ],
+      fitBoundsOptions: {
+        padding: 48 / 2 ** further,
+        ...(!here && { maxZoom: placeZoom }),
+      },
+    }),
+    attributionControl: { compact: false },
+  });
+  map.once("styledata", () => {
+    for (const [kind, name] of Object.entries(dotColours)) {
+      const size = kind === "other" ? 3.5 : 5;
+      map.addImage(`dot-${kind}`, dot(colour(name), size), { pixelRatio: 2 });
+    }
+  });
+  return map;
 }
 
 // Returns the south-west and north-east corners around the places.
