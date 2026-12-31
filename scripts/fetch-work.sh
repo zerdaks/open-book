@@ -26,7 +26,9 @@ for work in "${works[@]}"; do
   if [[ $work == "$1" ]]; then
     mkdir -p tmp/works
     cd tmp/works
-    curl -fsSL -O "$work"
+    if [[ ! -f $(basename "$work") ]]; then
+      curl -fsSL --remove-on-error -O "$work"
+    fi
     exit
   fi
 done
