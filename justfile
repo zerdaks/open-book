@@ -80,7 +80,7 @@ build:
 [group('vault')]
 fetch:
     echo "{{RED}}{{BOLD}}Fetching sources...{{RESET}}"
-    go run ./cmd/fetch
+    scripts/fetch.sh
 
 # Gather what the sources say about one chapter, such as genesis-12, into docs/briefs
 [group('vault')]
