@@ -67,6 +67,14 @@ a {
   text-decoration: none;
 }
 
+/* A link to another site ends in an arrow, which a screen reader says in words.
+   A0 keeps it on the line of the last word, and FE0E keeps a phone from drawing
+   it as an emoji. */
+a[href^="http"]::after {
+  content: "\a0↗\fe0e" / " (external link)";
+  font-size: 0.8em;
+}
+
 header {
   padding-top: 2.2rem;
   font-family: var(--serif);
