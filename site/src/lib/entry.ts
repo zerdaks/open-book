@@ -13,6 +13,8 @@ export interface Link {
 export interface Fact {
   label: string;
   text?: string;
+  // Another site's page, which the text links to
+  href?: string;
   // Small, after the text, such as "traditional chronology"
   note?: string;
   links?: Link[];

@@ -37,9 +37,17 @@ const list = annotationTypes.find(({ key }) => key === type);
     </p>
     {facts.length > 0 && (
       <ul>
-        {facts.map(({ label, text, note, links = [] }) => (
+        {facts.map(({ label, text, href, note, links = [] }) => (
           <li>
-            <strong>{label}</strong> {text} {note && <em>{note}</em>}
+            <strong>{label}</strong>{" "}
+            {href ? (
+              <a href={href} target="_blank" rel="noopener">
+                {text}
+              </a>
+            ) : (
+              text
+            )}{" "}
+            {note && <em>{note}</em>}
             <Links links={links} />
           </li>
         ))}

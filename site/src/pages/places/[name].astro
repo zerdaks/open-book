@@ -24,6 +24,7 @@ const { place } = Astro.props;
 const confidence = place.coordinate_confidence?.toString();
 const [latitude, longitude] = place.coordinate_location ?? [];
 const openStreetMap = `https://www.openstreetmap.org/?mlat=${latitude}&mlon=${longitude}#map=8/${latitude}/${longitude}`;
+const googleMaps = `https://www.google.com/maps/place/${latitude},${longitude}/@${latitude},${longitude},8z`;
 
 const facts = [
   { label: "Located in", links: place.located_in && [place.located_in] },
@@ -35,6 +36,7 @@ const facts = [
   {
     label: "Coordinates",
     text: place.coordinate_location && `${latitude}, ${longitude}`,
+    href: googleMaps,
   },
   {
     label: "Confidence",
