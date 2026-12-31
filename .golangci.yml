@@ -75,10 +75,13 @@ linters:
           files: ["**/internal/write/mappings/mappings.go", "**/internal/write/person.go", "**/internal/write/place.go", "**/internal/write/group.go", "**/internal/write/event.go", "**/internal/write/period.go", "**/internal/write/chapter.go"]
           allow: [$gostd, go.yaml.in/yaml/v3, github.com/zerdaks/open-book/internal]
         cmd:
-          files: ["**/cmd/**/*.go", "!**/cmd/ruledata/*.go", "!$test"]
+          files: ["**/cmd/**/*.go", "!**/cmd/ruledata/*.go", "!**/cmd/wikidata/*.go", "!$test"]
           allow: [$gostd, github.com/zerdaks/open-book/internal]
         ruledata: # joins YAML files into one
           files: ["**/cmd/ruledata/*.go", "!$test"]
+          allow: [$gostd, go.yaml.in/yaml/v3]
+        wikidata: # finds the Wikidata IDs in any YAML file or note
+          files: ["**/cmd/wikidata/*.go", "!$test"]
           allow: [$gostd, go.yaml.in/yaml/v3]
         test:
           files: ["$test"]
