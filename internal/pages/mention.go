@@ -1,8 +1,6 @@
 package pages
 
 import (
-	"fmt"
-
 	"github.com/zerdaks/open-book/internal/model"
 	"github.com/zerdaks/open-book/internal/notes"
 )
@@ -29,7 +27,6 @@ func newMentions(all *notes.Notes, file string) []Mention {
 
 		for _, verse := range chapter.Text.Verses {
 			if verse.ID == link.Verse {
-				link.Text = fmt.Sprintf("%s:%s", chapter.Aliases.Name(), verse.Number)
 				mentions = append(mentions, Mention{linkToVerse(all, link), mentionText(verse, file)})
 			}
 		}
