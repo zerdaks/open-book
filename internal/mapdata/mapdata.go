@@ -7,6 +7,7 @@ import (
 
 	"github.com/zerdaks/open-book/internal/model"
 	"github.com/zerdaks/open-book/internal/notes"
+	"github.com/zerdaks/open-book/internal/pages"
 )
 
 type Place struct {
@@ -15,6 +16,7 @@ type Place struct {
 	Href        string    `json:"href"`                // "/places/haran-city/"
 	Kind        Kind      `json:"kind"`
 	VerseCount  int       `json:"verse_count,omitempty"`
+	Chapters    []string  `json:"chapters,omitempty"` // the chapters that mention it, such as "/bible/genesis/12/"
 	Outlines    []Outline `json:"outlines,omitempty"`
 	View        View      `json:"view"`
 }
@@ -53,6 +55,7 @@ func Places(all *notes.Notes) []Place {
 			Href:        "/places/" + file + "/",
 			Kind:        kind,
 			VerseCount:  place.VerseCount,
+			Chapters:    chaptersOf(all, file),
 			Outlines:    outlines,
 			View:        newView(kind, outlines),
 		})
@@ -61,6 +64,20 @@ func Places(all *notes.Notes) []Place {
 	slices.SortFunc(places, func(a, b Place) int { return cmp.Compare(a.Href, b.Href) })
 
 	return places
+}
+
+func chaptersOf(all *notes.Notes, place string) []string {
+	var chapters []string
+
+	for _, link := range all.Relations.Notes[place].Mentions {
+		href := pages.ChapterHref(link.Note)
+		// A chapter's mentions are together.
+		if len(chapters) == 0 || chapters[len(chapters)-1] != href {
+			chapters = append(chapters, href)
+		}
+	}
+
+	return chapters
 }
 
 // outlinesOf leaves out a border with a place that has no coordinates.

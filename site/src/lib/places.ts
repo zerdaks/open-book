@@ -15,6 +15,8 @@ export interface Place {
   href?: string;
   // How many verses of the Bible name it, which ranks its name among others.
   verse_count?: number;
+  // The addresses of the chapters that mention it, such as "/bible/genesis/12/".
+  chapters?: string[];
   // A region's borders as the text describes them.
   outlines?: Outline[];
   // How its own map opens, which the build gives every place it lists.

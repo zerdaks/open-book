@@ -66,11 +66,15 @@ func TestPlaces_JSON(t *testing.T) {
 		},
 	}}
 
+	all.Relations.Notes = map[string]relations.Note{"haran-city": {Mentions: []model.Link{
+		{Note: "genesis-11", Verse: "v31"}, {Note: "genesis-11", Verse: "v32"}, {Note: "1-samuel-3", Verse: "v1"},
+	}}}
+
 	data, err := json.Marshal(Places(all))
 	require.NoError(t, err)
 	assert.JSONEq(t, `[
 		{"name": "Haran", "coordinate_location": [36.86, 39.03], "href": "/places/haran-city/", "kind": "settlement",
-			"verse_count": 10, "view": {"zoom": 7.3}},
+			"verse_count": 10, "chapters": ["/bible/genesis/11/", "/bible/1-samuel/3/"], "view": {"zoom": 7.3}},
 		{"name": "Haran", "coordinate_location": [36.86, 39.03], "href": "/places/haran/", "kind": "region", "view": {"zoom": 5}}
 	]`, string(data))
 }

@@ -1,5 +1,6 @@
-// Opens a place's map over its page, from the page's link to OpenStreetMap,
-// which still works without this script. The map shows land, water and places
+// Opens a map over the page: a place's, from its page's link to OpenStreetMap,
+// which still works without this script, or a chapter's, with every place it
+// mentions marked, from its page's button. The map shows land, water and places
 // in the Bible, with a scale; today's borders, countries and large cities show
 // only when the reader asks. Nothing is loaded until the reader opens it.
 import type {
@@ -13,13 +14,17 @@ import type { Kind, Place } from "../lib/places";
 
 const tiles = "https://tiles.openfreemap.org";
 
-const dialog = document.querySelector<HTMLDialogElement>("dialog.map");
-const link = document.querySelector<HTMLAnchorElement>(
-  '.entry a[href^="https://www.openstreetmap.org/"]',
-);
-if (dialog && link) addMap(dialog, link);
+// The closest a chapter's map opens: a single place's zoom, from
+// internal/mapdata/mapdata.go.
+const placeZoom = 7.3;
 
-function addMap(dialog: HTMLDialogElement, link: HTMLAnchorElement) {
+const dialog = document.querySelector<HTMLDialogElement>("dialog.map");
+const opener = document.querySelector<HTMLElement>(
+  '.entry a[href^="https://www.openstreetmap.org/"], .view-map',
+);
+if (dialog && opener) addMap(dialog, opener);
+
+function addMap(dialog: HTMLDialogElement, opener: HTMLElement) {
   const view = dialog.querySelector<HTMLElement>(".view");
   const modern = dialog.querySelector<HTMLButtonElement>(".modern");
   if (!view) return;
@@ -60,31 +65,37 @@ function addMap(dialog: HTMLDialogElement, link: HTMLAnchorElement) {
       const places: Place[] = await response.json();
       await addStylesheet(css);
       const here = places.find((place) => place.href === location.pathname);
-      if (!here) throw new Error("this place is not on the map");
+      const marked = here
+        ? [here]
+        : places.filter((place) => place.chapters?.includes(location.pathname));
+      if (marked.length === 0) throw new Error("no place here is on the map");
       // The reader may have closed the map meanwhile.
       if (!dialog.open || map) return;
 
       view.textContent = "";
       library.setWorkerUrl(worker);
-      const outlines = here.outlines ?? [];
+      const outlines = here?.outlines ?? [];
       outlineButtons = outlines.map(outlineButton);
       if (outlineButtons.length > 0) view.after(outlineList(outlineButtons));
-      // It opens centred on the place, at the zoom the build gave it, or
-      // fitted to the corners it gave, which the map takes as longitude and
-      // latitude.
-      const [latitude, longitude] = here.coordinate_location;
-      const corners = here.view?.bounds;
+      // A place's map opens centred on the place, at the zoom the build gave
+      // it, or fitted to the corners it gave, which the map takes as longitude
+      // and latitude. A chapter's opens fitted to its places.
+      const [latitude, longitude] = marked[0].coordinate_location;
+      const corners = here ? here.view?.bounds : boundsOf(marked);
       map = new library.Map({
         container: view,
-        style: style(places, here, outlines, shownOutlines()),
+        style: style(places, marked, outlines, shownOutlines()),
         center: [longitude, latitude],
-        zoom: here.view?.zoom,
+        zoom: here?.view?.zoom,
         ...(corners && {
           bounds: [
             [corners[0][1], corners[0][0]],
             [corners[1][1], corners[1][0]],
           ],
-          fitBoundsOptions: { padding: 48 },
+          fitBoundsOptions: {
+            padding: 48,
+            ...(!here && { maxZoom: placeZoom }),
+          },
         }),
         maxZoom: 13,
         dragRotate: false,
@@ -114,7 +125,7 @@ function addMap(dialog: HTMLDialogElement, link: HTMLAnchorElement) {
     }
   }
 
-  link.addEventListener("click", (event) => {
+  opener.addEventListener("click", (event) => {
     // Leave "open in a new tab" to the browser.
     if (event.metaKey || event.ctrlKey || event.shiftKey) return;
     event.preventDefault();
@@ -149,6 +160,16 @@ function addMap(dialog: HTMLDialogElement, link: HTMLAnchorElement) {
     map?.remove();
     map = undefined;
   });
+}
+
+// Returns the south-west and north-east corners around the places.
+function boundsOf(places: Place[]): [[number, number], [number, number]] {
+  const latitudes = places.map((place) => place.coordinate_location[0]);
+  const longitudes = places.map((place) => place.coordinate_location[1]);
+  return [
+    [Math.min(...latitudes), Math.min(...longitudes)],
+    [Math.max(...latitudes), Math.max(...longitudes)],
+  ];
 }
 
 // Returns the list that shows or hides each outline.
@@ -267,7 +288,7 @@ const englishName: ExpressionSpecification = [
 
 function style(
   places: Place[],
-  here: Place,
+  marked: Place[],
   outlines: Outline[],
   shown: FilterSpecification,
 ): StyleSpecification {
@@ -294,7 +315,7 @@ function style(
             properties: {
               name: place.name,
               kind: place.kind,
-              here: place === here,
+              here: marked.includes(place),
               verse_count: place.verse_count,
             },
           })),
@@ -450,13 +471,23 @@ function style(
           ],
           "text-letter-spacing": ["match", ["get", "kind"], "region", 0.15, 0],
           "text-variable-anchor-offset": [
-            "match",
-            ["get", "kind"],
-            ["region", "water"],
-            ["literal", ["center", [0, 0]]],
+            "case",
+            // On a chapter's map, another marked place can be at a region's
+            // point, as Babylon is at Shinar's.
+            ["all", ["get", "here"], isUnmarked],
             [
               "literal",
-              ["left", [0.8, 0], "right", [-0.8, 0], "top", [0, 0.7]],
+              ["center", [0, 0], "bottom", [0, -1.4], "top", [0, 1.4]],
+            ],
+            [
+              "match",
+              ["get", "kind"],
+              ["region", "water"],
+              ["literal", ["center", [0, 0]]],
+              [
+                "literal",
+                ["left", [0.8, 0], "right", [-0.8, 0], "top", [0, 0.7]],
+              ],
             ],
           ],
         },

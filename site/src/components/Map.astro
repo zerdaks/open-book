@@ -1,15 +1,18 @@
 ---
-// A place's map, which its script opens over the page.
+// The map of a place or of a chapter's places, which its script opens over the
+// page.
 interface Props {
   name: string;
-  types: string[];
+  // A place's types; a chapter has none, and its map is headed by its name.
+  types?: string[];
 }
 
 const { name, types } = Astro.props;
 // Such as "Region · Settlement"
-const about = types
-  .map((part) => `${part[0].toUpperCase()}${part.slice(1)}`)
-  .join(" · ");
+const about =
+  types
+    ?.map((part) => `${part[0].toUpperCase()}${part.slice(1)}`)
+    .join(" · ") ?? name;
 ---
 
 <dialog class="map" aria-label={`Map of ${name}`}>
