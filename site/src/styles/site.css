@@ -897,21 +897,33 @@ main > ul:has(a[href*="/bible/"]) + p {
   stroke-linecap: round;
 }
 
-/* On a phone, the words of the bar have a row of their own under its buttons,
-   and the borders come below them. */
+/* On a phone, the buttons that move the map stack down its right edge, under
+   Close, which leaves the bar room for its words. */
 @media (max-width: 40rem) {
-  .map .bar {
-    justify-content: flex-end;
+  .map .bar span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
-  .map .bar span {
+  .map .bar button {
+    flex-shrink: 0;
+  }
+
+  .map .bar .centre,
+  .map .bar .in,
+  .map .bar .out {
     position: absolute;
     top: calc(1.5rem + 0.4rem);
-    left: 0;
+    right: 0;
   }
 
-  .map .outlines {
-    top: calc(0.8rem + 2 * (1.5rem + 0.4rem));
+  .map .bar .in {
+    top: calc(2 * (1.5rem + 0.4rem));
+  }
+
+  .map .bar .out {
+    top: calc(3 * (1.5rem + 0.4rem));
   }
 }
 
@@ -923,6 +935,24 @@ main > ul:has(a[href*="/bible/"]) + p {
 
 .map .view .maplibregl-ctrl-attrib a {
   color: inherit;
+}
+
+/* On a phone, the scale sits above the credit, however many lines that takes,
+   since there is no room for them side by side. */
+@media (max-width: 40rem) {
+  .map .view .maplibregl-control-container {
+    position: absolute;
+    z-index: 2;
+    inset: auto 0 0;
+    display: flex;
+    flex-direction: column;
+    pointer-events: none;
+  }
+
+  .map .view .maplibregl-ctrl-bottom-left,
+  .map .view .maplibregl-ctrl-bottom-right {
+    position: static;
+  }
 }
 
 /* Previous and next chapters */
