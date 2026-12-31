@@ -64,18 +64,18 @@ periods: {Lifetime of Abraham: {theographic_id: recTm23wkG8napV5L, wikidata: Q6}
 links: {1: [Abram: Abraham]}
 `), serve(t, fake)))
 
-	assert.Equal(t, `Abraham: Q1, Abraham, patriarch
-Chaldeans: Q4, Chaldea, country
-Lifetime of Abraham: Q6, Lifetime, period
-Lot: Q2, Lot, Neffe
-Tower of Babel: Q5, Tower of Babel, myth
+	assert.Equal(t, `Lot: Q2, Lot, neveu
+Abraham: Q1, Abraham, patriarch
 Ur (city): Q3, no label, no description
+Chaldeans: Q4, Chaldea, country
+Tower of Babel: Q5, Tower of Babel, myth
+Lifetime of Abraham: Q6, Lifetime, period
 `, stdout.String())
 
 	require.Len(t, fake.requests, 1)
 	assert.Equal(t, "open-book (https://github.com/zerdaks/open-book)", fake.requests[0].UserAgent())
 	assert.Equal(t, "wbgetentities", fake.requests[0].FormValue("action"))
-	assert.Equal(t, "Q1|Q4|Q6|Q2|Q5|Q3", fake.requests[0].FormValue("ids"))
+	assert.Equal(t, "Q2|Q1|Q3|Q4|Q5|Q6", fake.requests[0].FormValue("ids"))
 }
 
 func TestRun_Note(t *testing.T) {
@@ -140,7 +140,7 @@ func TestRun_Problems(t *testing.T) {
 			http.StatusTooManyRequests, "", "look up: 429 Too Many Requests from ",
 		},
 		"an answer that is not JSON": {
-			http.StatusOK, "<html>", "look up: invalid character",
+			http.StatusOK, "<html>", `: "<html>"`,
 		},
 	}
 
