@@ -45,7 +45,7 @@ const Next = next?.href ? "a" : "span";
       View map
     </button>
   )}
-  <form class="toggles" aria-label="Show annotations">
+  <div class="toggles" role="group" aria-label="Show annotations">
     <button type="button">Hide all</button>
     {annotationTypes.map(({ key, label }) => (
       <label>
@@ -53,7 +53,7 @@ const Next = next?.href ? "a" : "span";
         {label}
       </label>
     ))}
-  </form>
+  </div>
   <article class="chapter">
     {verses.map(({ number, text, margin }) => (
       <>

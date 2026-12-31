@@ -57,8 +57,9 @@ lint:
     # golangci-lint runs go vet among its defaults.
     golangci-lint run ./...
     cd site && npm run lint
+    cd site && npm run lint:css
     cd site && npm run check
-    cd site && npx prettier --check src eslint.config.js astro.config.mjs vitest.config.ts
+    cd site && npx prettier --check src eslint.config.js stylelint.config.js .htmlvalidate.mjs astro.config.mjs vitest.config.ts
     git ls-files '*.sh' '*.bash' '*hooks/*' | xargs shellcheck
     opa fmt --list --fail rules relations
 
@@ -69,12 +70,13 @@ run:
     go run ./cmd/site
     cd site && ASTRO_TELEMETRY_DISABLED=1 npm run start
 
-# Write the site's page data from the vault, then build the site into site/dist
+# Write the site's page data from the vault, then build the site into site/dist and check its HTML
 [group('dev')]
 build:
     echo "{{RED}}{{BOLD}}Writing the site's page data...{{RESET}}"
     go run ./cmd/site
     cd site && ASTRO_TELEMETRY_DISABLED=1 npm run build
+    cd site && npx html-validate 'dist/**/*.html'
 
 # Download every source into tmp/sources
 [group('vault')]
