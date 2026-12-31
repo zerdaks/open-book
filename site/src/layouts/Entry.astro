@@ -15,14 +15,21 @@ interface Props {
   // Such as "Person"
   label: string;
   facts: Fact[];
+  // Such as "Q9077", the last of the facts
+  wikidata?: string;
   // Links, or names, which link to the credits
   sources: string[] | Link[];
 }
 
-const { name, otherNames, type, label, sources } = Astro.props;
-const facts = Astro.props.facts.filter(
-  ({ text, links, tags }) => text || links?.length || tags?.length,
-);
+const { name, otherNames, type, label, wikidata, sources } = Astro.props;
+const facts = [
+  ...Astro.props.facts,
+  {
+    label: "Wikidata",
+    text: wikidata,
+    href: `https://www.wikidata.org/wiki/${wikidata}`,
+  },
+].filter(({ text, links, tags }) => text || links?.length || tags?.length);
 // Claims have no list.
 const list = annotationTypes.find(
   ({ key }) => key === type && key !== "claims",

@@ -26,6 +26,7 @@ func TestNewPerson(t *testing.T) {
 				MemberOf:     []model.Link{{Note: "hebrews"}},
 				Uncertain:    []model.Link{{Note: "abraham"}, {Note: "ishmael", Text: "Ishmael"}},
 				Chronology:   "traditional",
+				Wikidata:     "Q1",
 				Sources:      []string{"TIPNR"},
 			},
 			"abraham": {Aliases: model.Aliases{"Abraham"}, Sources: []string{"TIPNR"}},
@@ -82,6 +83,7 @@ func TestNewPerson(t *testing.T) {
 		Events:   []Link{{Name: "Birth of Isaac", Href: "/events/birth-of-isaac/"}},
 		Periods:  []Link{{Name: "Lifetime of Isaac", Href: "/periods/lifetime-of-isaac/"}},
 		Mentions: []Mention{{Link{Name: "1 Chronicles 1:28", Href: "/bible/1-chronicles/1/#v28"}, []MentionPart{{Text: "The sons of Abraham: "}, {"Isaac", true}}}},
+		Wikidata: "Q1",
 		Sources:  []string{"TIPNR"},
 	}, NewPerson(all, "isaac"))
 

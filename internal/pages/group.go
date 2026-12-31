@@ -12,6 +12,7 @@ type Group struct {
 	Events     []Link    `json:"events"`
 	Periods    []Link    `json:"periods"`
 	Mentions   []Mention `json:"mentions"`
+	Wikidata   string    `json:"wikidata,omitempty"`
 	Sources    []string  `json:"sources"`
 }
 
@@ -29,6 +30,7 @@ func NewGroup(all *notes.Notes, file string) Group {
 		Events:     links(all, all.Relations.Notes[file].Events, linkToEvent),
 		Periods:    links(all, all.Relations.Notes[file].Periods, linkToPeriod),
 		Mentions:   newMentions(all, file),
+		Wikidata:   group.Wikidata,
 		Sources:    group.Sources,
 	}
 }

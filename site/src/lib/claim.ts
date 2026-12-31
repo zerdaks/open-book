@@ -11,6 +11,8 @@ export interface Claim {
   tags: string[];
   verses: Link[];
   passage: VersePart[];
+  // The work's
+  wikidata?: string;
   // On other sites
   described_at: Link[];
   sources: Link[];

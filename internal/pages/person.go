@@ -24,6 +24,7 @@ type Person struct {
 	Events       []Link     `json:"events"`
 	Periods      []Link     `json:"periods"`
 	Mentions     []Mention  `json:"mentions"`
+	Wikidata     string     `json:"wikidata,omitempty"`
 	Sources      []string   `json:"sources"`
 }
 
@@ -49,6 +50,7 @@ func NewPerson(all *notes.Notes, file string) Person {
 		Events:       links(all, all.Relations.Notes[file].Events, linkToEvent),
 		Periods:      links(all, all.Relations.Notes[file].Periods, linkToPeriod),
 		Mentions:     newMentions(all, file),
+		Wikidata:     person.Wikidata,
 		Sources:      person.Sources,
 	}
 }

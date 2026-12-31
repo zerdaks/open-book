@@ -21,6 +21,7 @@ func TestNewPlace(t *testing.T) {
 				PlaceType:            []string{"region", "settlement"},
 				CoordinateLocation:   []float64{32.766667, 35.333333},
 				CoordinateConfidence: 1000,
+				Wikidata:             "Q1",
 				Sources:              []string{"TIPNR"},
 			},
 			"hebron": {Aliases: model.Aliases{"Hebron"}, LocatedIn: canaan, Sources: []string{"TIPNR"}},
@@ -69,6 +70,7 @@ func TestNewPlace(t *testing.T) {
 		CoordinateConfidence: 1000,
 		Events:               []Link{{Name: "Abraham enters Canaan", Href: "/events/abraham-enters-canaan/"}},
 		Mentions:             []Mention{{Link{Name: "Genesis 11:31", Href: "/bible/genesis/11/#v31"}, []MentionPart{{Text: "to go to "}, {"Canaan", true}}}},
+		Wikidata:             "Q1",
 		Sources:              []string{"TIPNR"},
 	}, NewPlace(all, "canaan-land"))
 
