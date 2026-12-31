@@ -17,6 +17,7 @@
   --groups: light-dark(#96703a, #c6a673);
   --events: light-dark(#4c78a8, #8aafd6);
   --periods: light-dark(#a0607c, #cf97b0);
+  --claims: light-dark(#a85a4a, #d99a8a);
   --cross-references: light-dark(#706d67, #a09d96);
   --highlights: light-dark(#857021, #cdb96e);
   --highlight: light-dark(#f5e8bd, #4a4022);
@@ -254,6 +255,12 @@ main > ul:has(a[href*="/bible/"]) + p {
   --type: var(--periods);
 }
 
+.toggles label:has([name="claims"]),
+.chapter a[href*="/claims/"],
+.entry[data-type="claims"] {
+  --type: var(--claims);
+}
+
 .toggles label:has([name="cross-references"]),
 .chapter a[href*="/bible/"] {
   --type: var(--cross-references);
@@ -330,7 +337,7 @@ h1:has(+ .view-map) {
 }
 
 .toggles label {
-  padding: 0.1rem 0.5rem;
+  padding: 0.1rem 0.4rem;
   border: 1px solid var(--faint);
   border-radius: 1rem;
   color: var(--muted);
@@ -407,7 +414,8 @@ h1:has(+ .view-map) {
 }
 
 /* Words highlighted in the vault. */
-.chapter mark {
+.chapter mark,
+.entry mark {
   padding: 0.1em 0.15em;
   margin: 0 -0.15em;
   border-radius: 0.2em;
@@ -421,8 +429,8 @@ h1:has(+ .view-map) {
   background: none;
 }
 
-/* Margin notes: the list before a verse, with its periods, events and
-   cross-references, moved into the margin beside it. */
+/* Margin notes: the list before a verse, with its periods, events,
+   claims and cross-references, moved into the margin beside it. */
 .chapter > ul {
   float: right;
   clear: right;
@@ -448,7 +456,8 @@ h1:has(+ .view-map) {
 }
 
 .chapter > ul a[href*="/events/"],
-.chapter > ul a[href*="/periods/"] {
+.chapter > ul a[href*="/periods/"],
+.chapter > ul a[href*="/claims/"] {
   color: var(--type);
 }
 
@@ -534,10 +543,13 @@ h1:has(+ .view-map) {
 
 .hide-events .chapter > ul > li:has(> a[href*="/events/"]),
 .hide-periods .chapter > ul > li:has(> a[href*="/periods/"]),
+.hide-claims .chapter > ul > li:has(> a[href*="/claims/"]),
 .hide-cross-references
   .chapter
   > ul
-  > li:not(:has(> a[href*="/events/"], > a[href*="/periods/"])) {
+  > li:not(
+    :has(> a[href*="/events/"], > a[href*="/periods/"], > a[href*="/claims/"])
+  ) {
   display: none;
 }
 
@@ -556,7 +568,27 @@ h1:has(+ .view-map) {
   .chapter
   > ul
   > li:has(> a[href*="/events/"])
-  + li:not(:has(> a[href*="/events/"]))::before {
+  + li:not(:has(> a[href*="/events/"]))::before,
+.hide-claims
+  .chapter
+  > ul:not(:has(> li > a[href*="/periods/"], > li > a[href*="/events/"]))
+  > li:has(> a[href*="/claims/"])
+  + li:not(:has(> a[href*="/claims/"]))::before,
+.hide-claims.hide-periods
+  .chapter
+  > ul:not(:has(> li > a[href*="/events/"]))
+  > li:has(> a[href*="/claims/"])
+  + li:not(:has(> a[href*="/claims/"]))::before,
+.hide-claims.hide-events
+  .chapter
+  > ul:not(:has(> li > a[href*="/periods/"]))
+  > li:has(> a[href*="/claims/"])
+  + li:not(:has(> a[href*="/claims/"]))::before,
+.hide-claims.hide-events.hide-periods
+  .chapter
+  > ul
+  > li:has(> a[href*="/claims/"])
+  + li:not(:has(> a[href*="/claims/"]))::before {
   content: none !important;
 }
 
@@ -664,6 +696,12 @@ h1:has(+ .view-map) {
   margin-left: 0.4rem;
   font-size: 0.75rem;
   font-style: normal;
+  color: var(--muted);
+}
+
+/* A tag, in a typeface that looks larger and bolder than the text's */
+.entry code {
+  font-size: 0.75rem;
   color: var(--muted);
 }
 

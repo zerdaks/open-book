@@ -1,0 +1,48 @@
+---
+// A claim: its facts, its passage and the pages about it.
+import type { GetStaticPaths } from "astro";
+import LinkList from "../../components/LinkList.astro";
+import VerseParts from "../../components/VerseParts.astro";
+import Entry from "../../layouts/Entry.astro";
+import type { Claim } from "../../lib/claim";
+
+export const getStaticPaths = (() => {
+  const claims = import.meta.glob<Claim>("../../data/claims/*.json", {
+    eager: true,
+    import: "default",
+  });
+
+  return Object.entries(claims).map(([file, claim]) => ({
+    // Such as "../../data/claims/city-of-god-16-4-babylon-means-confusion.json"
+    params: { name: file.split("/").at(-1)?.replace(".json", "") },
+    props: { claim },
+  }));
+}) satisfies GetStaticPaths;
+
+const { claim } = Astro.props;
+
+const facts = [
+  { label: "Work", text: claim.work },
+  { label: "Tags", tags: claim.tags },
+  { label: "Verses", links: claim.verses },
+];
+---
+
+<Entry
+  name={claim.name}
+  otherNames={claim.other_names}
+  type="claims"
+  label="Claim"
+  facts={facts}
+  sources={claim.sources}
+>
+  <h2 id="passage">Passage</h2>
+  <p>
+    <VerseParts parts={claim.passage} />
+  </p>
+  <LinkList
+    id="described-at"
+    heading="Described at"
+    links={claim.described_at}
+  />
+</Entry>

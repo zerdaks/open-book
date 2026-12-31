@@ -1,0 +1,15 @@
+---
+// The text of a verse or a claim's passage, with its links and highlights.
+import { byHighlight, type VersePart, verseText } from "../lib/chapter";
+
+interface Props {
+  parts: VersePart[];
+}
+---
+
+{byHighlight(Astro.props.parts).map((run) => {
+  const words = run.map(({ text, href }) =>
+    href ? <a href={href}>{verseText(text)}</a> : verseText(text),
+  );
+  return run[0].highlighted ? <mark>{words}</mark> : words;
+})}

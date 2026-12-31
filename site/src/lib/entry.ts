@@ -1,4 +1,5 @@
-// What the pages of people, places, groups, events and periods share, from
+// What the pages of people, places, groups, events, periods and claims
+// share, from
 // internal/pages/link.go and mention.go.
 
 // It has no address if it has no note yet.
@@ -9,7 +10,7 @@ export interface Link {
   uncertain?: boolean;
 }
 
-// A row of facts, left out if it has neither text nor links.
+// A row of facts, left out if it has no text, links or tags.
 export interface Fact {
   label: string;
   text?: string;
@@ -18,6 +19,8 @@ export interface Fact {
   // Small, after the text, such as "traditional chronology"
   note?: string;
   links?: Link[];
+  // Shown as written, such as "tradition/christian"
+  tags?: string[];
 }
 
 // A verse that names the page's person, place or group.

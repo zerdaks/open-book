@@ -14,7 +14,8 @@ var (
 	errNoProperties = errors.New(`no properties between two "---" lines`)
 )
 
-// LoadNote reads a note's whole file. It leaves out text that is not in a chapter.
+// LoadNote reads a note's whole file. It leaves out text that is not in a chapter
+// or a claim.
 func LoadNote[T any](schema Schema, file []byte) (*T, error) {
 	properties, text := split(file)
 	if properties == nil {
@@ -29,6 +30,10 @@ func LoadNote[T any](schema Schema, file []byte) (*T, error) {
 
 	if chapter, ok := any(&note).(*Chapter); ok {
 		chapter.Text = readText(text)
+	}
+
+	if claim, ok := any(&note).(*Claim); ok {
+		claim.Text = string(bytes.TrimSpace(text))
 	}
 
 	return &note, nil

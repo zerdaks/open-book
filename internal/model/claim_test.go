@@ -19,6 +19,7 @@ func TestClaim(t *testing.T) {
 		CitesWork:                     []Link{{Note: "genesis-11", Verse: "v9", Text: "Genesis 11:9"}},
 		MainSubject:                   []Link{{Note: "genesis-10", Verse: "v10", Text: "Genesis 10:10"}},
 		DescribedAtURL:                []string{"[A talk on Babel, YouTube](https://www.youtube.com/watch?v=...)"},
+		Text:                          "==For Babylon means Confusion.==",
 	}, claim)
 }
 

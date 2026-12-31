@@ -30,16 +30,27 @@ func TestNewMargin(t *testing.T) {
 				{Note: "genesis-12", Verse: "v1", Text: "Genesis 12:1–9"},
 			}},
 		},
+		Claims: map[string]model.Claim{
+			"quoted": {Aliases: model.Aliases{"Quoted"}, CitesWork: []model.Link{
+				{Note: "genesis-12", Verse: "v1", Text: "Genesis 12:1"},
+			}},
+			"about": {Aliases: model.Aliases{"About"}, MainSubject: []model.Link{
+				{Note: "genesis-11", Verse: "v1", Text: "Genesis 11:1"},
+				{Note: "genesis-12", Verse: "v1", Text: "Genesis 12:1–3"},
+			}},
+		},
 		Periods: map[string]model.Period{"sojourn": {Aliases: model.Aliases{"Sojourn"}}},
 		Relations: relations.Relations{Verses: map[string]map[string]relations.Verse{"genesis-12": {"v1": {
 			Events:  []model.Link{{Note: "call"}, {Note: "journey"}},
 			Periods: []model.Link{sojourn},
+			Claims:  []model.Link{{Note: "about"}, {Note: "quoted"}},
 		}}}},
 	}
 
 	assert.Equal(t, Margin{
 		Periods: []Link{{Name: "Sojourn", Href: "/periods/sojourn/"}},
 		Events:  []Link{{Name: "Call", Href: "/events/call/"}, {Name: "Journey (1–9)", Href: "/events/journey/"}},
+		Claims:  []Link{{Name: "About (1–3)", Href: "/claims/about/"}, {Name: "Quoted", Href: "/claims/quoted/"}},
 		Related: []RelatedVerse{
 			{Link{Name: "Acts 7:3"}, &score}, // Acts 7 has no note
 			{Link{Name: "Acts 2:6–8", Href: "/bible/acts/2/#v6"}, &zero},

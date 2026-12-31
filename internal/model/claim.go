@@ -8,4 +8,5 @@ type Claim struct {
 	CitesWork                     []Link   `yaml:"cites_work,omitempty"`
 	MainSubject                   []Link   `yaml:"main_subject,omitempty"`
 	DescribedAtURL                []string `yaml:"described_at_url,omitempty"`
+	Text                          string   `yaml:"-"`
 }

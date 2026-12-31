@@ -7,8 +7,9 @@ export const annotationTypes = [
   { key: "groups", label: "Groups" },
   { key: "events", label: "Events" },
   { key: "periods", label: "Periods" },
-  { key: "cross-references", label: "Cross-references" },
+  { key: "cross-references", label: "Cross-refs" },
   { key: "highlights", label: "Highlights" },
+  { key: "claims", label: "Claims" },
 ] as const;
 
 export type AnnotationType = (typeof annotationTypes)[number]["key"];
