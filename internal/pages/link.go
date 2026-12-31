@@ -68,14 +68,14 @@ func linkToParticipant(all *notes.Notes, link model.Link) Link {
 // linkToVerse has no address if the chapter is not in the vault.
 func linkToVerse(all *notes.Notes, verse model.Link) Link {
 	if _, ok := all.Chapter(verse); ok {
-		return Link{Name: verse.Text, Href: chapterHref(verse.Note) + "#" + verse.Verse}
+		return Link{Name: verse.Text, Href: ChapterHref(verse.Note) + "#" + verse.Verse}
 	}
 
 	return Link{Name: verse.Text}
 }
 
-// chapterHref returns "/bible/genesis/11/" for "genesis-11".
-func chapterHref(note string) string {
+// ChapterHref returns "/bible/genesis/11/" for "genesis-11".
+func ChapterHref(note string) string {
 	hyphen := strings.LastIndex(note, "-")
 
 	return "/bible/" + note[:hyphen] + "/" + note[hyphen+1:] + "/"

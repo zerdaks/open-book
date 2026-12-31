@@ -258,6 +258,39 @@ main > ul:has(a[href*="/bible/"]) + p {
   --type: var(--highlights);
 }
 
+/* The button that opens a chapter's map, which needs scripts. It ends the
+   title's line, so that nothing moves on a chapter without one. */
+
+h1:has(+ .view-map) {
+  display: inline-block;
+  margin-right: 1rem;
+}
+
+.view-map {
+  margin: 0 0 1.2rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.75rem;
+  text-decoration: underline 1px
+    color-mix(in srgb, var(--places) 55%, transparent);
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.view-map:focus-visible {
+  outline: 2px solid var(--muted);
+  outline-offset: 2px;
+}
+
+@media (scripting: none) {
+  .view-map {
+    display: none;
+  }
+}
+
 /* Toggles: a tinted pill when on, an outline when off. */
 
 .toggles {

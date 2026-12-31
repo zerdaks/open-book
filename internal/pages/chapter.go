@@ -98,7 +98,7 @@ func linkToChapter(all *notes.Notes, chapter bible.Chapter) *Link {
 	link := Link{Name: fmt.Sprintf("%s %d", chapter.Book.Name, chapter.Number)}
 
 	if _, ok := all.Chapters[chapter.String()]; ok {
-		link.Href = chapterHref(chapter.String())
+		link.Href = ChapterHref(chapter.String())
 	}
 
 	return &link
