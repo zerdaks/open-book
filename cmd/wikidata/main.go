@@ -11,13 +11,12 @@
 package main
 
 import (
+	"cmp"
 	"context"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
 	"io/fs"
-	"maps"
 	"net/http"
 	"net/url"
 	"os"
@@ -26,6 +25,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/tidwall/gjson"
 	"go.yaml.in/yaml/v3"
 )
 
@@ -40,27 +40,6 @@ var errUsage = errors.New("usage: wikidata <file>")
 type entry struct {
 	name string
 	id   string
-}
-
-// response is what wbgetentities returns: either the items, by the ID asked for, or an error.
-type response struct {
-	Entities map[string]item `json:"entities"`
-	Error    *struct {
-		Info string `json:"info"`
-	} `json:"error"`
-}
-
-type item struct {
-	Missing   *string `json:"missing"` // "" if there is no such item
-	Redirects *struct {
-		To string `json:"to"`
-	} `json:"redirects"`
-	Labels       map[string]text `json:"labels"` // by language, such as "en"
-	Descriptions map[string]text `json:"descriptions"`
-}
-
-type text struct {
-	Value string `json:"value"`
 }
 
 func main() {
@@ -89,34 +68,26 @@ func run(ctx context.Context, args []string, stdout io.Writer, folder fs.FS, api
 		return fmt.Errorf("%s: %w", file, err)
 	}
 
-	entries := entriesIn(strings.TrimSuffix(path.Base(file), path.Ext(file)), &document)
-	slices.SortStableFunc(entries, byName)
+	name := strings.TrimSuffix(path.Base(file), path.Ext(file))
 
-	client := &http.Client{Timeout: time.Minute}
-
-	for batch := range slices.Chunk(entries, batchSize) {
-		ids := make([]string, 0, len(batch))
-		for _, entry := range batch {
-			ids = append(ids, entry.id)
-		}
-
-		items, err := lookUp(ctx, client, api, ids)
+	for batch := range slices.Chunk(entriesIn(name, &document), batchSize) {
+		items, err := lookUp(ctx, api, batch)
 		if err != nil {
 			return err
 		}
 
 		for _, entry := range batch {
-			found, ok := items[entry.id]
-			if !ok || found.Missing != nil {
+			item := items.Get(entry.id)
+			if !item.Exists() || item.Get("missing").Exists() {
 				return fmt.Errorf("%s: %s is not on Wikidata", entry.name, entry.id)
 			}
 
-			if found.Redirects != nil {
-				return fmt.Errorf("%s: %s redirects to %s", entry.name, entry.id, found.Redirects.To)
+			if to := item.Get("redirects.to"); to.Exists() {
+				return fmt.Errorf("%s: %s redirects to %s", entry.name, entry.id, to)
 			}
 
 			_, _ = fmt.Fprintf(stdout, "%s: %s, %s, %s\n", entry.name, entry.id,
-				inEnglish(found.Labels, "no label"), inEnglish(found.Descriptions, "no description"))
+				inEnglish(item.Get("labels"), "no label"), inEnglish(item.Get("descriptions"), "no description"))
 		}
 	}
 
@@ -128,30 +99,29 @@ func run(ctx context.Context, args []string, stdout io.Writer, folder fs.FS, api
 func entriesIn(name string, node *yaml.Node) []entry {
 	var entries []entry
 
-	if node.Kind != yaml.MappingNode {
-		for _, child := range node.Content {
-			entries = append(entries, entriesIn(name, child)...)
+	for i, child := range node.Content {
+		key := name
+		if node.Kind == yaml.MappingNode && i%2 == 1 { // keys and values take turns
+			key = node.Content[i-1].Value
 		}
 
-		return entries
-	}
-
-	for pair := range slices.Chunk(node.Content, 2) {
-		key, value := pair[0].Value, pair[1]
-		if key == "wikidata" && value.ShortTag() == "!!str" {
-			entries = append(entries, entry{name, value.Value})
-		} else {
-			entries = append(entries, entriesIn(key, value)...)
+		if key == "wikidata" && child.ShortTag() == "!!str" {
+			entries = append(entries, entry{name, child.Value})
 		}
+
+		entries = append(entries, entriesIn(key, child)...)
 	}
 
 	return entries
 }
 
-func byName(a, b entry) int { return strings.Compare(a.name, b.name) }
-
 // lookUp returns the items by ID.
-func lookUp(ctx context.Context, client *http.Client, api string, ids []string) (map[string]item, error) {
+func lookUp(ctx context.Context, api string, entries []entry) (gjson.Result, error) {
+	ids := make([]string, 0, len(entries))
+	for _, entry := range entries {
+		ids = append(ids, entry.id)
+	}
+
 	query := url.Values{
 		"action": {"wbgetentities"},
 		"format": {"json"},
@@ -161,42 +131,38 @@ func lookUp(ctx context.Context, client *http.Client, api string, ids []string) 
 
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, api+"?"+query.Encode(), nil)
 	if err != nil {
-		return nil, fmt.Errorf("request: %w", err)
+		return gjson.Result{}, fmt.Errorf("request: %w", err)
 	}
 
 	req.Header.Set("User-Agent", userAgent)
 
+	client := &http.Client{Timeout: time.Minute}
+
 	resp, err := client.Do(req)
 	if err != nil {
-		return nil, fmt.Errorf("look up: %w", err)
+		return gjson.Result{}, fmt.Errorf("look up: %w", err)
 	}
 	defer func() { _ = resp.Body.Close() }()
 
-	if resp.StatusCode != http.StatusOK {
-		return nil, fmt.Errorf("look up: %s from %s", resp.Status, api)
+	answer, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return gjson.Result{}, fmt.Errorf("look up: %w", err)
 	}
 
-	var found response
-	if err = json.NewDecoder(resp.Body).Decode(&found); err != nil {
-		return nil, fmt.Errorf("look up: %w", err)
+	if resp.StatusCode != http.StatusOK || !gjson.ValidBytes(answer) {
+		return gjson.Result{}, fmt.Errorf("look up: %s from %s: %.100q", resp.Status, api, answer)
 	}
 
 	// An ID higher than any item's is an error, unlike one that was deleted.
-	if found.Error != nil {
-		return nil, fmt.Errorf("look up: %s", found.Error.Info)
+	if info := gjson.GetBytes(answer, "error.info"); info.Exists() {
+		return gjson.Result{}, fmt.Errorf("look up: %s", info)
 	}
 
-	return found.Entities, nil
+	return gjson.GetBytes(answer, "entities"), nil
 }
 
-// inEnglish returns the English text. If there is none, it returns the one for all languages,
-// "mul", or else the first by language code. If there is no text at all, it returns none.
-func inEnglish(texts map[string]text, none string) string {
-	for _, language := range append([]string{"en", "mul"}, slices.Sorted(maps.Keys(texts))...) {
-		if found, ok := texts[language]; ok {
-			return found.Value
-		}
-	}
-
-	return none
+// inEnglish returns the English text, or else the one for all languages, "mul", or else the
+// first there is.
+func inEnglish(texts gjson.Result, none string) string {
+	return cmp.Or(texts.Get("en.value").String(), texts.Get("mul.value").String(), texts.Get("@values.0.value").String(), none)
 }
