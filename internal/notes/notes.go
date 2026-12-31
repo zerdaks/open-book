@@ -20,6 +20,7 @@ type Notes struct {
 	Events   map[string]model.Event
 	Periods  map[string]model.Period
 	Borders  map[string]model.Border
+	Works    map[string]model.Work
 
 	Relations relations.Relations // set by the caller, since it is not in the vault
 }
@@ -82,6 +83,7 @@ func newNotes() *Notes {
 		Events:   map[string]model.Event{},
 		Periods:  map[string]model.Period{},
 		Borders:  map[string]model.Border{},
+		Works:    map[string]model.Work{},
 	}
 }
 
@@ -102,6 +104,8 @@ func (n *Notes) add(schemas *model.Schemas, note noteFile, data []byte) error {
 		return addNote(n.Periods, schemas.Period, note.name, data)
 	case "borders":
 		return addNote(n.Borders, schemas.Border, note.name, data)
+	case "works":
+		return addNote(n.Works, schemas.Work, note.name, data)
 	}
 
 	return nil
