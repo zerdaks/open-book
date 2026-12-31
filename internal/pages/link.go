@@ -53,6 +53,14 @@ func linkToPeriod(all *notes.Notes, link model.Link) Link {
 	return Link{Name: link.Text}
 }
 
+func linkToClaim(all *notes.Notes, link model.Link) Link {
+	if claim, ok := all.Claim(link); ok {
+		return Link{Name: claim.Aliases.Name(), Href: "/claims/" + link.Note + "/"}
+	}
+
+	return Link{Name: link.Text}
+}
+
 func linkToParticipant(all *notes.Notes, link model.Link) Link {
 	if _, ok := all.Person(link); ok {
 		return linkToPerson(all, link)

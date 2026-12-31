@@ -34,10 +34,11 @@ named_right(link, path) if {
 # A border has no name to show.
 named_right(link, _) if data.vault.borders[trim(link, "[]")]
 
-# A work has no entry, so its name is in its note.
+# A work or a claim has no entry, so its name is in its note.
 named_right(link, _) if {
-	some file, work in data.vault.works
-	link == sprintf("[[%s|%s]]", [file, work.aliases[0]])
+	some kind in ["works", "claims"]
+	some file, note in data.vault[kind]
+	link == sprintf("[[%s|%s]]", [file, note.aliases[0]])
 }
 
 entry_links contains link_to(name) if some name in entry_names

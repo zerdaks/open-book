@@ -1,5 +1,6 @@
 ---
-// Links in a sentence, such as "Hagar, Sarah".
+// Links in a sentence, such as "Hagar, Sarah". One to another site opens in a
+// new tab.
 import { curly } from "../lib/curly";
 import type { Link } from "../lib/entry";
 
@@ -11,7 +12,15 @@ interface Props {
 {Astro.props.links.map(({ name, href, uncertain }, i) => (
   <>
     {i > 0 && ", "}
-    {href ? <a href={href}>{curly(name)}</a> : curly(name)}
+    {href?.startsWith("http") ? (
+      <a href={href} target="_blank" rel="noopener">
+        {curly(name)}
+      </a>
+    ) : href ? (
+      <a href={href}>{curly(name)}</a>
+    ) : (
+      curly(name)
+    )}
     {uncertain && (
       <>
         {" "}

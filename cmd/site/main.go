@@ -125,6 +125,10 @@ func dataOf(all *notes.Notes) map[string]any {
 		data["periods/"+file] = pages.NewPeriod(all, file)
 	}
 
+	for file := range all.Claims {
+		data["claims/"+file] = pages.NewClaim(all, file)
+	}
+
 	return data
 }
 

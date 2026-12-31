@@ -34,6 +34,12 @@ func (n *Notes) Event(link model.Link) (model.Event, bool) {
 	return note, ok
 }
 
+func (n *Notes) Claim(link model.Link) (model.Claim, bool) {
+	note, ok := n.Claims[link.Note]
+
+	return note, ok
+}
+
 func (n *Notes) Period(link model.Link) (model.Period, bool) {
 	note, ok := n.Periods[link.Note]
 

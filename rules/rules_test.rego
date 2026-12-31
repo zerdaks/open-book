@@ -215,6 +215,11 @@ failed contains "link_names: a work's first name is right" if {
 	not data.checks.named_right("[[city-of-god|City of God]]", []) with data.vault.works as works
 }
 
+failed contains "link_names: a claim's first name is right" if {
+	claims := {"babylon": {"aliases": ["Babylon means Confusion"]}}
+	not data.checks.named_right("[[babylon|Babylon means Confusion]]", []) with data.vault.claims as claims
+}
+
 causes_problem(test) if {
 	decisions := json.patch(data.testdata.decisions, object.get(test, "decisions", []))
 	mappings := json.patch(data.internal.write.mappings, object.get(test, "mappings", []))

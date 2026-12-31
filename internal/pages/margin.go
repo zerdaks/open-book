@@ -2,6 +2,7 @@ package pages
 
 import (
 	"fmt"
+	"slices"
 
 	"github.com/zerdaks/open-book/internal/model"
 	"github.com/zerdaks/open-book/internal/notes"
@@ -11,6 +12,7 @@ import (
 type Margin struct {
 	Periods []Link         `json:"periods,omitempty"`
 	Events  []Link         `json:"events,omitempty"` // "Tower of Babel (1–9)"
+	Claims  []Link         `json:"claims,omitempty"`
 	Related []RelatedVerse `json:"related,omitempty"`
 }
 
@@ -33,7 +35,16 @@ func newMargin(all *notes.Notes, file string, verse model.Verse) Margin {
 	for _, event := range beside.Events {
 		for _, verses := range all.Events[event.Note].Verses {
 			if verses.Note == file && verses.Verse == verse.ID {
-				margin.Events = append(margin.Events, linkToPassage(all, event, verses))
+				margin.Events = append(margin.Events, linkToPassage(linkToEvent(all, event), verses))
+			}
+		}
+	}
+
+	for _, claim := range beside.Claims {
+		note := all.Claims[claim.Note]
+		for _, verses := range slices.Concat(note.CitesWork, note.MainSubject) {
+			if verses.Note == file && verses.Verse == verse.ID {
+				margin.Claims = append(margin.Claims, linkToPassage(linkToClaim(all, claim), verses))
 			}
 		}
 	}
@@ -45,10 +56,8 @@ func newMargin(all *notes.Notes, file string, verse model.Verse) Margin {
 	return margin
 }
 
-// linkToPassage links to the event, and names the verses if it covers several.
-func linkToPassage(all *notes.Notes, event, verses model.Link) Link {
-	link := linkToEvent(all, event)
-
+// linkToPassage adds the verses to the link's name if there are several.
+func linkToPassage(link Link, verses model.Link) Link {
 	if first, last := verses.Verses(); last > first {
 		link.Name += fmt.Sprintf(" (%d–%d)", first, last)
 	}

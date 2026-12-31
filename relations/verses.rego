@@ -13,13 +13,31 @@ verses[chapter][verse].periods := earliest("periods", periods) if {
 	verse := sprintf("v%d", [number])
 }
 
+verses[chapter][verse].claims := by_name(claims) if {
+	some chapter, by_number in claims_at
+	some number, claims in by_number
+	verse := sprintf("v%d", [number])
+}
+
 # The events with verses that start at each verse. Verses are numbers here, so that 2 comes
 # before 10.
 events_at[chapter][number] contains event if {
 	some event, note in data.vault.events
 	some link in note.verses
+	[chapter, number] := start_of(link)
+}
+
+# The claims that quote or are about each verse.
+claims_at[chapter][number] contains claim if {
+	some claim, note in data.vault.claims
+	some property in ["cites_work", "main_subject"]
+	some link in note[property]
+	[chapter, number] := start_of(link)
+}
+
+# "[[genesis-11#^v26|Genesis 11:26–27]]" starts at ["genesis-11", 26].
+start_of(link) := [chapter, to_number(verse)] if {
 	[[_, chapter, verse]] := regex.find_all_string_submatch_n(`^\[\[(.+)#\^v(\d+)`, link, 1)
-	number := to_number(verse)
 }
 
 # A period stands once in each chapter, at the first verse where one of its events starts.

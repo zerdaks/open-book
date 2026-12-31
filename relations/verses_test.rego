@@ -43,3 +43,23 @@ test_periods_beside_verses if {
 		"periods": {"a-lifetime": {"start_time": -1900}, "sojourn": {"start_time": -1921}},
 	}
 }
+
+test_claims_beside_verses if {
+	relations.verses == {
+		"genesis-10": {"v10": {"claims": ["[[babylon|Babylon means Confusion]]"]}},
+		"genesis-11": {
+			"v1": {"claims": ["[[tongues|One language]]"]},
+			"v9": {"claims": ["[[babylon|Babylon means Confusion]]", "[[tongues|One language]]"]},
+		},
+	} with data.vault as {"claims": {
+		"tongues": {"aliases": ["One language"], "main_subject": [
+			"[[genesis-11#^v1|Genesis 11:1–4]]",
+			"[[genesis-11#^v9|Genesis 11:9]]",
+		]},
+		"babylon": {
+			"aliases": ["Babylon means Confusion"],
+			"cites_work": ["[[genesis-11#^v9|Genesis 11:9]]"],
+			"main_subject": ["[[genesis-10#^v10|Genesis 10:10]]"],
+		},
+	}}
+}

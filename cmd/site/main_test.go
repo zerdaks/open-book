@@ -31,6 +31,7 @@ func madeUp() fstest.MapFS {
 		"groups/levites.md":            {Data: []byte("---\naliases: [Levites]\ninstance_of: group\n" + sources)},
 		"events/call-of-samuel.md":     {Data: []byte("---\naliases: [Call of Samuel]\ninstance_of: event\nverses: [\"[[1-samuel-3#^v1|1 Samuel 3:1]]\"]\n" + sources)},
 		"periods/time-of-judges.md":    {Data: []byte("---\naliases: [Time of Judges]\ninstance_of: period\n" + sources)},
+		"claims/samuel-was-twelve.md":  {Data: []byte("---\naliases: [Samuel was twelve]\ninstance_of: claim\nstated_in: \"[[antiquities|Antiquities]]\"\nsection_verse_paragraph_or_clause: \"5.10\"\ncites_work: [\"[[1-samuel-3#^v1|1 Samuel 3:1]]\"]\n---\n")},
 	}
 }
 
@@ -61,12 +62,13 @@ func TestRun(t *testing.T) {
 
 	dir := t.TempDir()
 	require.NoError(t, run(nil, &stdout, madeUp(), docsFolder, dir))
-	assert.Equal(t, dir+"/src/data: pages: 13\n"+dir+"/public/places.json: places: 1\n", stdout.String())
+	assert.Equal(t, dir+"/src/data: pages: 14\n"+dir+"/public/places.json: places: 1\n", stdout.String())
 
 	files := contents(t, dir)
 	assert.Equal(t, []string{
 		"public/places.json",
 		"src/data/bible/1-samuel/3.json",
+		"src/data/claims/samuel-was-twelve.json",
 		"src/data/events.json",
 		"src/data/events/call-of-samuel.json",
 		"src/data/groups.json",
@@ -82,18 +84,19 @@ func TestRun(t *testing.T) {
 	}, slices.Sorted(maps.Keys(files)))
 
 	want := map[string]string{ // each page shows its own notes
-		"home":                   `"href":"/bible/1-samuel/3/"`,
-		"people":                 `"href":"/people/samuel/"`,
-		"places":                 `"href":"/places/shiloh/"`,
-		"groups":                 `"href":"/groups/levites/"`,
-		"events":                 `"href":"/events/call-of-samuel/"`,
-		"periods":                `"href":"/periods/time-of-judges/"`,
-		"bible/1-samuel/3":       `"name":"1 Samuel 3"`,
-		"people/samuel":          `"name":"Samuel"`,
-		"places/shiloh":          `"name":"Shiloh"`,
-		"groups/levites":         `"name":"Levites"`,
-		"events/call-of-samuel":  `"name":"Call of Samuel"`,
-		"periods/time-of-judges": `"name":"Time of Judges"`,
+		"home":                     `"href":"/bible/1-samuel/3/"`,
+		"people":                   `"href":"/people/samuel/"`,
+		"places":                   `"href":"/places/shiloh/"`,
+		"groups":                   `"href":"/groups/levites/"`,
+		"events":                   `"href":"/events/call-of-samuel/"`,
+		"periods":                  `"href":"/periods/time-of-judges/"`,
+		"bible/1-samuel/3":         `"name":"1 Samuel 3"`,
+		"people/samuel":            `"name":"Samuel"`,
+		"places/shiloh":            `"name":"Shiloh"`,
+		"groups/levites":           `"name":"Levites"`,
+		"events/call-of-samuel":    `"name":"Call of Samuel"`,
+		"periods/time-of-judges":   `"name":"Time of Judges"`,
+		"claims/samuel-was-twelve": `"name":"Samuel was twelve"`,
 	}
 	for page, text := range want {
 		assert.Contains(t, files["src/data/"+page+".json"], text)
@@ -122,7 +125,7 @@ func TestRun_NoRelations(t *testing.T) {
 			dir := t.TempDir()
 			require.NoError(t, run(nil, &stdout, madeUp(), docs, dir))
 			assert.Equal(t, "warning: docs/relations.json is missing or empty, so pages leave out what it lists\n"+
-				dir+"/src/data: pages: 13\n"+dir+"/public/places.json: places: 1\n", stdout.String())
+				dir+"/src/data: pages: 14\n"+dir+"/public/places.json: places: 1\n", stdout.String())
 			assert.Contains(t, contents(t, dir), "src/data/people/samuel.json")
 		})
 	}

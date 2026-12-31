@@ -23,6 +23,7 @@ export interface VersePart {
 export interface Margin {
   periods?: { name: string; href: string }[];
   events?: { name: string; href: string }[];
+  claims?: { name: string; href: string }[];
   // A verse has no address if its chapter is not in the vault.
   related?: { name: string; href?: string; score?: number }[];
 }

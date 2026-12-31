@@ -1,9 +1,9 @@
 ---
-// The layout of the page of one person, place, group, event or period: what it
-// is, its facts, its sections and its sources.
+// The layout of the page of one person, place, group, event, period or claim:
+// what it is, its facts, its sections and its sources.
 import Links from "../components/Links.astro";
 import { curly } from "../lib/curly";
-import type { Fact } from "../lib/entry";
+import type { Fact, Link } from "../lib/entry";
 import { annotationTypes, type AnnotationType } from "../lib/toggles";
 import Base from "./Base.astro";
 
@@ -15,14 +15,21 @@ interface Props {
   // Such as "Person"
   label: string;
   facts: Fact[];
-  sources: string[];
+  // Links, or names, which link to the credits
+  sources: string[] | Link[];
 }
 
 const { name, otherNames, type, label, sources } = Astro.props;
 const facts = Astro.props.facts.filter(
-  ({ text, links }) => text || links?.length,
+  ({ text, links, tags }) => text || links?.length || tags?.length,
 );
-const list = annotationTypes.find(({ key }) => key === type);
+// Claims have no list.
+const list = annotationTypes.find(
+  ({ key }) => key === type && key !== "claims",
+);
+const sourceLinks = sources.map((source) =>
+  typeof source === "string" ? { name: source, href: "/credits/" } : source,
+);
 ---
 
 <Base
@@ -37,7 +44,7 @@ const list = annotationTypes.find(({ key }) => key === type);
     </p>
     {facts.length > 0 && (
       <ul>
-        {facts.map(({ label, text, href, note, links = [] }) => (
+        {facts.map(({ label, text, href, note, links = [], tags = [] }) => (
           <li>
             <strong>{label}</strong>{" "}
             {href ? (
@@ -49,6 +56,12 @@ const list = annotationTypes.find(({ key }) => key === type);
             )}{" "}
             {note && <em>{note}</em>}
             <Links links={links} />
+            {tags.map((tag, i) => (
+              <>
+                {i > 0 && ", "}
+                <code>{tag}</code>
+              </>
+            ))}
           </li>
         ))}
       </ul>
@@ -56,7 +69,7 @@ const list = annotationTypes.find(({ key }) => key === type);
     <slot />
     <h2 id="sources">Sources</h2>
     <p>
-      <Links links={sources.map((name) => ({ name, href: "/credits/" }))} />
+      <Links links={sourceLinks} />
     </p>
   </article>
   <slot name="map" />

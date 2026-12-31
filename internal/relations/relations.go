@@ -36,6 +36,7 @@ type Note struct {
 type Verse struct {
 	Events  []model.Link `json:"events"`
 	Periods []model.Link `json:"periods"`
+	Claims  []model.Link `json:"claims"`
 }
 
 func Load(file []byte) (Relations, error) {
