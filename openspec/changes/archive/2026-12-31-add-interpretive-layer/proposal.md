@@ -1,6 +1,6 @@
 # Proposal
 
-> Status: proposal only.
+> Status: not built. Replaced by a lighter design.
 
 ## Why
 
