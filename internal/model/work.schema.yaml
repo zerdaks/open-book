@@ -1,0 +1,47 @@
+# A work note, in works/.
+$schema: https://json-schema.org/draft/2020-12/schema
+type: object
+additionalProperties: false
+required: [aliases, instance_of, tags, sources, wikidata]
+properties:
+  aliases:
+    description: The note's names, its readable name first. Obsidian's own property.
+    $ref: common.schema.yaml#/$defs/names
+  instance_of:
+    description: The note's type, which is also its folder's.
+    const: work
+    x-wikidata: P31
+  author:
+    description: The author's name, such as Augustine of Hippo.
+    $ref: common.schema.yaml#/$defs/string
+    x-wikidata: P50
+  tags:
+    description: The traditions the work belongs to. Obsidian's own property.
+    type: array
+    minItems: 1
+    uniqueItems: true
+    items:
+      enum:
+        - tradition/christian
+        - tradition/christian/catholic
+        - tradition/christian/protestant
+        - tradition/christian/orthodox
+        - tradition/jewish
+        - tradition/jewish/rabbinic
+        - tradition/jewish/kabbalah
+        - tradition/islamic
+        - tradition/hermetic
+        - tradition/mesopotamian
+  sources:
+    description: >-
+      Links to the work's text, such as "[Marcus Dods (1871), Project
+      Gutenberg](https://www.gutenberg.org/ebooks/45305)".
+    type: array
+    minItems: 1
+    uniqueItems: true
+    items:
+      type: string
+      pattern: ^\[[^\[\]]+\]\(https?://[^\s]+\)$
+  wikidata:
+    description: The work's own Wikidata item.
+    $ref: common.schema.yaml#/$defs/item-id
