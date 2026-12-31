@@ -2,10 +2,10 @@
 // events of a matching part and hiding headings left with no row.
 import { filter, type Row } from "../lib/filter";
 
-const form = document.querySelector<HTMLFormElement>("form.filter");
+const box = document.querySelector<HTMLElement>(".filter");
 const list = document.querySelector<HTMLElement>("article.list");
 const none = document.querySelector<HTMLElement>(".filter-none");
-const input = form?.querySelector("input");
+const input = box?.querySelector("input");
 
 // The row's own name: its link's text, leaving out its parts.
 const nameOf = (item: HTMLLIElement) =>
@@ -24,9 +24,8 @@ function headingOf(top: Element, headings: Element[]): number | undefined {
   return undefined;
 }
 
-if (form && list && input && list.querySelector("li")) {
-  form.hidden = false;
-  form.addEventListener("submit", (event) => event.preventDefault());
+if (box && list && input && list.querySelector("li")) {
+  box.hidden = false;
 
   input.addEventListener("input", () => {
     // Read the list again each time, leaving out the order not in view.

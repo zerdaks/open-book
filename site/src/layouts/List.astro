@@ -15,7 +15,7 @@ const { title, description, type } = Astro.props;
 ---
 
 <Base title={title} description={description}>
-  <form class="filter" role="search" hidden>
+  <search class="filter" hidden>
     <input
       type="search"
       placeholder="Filter by name"
@@ -24,7 +24,7 @@ const { title, description, type } = Astro.props;
       spellcheck="false"
     />
     <button type="button" class="sort" hidden></button>
-  </form>
+  </search>
   <article class="list" data-type={type}>
     <slot />
   </article>

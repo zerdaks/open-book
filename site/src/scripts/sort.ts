@@ -5,8 +5,8 @@
 import { byLetter } from "../lib/sort";
 
 const list = document.querySelector<HTMLElement>("article.list");
-const button = document.querySelector<HTMLButtonElement>("form.filter .sort");
-const input = document.querySelector<HTMLInputElement>("form.filter input");
+const button = document.querySelector<HTMLButtonElement>(".filter .sort");
+const input = document.querySelector<HTMLInputElement>(".filter input");
 
 // What the list's own order is called, by its type.
 const ownOrder: Record<string, string> = {

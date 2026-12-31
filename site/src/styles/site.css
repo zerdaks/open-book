@@ -75,17 +75,14 @@ a[href^="http"]::after {
   font-size: 0.8em;
 }
 
+/* On an entry's page, the list it belongs to follows the site's name, on one
+   line: on a narrow screen it may run into the room kept for margin notes. */
 header {
   padding-top: 2.2rem;
   font-family: var(--serif);
   font-size: 1.15rem;
   font-weight: 400;
   color: var(--ink);
-}
-
-/* On an entry's page, the list it belongs to follows the site's name, on one
-   line: on a narrow screen it may run into the room kept for margin notes. */
-header {
   white-space: nowrap;
 }
 
@@ -1148,8 +1145,11 @@ h1:has(+ .view-map) {
   }
 }
 
-/* The box that filters a list by name, and the note when nothing matches */
+/* The box that filters a list by name, which shares a row with the sort button,
+   and the note when nothing matches */
 .filter {
+  display: flex;
+  gap: 0.6rem;
   margin: 0 0 1.4rem;
 }
 
@@ -1186,12 +1186,6 @@ h1:has(+ .view-map) {
 /* The list's other order, while not in view */
 .list [data-off] {
   display: none;
-}
-
-/* The search box and the sort button share a row. */
-.filter {
-  display: flex;
-  gap: 0.6rem;
 }
 
 .filter[hidden] {

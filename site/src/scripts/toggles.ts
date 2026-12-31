@@ -14,13 +14,13 @@ function apply(hidden: readonly string[]): void {
   }
 }
 
-const form = document.querySelector<HTMLFormElement>("form.toggles");
+const toggles = document.querySelector<HTMLElement>(".toggles");
 const hidden: readonly string[] = parseHidden(localStorage.getItem(storageKey));
 apply(hidden);
 
-if (form) {
-  const inputs = [...form.querySelectorAll<HTMLInputElement>("input")];
-  const button = form.querySelector("button");
+if (toggles) {
+  const inputs = [...toggles.querySelectorAll<HTMLInputElement>("input")];
+  const button = toggles.querySelector("button");
 
   // The button names what it will do: hide all only when every type shows.
   const allShown = () => inputs.every((input) => input.checked);
@@ -40,7 +40,7 @@ if (form) {
   for (const input of inputs) input.checked = !hidden.includes(input.name);
   label();
 
-  form.addEventListener("change", update);
+  toggles.addEventListener("change", update);
   button?.addEventListener("click", () => {
     const show = !allShown();
     for (const input of inputs) input.checked = show;
