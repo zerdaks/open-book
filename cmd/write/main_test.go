@@ -76,8 +76,8 @@ func TestVault(t *testing.T) {
 	want := map[string]string{}
 
 	for file, note := range contents(t, "../../vault") {
-		// write makes no borders or works
-		if path.Ext(file) == ".md" && !strings.HasPrefix(file, "borders/") && !strings.HasPrefix(file, "works/") {
+		// write makes no borders, works or claims
+		if path.Ext(file) == ".md" && !strings.HasPrefix(file, "borders/") && !strings.HasPrefix(file, "works/") && !strings.HasPrefix(file, "claims/") {
 			want[file] = note
 		}
 	}
@@ -229,7 +229,7 @@ func TestRun_Usage(t *testing.T) {
 func TestDeleteFiles(t *testing.T) {
 	dir := t.TempDir()
 
-	for _, folder := range []string{"bible/genesis", "borders", "people", "places", "groups", "events", "periods", "works"} {
+	for _, folder := range []string{"bible/genesis", "borders", "people", "places", "groups", "events", "periods", "works", "claims"} {
 		require.NoError(t, os.MkdirAll(filepath.Join(dir, folder), 0o750))
 		require.NoError(t, os.WriteFile(filepath.Join(dir, folder, "note.md"), []byte("old"), 0o600))
 	}
@@ -240,7 +240,7 @@ func TestDeleteFiles(t *testing.T) {
 	defer func() { _ = root.Close() }()
 
 	require.NoError(t, deleteFiles(root))
-	assert.Equal(t, map[string]string{"borders/note.md": "old", "works/note.md": "old"}, contents(t, dir))
+	assert.Equal(t, map[string]string{"borders/note.md": "old", "works/note.md": "old", "claims/note.md": "old"}, contents(t, dir))
 }
 
 func TestSaveNotes(t *testing.T) {

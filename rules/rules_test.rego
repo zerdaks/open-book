@@ -46,6 +46,11 @@ cases := {
 		"bible": {"genesis": {"genesis-11": "- Verse 1: [[acts-2#^v6|Acts 2:7]] (24)"}},
 		"problem": "vault/bible/genesis/genesis-11: [[acts-2#^v6|Acts 2:7]] has the wrong name",
 	},
+	"link_names: work": {
+		"works": {"city-of-god": {"aliases": ["City of God", "De civitate Dei"]}},
+		"claims": {"babylon-means-confusion": {"stated_in": "[[city-of-god|De civitate Dei]]"}},
+		"problem": "vault/claims/babylon-means-confusion/stated_in: [[city-of-god|De civitate Dei]] has the wrong name",
+	},
 	"linked_names": {
 		"decisions": [{"op": "replace", "path": "links/30", "value": [{"Sarai": "Sarai"}]}],
 		"problem": "genesis-11: verse 30: Sarai has no entry",
@@ -205,6 +210,11 @@ failed contains name if {
 	not causes_problem(test)
 }
 
+failed contains "link_names: a work's first name is right" if {
+	works := {"city-of-god": {"aliases": ["City of God", "De civitate Dei"]}}
+	not data.checks.named_right("[[city-of-god|City of God]]", []) with data.vault.works as works
+}
+
 causes_problem(test) if {
 	decisions := json.patch(data.testdata.decisions, object.get(test, "decisions", []))
 	mappings := json.patch(data.internal.write.mappings, object.get(test, "mappings", []))
@@ -214,6 +224,8 @@ causes_problem(test) if {
 		with data.docs.relations as object.get(test, "relations", {})
 		with data.vault.bible as object.get(test, "bible", {})
 		with data.vault.borders as object.get(test, "borders", {})
+		with data.vault.claims as object.get(test, "claims", {})
 		with data.vault.events as object.get(test, "events", {})
 		with data.vault.places as data.testdata.places
+		with data.vault.works as object.get(test, "works", {})
 }

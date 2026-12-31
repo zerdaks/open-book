@@ -39,4 +39,7 @@ func TestCheck(t *testing.T) {
 
 	err = Check(schemas, "people/abraham.md", []byte("---\ninstance_of: person\n---\n"))
 	require.ErrorContains(t, err, "people/abraham.md: properties: ")
+
+	err = Check(schemas, "claims/babylon.md", []byte("---\ninstance_of: claim\n---\n"))
+	require.ErrorContains(t, err, "claims/babylon.md: properties: ")
 }

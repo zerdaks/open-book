@@ -1,0 +1,44 @@
+# A claim note, in claims/. Its text is a short passage from the work, with the claim
+# highlighted, such as ==For Babylon means Confusion.==
+$schema: https://json-schema.org/draft/2020-12/schema
+type: object
+additionalProperties: false
+required: [aliases, instance_of, stated_in, section_verse_paragraph_or_clause]
+anyOf:
+  - required: [cites_work]
+  - required: [main_subject]
+properties:
+  aliases:
+    description: The note's names, its readable name first. Obsidian's own property.
+    $ref: common.schema.yaml#/$defs/names
+  instance_of:
+    description: The note's type, which is also its folder's.
+    const: claim
+    x-wikidata: P31
+  stated_in:
+    description: The work that makes the claim, such as "[[city-of-god|City of God]]".
+    $ref: common.schema.yaml#/$defs/item
+    x-wikidata: P248
+  section_verse_paragraph_or_clause:
+    description: The claim's place in the work, such as "16.4".
+    $ref: common.schema.yaml#/$defs/string
+    x-wikidata: P958
+  cites_work:
+    description: The verses the claim quotes.
+    $ref: common.schema.yaml#/$defs/verses
+    x-wikidata: P2860
+  main_subject:
+    description: The other verses the claim is about.
+    $ref: common.schema.yaml#/$defs/verses
+    x-wikidata: P921
+  described_at_url:
+    description: >-
+      Links to pages about the claim, such as "[A talk on Babel,
+      YouTube](https://www.youtube.com/watch?v=...)".
+    type: array
+    minItems: 1
+    uniqueItems: true
+    items:
+      type: string
+      pattern: ^\[[^\[\]]+\]\(https?://[^\s]+\)$
+    x-wikidata: P973
