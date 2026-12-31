@@ -1,14 +1,13 @@
-// Command wikidata looks up every wikidata in one chapter's decisions, and prints each entry's
-// name, ID, label and description, to show that the ID is for the right thing. It uses English,
-// or another language if there is none. It stops at the first ID that Wikidata does not have or
-// redirects to another.
+// Command wikidata looks up every wikidata in one file, and prints its name, ID, label and
+// description, to show that the ID is for the right thing. It stops at the first ID that
+// Wikidata does not have or redirects to another.
 //
 // Usage:
 //
-//	wikidata <chapter>
+//	wikidata <file>
 //
-// The chapter is the name of its note, such as genesis-12. It exits 1 if it finds a problem,
-// cannot read the file or reach Wikidata, or is not given one chapter.
+// The file is a note or a YAML file, such as docs/decisions/genesis-12.yaml. It exits 1 if it
+// finds a problem, cannot read the file or reach Wikidata, or is not given one file.
 package main
 
 import (
@@ -22,12 +21,12 @@ import (
 	"net/http"
 	"net/url"
 	"os"
+	"path"
 	"slices"
 	"strings"
 	"time"
 
-	"github.com/zerdaks/open-book/internal/bible"
-	"github.com/zerdaks/open-book/internal/decision"
+	"go.yaml.in/yaml/v3"
 )
 
 const (
@@ -36,7 +35,12 @@ const (
 	batchSize   = 50                                                 // the most that wbgetentities takes
 )
 
-var errUsage = errors.New("usage: wikidata <chapter>")
+var errUsage = errors.New("usage: wikidata <file>")
+
+type entry struct {
+	name string
+	id   string
+}
 
 // response is what wbgetentities returns: either the items, by the ID asked for, or an error.
 type response struct {
@@ -60,65 +64,58 @@ type text struct {
 }
 
 func main() {
-	err := run(context.Background(), os.Args[1:], os.Stdout, os.DirFS("docs/decisions"), wikidataAPI)
+	err := run(context.Background(), os.Args[1:], os.Stdout, os.DirFS("."), wikidataAPI)
 	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
 }
 
-func run(ctx context.Context, args []string, stdout io.Writer, decisionsFolder fs.FS, api string) error {
+func run(ctx context.Context, args []string, stdout io.Writer, folder fs.FS, api string) error {
 	if len(args) != 1 {
 		return errUsage
 	}
 
-	chapter, err := bible.ParseChapter(args[0])
+	file := args[0]
+
+	data, err := fs.ReadFile(folder, file)
 	if err != nil {
-		return err
+		return fmt.Errorf("reading file: %w", err)
 	}
 
-	schema, err := decision.LoadSchema()
-	if err != nil {
-		return err
-	}
-
-	file := chapter.String() + ".yaml"
-
-	data, err := fs.ReadFile(decisionsFolder, file)
-	if err != nil {
-		return fmt.Errorf("reading decisions: %w", err)
-	}
-
-	loaded, err := decision.Load(schema, data)
-	if err != nil {
+	// This reads only the first YAML document, which is a note's front matter.
+	var document yaml.Node
+	if err := yaml.Unmarshal(data, &document); err != nil {
 		return fmt.Errorf("%s: %w", file, err)
 	}
 
-	ids := idsIn(loaded)
+	entries := entriesIn(strings.TrimSuffix(path.Base(file), path.Ext(file)), &document)
+	slices.SortStableFunc(entries, byName)
+
 	client := &http.Client{Timeout: time.Minute}
 
-	for names := range slices.Chunk(slices.Sorted(maps.Keys(ids)), batchSize) {
-		batch := make([]string, 0, len(names))
-		for _, name := range names {
-			batch = append(batch, ids[name])
+	for batch := range slices.Chunk(entries, batchSize) {
+		ids := make([]string, 0, len(batch))
+		for _, entry := range batch {
+			ids = append(ids, entry.id)
 		}
 
-		items, err := lookUp(ctx, client, api, batch)
+		items, err := lookUp(ctx, client, api, ids)
 		if err != nil {
 			return err
 		}
 
-		for _, name := range names {
-			found, ok := items[ids[name]]
+		for _, entry := range batch {
+			found, ok := items[entry.id]
 			if !ok || found.Missing != nil {
-				return fmt.Errorf("%s: %s is not on Wikidata", name, ids[name])
+				return fmt.Errorf("%s: %s is not on Wikidata", entry.name, entry.id)
 			}
 
 			if found.Redirects != nil {
-				return fmt.Errorf("%s: %s redirects to %s", name, ids[name], found.Redirects.To)
+				return fmt.Errorf("%s: %s redirects to %s", entry.name, entry.id, found.Redirects.To)
 			}
 
-			_, _ = fmt.Fprintf(stdout, "%s: %s, %s, %s\n", name, ids[name],
+			_, _ = fmt.Fprintf(stdout, "%s: %s, %s, %s\n", entry.name, entry.id,
 				inEnglish(found.Labels, "no label"), inEnglish(found.Descriptions, "no description"))
 		}
 	}
@@ -126,38 +123,32 @@ func run(ctx context.Context, args []string, stdout io.Writer, decisionsFolder f
 	return nil
 }
 
-// idsIn returns the Wikidata IDs by the names of their entries.
-func idsIn(loaded *decision.Decision) map[string]string {
-	ids := map[string]string{}
+// entriesIn names each ID after the key it sits under, or the file if it is at the top. It
+// leaves out a wikidata that is ~.
+func entriesIn(name string, node *yaml.Node) []entry {
+	var entries []entry
 
-	for name, person := range loaded.People {
-		ids[name] = person.Wikidata
+	if node.Kind != yaml.MappingNode {
+		for _, child := range node.Content {
+			entries = append(entries, entriesIn(name, child)...)
+		}
+
+		return entries
 	}
 
-	for name, place := range loaded.Places {
-		ids[name] = place.Wikidata
-	}
-
-	for name, group := range loaded.Groups {
-		ids[name] = group.Wikidata
-	}
-
-	for name, event := range loaded.Events {
-		ids[name] = event.Wikidata
-	}
-
-	for name, period := range loaded.Periods {
-		ids[name] = period.Wikidata
-	}
-
-	for name, id := range ids {
-		if id == "" {
-			delete(ids, name)
+	for pair := range slices.Chunk(node.Content, 2) {
+		key, value := pair[0].Value, pair[1]
+		if key == "wikidata" && value.ShortTag() == "!!str" {
+			entries = append(entries, entry{name, value.Value})
+		} else {
+			entries = append(entries, entriesIn(key, value)...)
 		}
 	}
 
-	return ids
+	return entries
 }
+
+func byName(a, b entry) int { return strings.Compare(a.name, b.name) }
 
 // lookUp returns the items by ID.
 func lookUp(ctx context.Context, client *http.Client, api string, ids []string) (map[string]item, error) {

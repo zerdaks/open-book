@@ -37,8 +37,8 @@ func serve(t *testing.T, fake *fakeWikidata) string {
 	return server.URL
 }
 
-func genesis11(data string) fstest.MapFS {
-	return fstest.MapFS{"genesis-11.yaml": {Data: []byte(data)}}
+func newFolder(data string) fstest.MapFS {
+	return fstest.MapFS{"docs/names.yaml": {Data: []byte(data)}}
 }
 
 func TestRun(t *testing.T) {
@@ -55,12 +55,13 @@ func TestRun(t *testing.T) {
 
 	var stdout bytes.Buffer
 
-	require.NoError(t, run(t.Context(), []string{"genesis-11"}, &stdout, genesis11(`
+	require.NoError(t, run(t.Context(), []string{"docs/names.yaml"}, &stdout, newFolder(`
 people: {Lot: {wikidata: Q2}, Abraham: {wikidata: Q1}, Iscah: {theographic_id: recTm23wkG8napV5L, wikidata: ~}}
 places: {Ur (city): {wikidata: Q3}}
 groups: {Chaldeans: {wikidata: Q4}}
 events: {Tower of Babel: {theographic_id: recTm23wkG8napV5L, wikidata: Q5}}
 periods: {Lifetime of Abraham: {theographic_id: recTm23wkG8napV5L, wikidata: Q6}}
+links: {1: [Abram: Abraham]}
 `), serve(t, fake)))
 
 	assert.Equal(t, `Abraham: Q1, Abraham, patriarch
@@ -77,6 +78,18 @@ Ur (city): Q3, no label, no description
 	assert.Equal(t, "Q1|Q4|Q6|Q2|Q5|Q3", fake.requests[0].FormValue("ids"))
 }
 
+func TestRun_Note(t *testing.T) {
+	fake := &fakeWikidata{status: http.StatusOK, answer: `{"entities": {
+		"Q1": {"labels": {"en": {"value": "The City of God"}}, "descriptions": {"en": {"value": "book"}}}
+	}}`}
+	folder := fstest.MapFS{"vault/city-of-god.md": {Data: []byte("---\naliases: [City of God]\nwikidata: Q1\n---\n\n1 Text: that is [[not]] YAML: ^v1\n")}}
+
+	var stdout bytes.Buffer
+
+	require.NoError(t, run(t.Context(), []string{"vault/city-of-god.md"}, &stdout, folder, serve(t, fake)))
+	assert.Equal(t, "city-of-god: Q1, The City of God, book\n", stdout.String())
+}
+
 func TestRun_Batches(t *testing.T) {
 	var people, items []string
 
@@ -89,7 +102,7 @@ func TestRun_Batches(t *testing.T) {
 
 	var stdout bytes.Buffer
 
-	require.NoError(t, run(t.Context(), []string{"genesis-11"}, &stdout, genesis11("people: {"+strings.Join(people, ", ")+"}"), serve(t, fake)))
+	require.NoError(t, run(t.Context(), []string{"docs/names.yaml"}, &stdout, newFolder("people: {"+strings.Join(people, ", ")+"}"), serve(t, fake)))
 
 	assert.Equal(t, 51, strings.Count(stdout.String(), "\n"))
 	require.Len(t, fake.requests, 2)
@@ -98,7 +111,7 @@ func TestRun_Batches(t *testing.T) {
 }
 
 func TestRun_Usage(t *testing.T) {
-	for _, args := range [][]string{nil, {"genesis-11", "genesis-12"}} {
+	for _, args := range [][]string{nil, {"docs/names.yaml", "docs/others.yaml"}} {
 		require.ErrorIs(t, run(t.Context(), args, nil, nil, ""), errUsage)
 	}
 }
@@ -137,25 +150,16 @@ func TestRun_Problems(t *testing.T) {
 
 			url := serve(t, &fakeWikidata{status: test.status, answer: test.answer})
 
-			require.ErrorContains(t, run(t.Context(), []string{"genesis-11"}, &stdout, genesis11("people: {Lot: {wikidata: Q1}}"), url), test.want)
+			require.ErrorContains(t, run(t.Context(), []string{"docs/names.yaml"}, &stdout, newFolder("people: {Lot: {wikidata: Q1}}"), url), test.want)
 			assert.Empty(t, stdout.String())
 		})
 	}
 }
 
-func TestRun_BadDecisions(t *testing.T) {
-	tests := map[string]struct {
-		chapter, want string
-	}{
-		"not a chapter":       {"genesis-99", `not a chapter: "genesis-99"`},
-		"a chapter with none": {"genesis-12", "reading decisions: open genesis-12.yaml"},
-		"a bad file":          {"genesis-11", "genesis-11.yaml: decisions"},
-	}
+func TestRun_BadFile(t *testing.T) {
+	err := run(t.Context(), []string{"docs/others.yaml"}, nil, newFolder(""), "")
+	require.ErrorContains(t, err, "reading file: open docs/others.yaml")
 
-	for name, test := range tests {
-		t.Run(name, func(t *testing.T) {
-			err := run(t.Context(), []string{test.chapter}, nil, genesis11("people: {Lot: {nickname: L}}"), "")
-			require.ErrorContains(t, err, test.want)
-		})
-	}
+	err = run(t.Context(), []string{"docs/names.yaml"}, nil, newFolder("people: {"), "")
+	require.ErrorContains(t, err, "docs/names.yaml: yaml: ")
 }
