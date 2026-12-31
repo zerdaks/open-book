@@ -34,11 +34,7 @@ const facts = [
   { label: "Borders", links: place.borders },
   {
     label: "Coordinates",
-    text: place.coordinate_location && `${latitude}, ${longitude} ·`,
-    // The map's script opens the map from this link.
-    links: place.coordinate_location && [
-      { name: "View map", href: openStreetMap },
-    ],
+    text: place.coordinate_location && `${latitude}, ${longitude}`,
   },
   {
     label: "Confidence",
@@ -56,6 +52,19 @@ const facts = [
   facts={facts}
   sources={place.sources}
 >
+  {place.coordinate_location && (
+    <>
+      <div class="small-map">
+        <div class="view" />
+        <button type="button">Enlarge</button>
+      </div>
+      <noscript>
+        <p>
+          <a href={openStreetMap}>View map</a>
+        </p>
+      </noscript>
+    </>
+  )}
   <LinkList id="events" heading="Events" links={place.events} />
   <Mentions mentions={place.mentions} />
   {place.coordinate_location && (
