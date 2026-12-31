@@ -40,7 +40,7 @@ func TestNewGroup(t *testing.T) {
 			Subgroups: []model.Link{{Note: "levites"}},
 			Events:    []model.Link{{Note: "exodus"}},
 			Periods:   []model.Link{{Note: "exile"}},
-			Mentions:  []model.Link{{Note: "genesis-14", Verse: "v13"}},
+			Mentions:  []model.Link{{Note: "genesis-14", Verse: "v13", Text: "Genesis 14:13"}},
 		}}},
 	}
 

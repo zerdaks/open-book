@@ -51,7 +51,7 @@ func TestNewPlace(t *testing.T) {
 			DiedHere: []model.Link{{Note: "sarah"}},
 			Borders:  []model.Link{{Note: "canaan-border"}, {Note: "numbers-border"}},
 			Events:   []model.Link{{Note: "abraham-enters-canaan"}},
-			Mentions: []model.Link{{Note: "genesis-11", Verse: "v31"}},
+			Mentions: []model.Link{{Note: "genesis-11", Verse: "v31", Text: "Genesis 11:31"}},
 		}}},
 	}
 

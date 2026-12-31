@@ -55,7 +55,7 @@ func TestNewPerson(t *testing.T) {
 				Ancestors: []model.Link{{Note: "abraham"}},
 				Events:    []model.Link{{Note: "birth-of-isaac"}},
 				Periods:   []model.Link{{Note: "lifetime-of-isaac"}},
-				Mentions:  []model.Link{{Note: "1-chronicles-1", Verse: "v28"}},
+				Mentions:  []model.Link{{Note: "1-chronicles-1", Verse: "v28", Text: "1 Chronicles 1:28"}},
 			},
 			"jacob": {Children: []model.Link{{Note: "judah"}}},
 		}},

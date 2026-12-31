@@ -17,7 +17,7 @@ func TestNewMentions(t *testing.T) {
 			Text: "[[abraham|Abram]] and [[nahor|Nahor]] took wives. ==The wife of [[abraham|Abram]]== was Sarai",
 		}}}},
 	}, Relations: relations.Relations{Notes: map[string]relations.Note{"abraham": {Mentions: []model.Link{
-		{Note: "genesis-11", Verse: "v29"},
+		{Note: "genesis-11", Verse: "v29", Text: "Genesis 11:29"},
 		{Note: "genesis-11", Verse: "v99"}, // not in the chapter
 		{Note: "genesis-12", Verse: "v1"},  // no such chapter
 	}}}}}

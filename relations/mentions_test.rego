@@ -5,10 +5,10 @@ import data.relations
 # Verse 29 names Abraham twice, and the cross-reference to Genesis 12 isn't a verse.
 test_mentions if {
 	relations.notes == {
-		"abraham": {"mentions": ["[[genesis-11#^v2]]", "[[genesis-11#^v10]]", "[[genesis-11#^v29]]", "[[exodus-2#^v24]]"]},
-		"nahor": {"mentions": ["[[genesis-11#^v29]]"]},
+		"abraham": {"mentions": ["[[genesis-11#^v2|Genesis 11:2]]", "[[genesis-11#^v10|Genesis 11:10]]", "[[genesis-11#^v29|Genesis 11:29]]", "[[exodus-2#^v24|Exodus 2:24]]"]},
+		"nahor": {"mentions": ["[[genesis-11#^v29|Genesis 11:29]]"]},
 	} with data.vault.bible as {
-		"exodus": {"exodus-2": "24 God remembered His covenant with [[abraham|Abraham]]. ^v24\n"},
+		"exodus": {"exodus-2": "---\naliases:\n  - Exodus 2\n---\n\n24 God remembered His covenant with [[abraham|Abraham]]. ^v24\n"},
 		"genesis": {"genesis-11": concat("\n", [
 			"---",
 			"aliases:",
