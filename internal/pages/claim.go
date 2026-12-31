@@ -16,8 +16,9 @@ type Claim struct {
 	Tags        []string    `json:"tags"` // the work's, such as "tradition/christian"
 	Verses      []Link      `json:"verses"`
 	Passage     []VersePart `json:"passage"`
-	DescribedAt []Link      `json:"described_at"` // on other sites
-	Sources     []Link      `json:"sources"`      // on other sites
+	DescribedAt []Link      `json:"described_at"`       // on other sites
+	Wikidata    string      `json:"wikidata,omitempty"` // the work's
+	Sources     []Link      `json:"sources"`            // on other sites
 }
 
 // NewClaim takes the name of a claim's file, such as
@@ -39,6 +40,7 @@ func NewClaim(all *notes.Notes, file string) Claim {
 		Verses:      links(all, slices.Concat(claim.CitesWork, claim.MainSubject), linkToVerse),
 		Passage:     verseParts(all, model.Verse{Text: claim.Text}),
 		DescribedAt: siteLinks(claim.DescribedAtURL),
+		Wikidata:    work.Wikidata,
 		Sources:     siteLinks(work.Sources),
 	}
 }

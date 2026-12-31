@@ -10,5 +10,6 @@ export interface Group {
   events: Link[];
   periods: Link[];
   mentions: Mention[];
+  wikidata?: string;
   sources: string[];
 }

@@ -16,5 +16,6 @@ export interface Place {
   coordinate_confidence?: number;
   events: Link[];
   mentions: Mention[];
+  wikidata?: string;
   sources: string[];
 }

@@ -14,5 +14,6 @@ export interface Period {
   events: Link[];
   before: DatedEntry[];
   after: DatedEntry[];
+  wikidata?: string;
   sources: string[];
 }

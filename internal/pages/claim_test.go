@@ -30,9 +30,10 @@ func TestNewClaim(t *testing.T) {
 		},
 		Works: map[string]model.Work{
 			"city-of-god": {
-				Author:  "Augustine of Hippo",
-				Tags:    []string{"tradition/christian", "tradition/christian/catholic"},
-				Sources: []string{"[Marcus Dods (1871), Project Gutenberg](https://www.gutenberg.org/ebooks/45305)"},
+				Author:   "Augustine of Hippo",
+				Tags:     []string{"tradition/christian", "tradition/christian/catholic"},
+				Wikidata: "Q1",
+				Sources:  []string{"[Marcus Dods (1871), Project Gutenberg](https://www.gutenberg.org/ebooks/45305)"},
 			},
 			"enoch": {Tags: []string{"tradition/jewish"}},
 		},
@@ -47,6 +48,7 @@ func TestNewClaim(t *testing.T) {
 		Verses:      []Link{{Name: "Genesis 11:9", Href: "/bible/genesis/11/#v9"}, {Name: "Genesis 10:10"}},
 		Passage:     []VersePart{{Text: "This city is Babylon. "}, {Text: "For Babylon means Confusion.", Highlighted: true}},
 		DescribedAt: []Link{{Name: "A talk on Babel, YouTube", Href: "https://www.youtube.com/watch?v=1"}},
+		Wikidata:    "Q1",
 		Sources:     []Link{{Name: "Marcus Dods (1871), Project Gutenberg", Href: "https://www.gutenberg.org/ebooks/45305"}},
 	}, NewClaim(all, "babylon"))
 

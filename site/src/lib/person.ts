@@ -19,6 +19,7 @@ export interface Person {
   events: Link[];
   periods: Link[];
   mentions: Mention[];
+  wikidata?: string;
   sources: string[];
 }
 

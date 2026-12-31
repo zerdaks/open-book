@@ -27,6 +27,7 @@ func TestNewEvent(t *testing.T) {
 				PartOf:      model.Link{Note: "life-of-abraham", Text: "Life of Abraham"},
 				Follows:     model.Link{Note: "birth-of-abraham"},
 				Verses:      verses,
+				Wikidata:    "Q1",
 				Sources:     []string{"TIPNR"},
 			},
 			"birth-of-abraham": {Aliases: model.Aliases{"Birth of Abraham"}, PointInTime: -1996, Verses: verses},
@@ -71,7 +72,8 @@ func TestNewEvent(t *testing.T) {
 			{"Altar at Shechem", "/events/altar-at-shechem/", "1920 BC"},
 			{"Battle of Siddim", "/events/battle-of-siddim/", "1913 BC"},
 		},
-		Sources: []string{"TIPNR"},
+		Wikidata: "Q1",
+		Sources:  []string{"TIPNR"},
 	}, NewEvent(all, "abraham-enters-canaan"))
 
 	// Only what a note must have: the lists are empty, not nil.

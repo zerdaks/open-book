@@ -21,6 +21,7 @@ func TestNewPeriod(t *testing.T) {
 				Chronology:  "traditional",
 				Participant: []model.Link{{Note: "abraham"}, {Note: "hebrews"}, {Note: "pharaoh", Text: "Pharaoh"}},
 				Follows:     model.Link{Note: "lifetime-of-terah"},
+				Wikidata:    "Q1",
 				Sources:     []string{"TIPNR"},
 			},
 			"lifetime-of-terah": {Aliases: model.Aliases{"Lifetime of Terah"}, StartTime: -2126, EndTime: -1921},
@@ -51,6 +52,7 @@ func TestNewPeriod(t *testing.T) {
 		Events:       []Link{{Name: "Abraham enters Canaan", Href: "/events/abraham-enters-canaan/"}},
 		Before:       []DatedEntry{{"Lifetime of Terah", "/periods/lifetime-of-terah/", "2126 BC to 1921 BC"}},
 		After:        []DatedEntry{{"Wilderness", "/periods/wilderness/", "1491 BC to 1451 BC"}},
+		Wikidata:     "Q1",
 		Sources:      []string{"TIPNR"},
 	}, NewPeriod(all, "sojourn"))
 

@@ -18,5 +18,6 @@ export interface Event {
   verses: Link[];
   before: DatedEntry[];
   after: DatedEntry[];
+  wikidata?: string;
   sources: string[];
 }
