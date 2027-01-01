@@ -1,6 +1,8 @@
 package pages
 
 import (
+	"cmp"
+
 	"github.com/zerdaks/open-book/internal/model"
 	"github.com/zerdaks/open-book/internal/notes"
 )
@@ -19,8 +21,9 @@ type Event struct {
 	Follows      *Link        `json:"follows,omitempty"`
 	FollowedBy   []Link       `json:"followed_by"`
 	Verses       []Link       `json:"verses"`
-	Before       []DatedEntry `json:"before"` // up to three
-	After        []DatedEntry `json:"after"`  // up to three
+	Before       []DatedEntry `json:"before"`             // up to three
+	After        []DatedEntry `json:"after"`              // up to three
+	DatedBy      string       `json:"dated_by,omitempty"` // the timeline's chronology, such as "traditional"
 	Wikidata     string       `json:"wikidata,omitempty"`
 	Sources      []string     `json:"sources"`
 }
@@ -46,6 +49,7 @@ func NewEvent(all *notes.Notes, file string) Event {
 		Verses:       links(all, event.Verses, linkToVerse),
 		Before:       datedEvents(all, before),
 		After:        datedEvents(all, after),
+		DatedBy:      cmp.Or(event.Chronology, eventsChronology(all, before), eventsChronology(all, after)),
 		Wikidata:     event.Wikidata,
 		Sources:      event.Sources,
 	}

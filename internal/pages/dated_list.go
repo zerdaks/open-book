@@ -7,7 +7,8 @@ import (
 
 // DatedList is what the page that lists the events or periods shows.
 type DatedList struct {
-	Centuries []Century `json:"centuries"`
+	Chronology string    `json:"chronology,omitempty"` // "traditional", or empty if nothing has a date
+	Centuries  []Century `json:"centuries"`
 }
 
 type Century struct {
@@ -29,7 +30,10 @@ type DatedEntry struct {
 
 // NewEvents leaves out events that are part of themselves.
 func NewEvents(all *notes.Notes) DatedList {
-	list := DatedList{Centuries: []Century{}} // not nil, which JSON writes as null
+	list := DatedList{
+		Chronology: eventsChronology(all, all.Relations.Events),
+		Centuries:  []Century{}, // not nil, which JSON writes as null
+	}
 
 	for _, link := range all.Relations.Events {
 		event := all.Events[link.Note]
@@ -42,7 +46,10 @@ func NewEvents(all *notes.Notes) DatedList {
 }
 
 func NewPeriods(all *notes.Notes) DatedList {
-	list := DatedList{Centuries: []Century{}}
+	list := DatedList{
+		Chronology: periodsChronology(all, all.Relations.Periods),
+		Centuries:  []Century{},
+	}
 
 	for _, link := range all.Relations.Periods {
 		list.add(all.Periods[link.Note].Year(), ListedEntry{DatedEntry: datedPeriod(all, link)})
@@ -71,6 +78,28 @@ func datedPeriod(all *notes.Notes, link model.Link) DatedEntry {
 	period := all.Periods[link.Note]
 
 	return DatedEntry{period.Aliases.Name(), "/periods/" + link.Note + "/", period.When()}
+}
+
+// eventsChronology returns the chronology of the first event that has a date, or "".
+func eventsChronology(all *notes.Notes, events []model.Link) string {
+	for _, link := range events {
+		if event := all.Events[link.Note]; event.Chronology != "" {
+			return event.Chronology
+		}
+	}
+
+	return ""
+}
+
+// periodsChronology is eventsChronology for periods.
+func periodsChronology(all *notes.Notes, periods []model.Link) string {
+	for _, link := range periods {
+		if period := all.Periods[link.Note]; period.Chronology != "" {
+			return period.Chronology
+		}
+	}
+
+	return ""
 }
 
 // add needs the entries in order. It starts a new century when the year is not

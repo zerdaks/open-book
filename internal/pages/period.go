@@ -1,6 +1,8 @@
 package pages
 
 import (
+	"cmp"
+
 	"github.com/zerdaks/open-book/internal/model"
 	"github.com/zerdaks/open-book/internal/notes"
 )
@@ -15,8 +17,9 @@ type Period struct {
 	Follows      *Link        `json:"follows,omitempty"`
 	FollowedBy   []Link       `json:"followed_by"`
 	Events       []Link       `json:"events"`
-	Before       []DatedEntry `json:"before"` // up to three
-	After        []DatedEntry `json:"after"`  // up to three
+	Before       []DatedEntry `json:"before"`             // up to three
+	After        []DatedEntry `json:"after"`              // up to three
+	DatedBy      string       `json:"dated_by,omitempty"` // the timeline's chronology, such as "traditional"
 	Wikidata     string       `json:"wikidata,omitempty"`
 	Sources      []string     `json:"sources"`
 }
@@ -38,6 +41,7 @@ func NewPeriod(all *notes.Notes, file string) Period {
 		Events:       links(all, all.Relations.Notes[file].Events, linkToEvent),
 		Before:       datedPeriods(all, before),
 		After:        datedPeriods(all, after),
+		DatedBy:      cmp.Or(period.Chronology, periodsChronology(all, before), periodsChronology(all, after)),
 		Wikidata:     period.Wikidata,
 		Sources:      period.Sources,
 	}

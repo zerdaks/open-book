@@ -15,13 +15,13 @@ func TestNewEvents(t *testing.T) {
 	all := &notes.Notes{Events: map[string]model.Event{
 		"birth-of-abraham": {Aliases: model.Aliases{"Birth of Abraham"}, PointInTime: -1996, Verses: verses},
 		"creation":         {Aliases: model.Aliases{"Creation"}, Verses: verses},
-		"death-of-reu":     {Aliases: model.Aliases{"Death of Reu"}, PointInTime: -1978, Verses: verses},
+		"death-of-reu":     {Aliases: model.Aliases{"Death of Reu"}, PointInTime: -1978, Chronology: "traditional", Verses: verses},
 		"death-of-salah":   {Aliases: model.Aliases{"Death of Salah"}, PointInTime: -1878, Verses: verses},
 	}, Relations: relations.Relations{
 		Events: []model.Link{{Note: "birth-of-abraham"}, {Note: "death-of-reu"}, {Note: "death-of-salah"}, {Note: "creation"}},
 	}}
 
-	assert.Equal(t, DatedList{[]Century{
+	assert.Equal(t, DatedList{"traditional", []Century{
 		{"20th century BC", []ListedEntry{
 			{DatedEntry: DatedEntry{"Birth of Abraham", "/events/birth-of-abraham/", "1996 BC"}},
 			{DatedEntry: DatedEntry{"Death of Reu", "/events/death-of-reu/", "1978 BC"}},
@@ -30,7 +30,7 @@ func TestNewEvents(t *testing.T) {
 		{"Undated", []ListedEntry{{DatedEntry: DatedEntry{"Creation", "/events/creation/", ""}}}},
 	}}, NewEvents(all))
 
-	assert.Equal(t, DatedList{[]Century{}}, NewEvents(&notes.Notes{}), "empty, not nil")
+	assert.Equal(t, DatedList{"", []Century{}}, NewEvents(&notes.Notes{}), "empty, not nil")
 }
 
 func TestNewEventsInsideBiggerOnes(t *testing.T) {
@@ -53,7 +53,7 @@ func TestNewEventsInsideBiggerOnes(t *testing.T) {
 		Events: []model.Link{{Note: "the-great-flood"}, {Note: "leaving-the-ark"}, {Note: "noahs-altar"}, {Note: "plagues"}},
 	}}
 
-	assert.Equal(t, DatedList{[]Century{
+	assert.Equal(t, DatedList{"", []Century{
 		{"24th century BC", []ListedEntry{{
 			DatedEntry: DatedEntry{"The Great Flood", "/events/the-great-flood/", "2347 BC"},
 			Parts: []ListedEntry{{
@@ -69,12 +69,32 @@ func TestNewEventsInsideBiggerOnes(t *testing.T) {
 
 func TestNewPeriods(t *testing.T) {
 	all := &notes.Notes{Periods: map[string]model.Period{
-		"lifetime-of-terah": {Aliases: model.Aliases{"Lifetime of Terah"}, StartTime: -2126, EndTime: -1921},
+		"lifetime-of-terah": {Aliases: model.Aliases{"Lifetime of Terah"}, StartTime: -2126, EndTime: -1921, Chronology: "traditional"},
 	}, Relations: relations.Relations{Periods: []model.Link{{Note: "lifetime-of-terah"}}}}
 
-	assert.Equal(t, DatedList{[]Century{
+	assert.Equal(t, DatedList{"traditional", []Century{
 		{"22nd century BC", []ListedEntry{{DatedEntry: DatedEntry{"Lifetime of Terah", "/periods/lifetime-of-terah/", "2126 BC to 1921 BC"}}}},
 	}}, NewPeriods(all), "by the century it starts in")
 
-	assert.Equal(t, DatedList{[]Century{}}, NewPeriods(&notes.Notes{}), "empty, not nil")
+	assert.Equal(t, DatedList{"", []Century{}}, NewPeriods(&notes.Notes{}), "empty, not nil")
+}
+
+func TestDatedBy_Neighbours(t *testing.T) {
+	all := &notes.Notes{
+		Events: map[string]model.Event{
+			"creation": {Aliases: model.Aliases{"Creation"}},
+			"exodus":   {Aliases: model.Aliases{"Exodus"}, PointInTime: -1491, Chronology: "traditional"},
+		},
+		Periods: map[string]model.Period{
+			"exile":   {Aliases: model.Aliases{"Exile"}},
+			"sojourn": {Aliases: model.Aliases{"Sojourn"}, StartTime: -1921, EndTime: -1491, Chronology: "traditional"},
+		},
+		Relations: relations.Relations{
+			Events:  []model.Link{{Note: "exodus"}, {Note: "creation"}},
+			Periods: []model.Link{{Note: "sojourn"}, {Note: "exile"}},
+		},
+	}
+
+	assert.Equal(t, "traditional", NewEvent(all, "creation").DatedBy, "from the event before it")
+	assert.Equal(t, "traditional", NewPeriod(all, "exile").DatedBy, "from the period before it")
 }
