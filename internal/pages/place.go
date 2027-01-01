@@ -31,7 +31,7 @@ func NewPlace(all *notes.Notes, file string) Place {
 
 	return Place{
 		Name:                 place.Aliases.Name(),
-		OtherNames:           place.Aliases[1:],
+		OtherNames:           place.Aliases.OtherNames(),
 		Types:                append([]string{}, place.PlaceType...), // not nil
 		LocatedIn:            maybeLink(all, place.LocatedIn, linkToPlace),
 		PlacesIn:             links(all, all.Relations.Notes[file].Places, linkToPlace),

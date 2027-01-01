@@ -33,7 +33,7 @@ func NewEvent(all *notes.Notes, file string) Event {
 
 	return Event{
 		Name:         event.Aliases.Name(),
-		OtherNames:   event.Aliases[1:],
+		OtherNames:   event.Aliases.OtherNames(),
 		When:         event.When(),
 		Chronology:   event.Chronology,
 		Participants: links(all, event.Participant, linkToParticipant),

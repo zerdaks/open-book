@@ -34,7 +34,7 @@ func NewPerson(all *notes.Notes, file string) Person {
 
 	return Person{
 		Name:         person.Aliases.Name(),
-		OtherNames:   person.Aliases[1:],
+		OtherNames:   person.Aliases.OtherNames(),
 		Born:         person.DateOfBirth.String(),
 		Died:         person.DateOfDeath.String(),
 		Chronology:   person.Chronology,

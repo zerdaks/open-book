@@ -29,7 +29,7 @@ func NewPeriod(all *notes.Notes, file string) Period {
 
 	return Period{
 		Name:         period.Aliases.Name(),
-		OtherNames:   period.Aliases[1:],
+		OtherNames:   period.Aliases.OtherNames(),
 		When:         period.When(),
 		Chronology:   period.Chronology,
 		Participants: links(all, period.Participant, linkToParticipant),

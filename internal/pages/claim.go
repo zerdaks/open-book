@@ -33,7 +33,7 @@ func NewClaim(all *notes.Notes, file string) Claim {
 
 	return Claim{
 		Name:        claim.Aliases.Name(),
-		OtherNames:  claim.Aliases[1:],
+		OtherNames:  claim.Aliases.OtherNames(),
 		Work:        place,
 		Tags:        work.Tags,
 		Verses:      links(all, claim.MainSubject, linkToVerse),
