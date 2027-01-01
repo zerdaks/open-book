@@ -25,6 +25,19 @@ func TestClaim(t *testing.T) {
 	}, claim)
 }
 
+func TestClaim_NeedsAShortName(t *testing.T) {
+	name := []byte("Babylon means Confusion")
+	data := readTestdata(t, "claim.md")
+
+	longest := bytes.Replace(data, name, bytes.Repeat([]byte("a"), 35), 1)
+	_, err := LoadNote[Claim](readSchemas(t).Claim, longest)
+	require.NoError(t, err)
+
+	tooLong := bytes.Replace(data, name, bytes.Repeat([]byte("a"), 36), 1)
+	_, err = LoadNote[Claim](readSchemas(t).Claim, tooLong)
+	require.ErrorContains(t, err, "maxLength: got 36, want 35")
+}
+
 func TestClaim_NeedsAVerse(t *testing.T) {
 	verses := []byte("main_subject: [\"[[genesis-11#^v9|Genesis 11:9]]\", \"[[genesis-10#^v10|Genesis 10:10]]\"]\n")
 	data := bytes.Replace(readTestdata(t, "claim.md"), verses, nil, 1)

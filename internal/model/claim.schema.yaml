@@ -6,8 +6,12 @@ additionalProperties: false
 required: [aliases, instance_of, stated_in, section_verse_paragraph_or_clause, main_subject]
 properties:
   aliases:
-    description: The note's names, its readable name first. Obsidian's own property.
+    description: >-
+      The note's names, its readable name first. That one is its page's title, so it must be
+      short. Obsidian's own property.
     $ref: common.schema.yaml#/$defs/names
+    prefixItems:
+      - maxLength: 35
   instance_of:
     description: The note's type, which is also its folder's.
     const: claim

@@ -1,6 +1,6 @@
 ---
 aliases:
-  - Abraham is the father of all nations who follow his faith
+  - Abraham is father of the faithful
 instance_of: claim
 stated_in: "[[city-of-god|City of God]]"
 section_verse_paragraph_or_clause: "16.16"
