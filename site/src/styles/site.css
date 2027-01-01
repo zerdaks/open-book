@@ -554,42 +554,18 @@ h1:has(+ .view-map) {
 }
 
 /* The first item left showing needs no separator. */
-.hide-periods
-  .chapter
+.chapter
   > ul
-  > li:has(> a[href*="/periods/"])
-  + li:not(:has(> a[href*="/periods/"]))::before,
-.hide-events
-  .chapter
-  > ul:not(:has(> li > a[href*="/periods/"]))
-  > li:has(> a[href*="/events/"])
-  + li:not(:has(> a[href*="/events/"]))::before,
-.hide-events.hide-periods
-  .chapter
-  > ul
-  > li:has(> a[href*="/events/"])
-  + li:not(:has(> a[href*="/events/"]))::before,
-.hide-claims
-  .chapter
-  > ul:not(:has(> li > a[href*="/periods/"], > li > a[href*="/events/"]))
-  > li:has(> a[href*="/claims/"])
-  + li:not(:has(> a[href*="/claims/"]))::before,
-.hide-claims.hide-periods
-  .chapter
-  > ul:not(:has(> li > a[href*="/events/"]))
-  > li:has(> a[href*="/claims/"])
-  + li:not(:has(> a[href*="/claims/"]))::before,
-.hide-claims.hide-events
-  .chapter
-  > ul:not(:has(> li > a[href*="/periods/"]))
-  > li:has(> a[href*="/claims/"])
-  + li:not(:has(> a[href*="/claims/"]))::before,
-.hide-claims.hide-events.hide-periods
-  .chapter
-  > ul
-  > li:has(> a[href*="/claims/"])
-  + li:not(:has(> a[href*="/claims/"]))::before {
-  content: none !important;
+  > li:nth-child(
+    1
+      of
+      :not(
+        .hide-periods li:has(> a[href*="/periods/"]),
+        .hide-events li:has(> a[href*="/events/"]),
+        .hide-claims li:has(> a[href*="/claims/"])
+      )
+  )::before {
+  content: none;
 }
 
 /* What the scores mean, on a chapter that has cross-references. */
