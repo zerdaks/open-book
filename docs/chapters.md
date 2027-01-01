@@ -4,6 +4,11 @@ Logged by /add-chapter, newest first. Old lines never change.
 
 Each line: `- date | verses | name | decision | reason or doubts`
 
+- 2027-01-01 | Genesis 1:1–31 | Creation | gave it Wikidata's "Genesis creation narrative" (Q137651) | doubt: the item is for the account, not the event, but Wikidata's search gave no item for the event
+- 2027-01-01 | Genesis 1:1–31 | Jesus Christ | added as a participant of the Creation, as Theographic says | the chapter doesn't name him
+- 2027-01-01 | Genesis 1:2 | Holy Spirit | skipped everywhere | has no note, like God
+- 2027-01-01 | Genesis 1:6–20 | the expanse | left out, though Wikidata has "firmament" (Q2708714) | part of what the Creation made, like the seas and the stars; doubt: it could be a place of its own
+- 2027-01-01 | Genesis 1:26–28 | Adam and Eve | left out | the verses say only "man" and "male and female", and the sources link neither of them here
 - 2026-12-29 | Genesis 12:1–3 | Abrahamic Covenant | added without a Wikidata ID | Wikidata's "Covenant of the pieces" (Q5179022) has this name as an alias, but it is the episode in Genesis 15
 - 2026-12-29 | Genesis 12:1–9 | Abraham enters Canaan | gave it Wikidata's "Abraham's Journey to the Land of Canaan" (Q65251090) | the same journey; the entry is in genesis-11.yaml
 - 2026-12-29 | Genesis 12:6 | Canaanites | added as a group and linked, not Canaan (land) | the verse names the people; TIPNR lists them under the land

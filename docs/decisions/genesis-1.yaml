@@ -1,0 +1,14 @@
+people:
+  # Not in this chapter, but a participant of the Creation.
+  Jesus Christ:
+    theographic_id: recgkFqZovgbr3pAi
+    tipnr_id: Jesus@Isa.7.14-Rev
+    wikidata: Q302
+events:
+  Creation:
+    theographic_id: recOIPcFaPCjMpQ6w
+    wikidata: Q137651
+    participant: ["[[jesus-christ|Jesus Christ]]"]
+skip:
+  reco82mzy0XTzaOgv: everywhere # the Holy Spirit
+  LORD@Gen.1.1-Rev: everywhere # God
