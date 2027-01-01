@@ -5,7 +5,7 @@ aliases:
 
 1 In the beginning God created the heavens and the earth. ^v1
 
-2 Now the earth was formless and void, and darkness was over the surface of the deep. And the Spirit of God was hovering over the surface of the waters. ^v2
+2 Now the earth was formless and void, and darkness was over the surface of the deep. ==And the Spirit of God was hovering over the surface of the waters.== ^v2
 
 3 And God said, “Let there be light,” and there was light. ^v3
 
@@ -55,7 +55,7 @@ aliases:
 
 26 Then God said, “Let Us make man in Our image, after Our likeness, to rule over the fish of the sea and the birds of the air, over the livestock, and over all the earth itself and every creature that crawls upon it.” ^v26
 
-27 So God created man in His own image; in the image of God He created him; male and female He created them. ^v27
+27 ==So God created man in His own image; in the image of God He created him; male and female He created them.== ^v27
 
 28 God blessed them and said to them, “Be fruitful and multiply, and fill the earth and subdue it; rule over the fish of the sea and the birds of the air and every creature that crawls upon the earth.” ^v28
 
