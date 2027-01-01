@@ -14,6 +14,8 @@ export interface Period {
   events: Link[];
   before: DatedEntry[];
   after: DatedEntry[];
+  // The timeline's chronology, such as "traditional"
+  dated_by?: string;
   wikidata?: string;
   sources: string[];
 }

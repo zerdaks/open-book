@@ -46,6 +46,7 @@ func TestNewPeriod(t *testing.T) {
 		OtherNames:   []string{"Sojourn in Egypt"},
 		When:         "1921 BC to 1491 BC",
 		Chronology:   "traditional",
+		DatedBy:      "traditional",
 		Participants: []Link{{Name: "Abraham", Href: "/people/abraham/"}, {Name: "Hebrews", Href: "/groups/hebrews/"}, {Name: "Pharaoh"}},
 		Follows:      &Link{Name: "Lifetime of Terah", Href: "/periods/lifetime-of-terah/"},
 		FollowedBy:   []Link{{Name: "Wilderness", Href: "/periods/wilderness/"}},

@@ -59,6 +59,7 @@ func TestNewEvent(t *testing.T) {
 		OtherNames:   []string{"Call of Abraham"},
 		When:         "1921 BC",
 		Chronology:   "traditional",
+		DatedBy:      "traditional",
 		Participants: []Link{{Name: "Abraham", Href: "/people/abraham/"}, {Name: "Hebrews", Href: "/groups/hebrews/"}, {Name: "Pharaoh"}},
 		Locations:    []Link{{Name: "Canaan (land)", Href: "/places/canaan-land/"}, {Name: "Negev"}},
 		Period:       &Link{Name: "Sojourn", Href: "/periods/sojourn/"},

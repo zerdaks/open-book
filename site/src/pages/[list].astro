@@ -4,7 +4,11 @@ import type { GetStaticPaths } from "astro";
 import DatedEntries from "../components/DatedEntries.astro";
 import List from "../layouts/List.astro";
 import { curly } from "../lib/curly";
-import type { DatedList, List as CountedList } from "../lib/list";
+import {
+  chronologyLine,
+  type DatedList,
+  type List as CountedList,
+} from "../lib/list";
 
 export const getStaticPaths = (() => {
   const data = import.meta.glob<CountedList & DatedList>("../data/*.json", {
@@ -46,7 +50,7 @@ export const getStaticPaths = (() => {
 }) satisfies GetStaticPaths;
 
 const { type, title, description, data } = Astro.props;
-const { entries = [], centuries = [] } = data;
+const { entries = [], centuries = [], chronology } = data;
 const empty = entries.length + centuries.length === 0;
 ---
 
@@ -67,7 +71,7 @@ const empty = entries.length + centuries.length === 0;
       ))}
     </ul>
   )}
-  {centuries.length > 0 && <p>Traditional chronology</p>}
+  {chronology && <p>{chronologyLine(chronology)}</p>}
   {centuries.map((century) => (
     <>
       <h2 id={`century-${century.name.toLowerCase().replaceAll(" ", "-")}`}>

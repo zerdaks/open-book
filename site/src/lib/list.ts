@@ -13,6 +13,8 @@ export interface List {
 
 // Events or periods.
 export interface DatedList {
+  // Such as "traditional", if any has a date
+  chronology?: string;
   centuries: { name: string; entries: DatedEntry[] }[];
 }
 
@@ -22,4 +24,9 @@ export interface DatedEntry {
   when?: string;
   // The events inside this one.
   parts?: DatedEntry[];
+}
+
+// Returns "Traditional chronology" for "traditional".
+export function chronologyLine(chronology: string): string {
+  return `${chronology[0].toUpperCase()}${chronology.slice(1)} chronology`;
 }
