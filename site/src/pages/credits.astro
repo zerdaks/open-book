@@ -3,8 +3,11 @@
 import { compiledContent } from "../../../CREDITS.md";
 import Base from "../layouts/Base.astro";
 
-// Without its own heading, which Base writes
-const credits = (await compiledContent()).replace(/<h1.*?<\/h1>/s, "");
+// Without its own heading, which Base writes, and with links to other sites
+// opening in new tabs
+const credits = (await compiledContent())
+  .replace(/<h1.*?<\/h1>/s, "")
+  .replaceAll('<a href="http', '<a target="_blank" rel="noopener" href="http');
 ---
 
 <Base
