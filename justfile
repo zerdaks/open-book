@@ -84,6 +84,12 @@ fetch:
     echo "{{RED}}{{BOLD}}Fetching sources...{{RESET}}"
     scripts/fetch.sh
 
+# Download one work that claims quote, by its URL in scripts/fetch-work.sh, into tmp/works
+[group('vault')]
+fetch-work url:
+    echo "{{RED}}{{BOLD}}Fetching {{url}}...{{RESET}}"
+    scripts/fetch-work.sh '{{url}}'
+
 # Gather what the sources say about one chapter, such as genesis-12, into docs/briefs
 [group('vault')]
 import chapter:
