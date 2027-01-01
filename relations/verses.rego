@@ -27,11 +27,10 @@ events_at[chapter][number] contains event if {
 	[chapter, number] := start_of(link)
 }
 
-# The claims that quote or are about each verse.
+# The claims about each verse.
 claims_at[chapter][number] contains claim if {
 	some claim, note in data.vault.claims
-	some property in ["cites_work", "main_subject"]
-	some link in note[property]
+	some link in note.main_subject
 	[chapter, number] := start_of(link)
 }
 
