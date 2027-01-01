@@ -1,5 +1,6 @@
 {
   "events": [
+    "[[creation|Creation]]",
     "[[birth-of-arphaxad|Birth of Arphaxad]]",
     "[[birth-of-shelah|Birth of Shelah]]",
     "[[birth-of-eber|Birth of Eber]]",
@@ -316,6 +317,11 @@
       "siblings": [
         "[[lot|Lot]]",
         "[[milcah-daughter-of-haran|Milcah (daughter of Haran)]]"
+      ]
+    },
+    "jesus-christ": {
+      "events": [
+        "[[creation|Creation]]"
       ]
     },
     "lifetime-of-abraham": {
@@ -760,6 +766,13 @@
     "[[sojourn-in-canaan-and-egypt|Sojourn in Canaan and Egypt]]"
   ],
   "verses": {
+    "genesis-1": {
+      "v1": {
+        "events": [
+          "[[creation|Creation]]"
+        ]
+      }
+    },
     "genesis-11": {
       "v1": {
         "events": [
@@ -921,6 +934,13 @@
       "v10": {
         "events": [
           "[[abraham-goes-to-egypt|Abraham goes to Egypt]]"
+        ]
+      }
+    },
+    "genesis-2": {
+      "v1": {
+        "events": [
+          "[[creation|Creation]]"
         ]
       }
     }
