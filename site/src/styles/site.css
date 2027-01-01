@@ -378,6 +378,14 @@ h1:has(+ .view-map) {
   scroll-margin-top: 2rem;
 }
 
+/* The verse that a link leads to: a line in the space on its left, so that the
+   text stays in place. */
+.chapter p:target {
+  margin-left: calc(-0.75rem - 1px);
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--muted);
+}
+
 /* The verse number, a link to its verse. */
 .chapter p > a[href^="#v"]:first-child {
   font-family: var(--serif);
