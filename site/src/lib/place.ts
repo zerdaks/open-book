@@ -19,3 +19,10 @@ export interface Place {
   wikidata?: string;
   sources: string[];
 }
+
+// Returns "Region · Settlement" for "region" and "settlement".
+export function typesLine(types: string[]): string {
+  return types
+    .map((type) => `${type[0].toUpperCase()}${type.slice(1)}`)
+    .join(" · ");
+}

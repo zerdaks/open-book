@@ -5,7 +5,7 @@ import LinkList from "../../components/LinkList.astro";
 import Map from "../../components/Map.astro";
 import Mentions from "../../components/Mentions.astro";
 import Entry from "../../layouts/Entry.astro";
-import type { Place } from "../../lib/place";
+import { typesLine, type Place } from "../../lib/place";
 
 export const getStaticPaths = (() => {
   const places = import.meta.glob<Place>("../../data/places/*.json", {
@@ -27,6 +27,7 @@ const openStreetMap = `https://www.openstreetmap.org/?mlat=${latitude}&mlon=${lo
 const googleMaps = `https://www.google.com/maps/place/${latitude},${longitude}/@${latitude},${longitude},8z`;
 
 const facts = [
+  { label: "Type", text: typesLine(place.types) },
   { label: "Located in", links: place.located_in && [place.located_in] },
   { label: "Contains", links: place.places_in },
   { label: "Possibly", links: place.said_to_be_the_same_as },

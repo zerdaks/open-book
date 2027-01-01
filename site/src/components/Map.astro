@@ -1,6 +1,8 @@
 ---
 // The map of a place or of a chapter's places, which its script opens over the
 // page.
+import { typesLine } from "../lib/place";
+
 interface Props {
   name: string;
   // A place's types; a chapter has none, and its map is headed by its name.
@@ -9,10 +11,7 @@ interface Props {
 
 const { name, types } = Astro.props;
 // Such as "Region · Settlement"
-const about =
-  types
-    ?.map((part) => `${part[0].toUpperCase()}${part.slice(1)}`)
-    .join(" · ") ?? name;
+const about = types ? typesLine(types) : name;
 ---
 
 <dialog class="map" aria-label={`Map of ${name}`}>
