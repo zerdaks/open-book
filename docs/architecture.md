@@ -80,6 +80,7 @@ flowchart TD
 | `docs/borders.md`                                           | `/add-borders`   | -                                               |
 | `vault/borders/*.md`                                        | `/add-borders`   | JSON Schema, Go struct, OPA rules               |
 | `vault/{bible,people,places,groups,events,periods}/**/*.md` | `just write`     | JSON Schema, Go struct, go-playground/validator, OPA rules |
+| `vault/{works,claims}/*.md`                                 | by hand          | JSON Schema, Go struct, OPA rules               |
 | `docs/relations.json`                                       | `just relations` | Go struct, OPA rules                            |
 | `internal/write/mappings/*.yaml`                            | by hand          | Go map, OPA rules                               |
 | `internal/source/inconsistencies.yaml`                      | by hand          | Go struct                                       |
