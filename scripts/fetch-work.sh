@@ -19,6 +19,7 @@ works=(
   https://archive.org/download/worksofdionysius00pseu/worksofdionysius00pseu_djvu.txt         # Pseudo-Dionysius
   https://archive.org/download/b2487839x/b2487839x_djvu.txt                                   # Corpus Hermeticum
   https://archive.org/download/bookofjubileesor00char/bookofjubileesor00char_djvu.txt         # Jubilees
+  https://archive.org/download/zohar0001harr/zohar0001harr_djvu.txt                           # Zohar, volume 1
   https://archive.org/download/discussionsargum00newmrich/discussionsargum00newmrich_djvu.txt # Discussions and Arguments
 )
 

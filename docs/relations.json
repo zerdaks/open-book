@@ -768,6 +768,9 @@
   "verses": {
     "genesis-1": {
       "v1": {
+        "claims": [
+          "[[zohar-1-5a-god-looked-at-the-torah-four-times|God looked at the Torah four times]]"
+        ],
         "events": [
           "[[creation|Creation]]"
         ]
@@ -941,6 +944,13 @@
       "v1": {
         "events": [
           "[[creation|Creation]]"
+        ]
+      }
+    },
+    "job-28": {
+      "v27": {
+        "claims": [
+          "[[zohar-1-5a-god-looked-at-the-torah-four-times|God looked at the Torah four times]]"
         ]
       }
     }
