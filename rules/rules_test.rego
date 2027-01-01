@@ -167,6 +167,14 @@ cases := {
 		"borders": {"ur-city-genesis-11-28": {"verses": ["[[genesis-11#^v28|Genesis 12:28]]"]}},
 		"problem": "ur-city-genesis-11-28: verses: the name of [[genesis-11#^v28|Genesis 12:28]] is not the verse it opens",
 	},
+	"verse_links: claim": {
+		"claims": {"babylon-means-confusion": {"main_subject": ["[[genesis-11#^v50|Genesis 11:50]]"]}},
+		"problem": "babylon-means-confusion: genesis-11 has no verse 50",
+	},
+	"verse_links: claim with a wrong name": {
+		"claims": {"babylon-means-confusion": {"main_subject": ["[[genesis-11#^v9|Genesis 11:10]]"]}},
+		"problem": "babylon-means-confusion: verses: the name of [[genesis-11#^v9|Genesis 11:10]] is not the verse it opens",
+	},
 	"verse_names: person": {
 		"decisions": [{"op": "replace", "path": "links/27", "value": []}],
 		"problem": "genesis-11: verse 27: Lot@Gen.11.27-2Pe is not linked or skipped",

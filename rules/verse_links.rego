@@ -1,7 +1,7 @@
 package checks
 
-# An event's or a border's verses must be in their chapter's brief. This doesn't check a chapter
-# that has no brief.
+# An event's, a border's or a claim's verses must be in their chapter's brief. This doesn't
+# check a chapter that has no brief.
 #
 # Wrong, since Genesis 11 has 32 verses:
 #
@@ -37,4 +37,9 @@ verse_links[name] contains link if {
 verse_links[name] contains link if {
 	some name, border in data.vault.borders
 	some link in border.verses
+}
+
+verse_links[name] contains link if {
+	some name, claim in data.vault.claims
+	some link in claim.main_subject
 }
