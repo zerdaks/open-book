@@ -1,3 +1,5 @@
+import { curly } from "./curly";
+
 // A row of a list of entries: its name, its other names, if any, the row it is
 // part of, if any, and the heading it comes under, if any.
 export interface Row {
@@ -14,9 +16,10 @@ export interface Shown {
   sections: boolean[];
 }
 
-// Returns text in lower case and without accents, so that "Noe" finds "Noé".
+// Returns text in lower case, without accents and with curly apostrophes, so that
+// "Noe" finds "Noé".
 export function fold(text: string): string {
-  return text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+  return curly(text).normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 }
 
 // Returns what shows when a list of rows under a number of headings is

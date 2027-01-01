@@ -40,8 +40,8 @@ const sourceLinks = sources.map((source) =>
 ---
 
 <Base
-  title={name}
-  description={`${name}: facts, relationships and verses.`}
+  title={curly(name)}
+  description={`${curly(name)}: facts, relationships and verses.`}
   section={list && { name: list.label, href: `/${type}/` }}
 >
   <article class="entry" data-type={type}>
