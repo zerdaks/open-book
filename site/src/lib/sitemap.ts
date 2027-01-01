@@ -13,10 +13,11 @@ export function pageAddress(file: string): string {
 }
 
 // Returns the sitemap of a site, listing the page of each file. It leaves out
-// files such as "./[list].astro", whose pages are listed by their data.
+// files such as "./[list].astro", whose pages are listed by their data, and the
+// page for missing addresses.
 export function sitemap(files: string[], site: URL): string {
   const addresses = files
-    .filter((file) => !file.includes("["))
+    .filter((file) => !file.includes("[") && file !== "./404.astro")
     .map((file) => new URL(pageAddress(file), site).href);
 
   // The home page has both data and a file.
