@@ -15,11 +15,13 @@ ${bold}Chapter${reset}
   ${green}just import genesis-1${reset}
   ${yellow}/add-chapter genesis-1${reset}
   ${green}just write${reset}
+  ${green}just relations${reset}
 ${bold}Border${reset}
   ${yellow}/add-borders genesis-1${reset}
+  ${green}just relations${reset}
 ${bold}Claim${reset}
   ${yellow}/add-claim "<quote>"${reset}
-${bold}Finish${reset}
   ${green}just relations${reset}
+${bold}Finish${reset}
   ${green}just check lint test build${reset}
 END
