@@ -31,7 +31,7 @@ func TestNewMargin(t *testing.T) {
 			}},
 		},
 		Claims: map[string]model.Claim{
-			"quoted": {Aliases: model.Aliases{"Quoted"}, CitesWork: []model.Link{
+			"quoted": {Aliases: model.Aliases{"Quoted"}, MainSubject: []model.Link{
 				{Note: "genesis-12", Verse: "v1", Text: "Genesis 12:1"},
 			}},
 			"about": {Aliases: model.Aliases{"About"}, MainSubject: []model.Link{

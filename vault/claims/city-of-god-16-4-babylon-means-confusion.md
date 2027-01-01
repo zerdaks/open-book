@@ -4,7 +4,7 @@ aliases:
 instance_of: claim
 stated_in: "[[city-of-god|City of God]]"
 section_verse_paragraph_or_clause: "16.4"
-cites_work:
+main_subject:
   - "[[genesis-11#^v9|Genesis 11:9]]"
 ---
 

@@ -3,10 +3,7 @@
 $schema: https://json-schema.org/draft/2020-12/schema
 type: object
 additionalProperties: false
-required: [aliases, instance_of, stated_in, section_verse_paragraph_or_clause]
-anyOf:
-  - required: [cites_work]
-  - required: [main_subject]
+required: [aliases, instance_of, stated_in, section_verse_paragraph_or_clause, main_subject]
 properties:
   aliases:
     description: The note's names, its readable name first. Obsidian's own property.
@@ -23,12 +20,8 @@ properties:
     description: The claim's place in the work, such as "16.4".
     $ref: common.schema.yaml#/$defs/string
     x-wikidata: P958
-  cites_work:
-    description: The verses the claim quotes.
-    $ref: common.schema.yaml#/$defs/verses
-    x-wikidata: P2860
   main_subject:
-    description: The other verses the claim is about.
+    description: The verses the claim is about.
     $ref: common.schema.yaml#/$defs/verses
     x-wikidata: P921
   described_at_url:

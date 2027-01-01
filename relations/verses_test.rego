@@ -58,8 +58,7 @@ test_claims_beside_verses if {
 		]},
 		"babylon": {
 			"aliases": ["Babylon means Confusion"],
-			"cites_work": ["[[genesis-11#^v9|Genesis 11:9]]"],
-			"main_subject": ["[[genesis-10#^v10|Genesis 10:10]]"],
+			"main_subject": ["[[genesis-11#^v9|Genesis 11:9]]", "[[genesis-10#^v10|Genesis 10:10]]"],
 		},
 	}}
 }

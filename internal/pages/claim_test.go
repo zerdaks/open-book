@@ -16,10 +16,12 @@ func TestNewClaim(t *testing.T) {
 				Aliases:                       model.Aliases{"Babylon means Confusion", "Babel means Confusion"},
 				StatedIn:                      model.Link{Note: "city-of-god", Text: "City of God"},
 				SectionVerseParagraphOrClause: "16.4",
-				CitesWork:                     []model.Link{{Note: "genesis-11", Verse: "v9", Text: "Genesis 11:9"}},
-				MainSubject:                   []model.Link{{Note: "genesis-10", Verse: "v10", Text: "Genesis 10:10"}},
-				DescribedAtURL:                []string{"[A talk on Babel, YouTube](https://www.youtube.com/watch?v=1)"},
-				Text:                          "This city is Babylon. ==For Babylon means Confusion.==",
+				MainSubject: []model.Link{
+					{Note: "genesis-11", Verse: "v9", Text: "Genesis 11:9"},
+					{Note: "genesis-10", Verse: "v10", Text: "Genesis 10:10"},
+				},
+				DescribedAtURL: []string{"[A talk on Babel, YouTube](https://www.youtube.com/watch?v=1)"},
+				Text:           "This city is Babylon. ==For Babylon means Confusion.==",
 			},
 			"giants": {
 				Aliases:                       model.Aliases{"Giants were angels' sons"},

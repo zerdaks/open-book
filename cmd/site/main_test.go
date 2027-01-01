@@ -31,7 +31,7 @@ func madeUp() fstest.MapFS {
 		"groups/levites.md":            {Data: []byte("---\naliases: [Levites]\ninstance_of: group\n" + sources)},
 		"events/call-of-samuel.md":     {Data: []byte("---\naliases: [Call of Samuel]\ninstance_of: event\nverses: [\"[[1-samuel-3#^v1|1 Samuel 3:1]]\"]\n" + sources)},
 		"periods/time-of-judges.md":    {Data: []byte("---\naliases: [Time of Judges]\ninstance_of: period\n" + sources)},
-		"claims/samuel-was-twelve.md":  {Data: []byte("---\naliases: [Samuel was twelve]\ninstance_of: claim\nstated_in: \"[[antiquities|Antiquities]]\"\nsection_verse_paragraph_or_clause: \"5.10\"\ncites_work: [\"[[1-samuel-3#^v1|1 Samuel 3:1]]\"]\n---\n")},
+		"claims/samuel-was-twelve.md":  {Data: []byte("---\naliases: [Samuel was twelve]\ninstance_of: claim\nstated_in: \"[[antiquities|Antiquities]]\"\nsection_verse_paragraph_or_clause: \"5.10\"\nmain_subject: [\"[[1-samuel-3#^v1|1 Samuel 3:1]]\"]\n---\n")},
 	}
 }
 

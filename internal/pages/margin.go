@@ -2,7 +2,6 @@ package pages
 
 import (
 	"fmt"
-	"slices"
 
 	"github.com/zerdaks/open-book/internal/model"
 	"github.com/zerdaks/open-book/internal/notes"
@@ -41,8 +40,7 @@ func newMargin(all *notes.Notes, file string, verse model.Verse) Margin {
 	}
 
 	for _, claim := range beside.Claims {
-		note := all.Claims[claim.Note]
-		for _, verses := range slices.Concat(note.CitesWork, note.MainSubject) {
+		for _, verses := range all.Claims[claim.Note].MainSubject {
 			if verses.Note == file && verses.Verse == verse.ID {
 				margin.Claims = append(margin.Claims, linkToPassage(linkToClaim(all, claim), verses))
 			}

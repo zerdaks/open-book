@@ -1,7 +1,6 @@
 package pages
 
 import (
-	"slices"
 	"strings"
 
 	"github.com/zerdaks/open-book/internal/model"
@@ -37,7 +36,7 @@ func NewClaim(all *notes.Notes, file string) Claim {
 		OtherNames:  claim.Aliases[1:],
 		Work:        place,
 		Tags:        work.Tags,
-		Verses:      links(all, slices.Concat(claim.CitesWork, claim.MainSubject), linkToVerse),
+		Verses:      links(all, claim.MainSubject, linkToVerse),
 		Passage:     verseParts(all, model.Verse{Text: claim.Text}),
 		DescribedAt: siteLinks(claim.DescribedAtURL),
 		Wikidata:    work.Wikidata,
