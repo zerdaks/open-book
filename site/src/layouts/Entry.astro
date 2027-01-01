@@ -14,6 +14,8 @@ interface Props {
   type: AnnotationType;
   // Such as "Person"
   label: string;
+  // What its page has, such as "facts and verses", for search results
+  contents: string;
   facts: Fact[];
   // Such as "Q9077", the last of the facts
   wikidata?: string;
@@ -21,7 +23,8 @@ interface Props {
   sources: string[] | Link[];
 }
 
-const { name, otherNames, type, label, wikidata, sources } = Astro.props;
+const { name, otherNames, type, label, contents, wikidata, sources } =
+  Astro.props;
 const facts = [
   ...Astro.props.facts,
   {
@@ -41,7 +44,7 @@ const sourceLinks = sources.map((source) =>
 
 <Base
   title={curly(name)}
-  description={`${curly(name)}: facts, relationships and verses.`}
+  description={`${curly(name)}: ${contents}.`}
   section={list && { name: list.label, href: `/${type}/` }}
 >
   <article class="entry" data-type={type}>
