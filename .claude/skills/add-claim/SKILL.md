@@ -29,7 +29,8 @@ Quote the downloaded text exactly, not the quote you were given, which may be fr
 translation. Leave out footnote marks and verse numbers, and fix only scan errors. Keep to a
 few sentences, enough to make sense alone, and highlight the claim.
 
-Link every verse the passage quotes or is about, and nothing else.
+Link every verse the passage quotes or is about, and nothing else. Link a run of verses as one,
+such as `[[genesis-12#^v1|Genesis 12:1–3]]`.
 
 If no tag in the schema fits the work, say which you would add, but don't add it.
 
