@@ -2,10 +2,10 @@
 
 ## 1. Event maps
 
-- [ ] 1.1 In `internal/pages/event.go`, give an event with a located place `marked`, and the centre and zoom of its OpenStreetMap link; verify with new cases in `event_test.go` for no place, one place, several places and a place without a note
-- [ ] 1.2 In `site/src/pages/events/[name].astro`, add the "Map" row and `Map.astro` for an event with `marked`; in `Map.astro`, pass the addresses to the script and write the "Event · N places" header; add the fields to `site/src/lib/event.ts`; verify with `just lint`
-- [ ] 1.3 In `site/src/scripts/map.ts`, mark the event's places and open fitted to them, never closer than 7.3; put the bounds and zoom logic in `site/src/lib/` with Vitest cases, and verify with `just test`
-- [ ] 1.4 Run `just run` and open "Abraham enters Canaan": the map marks its seven places with all of them in view, and its link without scripts opens OpenStreetMap on them
+- [x] 1.1 **Won't do:** ~~In `internal/pages/event.go`, give an event with a located place `marked`, and the centre and zoom of its OpenStreetMap link; verify with new cases in `event_test.go` for no place, one place, several places and a place without a note~~
+- [x] 1.2 **Won't do:** ~~In `site/src/pages/events/[name].astro`, add the "Map" row and `Map.astro` for an event with `marked`; in `Map.astro`, pass the addresses to the script and write the "Event · N places" header; add the fields to `site/src/lib/event.ts`; verify with `just lint`~~
+- [x] 1.3 **Won't do:** ~~In `site/src/scripts/map.ts`, mark the event's places and open fitted to them, never closer than 7.3; put the bounds and zoom logic in `site/src/lib/` with Vitest cases, and verify with `just test`~~
+- [x] 1.4 **Won't do:** ~~Run `just run` and open "Abraham enters Canaan": the map marks its seven places with all of them in view, and its link without scripts opens OpenStreetMap on them~~
 
 ## 2. Border notes in the vault
 
