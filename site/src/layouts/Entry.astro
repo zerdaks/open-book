@@ -47,7 +47,8 @@ const sourceLinks = sources.map((source) =>
   <article class="entry" data-type={type}>
     <p>
       <strong>{label}</strong>{" "}
-      {otherNames.length > 0 && `Also called ${curly(otherNames.join(", "))}`}
+      {otherNames.length > 0 &&
+        `Also appears as ${curly(otherNames.join(", "))}`}
     </p>
     {facts.length > 0 && (
       <ul>
