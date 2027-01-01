@@ -1,0 +1,15 @@
+---
+// The page for an address that isn't on the site, which GitHub Pages serves from
+// 404.html.
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+  title="Page not found"
+  description="This page isn’t in Open Book yet, or its address is wrong."
+>
+  <p>This page isn’t in Open Book yet, or its address is wrong.</p>
+  <p>
+    <a href={import.meta.env.BASE_URL}>See the chapters</a>.
+  </p>
+</Base>

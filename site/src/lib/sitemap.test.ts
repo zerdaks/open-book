@@ -6,6 +6,7 @@ test("lists every page at its full address", () => {
     "../data/home.json",
     "../data/people.json",
     "../data/bible/genesis/12.json",
+    "./404.astro",
     "./[list].astro",
     "./credits.astro",
     "./index.astro",
