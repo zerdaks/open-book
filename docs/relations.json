@@ -881,6 +881,11 @@
           "[[lifetime-of-abraham|Lifetime of Abraham]]"
         ]
       },
+      "v28": {
+        "claims": [
+          "[[book-of-jubilees-12-12-14-abram-burned-the-house-of-the-idols|Haran died when Abram burned the house of the idols]]"
+        ]
+      },
       "v31": {
         "events": [
           "[[abraham-enters-canaan|Abraham enters Canaan]]"
@@ -902,6 +907,9 @@
     },
     "genesis-12": {
       "v1": {
+        "claims": [
+          "[[city-of-god-16-16-abraham-is-the-father-of-all-nations-who-follow-his-faith|Abraham is the father of all nations who follow his faith]]"
+        ],
         "events": [
           "[[abraham-enters-canaan|Abraham enters Canaan]]",
           "[[abrahamic-covenant|Abrahamic Covenant]]"
@@ -913,6 +921,16 @@
       "v10": {
         "events": [
           "[[abraham-goes-to-egypt|Abraham goes to Egypt]]"
+        ]
+      },
+      "v2": {
+        "claims": [
+          "[[city-of-god-16-16-abraham-is-the-father-of-all-nations-who-follow-his-faith|Abraham is the father of all nations who follow his faith]]"
+        ]
+      },
+      "v3": {
+        "claims": [
+          "[[city-of-god-16-16-abraham-is-the-father-of-all-nations-who-follow-his-faith|Abraham is the father of all nations who follow his faith]]"
         ]
       }
     }
