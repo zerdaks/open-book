@@ -64,7 +64,6 @@ if (list && button && label && list.querySelector("li")) {
     for (const element of own) element.toggleAttribute("data-off", sorted);
     for (const element of named) element.toggleAttribute("data-off", !sorted);
     button.textContent = sorted ? label : "Sort A–Z";
-    button.setAttribute("aria-pressed", String(sorted));
 
     // Filter the order now in view as the other was.
     input?.dispatchEvent(new Event("input"));
