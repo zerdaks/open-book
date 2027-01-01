@@ -7,6 +7,7 @@ import Links from "../../components/Links.astro";
 import Mentions from "../../components/Mentions.astro";
 import Entry from "../../layouts/Entry.astro";
 import { curly } from "../../lib/curly";
+import { countedFact } from "../../lib/entry";
 import type { Person } from "../../lib/person";
 
 export const getStaticPaths = (() => {
@@ -33,9 +34,9 @@ const facts = [
   { label: "Died", text: person.died, note: person.died && chronology },
   { label: "Father", links: person.father && [person.father] },
   { label: "Mother", links: person.mother && [person.mother] },
-  { label: "Spouse", links: person.spouses },
-  { label: "Sibling", links: person.siblings },
-  { label: "Children", links: person.children },
+  countedFact("Spouse", "Spouses", person.spouses),
+  countedFact("Sibling", "Siblings", person.siblings),
+  countedFact("Child", "Children", person.children),
   { label: "Born in", links: person.place_of_birth && [person.place_of_birth] },
   { label: "Died in", links: person.place_of_death && [person.place_of_death] },
   { label: "Member of", links: person.member_of },
