@@ -4,6 +4,7 @@ import type { GetStaticPaths } from "astro";
 import LinkList from "../../components/LinkList.astro";
 import Mentions from "../../components/Mentions.astro";
 import Entry from "../../layouts/Entry.astro";
+import { countedFact } from "../../lib/entry";
 import type { Group } from "../../lib/group";
 
 export const getStaticPaths = (() => {
@@ -22,7 +23,7 @@ export const getStaticPaths = (() => {
 const { group } = Astro.props;
 
 const facts = [
-  { label: "Members", links: group.members },
+  countedFact("Member", "Members", group.members),
   { label: "Part of", links: group.part_of && [group.part_of] },
   { label: "Has parts", links: group.subgroups },
 ];

@@ -4,6 +4,7 @@ import type { GetStaticPaths } from "astro";
 import LinkList from "../../components/LinkList.astro";
 import Timeline from "../../components/Timeline.astro";
 import Entry from "../../layouts/Entry.astro";
+import { countedFact } from "../../lib/entry";
 import type { Period } from "../../lib/period";
 
 export const getStaticPaths = (() => {
@@ -27,7 +28,7 @@ const facts = [
     text: period.when,
     note: period.chronology && `${period.chronology} chronology`,
   },
-  { label: "Participant", links: period.participants },
+  countedFact("Participant", "Participants", period.participants),
   { label: "Follows", links: period.follows && [period.follows] },
   { label: "Followed by", links: period.followed_by },
 ];

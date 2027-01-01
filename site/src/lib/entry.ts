@@ -28,3 +28,9 @@ export interface Mention {
   verse: Link;
   text: { text: string; named?: boolean }[];
 }
+
+// Returns the links as a row of facts, labelled "Sibling" for one and "Siblings"
+// for several.
+export function countedFact(one: string, many: string, links: Link[]): Fact {
+  return { label: links.length === 1 ? one : many, links };
+}
