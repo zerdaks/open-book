@@ -11,6 +11,9 @@ flowchart TD
     C ==>|just write| D(Notes<br/>vault)
     B ==>|just write| D
     D ==>|"agent: /add-borders"| D
+    O ==>|just fetch-work| K(Works<br/>tmp/works)
+    K ==>|"agent: /add-claim"| D
+    W ==>|"agent: /add-claim"| D
     D ==>|just relations| F(Relations<br/>docs/relations.json)
     F ==>|just build| E
     D ==>|just build| E(Site<br/>site/dist)
@@ -21,7 +24,7 @@ flowchart TD
 
     classDef artifact fill:#f5efe0,stroke:#b59f6b,color:#4a3f1f
     classDef input fill:#dbeafe,stroke:#3b82f6,color:#1e3a8a
-    class O,W,A,B,C,D,E,F artifact
+    class O,W,A,B,C,D,E,F,K artifact
     class I,M,H input
 ```
 
@@ -78,9 +81,10 @@ flowchart TD
 | `docs/highlights.yaml`                                      | by hand          | JSON Schema, Go struct, go-playground/validator |
 | `docs/chapters.md`                                          | `/add-chapter`   | -                                               |
 | `docs/borders.md`                                           | `/add-borders`   | -                                               |
+| `docs/claims.md`                                            | `/add-claim`     | -                                               |
 | `vault/borders/*.md`                                        | `/add-borders`   | JSON Schema, Go struct, OPA rules               |
 | `vault/{bible,people,places,groups,events,periods}/**/*.md` | `just write`     | JSON Schema, Go struct, go-playground/validator, OPA rules |
-| `vault/{works,claims}/*.md`                                 | by hand          | JSON Schema, Go struct, OPA rules               |
+| `vault/{works,claims}/*.md`                                 | `/add-claim`     | JSON Schema, Go struct, OPA rules               |
 | `docs/relations.json`                                       | `just relations` | Go struct, OPA rules                            |
 | `internal/write/mappings/*.yaml`                            | by hand          | Go map, OPA rules                               |
 | `internal/source/inconsistencies.yaml`                      | by hand          | Go struct                                       |
