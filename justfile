@@ -14,10 +14,8 @@ install: githooks
     brew install go
     brew install betterleaks # the pre-push hook's secret scan
     brew install shellcheck # run by `just lint`
-    brew install jq # run by .claude/hooks/openspec-summary.sh
     brew install opa # checks data against rules
-    brew install node # runs the site, its checks and its tests, and provides npm for openspec
-    npm install -g @fission-ai/openspec
+    brew install node # runs the site, its checks and its tests
     go install github.com/mfridman/tparse@latest
     curl -sSfL https://golangci-lint.run/install.sh | sh -s -- -b $(go env GOPATH)/bin v2.15.0
     cd site && npm ci
