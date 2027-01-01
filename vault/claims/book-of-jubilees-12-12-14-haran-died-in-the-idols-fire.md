@@ -1,6 +1,6 @@
 ---
 aliases:
-  - Haran died when Abram burned the house of the idols
+  - Haran died in the idols' fire
 instance_of: claim
 stated_in: "[[book-of-jubilees|Book of Jubilees]]"
 section_verse_paragraph_or_clause: "12.12–14"
