@@ -40,6 +40,15 @@ describe("filter", () => {
     expect(filter([{ name: "Noe" }], 0, "Noé").rows).toEqual([true]);
   });
 
+  it("ignores the kind of apostrophe on either side", () => {
+    expect(filter([{ name: "Diviners’ Oak" }], 0, "s' oak").rows).toEqual([
+      true,
+    ]);
+    expect(filter([{ name: "Diviners' Oak" }], 0, "s’ oak").rows).toEqual([
+      true,
+    ]);
+  });
+
   it("keeps the larger events of a matching part, but not its siblings", () => {
     const events: Row[] = [
       { name: "Holy Week", section: 0 },
