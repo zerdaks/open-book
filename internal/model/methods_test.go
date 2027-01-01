@@ -58,6 +58,12 @@ func TestAliases_ShortName(t *testing.T) {
 	assert.Empty(t, Aliases{}.ShortName())
 }
 
+func TestAliases_OtherNames(t *testing.T) {
+	assert.Equal(t, []string{"Harran", "Charran"}, Aliases{"Haran (city)", "Harran", "Haran", "Charran"}.OtherNames())
+	assert.Equal(t, []string{"Abram"}, Aliases{"Abraham", "Abram"}.OtherNames())
+	assert.Equal(t, []string{}, Aliases{"Pharaoh (time of Abraham)", "Pharaoh"}.OtherNames(), "empty, not nil")
+}
+
 func TestBorder_Reference(t *testing.T) {
 	genesis := Link{Note: "genesis-10", Verse: "v19", Text: "Genesis 10:19–20"}
 	numbers := Link{Note: "numbers-34", Verse: "v2", Text: "Numbers 34:2"}

@@ -24,6 +24,19 @@ func (a Aliases) ShortName() string {
 	return short
 }
 
+// OtherNames returns the names after the first, without "Haran" for "Haran (city)".
+func (a Aliases) OtherNames() []string {
+	names := make([]string, 0, len(a)) // not nil, which JSON writes as null
+
+	for i, alias := range a {
+		if i > 0 && alias != a.ShortName() {
+			names = append(names, alias)
+		}
+	}
+
+	return names
+}
+
 // withShortName adds "Haran" after "Haran (city)", unless it is already there.
 func (a Aliases) withShortName() Aliases {
 	if len(a) == 0 {

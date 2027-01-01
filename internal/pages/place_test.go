@@ -15,7 +15,7 @@ func TestNewPlace(t *testing.T) {
 	all := &notes.Notes{
 		Places: map[string]model.Place{
 			"canaan-land": {
-				Aliases:              model.Aliases{"Canaan (land)", "Canaan"},
+				Aliases:              model.Aliases{"Canaan (land)", "Canaan", "Promised Land"},
 				LocatedIn:            model.Link{Note: "levant", Text: "Levant"},
 				SaidToBeTheSameAs:    []model.Link{{Note: "phoenicia", Text: "Phoenicia"}},
 				PlaceType:            []string{"region", "settlement"},
@@ -58,7 +58,7 @@ func TestNewPlace(t *testing.T) {
 
 	assert.Equal(t, Place{
 		Name:                 "Canaan (land)",
-		OtherNames:           []string{"Canaan"},
+		OtherNames:           []string{"Promised Land"},
 		Types:                []string{"region", "settlement"},
 		LocatedIn:            &Link{Name: "Levant"},
 		PlacesIn:             []Link{{Name: "Hebron", Href: "/places/hebron/"}},

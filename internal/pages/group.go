@@ -23,7 +23,7 @@ func NewGroup(all *notes.Notes, file string) Group {
 
 	return Group{
 		Name:       group.Aliases.Name(),
-		OtherNames: group.Aliases[1:],
+		OtherNames: group.Aliases.OtherNames(),
 		Members:    links(all, all.Relations.Notes[file].Members, linkToPerson),
 		PartOf:     maybeLink(all, group.PartOf, linkToGroup),
 		Subgroups:  links(all, all.Relations.Notes[file].Subgroups, linkToGroup),
