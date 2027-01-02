@@ -688,6 +688,18 @@ h1:has(+ .view-map) {
   color: var(--muted);
 }
 
+/* What a claim's passage has to do with its verses, in our words */
+.explanation {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.explanation em {
+  font-family: var(--serif);
+  font-size: 1.1em;
+  line-height: 1;
+}
+
 /* The sources, in one small line */
 .entry #sources,
 #sources + p {

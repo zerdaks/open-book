@@ -20,6 +20,7 @@ func TestClaim(t *testing.T) {
 			{Note: "genesis-11", Verse: "v9", Text: "Genesis 11:9"},
 			{Note: "genesis-10", Verse: "v10", Text: "Genesis 10:10"},
 		},
+		Explanation:    "Augustine gives Babel its later name.",
 		DescribedAtURL: []string{"[A talk on Babel, YouTube](https://www.youtube.com/watch?v=...)"},
 		Text:           "==For Babylon means Confusion.==",
 	}, claim)
@@ -44,4 +45,12 @@ func TestClaim_NeedsAVerse(t *testing.T) {
 
 	_, err := LoadNote[Claim](readSchemas(t).Claim, data)
 	require.ErrorContains(t, err, "missing property 'main_subject'")
+}
+
+func TestClaim_NeedsAnExplanation(t *testing.T) {
+	explanation := []byte("explanation: Augustine gives Babel its later name.\n")
+	data := bytes.Replace(readTestdata(t, "claim.md"), explanation, nil, 1)
+
+	_, err := LoadNote[Claim](readSchemas(t).Claim, data)
+	require.ErrorContains(t, err, "missing property 'explanation'")
 }
