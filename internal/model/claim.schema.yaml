@@ -3,7 +3,7 @@
 $schema: https://json-schema.org/draft/2020-12/schema
 type: object
 additionalProperties: false
-required: [aliases, instance_of, stated_in, section_verse_paragraph_or_clause, main_subject]
+required: [aliases, instance_of, stated_in, section_verse_paragraph_or_clause, main_subject, explanation]
 properties:
   aliases:
     description: >-
@@ -28,6 +28,11 @@ properties:
     description: The verses the claim is about.
     $ref: common.schema.yaml#/$defs/verses
     x-wikidata: P921
+  explanation:
+    description: >-
+      What the passage has to do with the verses, in a sentence or two of our own. It says
+      what a reader would miss, and doesn't sum the passage up.
+    $ref: common.schema.yaml#/$defs/string
   described_at_url:
     description: >-
       Links to pages about the claim, such as "[A talk on Babel,

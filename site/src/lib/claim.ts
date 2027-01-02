@@ -10,6 +10,8 @@ export interface Claim {
   // The work's, such as "tradition/christian"
   tags: string[];
   verses: Link[];
+  // In our words, not the work's
+  explanation: string;
   passage: VersePart[];
   // The work's
   wikidata?: string;

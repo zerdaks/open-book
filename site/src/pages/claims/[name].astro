@@ -1,10 +1,11 @@
 ---
-// A claim: its facts, its passage and the pages about it.
+// A claim: its facts, its passage, its explanation and the pages about it.
 import type { GetStaticPaths } from "astro";
 import LinkList from "../../components/LinkList.astro";
 import VerseParts from "../../components/VerseParts.astro";
 import Entry from "../../layouts/Entry.astro";
 import type { Claim } from "../../lib/claim";
+import { curly } from "../../lib/curly";
 
 export const getStaticPaths = (() => {
   const claims = import.meta.glob<Claim>("../../data/claims/*.json", {
@@ -41,6 +42,9 @@ const facts = [
   <h2 id="passage">Passage</h2>
   <p>
     <VerseParts parts={claim.passage} />
+  </p>
+  <p class="explanation">
+    <em>Our reading:</em> {curly(claim.explanation)}
   </p>
   <LinkList
     id="described-at"

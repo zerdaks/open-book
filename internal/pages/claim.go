@@ -14,6 +14,7 @@ type Claim struct {
 	Work        string      `json:"work"` // "City of God 16.4, Augustine of Hippo"
 	Tags        []string    `json:"tags"` // the work's, such as "tradition/christian"
 	Verses      []Link      `json:"verses"`
+	Explanation string      `json:"explanation"` // in our words, not the work's
 	Passage     []VersePart `json:"passage"`
 	DescribedAt []Link      `json:"described_at"`       // on other sites
 	Wikidata    string      `json:"wikidata,omitempty"` // the work's
@@ -37,6 +38,7 @@ func NewClaim(all *notes.Notes, file string) Claim {
 		Work:        place,
 		Tags:        work.Tags,
 		Verses:      links(all, claim.MainSubject, linkToVerse),
+		Explanation: claim.Explanation,
 		Passage:     verseParts(all, model.Verse{Text: claim.Text}),
 		DescribedAt: siteLinks(claim.DescribedAtURL),
 		Wikidata:    work.Wikidata,
